@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقة مراجعة الفصل الخامس</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مسابقة الفصل الخامس"><link rel="apple-touch-icon" href="img/girl.jpg">
+<style>
+@font-face { font-family: Q; src: url(img/Qahwa-Arabic-Black.otf); }
+@font-face { font-family: Z; src: url(img/ZainRounded-VF.ttf); font-weight: 100 900; }
+:root { --g: #2E8B45; --g2: #e9f7ea; --ink: #1d2b22; --pink: #c2366f; --gold: #ffd23f; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-family: Z, 'Noto Naskh Arabic', Tahoma, sans-serif; font-weight: 700; color: var(--ink); background: #f6f1e3; }
+img { max-width: 100%; display: block; }
+header { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #fff; border-bottom: 4px solid var(--g); flex-wrap: wrap; }
+header img.girl { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center 12%; border: 3px solid var(--g); }
+header h1 { margin: 0; font-family: Q; font-weight: 400; color: var(--g); font-size: clamp(22px, 2.6vw, 36px); text-shadow: 0 1px 0 #a9d8b4, 0 2px 0 #8cc69a, 0 3px 0 #6fae7f; }
+header small { color: #666; font-size: 15px; }
+header .sp { flex: 1; }
+.teacher { background: #fde4ec; border: 2px solid var(--pink); color: var(--pink); border-radius: 30px; padding: 5px 14px; font-size: 16px; white-space: nowrap; }
+.hb { font: inherit; font-size: 15px; border: 2px solid var(--g); background: #fff; color: var(--g); border-radius: 30px; padding: 5px 12px; cursor: pointer; }
+main { max-width: 1250px; margin: 0 auto; padding: 12px 16px 30px; }
+.teams { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.team { border: 4px solid var(--c); background: #fff; border-radius: 20px; padding: 8px 10px; text-align: center; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.1); transition: transform .2s; }
+.team.on { background: var(--c); color: #fff; transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 0 rgba(0,0,0,.15); }
+.team .nm { font-size: 20px; } .team .pt { font-family: Q; font-size: 40px; line-height: 1.1; }
+.team .adj { display: flex; gap: 6px; justify-content: center; }
+.team .adj button { font: inherit; width: 34px; height: 30px; border-radius: 10px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-size: 18px; line-height: 1; }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.bar .tip { flex: 1; color: #555; font-size: 17px; }
+.btn { font: inherit; font-size: 18px; border: 3px solid var(--g); background: #fff; color: var(--g); border-radius: 14px; padding: 7px 16px; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+.btn.main { background: var(--g); color: #fff; } .btn.pink { border-color: var(--pink); color: var(--pink); } .btn:active { transform: translateY(2px); }
+.board { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.tile { position: relative; aspect-ratio: 1 / .82; border: 0; border-radius: 22px; cursor: pointer; font: inherit; color: #fff;
+  background: linear-gradient(160deg, var(--t1), var(--t2)); box-shadow: 0 7px 0 var(--t3), 0 12px 20px rgba(0,0,0,.12); transition: transform .2s; }
+.tile:hover { transform: translateY(-4px) rotate(-1deg); }
+.tile .n { font-family: Q; font-size: clamp(30px, 4vw, 52px); line-height: 1; }
+.tile .k { font-size: clamp(13px, 1.3vw, 17px); opacity: .95; }
+.tile .p { position: absolute; top: 8px; left: 10px; background: rgba(255,255,255,.9); color: var(--t3); border-radius: 20px; padding: 0 9px; font-size: 15px; }
+.tile.voc { --t1: #f7b733; --t2: #e8890c; --t3: #a85f00; }
+.tile.mcq { --t1: #4fb3e8; --t2: #2878c8; --t3: #1b4f8a; }
+.tile.open { --t1: #e05f9a; --t2: #b8326f; --t3: #7f1f4b; }
+.tile.done { background: #fff; color: var(--dc, #999); box-shadow: 0 4px 0 #d8d2c0; border: 4px solid var(--dc, #ccc); }
+.tile.done .p { display: none; }
+.tile.done::after { content: attr(data-by); position: absolute; bottom: 6px; left: 0; right: 0; font-size: 14px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 14px; color: #555; font-size: 16px; }
+.legend i { display: inline-block; width: 16px; height: 16px; border-radius: 5px; vertical-align: middle; margin-left: 4px; }
+/* modal */
+.modal { position: fixed; inset: 0; background: rgba(20,30,22,.55); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 20; }
+.modal.on { display: flex; }
+.mbox { background: #fffdf6; border: 5px solid var(--g); border-radius: 28px; width: min(1100px, 100%); max-height: 96vh; overflow: auto; padding: 18px 22px 20px; animation: pop .35s both; }
+@keyframes pop { from { transform: scale(.85) rotateX(12deg); opacity: 0; } }
+.mtop { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.chip { border-radius: 20px; padding: 2px 14px; font-size: 16px; border: 2px solid; }
+.chip.a { background: #fff4e5; border-color: #e8964a; color: #a35400; } .chip.b { background: #dff1fb; border-color: #6fb3d9; color: #1d5f86; }
+.chip.c { background: #e9f7ea; border-color: var(--g); color: var(--g); }
+.mtop .sp { flex: 1; }
+.timer { font-family: Q; font-size: 28px; color: var(--pink); min-width: 60px; text-align: center; }
+.qtext { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.75; margin: 6px 0 12px; color: #14213d; }
+.figwrap { display: flex; justify-content: center; margin: 4px 0 12px; }
+img.fig { max-height: 240px; border-radius: 18px; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.rain { position: relative; width: min(460px, 100%); } .rain img { border-radius: 18px; max-height: 250px; width: 100%; object-fit: cover; }
+.rain span { position: absolute; font-size: 44px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+.web { width: min(460px, 100%); background: #f3f8ec; border-radius: 18px; border: 3px solid #cfe3c7; } .web svg { width: 100%; display: block; }
+.pyr { width: min(440px, 100%); display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pyr div { width: var(--w); background: linear-gradient(180deg, #8fd3f4, #4a9fd8); border-radius: 10px; text-align: center; font-size: 30px; padding: 4px 0; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.opts.six { grid-template-columns: repeat(3, 1fr); }
+.opt { display: flex; align-items: center; gap: 10px; text-align: right; border: 3px solid #cfd8c9; background: #fff; border-radius: 18px; padding: 12px 14px; font: inherit; font-size: clamp(19px, 2vw, 26px); color: var(--ink); cursor: pointer; min-height: 66px; }
+.opt .l { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--g); color: #fff; display: grid; place-items: center; font-size: 20px; }
+.opt.right { background: #d4f3c9; border-color: #2f8a3a; } .opt.right::after { content: '✔'; margin-right: auto; color: #2f8a3a; font-size: 28px; }
+.opt.wrong { background: #ffe1e1; border-color: #d23b3b; opacity: .8; } .opt.wrong .l { background: #d23b3b; } .opt.wrong::after { content: '✖'; margin-right: auto; color: #d23b3b; font-size: 24px; }
+.opt.shake { animation: sh .4s; } @keyframes sh { 25% { transform: translateX(8px); } 50% { transform: translateX(-8px); } 75% { transform: translateX(5px); } }
+.ans { display: none; margin-top: 12px; background: #eefbe9; border: 3px dashed var(--g); border-radius: 18px; padding: 12px 16px; font-size: clamp(19px, 2vw, 25px); line-height: 1.85; }
+.ans.on { display: block; animation: pop .3s both; } .ans b { color: var(--g); }
+.msg { min-height: 34px; text-align: center; font-size: 22px; margin-top: 8px; } .msg.good { color: #1e7b34; } .msg.bad { color: #c0392b; }
+.ctr { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+/* list of all answers */
+.list .it { background: #fff; border: 3px solid #cfe3c7; border-radius: 18px; padding: 10px 14px; margin-bottom: 10px; }
+.list .it h4 { margin: 0 0 4px; font-size: 20px; line-height: 1.7; } .list .it h4 span { color: var(--pink); }
+.list .it p { margin: 0; font-size: 18px; color: #1e6b31; line-height: 1.8; }
+.win { text-align: center; } .win .big { font-size: 80px; } .win h2 { font-family: Q; font-weight: 400; color: var(--g); font-size: 40px; margin: 0; }
+.conf { position: fixed; top: -20px; font-size: 26px; z-index: 30; animation: fall linear forwards; pointer-events: none; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+@media (max-width: 900px) { .board { grid-template-columns: repeat(4, 1fr); } .teams { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .board { grid-template-columns: repeat(3, 1fr); } .opts, .opts.six { grid-template-columns: 1fr 1fr; } header small { display: none; } }
+@media print { header .hb, .teams, .bar, .board, .legend { display: none !important; } .modal { position: static; display: block; background: none; padding: 0; } .mbox { border: 0; max-height: none; } }
+</style>
+</head>
+<body>
+<header>
+  <img class="girl" src="img/girl.jpg" alt="">
+  <div><h1>🏆 مسابقة مراجعة الفصل الخامس</h1><small>العلوم – الصف السادس • الأنظمة البيئية • ص١٦٠–١٦٣ • ٢١ سؤالًا بحلولها</small></div>
+  <span class="sp"></span>
+  <span class="teacher">💚 إعداد: أ/ شامه البقمي</span>
+  <button class="hb" id="snd" onclick="toggleSnd()">🔔</button>
+  <button class="hb" onclick="fs()">⛶ ملء الشاشة</button>
+</header>
+<main>
+  <div class="teams" id="teams"></div>
+  <div class="bar">
+    <span class="tip">👆 اختاري المجموعة صاحبة الدور، ثم اختاري رقم السؤال… الإجابة الصحيحة تضيف نقاط السؤال للمجموعة!</span>
+    <button class="btn" onclick="showAll()">📋 كل الأسئلة مع الحل</button>
+    <button class="btn pink" onclick="winner()">🏁 النتيجة النهائية</button>
+    <button class="btn" onclick="resetAll()">↺ مسابقة جديدة</button>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="legend"><span><i style="background:#e8890c"></i>مفردات (نقطة)</span><span><i style="background:#2878c8"></i>اختيار من متعدد (نقطتان)</span><span><i style="background:#b8326f"></i>أجيبي وفسّري (٣ نقاط)</span></div>
+</main>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<script>
+const Q = [{"t": "voc", "pts": 1, "pg": "١٦٠", "q": "النظام البيئي الذي يتكوّن عند التقاء مياه النهر مع البحر يُسمّى ……", "o": ["المنتجات", "المناخ", "مصب النهر", "المنطقة الحيوية", "الحيوانات الكانسة", "المستهلكات"], "a": 2, "src": "كتاب المعلم"}, {"t": "voc", "pts": 1, "pg": "١٦٠", "q": "المخلوقات الحية التي مكّنها الخالق أن تصنع غذاءها بنفسها هي ……", "o": ["المنتجات", "المناخ", "مصب النهر", "المنطقة الحيوية", "الحيوانات الكانسة", "المستهلكات"], "a": 0, "src": "كتاب المعلم"}, {"t": "voc", "pts": 1, "pg": "١٦٠", "q": "المنطقة الجغرافية التي يسود فيها مناخ معيّن، وتعيش فيها أنواع معيّنة من الحيوانات والنباتات تُسمّى ……", "o": ["المنتجات", "المناخ", "مصب النهر", "المنطقة الحيوية", "الحيوانات الكانسة", "المستهلكات"], "a": 3, "src": "كتاب المعلم"}, {"t": "voc", "pts": 1, "pg": "١٦٠", "q": "متوسّط الحالة الجوية في منطقة جغرافية معيّنة خلال فترة زمنية طويلة يُسمّى ……", "o": ["المنتجات", "المناخ", "مصب النهر", "المنطقة الحيوية", "الحيوانات الكانسة", "المستهلكات"], "a": 1, "src": "كتاب المعلم"}, {"t": "voc", "pts": 1, "pg": "١٦٠", "q": "الحيوانات التي تتغذّى على نباتات تُسمّى ……", "o": ["المنتجات", "المناخ", "مصب النهر", "المنطقة الحيوية", "الحيوانات الكانسة", "المستهلكات"], "a": 5, "src": "كتاب المعلم"}, {"t": "voc", "pts": 1, "pg": "١٦٠", "q": "الغراب ودودة الأرض والعُقاب مستهلكات تُسمّى ……", "o": ["المنتجات", "المناخ", "مصب النهر", "المنطقة الحيوية", "الحيوانات الكانسة", "المستهلكات"], "a": 4, "src": "كتاب المعلم"}, {"t": "open", "pts": 3, "pg": "١٦١", "sk": "التتابع", "q": "ما المستوى الأول الذي تبدأ به كل سلسلة غذائية؟", "ans": "يبدأ المستوى الأول بالمنتجات التي تصنع الغذاء من طاقة الشمس خلال عملية البناء الضوئي.", "src": "كتاب المعلم", "fig": ""}, {"t": "open", "pts": 3, "pg": "١٦١", "sk": "الكتابة التوضيحية", "q": "أكتب فقرة بأسلوب وصفي حول الإقليم الحيوي الذي يقع وطني ضمنه.", "ans": "يجب أن تشمل كتابات الطالبات الظروف المناخية، وأهم النباتات والحيوانات التي تعيش في المنطقة الحيوية التي يقع ضمنها وطنهن.", "src": "كتاب المعلم", "fig": ""}, {"t": "open", "pts": 3, "pg": "١٦١", "sk": "أعمل نموذجًا", "q": "أفترض أنني سأقوم بإعداد نموذج لشبكة غذائية، فما المخلوقات التي أختارها؟", "ans": "يجب أن يشمل نموذج الشبكة الغذائية: المنتجات، والمستهلكات الأولى (آكلات الأعشاب)، والمستهلكات الثانية (آكلات اللحوم)، والمستهلكات الثالثة (آكلات آكلات اللحوم).", "src": "كتاب المعلم", "fig": ""}, {"t": "open", "pts": 3, "pg": "١٦١", "sk": "التفكير الناقد", "q": "تمّ إدخال مجموعة من المها العربي في موطنها الأصلي منذ ٢٠ سنة، ولكن بقي عددها قليلًا. ما الأسباب التي قد تكون أدّت إلى عدم تزايد أعداد هذه المجموعة بشكل كبير؟", "ans": "تُقبل الإجابات المعقولة على أن تتضمّن تأثيرها في الغطاء النباتي واستنزافه، وربما يُعزى بقاء عددها قليلًا إلى الأمراض، والصيد الجائر، وقلّة الغذاء النباتي.", "src": "كتاب المعلم", "fig": ""}, {"t": "mcq", "pts": 2, "pg": "١٦١", "q": "أتفحّص الصورة. ما الإقليم الحيوي الذي يظهر في الصورة؟", "o": ["التندرا", "التايجا", "الصحراء", "غابات مطيرة"], "a": 2, "why": "الصحراء: رمال وكثبان، وأمطار قليلة جدًا.", "src": "كتاب المعلم", "fig": "<img class=\"fig\" src=\"img/b_desert2.jpg\" alt=\"\">"}, {"t": "open", "pts": 3, "pg": "١٦١", "sk": "الفكرة العامة", "q": "كيف تتبادل المخلوقات الحية المادة والطاقة والمواد الغذائية في نظام بيئي؟", "ans": "تتبادل المخلوقات الحية المادة والطاقة خلال السلاسل والشبكات الغذائية، والتي تبدأ بتحويل المنتجات الطاقة الشمسية إلى غذاء، ثم تحصل المستهلكات على هذه الطاقة بالتغذّي على المنتجات أو المستهلكات الأخرى، وتتبادل المخلوقات الحية المادة عبر دورات الماء، والأكسجين، وثاني أكسيد الكربون، والنيتروجين أيضًا.", "src": "كتاب المعلم", "fig": ""}, {"t": "open", "pts": 3, "pg": "١٦١", "sk": "التقويم الأدائي", "q": "ما العلاقات الغذائية في النظام البيئي؟ أحلّل نتائجي: أكتب فقرة أحلّل فيها نتائجي، مبيّنًا أنواع العلاقات الغذائية السائدة، وأتوقّع ما يمكن أن يحدث لهذه العلاقات في ضوء التوسّع العمراني.", "ans": "مثال: تسود علاقات الغذاء بين المنتجات وآكلات الأعشاب، ثم آكلات اللحوم والكانسات. والتوسّع العمراني يزيل النباتات، فتختلّ السلاسل الغذائية وتقلّ الأنواع.", "src": "التحضير", "fig": ""}, {"t": "mcq", "pts": 2, "pg": "١٦٢", "q": "أيّ المخلوقات الحية الآتية لا يُصنَّف من المحلّلات؟", "o": ["الديدان", "البكتيريا", "الذئاب", "الفطريات"], "a": 2, "why": "الذئاب مفترسات (مستهلكات)، أمّا الديدان والبكتيريا والفطريات فمحلّلات.", "src": "التحضير", "fig": ""}, {"t": "mcq", "pts": 2, "pg": "١٦٢", "q": "أدرس شكل الشبكة الغذائية: جميع الحيوانات المبيّنة في الشكل تتنافس لافتراس الفأر ما عدا:", "o": ["الأفعى", "الغزال", "الأسد", "النسر"], "a": 1, "why": "الغزال؛ لأنه آكل أعشاب لا يفترس.", "src": "التحضير", "fig": "<div class=\"web\"><svg viewBox=\"0 0 300 220\"><defs><marker id=\"ah\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5\" markerHeight=\"5\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"#6b6b6b\"/></marker></defs><g stroke=\"#8a8a8a\" stroke-width=\"2.2\" marker-end=\"url(#ah)\"><line x1=\"151\" y1=\"173\" x2=\"124\" y2=\"137\"/><line x1=\"180\" y1=\"173\" x2=\"205\" y2=\"144\"/><line x1=\"121\" y1=\"97\" x2=\"139\" y2=\"59\"/><line x1=\"96\" y1=\"98\" x2=\"69\" y2=\"58\"/><line x1=\"131\" y1=\"106\" x2=\"224\" y2=\"50\"/><line x1=\"126\" y1=\"38\" x2=\"79\" y2=\"38\"/><line x1=\"227\" y1=\"102\" x2=\"238\" y2=\"61\"/></g><text x=\"55\" y=\"44\" font-size=\"30\" text-anchor=\"middle\">🦅</text><text x=\"55\" y=\"62\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"700\">النسر</text><text x=\"150\" y=\"44\" font-size=\"30\" text-anchor=\"middle\">🐍</text><text x=\"150\" y=\"62\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"700\">الأفعى</text><text x=\"245\" y=\"44\" font-size=\"30\" text-anchor=\"middle\">🦁</text><text x=\"245\" y=\"62\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"700\">الأسد</text><text x=\"110\" y=\"124\" font-size=\"30\" text-anchor=\"middle\">🐭</text><text x=\"110\" y=\"142\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"700\">الفأر</text><text x=\"220\" y=\"131\" font-size=\"30\" text-anchor=\"middle\">🦌</text><text x=\"220\" y=\"149\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"700\">الغزال</text><text x=\"165\" y=\"198\" font-size=\"30\" text-anchor=\"middle\">🌾</text><text x=\"165\" y=\"216\" font-size=\"12\" text-anchor=\"middle\" fill=\"#333\" font-weight=\"700\">العشب</text></svg></div>"}, {"t": "mcq", "pts": 2, "pg": "١٦٢", "q": "فيمَ تتشابه التندرا والتايجا والصحراء؟", "o": ["جميعها تقع في النصف الشمالي من الكرة الأرضية", "مناخها حارّ", "لها فصل واحد فقط", "مناخها قاسٍ"], "a": 3, "why": "مناخها قاسٍ.", "src": "التحضير", "fig": ""}, {"t": "mcq", "pts": 2, "pg": "١٦٢", "q": "أيّ المناطق المناخية تعيش فيها المخلوقات الحية المبيّنة في الشكل؟", "o": ["الغابات الاستوائية المطيرة", "المنطقة القطبية", "التايجا", "الصحراء"], "a": 0, "why": "الغابات الاستوائية المطيرة: أشجار كثيفة عالية تعيش عليها القرود.", "src": "التحضير", "fig": "<div class=\"rain\"><img src=\"img/c_rain.jpg\" alt=\"\"><span style=\"top:18%;right:22%\">🐒</span><span style=\"top:46%;right:58%\">🐒</span><span style=\"top:30%;right:70%\">🦜</span></div>"}, {"t": "mcq", "pts": 2, "pg": "١٦٣", "q": "ما أقصى عمق في مياه المحيط يمكن أن تعيش فيه المخلوقات الحية التي تقوم بعملية البناء الضوئي؟", "o": ["١٠٠ متر", "٢٠٠ متر", "٥٠٠ متر", "١ كم"], "a": 1, "why": "٢٠٠ متر؛ لأن أشعة الشمس تختفي عند هذا العمق فيتوقف البناء الضوئي. ولهذا فعبارة «تعيش منتجات على صخور المحيط على عمق ١ كم» خاطئة.", "src": "التحضير", "fig": ""}, {"t": "mcq", "pts": 2, "pg": "١٦٣", "q": "أيّ المخلوقات الحية التالية يمثّل المستهلكات الأولى؟", "o": ["العشب", "الغزال", "الأسد", "النسر"], "a": 1, "why": "الغزال؛ لأنه يتغذّى مباشرة على المنتجات (العشب).", "src": "التحضير", "fig": ""}, {"t": "open", "pts": 3, "pg": "١٦٣", "sk": "أجيب", "q": "لماذا تختلف أنواع المخلوقات الحية التي تعيش في المحيطات باختلاف العمق؟", "ans": "لأن أشعة الشمس ودرجة الحرارة وضغط الماء تختلف بالعمق؛ فقرب السطح يحدث البناء الضوئي وتكثر العوالق، وفي الأعماق المظلمة الباردة تعيش مخلوقات متكيّفة.", "src": "التحضير", "fig": ""}, {"t": "open", "pts": 3, "pg": "١٦٣", "sk": "أدرس الشكل", "q": "ما الذي يمثّله الشكل؟ أصنّف المخلوقات الحية الظاهرة فيه إلى منتجات ومستهلكات أولى وثانية وثالثة، وأوضّح لماذا تتناقص أعداد المخلوقات الحية في كل مستوى؟", "ans": "هرم طاقة في المحيط: العوالق منتجات، والأسماك مستهلكات أولى، والبطاريق مستهلكات ثانية، والفقمة مستهلكات ثالثة.<br>وتكثر أعداد المخلوقات الحية عند قاعدة الهرم وتقلّ كلما اتجهنا إلى قمته؛ لأنه يتوافر حوالي ١٠٪ فقط من الطاقة الموجودة في مستوى معيّن للمخلوقات الحية في المستوى الأعلى منه.", "src": "كتاب المعلم + التحضير", "fig": "<div class=\"pyr\"><div style=\"--w:30%\">🦭</div><div style=\"--w:52%\">🐧 🐧</div><div style=\"--w:74%\">🐟 🐟 🐟 🐟</div><div style=\"--w:96%\">🦠 🦠 🦠 🦠 🦠 🦠 🦠</div></div>"}];
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const L = 'أبجدهو';
+const TEAMS = [{ n: '🌵 الصحراء', c: '#d98b2b' }, { n: '🌲 التايجا', c: '#2e7d4f' }, { n: '🌊 المحيط', c: '#2878c8' }, { n: '🌴 الغابة المطيرة', c: '#8e44ad' }];
+let S;
+function fresh() { return { pts: [0, 0, 0, 0], cur: 0, done: Q.map(() => null) }; }
+try { S = JSON.parse(localStorage.getItem('ch5-comp')) || fresh(); } catch (e) { S = fresh(); }
+if (!S.done || S.done.length !== Q.length) S = fresh();
+const save = () => { try { localStorage.setItem('ch5-comp', JSON.stringify(S)); } catch (e) {} };
+let SND = true, AC;
+function toggleSnd() { SND = !SND; document.getElementById('snd').textContent = SND ? '🔔' : '🔕'; }
+function tone(ok) { if (!SND) return; try { AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  (ok ? [523, 659, 784, 1046] : [300, 210]).forEach((f, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = ok ? 'triangle' : 'sawtooth'; o.frequency.value = f;
+    g.gain.setValueAtTime(.16, AC.currentTime + k * .11); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + k * .11 + .25); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime + k * .11); o.stop(AC.currentTime + k * .11 + .3); }); } catch (e) {} }
+function fs() { const d = document.documentElement; if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen || (() => {})).call(d); else document.exitFullscreen(); }
+function confetti(n = 40) { for (let i = 0; i < n; i++) { const s = document.createElement('span'); s.className = 'conf'; s.textContent = ['🎉', '⭐', '🌟', '🎊', '💚'][i % 5];
+  s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = 1.8 + Math.random() * 1.6 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 3600); } }
+const KIND = { voc: '🔤 مفردة', mcq: '🔘 اختاري', open: '✍️ أجيبي' };
+function draw() {
+  document.getElementById('teams').innerHTML = TEAMS.map((t, i) => `<div class="team ${i === S.cur ? 'on' : ''}" style="--c:${t.c}" onclick="setCur(${i})">
+    <div class="nm">${t.n}</div><div class="pt">${ar(S.pts[i])}</div><div class="adj"><button onclick="event.stopPropagation();adj(${i},1)">+</button><button onclick="event.stopPropagation();adj(${i},-1)">−</button></div></div>`).join('');
+  document.getElementById('board').innerHTML = Q.map((q, i) => { const d = S.done[i];
+    return `<button class="tile ${q.t} ${d !== null ? 'done' : ''}" style="${d !== null && d >= 0 ? '--dc:' + TEAMS[d].c : ''}" data-by="${d === null ? '' : d >= 0 ? TEAMS[d].n : 'تمّ ✔'}" onclick="openQ(${i})">
+      <span class="p">${ar(q.pts)}★</span><div class="n">${ar(i + 1)}</div><div class="k">${KIND[q.t]}</div></button>`; }).join('');
+  save();
+}
+function setCur(i) { S.cur = i; draw(); }
+function adj(i, d) { S.pts[i] = Math.max(0, S.pts[i] + d); draw(); }
+let TM = null, CURQ = -1, GOT = false;
+function timer() { clearInterval(TM); let t = 30; const el = document.getElementById('tm'); el.textContent = ar(t);
+  TM = setInterval(() => { t--; el.textContent = t > 0 ? ar(t) : '⏰'; if (t <= 0) { clearInterval(TM); tone(false); } }, 1000); }
+function body(q, i, all) {
+  const fig = q.fig ? `<div class="figwrap">${q.fig}</div>` : '';
+  const opts = q.o ? `<div class="opts ${q.o.length > 4 ? 'six' : ''}">${q.o.map((o, j) => `<button class="opt" data-j="${j}" onclick="pick(${j})"><span class="l">${L[j]}</span><span>${o}</span></button>`).join('')}</div>` : '';
+  const ansTxt = q.t === 'open' ? q.ans : `<b>${q.t === 'voc' ? '' : '(' + L[q.a] + ') '}${q.o[q.a]}</b>${q.why ? '<br>' + q.why : ''}`;
+  return { fig, opts, ansTxt };
+}
+function openQ(i) {
+  const q = Q[i], b = body(q, i); CURQ = i; GOT = false;
+  document.getElementById('mbox').innerHTML = `
+  <div class="mtop"><span class="chip c">السؤال ${ar(i + 1)}</span><span class="chip a">${q.t === 'voc' ? 'المفردات' : q.sk || 'اختاري الإجابة الصحيحة'}</span><span class="chip b">ص${q.pg}</span>
+    <span class="chip c" style="background:${TEAMS[S.cur].c};color:#fff;border-color:${TEAMS[S.cur].c}">الدور: ${TEAMS[S.cur].n}</span><span class="sp"></span>
+    <button class="btn" onclick="timer()">⏱️ ٣٠ ثانية</button><span class="timer" id="tm"></span></div>
+  <div class="qtext">${q.q}</div>${b.fig}${b.opts}
+  <div class="msg" id="msg"></div>
+  <div class="ans" id="ans">💡 ${q.t === 'open' ? '<b>الإجابة:</b> ' : '<b>الإجابة:</b> '}${b.ansTxt}</div>
+  <div class="ctr">
+    <button class="btn pink" onclick="reveal()">👁 أظهري الإجابة</button>
+    ${q.t === 'open' ? `<button class="btn main" id="okb" onclick="award()">✔ إجابة صحيحة +${ar(q.pts)} لـ ${TEAMS[S.cur].n}</button>` : ''}
+    <button class="btn" onclick="closeQ()">↩ رجوع للوحة</button>
+  </div>`;
+  document.getElementById('modal').classList.add('on');
+}
+function pick(j) {
+  const q = Q[CURQ]; if (GOT) return;
+  const b = document.querySelector(`.opt[data-j="${j}"]`), m = document.getElementById('msg');
+  if (j === q.a) { GOT = true; b.classList.add('right'); tone(true); confetti(30);
+    S.pts[S.cur] += q.pts; S.done[CURQ] = S.cur; m.className = 'msg good'; m.textContent = `أحسنتِ يا ${TEAMS[S.cur].n}! +${ar(q.pts)} 🌟`;
+    document.getElementById('ans').classList.add('on'); clearInterval(TM); draw(); }
+  else { b.classList.add('wrong', 'shake'); b.onclick = null; tone(false); m.className = 'msg bad'; m.textContent = 'ليست هذه… الدور لمجموعة أخرى؟ 🤔'; }
+}
+function reveal() { const q = Q[CURQ]; document.getElementById('ans').classList.add('on');
+  if (q.o) document.querySelector(`.opt[data-j="${q.a}"]`).classList.add('right');
+  if (S.done[CURQ] === null && q.t !== 'open') { S.done[CURQ] = -1; draw(); } clearInterval(TM); }
+function award() { if (GOT) return; GOT = true; const q = Q[CURQ]; S.pts[S.cur] += q.pts; S.done[CURQ] = S.cur; tone(true); confetti(30);
+  document.getElementById('ans').classList.add('on'); const m = document.getElementById('msg'); m.className = 'msg good'; m.textContent = `أحسنتِ يا ${TEAMS[S.cur].n}! +${ar(q.pts)} 🌟`;
+  document.getElementById('okb').disabled = true; clearInterval(TM); draw(); }
+function closeQ() { clearInterval(TM); if (CURQ >= 0 && S.done[CURQ] === null && document.getElementById('ans').classList.contains('on')) { S.done[CURQ] = -1; }
+  document.getElementById('modal').classList.remove('on'); CURQ = -1; draw(); }
+function showAll() {
+  document.getElementById('mbox').innerHTML = `<div class="mtop"><h2 style="margin:0;font-family:Q;font-weight:400;color:var(--g)">📋 أسئلة مراجعة الفصل الخامس مع الحل</h2><span class="sp"></span>
+    <button class="btn" onclick="print()">🖨️ طباعة</button><button class="btn" onclick="closeQ()">↩ رجوع</button></div><div class="list">` +
+    Q.map((q, i) => { const b = body(q, i); return `<div class="it"><h4><span>${ar(i + 1)})</span> ${q.q} <small style="color:#888">(ص${q.pg})</small></h4>${q.o && q.t === 'mcq' ? '<p style="color:#444">' + q.o.map((o, j) => L[j] + '. ' + o).join(' &nbsp;•&nbsp; ') + '</p>' : ''}<p>✔ ${b.ansTxt}</p></div>`; }).join('') + '</div>';
+  document.getElementById('modal').classList.add('on');
+}
+function winner() {
+  const mx = Math.max(...S.pts), w = TEAMS.filter((t, i) => S.pts[i] === mx && mx > 0);
+  document.getElementById('mbox').innerHTML = `<div class="win"><div class="big">🏆</div><h2>${w.length ? 'الفائزة: ' + w.map((t) => t.n).join(' و ') : 'لم تبدأ المسابقة بعد'}</h2>
+    <p style="font-size:24px">${TEAMS.map((t, i) => `${t.n}: <b>${ar(S.pts[i])}</b>`).join(' &nbsp;•&nbsp; ')}</p><div class="ctr"><button class="btn main" onclick="closeQ()">↩ رجوع</button></div></div>`;
+  document.getElementById('modal').classList.add('on'); if (w.length) { tone(true); confetti(80); }
+}
+function resetAll() { if (confirm('بدء مسابقة جديدة؟ ستُصفَّر النقاط.')) { S = fresh(); draw(); } }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeQ(); });
+document.getElementById('snd').textContent = '🔔';
+draw();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>
