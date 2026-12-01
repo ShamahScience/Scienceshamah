@@ -689,55 +689,46 @@
   .dcard b { display: block; font-size: 20px; color: #ffd23f; } .dcard span { font-size: 16px; line-height: 1.6; } .dcard small { display: block; color: #cfe8ff; }
   .dv { line-height: 1.9; }
 
-  /* ===== طبقات المحيط ===== */
-  .lyr { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; border: 4px solid #0d4f86; box-shadow: 0 10px 24px rgba(10,40,80,.25); }
-  .lyr .L { display: grid; grid-template-columns: 54px 1.15fr 1.6fr; align-items: center; gap: 10px; padding: 10px 12px; color: #fff; cursor: pointer; position: relative; border-top: 2px dashed #ffffff40; }
-  .lyr .L:first-child { border-top: 0; }
-  .lyr .L .no { width: 44px; height: 44px; border-radius: 50%; background: #ffffffe0; color: #0d3b66; font-size: 24px; display: grid; place-items: center; font-weight: 900; }
-  .lyr .L h4 { margin: 0; font-size: 22px; line-height: 1.35; } .lyr .L h4 small { display: block; font-size: 15px; color: #ffe27a; font-weight: 800; }
-  .lyr .L .fac { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; } .lyr .L .fac span { background: #0004; border-radius: 10px; padding: 0 8px; font-size: 14px; }
-  .lyr .L .ani { display: flex; flex-wrap: wrap; gap: 6px; }
-  .lyr .L .ani span { background: #ffffffe6; color: #10324f; border-radius: 12px; padding: 2px 8px; font-size: 16px; font-weight: 800; white-space: nowrap; }
-  .lyr .L .ani span i { font-style: normal; font-size: 22px; vertical-align: middle; margin-left: 3px; }
-  .lyr .L .ani span em { font-style: normal; font-size: 11px; color: #fff; border-radius: 8px; padding: 0 5px; margin-right: 4px; background: #3fb5a8; }
-  .lyr .L .ani span em.s { background: #2878c8; } .lyr .L .ani span em.q { background: #b7791f; } .lyr .L .ani span em.a { background: #4E9A3E; }
-  .lyr .L.l1 { background: linear-gradient(180deg, #5cc6f2, #2a95d6); } .lyr .L.l2 { background: linear-gradient(180deg, #1f6fb0, #164f86); }
-  .lyr .L.l3 { background: linear-gradient(180deg, #123e6b, #0b2a4d); } .lyr .L.l4 { background: linear-gradient(180deg, #0a2140, #06142a); } .lyr .L.l5 { background: linear-gradient(180deg, #050d1c, #01040a); }
-  .lyr .L.l1::after { content: '☀️'; position: absolute; left: 10px; top: 6px; font-size: 22px; }
-  .lyr .cut { background: #ffd23f; color: #5a3d00; text-align: center; font-weight: 900; font-size: 15px; padding: 2px 6px; }
-  .lyr .L.hide .ani span { filter: blur(7px); }
-  .lyr .L.hide .ani::before { content: '👆 اضغطي لتكشفي من يعيش هنا'; position: absolute; left: 12px; bottom: 8px; font-size: 13px; color: #ffe27a; }
-  .lkey { display: flex; gap: 10px; flex-wrap: wrap; font-size: 15px; margin: 6px 0; } .lkey b { color: #fff; border-radius: 8px; padding: 0 8px; }
-  @media (max-width: 760px) { .lyr .L { grid-template-columns: 40px 1fr; } .lyr .L .ani { grid-column: 1 / -1; } }
-  /* ===== محاكاة الغوص عبر الطبقات ===== */
-  .osim { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
-  .omap { position: relative; border-radius: 14px; overflow: hidden; border: 3px solid #0d4f86; display: flex; flex-direction: column; }
-  .omap div { flex: 1; color: #fff; font-size: 12px; font-weight: 800; padding: 4px; display: flex; flex-direction: column; justify-content: center; text-align: center; line-height: 1.3; cursor: pointer; border-top: 1px dashed #fff5; }
-  .omap div small { color: #ffe27a; font-size: 11px; }
-  .omap div.on { outline: 3px solid #ffd23f; outline-offset: -3px; }
-  .omap .m0 { flex: .55; background: #bfe8ff; color: #0d3b66; } .omap .m1 { background: #2a95d6; } .omap .m2 { background: #164f86; } .omap .m3 { background: #0b2a4d; } .omap .m4 { background: #06142a; } .omap .m5 { background: #01040a; }
-  .oview { position: relative; height: 430px; border-radius: 18px; overflow: hidden; border: 4px solid #0d4f86; background: var(--bg, #2a95d6); transition: background 1.6s; }
-  .oview .rays { position: absolute; inset: 0; background: repeating-linear-gradient(100deg, #ffffff22 0 18px, transparent 18px 60px); opacity: var(--light, 1); transition: opacity 1.6s; pointer-events: none; }
-  .oview .sub { position: absolute; left: 50%; top: 34%; width: 150px; transform: translateX(-50%); filter: drop-shadow(0 6px 8px #0007); animation: bob 2.4s ease-in-out infinite; z-index: 3; }
-  .oview .beam { position: absolute; right: calc(50% + 70px); top: 37%; width: 220px; height: 80px; background: radial-gradient(ellipse at right, #fff7b0bb, transparent 70%); opacity: 0; transition: opacity 1.2s; z-index: 2; }
-  .oview.dark .beam { opacity: 1; }
-  .oview .sw { position: absolute; left: -12%; font-size: 46px; z-index: 2; animation: swim var(--d, 9s) linear infinite; animation-delay: var(--dl, 0s); white-space: nowrap; filter: drop-shadow(0 0 6px #ffffffaa); }
-  .oview .sw b { display: block; font-size: 13px; color: #fff; text-align: center; text-shadow: 0 1px 2px #000; }
-  .oview .sw.bt { animation: none; filter: drop-shadow(0 0 6px #fff8); }
-  @keyframes swim { from { left: -12%; } to { left: 104%; } }
-  .oview .sw.rev { animation-name: swimr; } @keyframes swimr { from { left: 104%; } to { left: -12%; } }
-  
-  .oview .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: linear-gradient(#5b4a3a, #2d241b); border-radius: 50% 50% 0 0 / 30px 30px 0 0; display: none; z-index: 1; }
-  .oview.bottom .floor { display: block; }
-  .oview .gauge { position: absolute; top: 10px; right: 10px; z-index: 4; display: flex; flex-direction: column; gap: 5px; }
-  .oview .gauge span { background: #000a; color: #fff; border-radius: 12px; padding: 3px 10px; font-size: 17px; font-weight: 800; }
-  .oview .gauge span b { color: #ffd23f; }
-  .oview .ttl { position: absolute; top: 10px; left: 10px; z-index: 4; background: #ffd23f; color: #3b2a00; border-radius: 14px; padding: 4px 14px; font-size: 22px; font-weight: 900; box-shadow: 0 4px 10px #0005; }
-  .oview .ttl small { display: block; font-size: 14px; }
-  .oinfo { margin-top: 8px; background: #eaf6ff; border: 3px solid #2a95d6; border-radius: 16px; padding: 10px 14px; font-size: 19px; line-height: 1.8; }
+
+  /* ===== مناطق المحيط الثلاث (من الكتاب) ===== */
+  .lkey { display: flex; gap: 8px; flex-wrap: wrap; font-size: 16px; margin: 6px 0; align-items: center; } .lkey b { color: #fff; border-radius: 8px; padding: 0 8px; }
+  .zrows { display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; border: 4px solid #0d4f86; box-shadow: 0 10px 24px rgba(10,40,80,.25); }
+  .zr { display: grid; grid-template-columns: 54px 1.1fr 1.5fr; gap: 12px; align-items: center; padding: 12px; color: #fff; cursor: pointer; position: relative; border-top: 2px dashed #ffffff55; }
+  .zr:first-child { border-top: 0; }
+  .zr .no { width: 46px; height: 46px; border-radius: 50%; background: #fff; color: #0d3b66; font-size: 24px; display: grid; place-items: center; font-weight: 900; }
+  .zr h4 { margin: 0 0 4px; font-size: 24px; }
+  .zr .fac { display: flex; flex-wrap: wrap; gap: 4px; } .zr .fac span { background: #0005; border-radius: 10px; padding: 1px 8px; font-size: 15px; }
+  .zr .ani { display: flex; flex-wrap: wrap; gap: 6px; align-content: center; }
+  .zr .ani h5 { width: 100%; margin: 2px 0 0; font-size: 15px; color: #ffe27a; }
+  .zr .ani span { background: #ffffffe8; color: #10324f; border-radius: 12px; padding: 2px 8px; font-size: 17px; font-weight: 800; white-space: nowrap; }
+  .zr .ani span i { font-style: normal; font-size: 22px; vertical-align: middle; margin-left: 3px; }
+  .zr .ani span em { font-style: normal; font-size: 11px; color: #fff; border-radius: 8px; padding: 0 5px; margin-right: 4px; background: #3fb5a8; }
+  .zr .ani span em.s { background: #2878c8; } .zr .ani span em.q { background: #b7791f; } .zr .ani span em.a { background: #4E9A3E; }
+  .zr.z1 { background: linear-gradient(90deg, #7fd8f0, #49b7e6); color: #08324f; } .zr.z1 .fac span { background: #ffffff8c; }
+  .zr.z2 { background: linear-gradient(90deg, #2f9bd8, #1f78bd); }
+  .zr.z3 { background: linear-gradient(180deg, #1f78bd 0%, #0b2a4d 55%, #02070f 100%); }
+  .zr.hide .ani span { filter: blur(7px); }
+  .zr.hide .ani::after { content: '👆 اضغطي لتكشفي من يعيش هنا'; width: 100%; font-size: 14px; color: #ffe27a; }
+  .zr.z1.hide .ani::after { color: #08324f; }
+  @media (max-width: 760px) { .zr { grid-template-columns: 42px 1fr; } .zr .ani { grid-column: 1 / -1; } }
+  /* ===== محاكاة الضوء في مناطق المحيط ===== */
+  .osc { position: relative; border-radius: 18px; overflow: hidden; border: 4px solid #0d4f86; box-shadow: 0 12px 28px rgba(10,40,80,.3); background: #bfe8ff; }
+  .osc svg { display: block; width: 100%; height: auto; }
+  .osc .rays { opacity: 0; transition: opacity 1.6s; } .osc.sun .rays { opacity: 1; }
+  .osc .rays rect { animation: rayx 6s ease-in-out infinite alternate; } @keyframes rayx { to { transform: translateX(14px); } }
+  .osc .sub2 { position: absolute; width: 9%; transform: translate(-50%, -50%); transition: left 1.8s cubic-bezier(.4,0,.2,1), top 1.8s cubic-bezier(.4,0,.2,1); z-index: 3; filter: drop-shadow(0 4px 6px #0007); }
+  .osc .sub2 svg { animation: bob 2.4s ease-in-out infinite; }
+  .osc .night { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.6s, background 1.8s;
+    background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 0 7%, #000000e0 18%); }
+  .osc.deep.d1 .night { opacity: .7; }
+  .osc.deep .night { opacity: 1; }
+  .gauge2 { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .gauge2 span { background: #0d3b66; color: #fff; border-radius: 14px; padding: 4px 14px; font-size: 19px; font-weight: 800; } .gauge2 b { color: #ffd23f; }
+  .ozb { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .ozb button { font: inherit; font-weight: 800; font-size: 17px; border-radius: 14px; padding: 6px 14px; cursor: pointer; border: 3px solid #1f78bd; background: #fff; color: #0d4f86; }
+  .ozb button.on { background: #1f78bd; color: #fff; }
+  .oinfo { margin-top: 6px; background: #eaf6ff; border: 3px solid #2a95d6; border-radius: 16px; padding: 10px 14px; font-size: 19px; line-height: 1.85; }
   .oinfo b { color: #0d4f86; }
-  .oinfo .ani span { display: inline-block; background: #fff; border: 2px solid #9cc9ea; border-radius: 12px; padding: 0 8px; margin: 2px; font-size: 17px; }
-  @media (max-width: 760px) { .osim { grid-template-columns: 80px 1fr; } .oview { height: 360px; } .oview .sw { font-size: 34px; } }
 </style>
 </head>
 <body data-env="sky">
@@ -1243,15 +1234,15 @@ const STATIONS = [
       ${flipH('ماذا يحدث كلما زاد العمق في المحيط؟', 'تقلّ أشعة الشمس تدريجيًّا حتى تختفي عند عمق ٢٠٠ متر تقريبًا، فتزداد ظلمة الماء وبرودته، وتتوقّف عمليات التمثيل الضوئي.', 'السبب والنتيجة', '0.1033,0.0915,0.3880,0.2576')}
       <div id="gate4"></div>
     </div></div>`, after: () => { zonesDraw("zonesBox"); gate('gate4', 'بوابة الجوازات 🛂: تختفي أشعة الشمس في المحيط عند عمق…', ['١٠ أمتار', '٢٠٠ متر تقريبًا', '٢٠ كيلومترًا'], 1, 'ocean'); } },
-  { icon: '🌊', name: 'طبقات المحيط: من يعيش أين؟', page: 156, env: 'sky', html: () => `
-    <span class="strat"><b>الاستراتيجية:</b> المنظّم البصري – أرتّب وأكتشف</span><h2>🌊 طبقات المحيط: من يعيش في كل طبقة؟</h2>
-    <p style="margin:2px 0">يُقسَم المحيط من السطح إلى القاع إلى <b>خمس طبقات</b>، كلما نزلنا أعمق: <b>يقلّ الضوء ⬇️ وتنخفض الحرارة ⬇️ ويزداد ضغط الماء ⬆️</b>. اضغطي على الطبقات بالترتيب 👇</p>
+  { icon: '🌊', name: 'مناطق الحياة في المحيط: من يعيش أين؟', page: 156, env: 'sky', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المنظّم البصري – أرتّب وأكتشف</span><h2>🌊 مناطق الحياة في المحيط: من يعيش في كل منطقة؟</h2>
+    <p style="margin:2px 0">يُقسَم المحيط إلى <b>ثلاث مناطق</b> (ص١٥٦): <b>منطقة المدّ ← منطقة الشاطئ ← منطقة المحيط</b>. وكلما زاد العمق <b>قلّ الضوء وزادت البرودة</b>. اضغطي على المناطق بالترتيب 👇</p>
     <div id="layersBox"></div>
-    ${flip('لماذا تعيش معظم المخلوقات البحرية في الطبقة الأولى (منطقة ضوء الشمس)؟', 'لأن أشعة الشمس تصل إليها فتدفّئ الماء، وتقوم فيها المنتجات (العوالق) بالتمثيل الضوئي، فتبدأ منها السلاسل الغذائية في المحيط (ص١٥٦).', 'أستنتج')}
-    ${flip('كيف تحصل المخلوقات في الطبقات المظلمة على غذائها؟', 'يتغذّى بعضها على بعض، وعلى مواد تصل إليها من سطح المحيط، وتتغذّى بعض البدائيات على مواد كيميائية حارّة تتدفّق من الفوهات الحرمائية (ص١٥٦).', 'أفسّر')}`, after: () => { layersDraw('layersBox'); } },
+    ${flip('أيّ مناطق المحيط لا تنمو فيها الطحالب على القاع؟ ولماذا؟', 'منطقة المحيط؛ لأنها الأعمق فلا يصل ضوء الشمس إلى قاعها، والطحالب تحتاج إلى الضوء لتصنع غذاءها (ص١٥٦).', 'أقرأ الشكل')}
+    ${flip('كيف تحصل المخلوقات الحية التي تعيش على عمق كبير على غذائها؟', 'معظمها يتغذّى بعضها على بعض، وعلى مواد تصل إليها من سطح المحيط، وبعض البدائيات تحصل على مواد من الفوهات الحرمائية (ص١٥٦).', 'أفسّر')}`, after: () => { layersDraw('layersBox'); } },
   { icon: '🚢', name: 'رحلة الغواصة إلى الأعماق', page: 156, env: 'sky', html: () => `
-    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أغوص عبر طبقات المحيط وأستنتج</span><h2>🚢 رحلة الغواصة عبر طبقات المحيط</h2>
-    <p style="margin:2px 0">اركبي الغواصة الصفراء 🟡 وانزلي طبقة طبقة… راقبي العمق والضوء والحرارة، ومن يسبح حولك في كل طبقة! <a class="btn ytb" href="https://www.youtube.com/watch?v=8bXfLPiBdP4" target="_blank" rel="noopener">🎬 فيديو: رحلة إلى أعماق البحار</a> <a class="btn ytb" href="https://www.youtube.com/watch?v=WR3fzphWFuE" target="_blank" rel="noopener">🎬 فيديو: ماذا نجد في قاع البحر؟</a></p>
+    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أتتبّع ضوء الشمس وأستنتج</span><h2>🚢 رحلة الغواصة: الضوء في مناطق المحيط</h2>
+    <p style="margin:2px 0">اركبي الغواصة الصفراء 🟡 من منطقة المدّ إلى منطقة الشاطئ ثم منطقة المحيط وأعماقها… أين يصل ضوء الشمس؟ وأين يختفي؟ <a class="btn ytb" href="https://www.youtube.com/watch?v=8bXfLPiBdP4" target="_blank" rel="noopener">🎬 فيديو: رحلة إلى أعماق البحار</a> <a class="btn ytb" href="https://www.youtube.com/watch?v=WR3fzphWFuE" target="_blank" rel="noopener">🎬 فيديو: ماذا نجد في قاع البحر؟</a></p>
     <div id="diveBox"></div>
     ${flip('لماذا يصبح الماء مظلمًا كلما غصنا أعمق؟', 'لأن أشعة الشمس تقلّ تدريجيًّا حتى تختفي عند عمق ٢٠٠ متر تقريبًا، فتزداد ظلمة الماء وبرودته، وتتوقّف عمليات التمثيل الضوئي (ص١٥٦).', 'أستنتج')}`, after: () => { diveK = 0; diveDraw('diveBox'); } },
   { icon: '✅', name: 'أقرأ الشكل وأختبر نفسي', page: 156, env: 'sky', html: () => `
@@ -1892,93 +1883,98 @@ function potsGo() {
   setTimeout(() => { const m = document.getElementById('potm'); m.className = 'msg good'; m.innerHTML = '🔎 خرج الماء من الأصيص الثاني أفتح لونًا… فالتربة وجذور النباتات حجزت جزءًا من الملوّن.<br>📘 وهذا ما تفعله <b>الأراضي الرطبة</b>: تعمل مصفاة للمياه، فتساعد على إزالة الملوّثات (ص١٥٥).'; award(1, m); }, 2600);
 }
 
-// ===== 🌊 طبقات المحيط (ترتيب واضح) + محاكاة الغوص عبر الطبقات
-var OL = [
-  { k: 'l1', n: 'منطقة ضوء الشمس', a: 'المنطقة السطحية', d: 'من السطح حتى ٢٠٠ م', d1: 0, d2: 200, light: 'ضوء الشمس كافٍ', temp: 'دافئة', f: ['☀️ ضوء كافٍ', '🌡️ دافئة', '🌿 يحدث التمثيل الضوئي'],
-    note: 'تدفئ أشعة الشمس الماء وتمدّ المخلوقات التي تقوم بالتمثيل الضوئي بالطاقة؛ لذلك تعيش هنا معظم المخلوقات البحرية، وتبدأ السلاسل الغذائية بالعوالق.',
-    an: [['🦠', 'العوالق (الدياتومات)', 'ع'], ['🐬', 'الدلافين', 'س'], ['🐟', 'أسماك التونة', 'س'], ['🦈', 'سمك القرش', 'س'], ['🐋', 'القرش الحوتي', 'س'], ['🐢', 'السلاحف البحرية', 'س'], ['🪸', 'المرجان (في المياه الضحلة)', 'ق']] },
-  { k: 'l2', n: 'منطقة الشفق', a: 'المنطقة شبه المظلمة', d: 'من ٢٠٠ م حتى ١٠٠٠ م', d1: 200, d2: 1000, light: 'ضوء خافت جدًّا', temp: 'باردة', f: ['🌘 ضوء خافت جدًّا', '🌡️ باردة', '🚫 لا يحدث التمثيل الضوئي'],
-    note: 'تختفي أشعة الشمس عند ٢٠٠ م تقريبًا، فيتوقف التمثيل الضوئي، ويزداد الماء ظلمة وبرودة. وكثير من المخلوقات هنا تُصدر ضوءًا من أجسامها.',
-    an: [['🦑', 'الحبّار', 'س'], ['🐠', 'سمك الفانوس المضيء', 'س'], ['🗡️', 'سمك أبو سيف', 'س'], ['🪼', 'قناديل البحر', 'س']] },
-  { k: 'l3', n: 'منطقة منتصف الليل', a: 'المنطقة المظلمة', d: 'من ١٠٠٠ م حتى ٤٠٠٠ م', d1: 1000, d2: 4000, light: 'ظلام تام', temp: 'باردة جدًّا', f: ['🌑 ظلام تام', '🥶 باردة جدًّا', '⬇️ ضغط الماء كبير'],
-    note: 'ظلام تام وبرودة شديدة؛ فمعظم المخلوقات هنا يتغذّى بعضها على بعض، وعلى مواد تصل إليها من سطح المحيط.',
-    an: [['🎣', 'سمك أبو الشصّ (الصيّاد)', 'س'], ['🦑', 'الحبّار العملاق', 'س'], ['🐋', 'حوت العنبر (يغوص ليصطاد)', 'س'], ['🐍', 'ثعبان البحر الأعماقي', 'س']] },
-  { k: 'l4', n: 'المنطقة السحيقة', a: 'منطقة القاع العميق', d: 'من ٤٠٠٠ م حتى ٦٠٠٠ م', d1: 4000, d2: 6000, light: 'ظلام تام', temp: 'قريبة من التجمد', f: ['🌑 ظلام تام', '🧊 قريبة من التجمّد', '⬇️ ضغط هائل'],
-    note: 'قاع المحيط العميق: تعيش القاعيات بالقرب من القاع، وتتغذّى بعض البدائيات على مواد كيميائية حارّة تتدفّق من الفوهات الحرمائية والشقوق العميقة.',
-    an: [['🥒', 'خيار البحر', 'ق'], ['⭐', 'نجم البحر الهشّ', 'ق'], ['🐙', 'أخطبوط الأعماق', 'ق'], ['🧽', 'الإسفنج', 'ق'], ['🦀', 'سرطان البحر', 'ق'], ['🌋', 'بدائيات حول الفوهات الحرمائية', 'ب']] },
-  { k: 'l5', n: 'منطقة الخنادق', a: 'أعمق نقاط المحيط', d: 'أعمق من ٦٠٠٠ م (حتى ١١٠٠٠ م تقريبًا)', d1: 6000, d2: 11000, light: 'ظلام تام', temp: 'قريبة من التجمد', f: ['🌑 ظلام تام', '🧊 باردة جدًّا', '⬇️ أعلى ضغط'],
-    note: 'أعمق أماكن المحيط، مثل خندق ماريانا (نحو ١١ كم). تعيش فيها مخلوقات قليلة متكيّفة مع الضغط الهائل.',
-    an: [['🐟', 'سمك الحلزون (أعمق الأسماك)', 'س'], ['🦐', 'قشريات صغيرة', 'ق'], ['🪱', 'ديدان القاع', 'ق']] },
+
+// ===== 🌊 مناطق الحياة في المحيط (ص١٥٦): المد – الشاطئ – المحيط + محاكاة الضوء
+var OZ = [
+  { k: 'z1', n: 'منطقة المدّ', f: ['📍 الأقرب إلى اليابسة', '💧 ماؤها قليل العمق', '☀️ يصل ضوء الشمس إلى القاع', '🌿 تنمو الطحالب على القاع'],
+    note: 'منطقة المدّ هي الأقرب إلى اليابسة، ويصل ضوء الشمس فيها إلى القاع.',
+    an: [['', [['🦀', 'سرطان البحر', 'ق'], ['⭐', 'نجم البحر', 'ق'], ['🌿', 'الطحالب', 'ق']]]] },
+  { k: 'z2', n: 'منطقة الشاطئ', f: ['📍 بعد منطقة المدّ', '💧 أعمق قليلًا', '☀️ يصل ضوء الشمس إلى القاع', '🌿 تنمو الطحالب على القاع'],
+    note: 'منطقة الشاطئ أعمق من منطقة المدّ، ويصل ضوء الشمس فيها إلى القاع أيضًا، فتنمو الطحالب على القاع.',
+    an: [['', [['🦈', 'سمك القرش', 'س'], ['🐟', 'الأسماك', 'س'], ['🦞', 'جراد البحر', 'ق'], ['🪸', 'المرجان', 'ق'], ['🧽', 'الإسفنج', 'ق']]]] },
+  { k: 'z3', n: 'منطقة المحيط', f: ['📍 الأبعد عن اليابسة', '💧 الأعمق', '☀️ يصل ضوء الشمس قرب السطح فقط', '🌑 تختفي أشعة الشمس عند ٢٠٠ م تقريبًا', '🚫 لا تنمو الطحالب على القاع'],
+    note: 'منطقة المحيط هي الأعمق: تقلّ أشعة الشمس تدريجيًّا حتى تختفي عند عمق ٢٠٠ متر تقريبًا، وتزداد ظُلمة الماء وبرودته مع زيادة العمق، وتتوقّف عمليات التمثيل الضوئي؛ لذلك لا تنمو الطحالب على قاعها.',
+    an: [['☀️ قرب السطح', [['🦠', 'العوالق (الدياتومات)', 'ع'], ['🐬', 'الدلافين', 'س'], ['🐟', 'الأسماك', 'س']]],
+         ['🌑 في الأعماق', [['🐟', 'مخلوقات يتغذّى بعضها على بعض', 'س'], ['🦀', 'سرطان البحر', 'ق'], ['🧽', 'الإسفنج', 'ق'], ['🌋', 'البدائيات عند الفوهات الحرمائية', 'ب']]]] },
 ];
 var OTAG = { 'ع': ['عوالق', ''], 'س': ['سوابح', 's'], 'ق': ['قاعيات', 'q'], 'ب': ['بدائيات', 'a'] };
 var oSeen = new Set();
 function layersDraw(id) {
   const el = document.getElementById(id); if (!el) return;
   oSeen = new Set();
-  el.innerHTML = `<div class="lkey">من يعيش أين؟ <b style="background:#3fb5a8">عوالق</b><b style="background:#2878c8">سوابح</b><b style="background:#b7791f">قاعيات</b><b style="background:#4E9A3E">بدائيات</b></div>
-  <div class="lyr">${OL.map((L, i) => `${i === 1 ? '<div class="cut">⚠️ عند عمق ٢٠٠ م تقريبًا تختفي أشعة الشمس ويتوقّف التمثيل الضوئي (ص١٥٦)</div>' : ''}
-    <div class="L ${L.k} hide" data-i="${i}" onclick="layerOpen(${i})"><div class="no">${ar(i + 1)}</div>
-      <div><h4>${L.n}<small>📏 ${L.d}</small></h4><div class="fac">${L.f.map((x) => `<span>${x}</span>`).join('')}</div></div>
-      <div class="ani">${L.an.map(([e, n, t]) => `<span><i>${e}</i>${n}<em class="${OTAG[t][1]}">${OTAG[t][0]}</em></span>`).join('')}</div></div>`).join('')}</div>
-  <div class="steps"><button class="btn main" onclick="layerAll()">👁️ اكشفي كل الطبقات</button><button class="btn" onclick="layersDraw('${id}')">↺ من جديد</button></div>
-  <div class="msg" id="lmsg">🌊 اضغطي على كل طبقة من الأعلى إلى الأسفل… (${ar(0)} من ${ar(OL.length)})</div>`;
+  el.innerHTML = `<div class="lkey">📖 من الكتاب ص١٥٦: <b style="background:#3fb5a8">العوالق</b> تعيش قرب سطح الماء • <b style="background:#2878c8">السوابح</b> تسبح في الماء • <b style="background:#b7791f">القاعيات</b> تعيش قرب القاع</div>
+  <div class="zrows">${OZ.map((Z, i) => `<div class="zr ${Z.k} hide" data-i="${i}" onclick="layerOpen(${i})"><div class="no">${ar(i + 1)}</div>
+      <div><h4>${Z.n}</h4><div class="fac">${Z.f.map((x) => `<span>${x}</span>`).join('')}</div></div>
+      <div class="ani">${Z.an.map(([h, L]) => `${h ? `<h5>${h}</h5>` : ''}${L.map(([e, n, t]) => `<span><i>${e}</i>${n}<em class="${OTAG[t][1]}">${OTAG[t][0]}</em></span>`).join('')}`).join('')}</div></div>`).join('')}</div>
+  <div class="steps"><button class="btn main" onclick="layerAll()">👁️ اكشفي المناطق الثلاث</button><button class="btn" onclick="layersDraw('${id}')">↺ من جديد</button></div>
+  <div class="msg" id="lmsg">🌊 اضغطي على المناطق بالترتيب: من اليابسة إلى عرض المحيط… (${ar(0)} من ${ar(OZ.length)})</div>`;
 }
 function layerOpen(i) {
-  const L = OL[i], row = document.querySelector(`.lyr .L[data-i="${i}"]`); if (!row) return;
+  const Z = OZ[i], row = document.querySelector(`.zr[data-i="${i}"]`); if (!row) return;
   row.classList.remove('hide'); oSeen.add(i);
-  const m = document.getElementById('lmsg'); m.className = 'msg good'; m.innerHTML = `<b>${ar(i + 1)}) ${L.n}:</b> ${L.note} <small>(${ar(oSeen.size)} من ${ar(OL.length)})</small>`;
+  const m = document.getElementById('lmsg'); m.className = 'msg good'; m.innerHTML = `<b>${ar(i + 1)}) ${Z.n}:</b> ${Z.note} <small>(${ar(oSeen.size)} من ${ar(OZ.length)})</small>`;
   try { chime(1); } catch (e) {}
-  if (oSeen.size === OL.length && !oSeen.has('d')) { oSeen.add('d'); try { award(2, m); confetti(); } catch (e) {} }
+  if (oSeen.size === OZ.length && !oSeen.has('d')) { oSeen.add('d'); try { award(2, m); confetti(); } catch (e) {} }
 }
-function layerAll() { OL.forEach((_, i) => { const r = document.querySelector(`.lyr .L[data-i="${i}"]`); if (r) r.classList.remove('hide'); }); }
+function layerAll() { OZ.forEach((_, i) => { const r = document.querySelector(`.zr[data-i="${i}"]`); if (r) r.classList.remove('hide'); }); }
 
-// محاكاة الغوص: ٦ محطات (السطح + ٥ طبقات)
+// المحاكاة: مقطع للمحيط مثل شكل الكتاب (اليابسة يمين، المحيط يسار)
 var DIVE = [
-  { L: -1, depth: 0, bg: '#5cc6f2', light: 1, temp: '٢٥° تقريبًا', t: '🌊 سطح المحيط', s: 'نبدأ الرحلة… أشعة الشمس تدفّئ الماء، والعوالق تطفو قرب السطح.', an: [['🦠', 'عوالق'], ['🐬', 'دلفين'], ['🐢', 'سلحفاة']] },
-  { L: 0, depth: 150, bg: '#2a95d6', light: .8, temp: '٢٠° تقريبًا' },
-  { L: 1, depth: 600, bg: '#164f86', light: .25, temp: '١٠° تقريبًا' },
-  { L: 2, depth: 2000, bg: '#0b2a4d', light: 0, temp: '٤° تقريبًا' },
-  { L: 3, depth: 5000, bg: '#06142a', light: 0, temp: '٢° تقريبًا', bottom: 1 },
-  { L: 4, depth: 10900, bg: '#01040a', light: 0, temp: '١–٢° تقريبًا', bottom: 1 },
+  { x: 80, y: 17, z: 0, t: '🏖️ منطقة المدّ', light: 'يصل إلى القاع ☀️', temp: 'دافئ', deep: 0, s: 'الماء قليل العمق، وضوء الشمس يصل إلى القاع؛ فتنمو الطحالب على القاع، ويعيش سرطان البحر ونجم البحر.' },
+  { x: 63, y: 21, z: 1, t: '🐠 منطقة الشاطئ', light: 'يصل إلى القاع ☀️', temp: 'دافئ', deep: 0, s: 'الماء أعمق قليلًا، وضوء الشمس ما زال يصل إلى القاع؛ فتنمو الطحالب، ويعيش المرجان والإسفنج وجراد البحر، وتسبح الأسماك والقرش.' },
+  { x: 33, y: 26, z: 2, t: '🐬 منطقة المحيط – قرب السطح', light: 'قويّ قرب السطح ☀️', temp: 'دافئ', deep: 0, s: 'قرب السطح تدفّئ أشعة الشمس الماء، وتعيش العوالق (الدياتومات) التي تبدأ بها السلاسل الغذائية، وتسبح الأسماك والدلافين.' },
+  { x: 33, y: 50, z: 2, t: '🌘 منطقة المحيط – عمق ٢٠٠ م تقريبًا', light: 'تختفي أشعة الشمس 🌘', temp: 'أبرد', deep: 1, s: 'تقلّ أشعة الشمس تدريجيًّا حتى تختفي عند عمق ٢٠٠ متر تقريبًا، فتتوقّف عمليات التمثيل الضوئي.' },
+  { x: 20, y: 76, z: 2, t: '🌑 منطقة المحيط – القاع', light: 'ظلام 🌑', temp: 'بارد جدًّا', deep: 1, s: 'الماء مظلم وبارد، ولا تنمو الطحالب على القاع. معظم المخلوقات هنا يتغذّى بعضها على بعض، وعلى مواد تصل إليها من سطح المحيط، وبعض البدائيات تحصل على مواد من الفوهات الحرمائية.' },
 ];
 var diveK = 0, diveT = null;
 const SUBSVG = `<svg viewBox="0 0 120 60" aria-hidden="true"><ellipse cx="58" cy="36" rx="46" ry="18" fill="#FFD23F" stroke="#b98f00" stroke-width="3"/><rect x="44" y="8" width="22" height="16" rx="5" fill="#FFD23F" stroke="#b98f00" stroke-width="3"/><circle cx="40" cy="36" r="7" fill="#7fd3ff" stroke="#355" stroke-width="2"/><circle cx="62" cy="36" r="7" fill="#7fd3ff" stroke="#355" stroke-width="2"/><circle cx="84" cy="36" r="7" fill="#7fd3ff" stroke="#355" stroke-width="2"/><path d="M104 36 l12 -9 v18 z" fill="#f5a300"/><circle cx="10" cy="36" r="5" fill="#fff6a0"/></svg>`;
+function sceneSVG() {
+  const em = (x, y, e, n, sz = 34) => `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${e}</text><text x="${x}" y="${y + 18}" font-size="14" text-anchor="middle" fill="#fff" stroke="#0008" stroke-width="3" paint-order="stroke" font-weight="800">${n}</text>`;
+  return `<svg viewBox="0 0 1000 440" aria-label="مقطع في المحيط">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb8ea"/><stop offset=".33" stop-color="#1f78bd"/><stop offset=".48" stop-color="#0d3f73"/><stop offset=".7" stop-color="#061f3a"/><stop offset="1" stop-color="#01070f"/></linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".75"/><stop offset=".75" stop-color="#fffbe0" stop-opacity=".18"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+    <clipPath id="water"><path d="M0 60 H1000 V440 H0 Z"/></clipPath>
+  </defs>
+  <rect width="1000" height="60" fill="#bfe8ff"/>
+  <rect y="60" width="1000" height="380" fill="url(#sea)"/>
+  <g class="rays" clip-path="url(#water)">${[40, 120, 200, 280, 360, 440, 520, 600, 680, 760, 840, 920].map((x, i) => `<rect x="${x}" y="60" width="34" height="${x > 500 ? 170 : 150}" fill="url(#ray)" transform="skewX(-8)" style="animation-delay:-${i * .5}s"/>`).join('')}</g>
+  <text x="40" y="45" font-size="38">☀️</text>
+  <path d="M0 60 Q 25 52 50 60 T 100 60 T 150 60 T 200 60 T 250 60 T 300 60 T 350 60 T 400 60 T 450 60 T 500 60 T 550 60 T 600 60 T 650 60 T 700 60 T 750 60 T 800 60 T 850 60 T 900 60" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>
+  <path d="M1000 30 L950 55 L910 110 L770 140 L740 155 L560 195 L525 212 L470 300 L430 418 L0 420 L0 440 L1000 440 Z" fill="#c9a66b"/>
+  <path d="M1000 30 L950 55 L910 110 L770 140 L740 155 L560 195 L525 212 L470 300 L430 418 L0 420" stroke="#8c6a35" stroke-width="4" fill="none"/>
+  <text x="975" y="26" font-size="30">🌴</text>
+  <g stroke="#fff" stroke-width="2"><line x1="760" y1="20" x2="760" y2="142" stroke-dasharray="6 5"/><line x1="530" y1="20" x2="530" y2="208" stroke-dasharray="6 5"/></g>
+  <g font-weight="900" font-size="22" text-anchor="middle" fill="#0d3b66" stroke="#fff" stroke-width="5" paint-order="stroke"><text x="860" y="40">⟷ منطقة المدّ ⟷</text><text x="645" y="40">⟷ منطقة الشاطئ ⟷</text><text x="300" y="40">⟷ منطقة المحيط ⟷</text></g>
+  <line x1="0" y1="232" x2="500" y2="232" stroke="#ffd23f" stroke-width="3" stroke-dasharray="10 7"/>
+  <text x="250" y="226" font-size="16" font-weight="900" text-anchor="middle" fill="#ffd23f" stroke="#000" stroke-width="3" paint-order="stroke">≈ ٢٠٠ م: تختفي أشعة الشمس</text>
+  ${em(930, 92, '🌿', '', 22)}${em(895, 120, '🦀', 'سرطان البحر', 30)}${em(812, 130, '⭐', 'نجم البحر', 26)}${em(855, 126, '🌿', '', 22)}
+  ${em(715, 122, '🦈', 'القرش', 34)}${em(565, 140, '🐟', 'أسماك', 28)}${em(738, 152, '🪸', '', 26)}${em(655, 172, '🦞', 'جراد البحر', 28)}${em(592, 186, '🧽', 'إسفنج', 26)}${em(700, 162, '🌿', '', 22)}
+  ${em(420, 110, '🦠', 'العوالق', 28)}${em(150, 125, '🐬', 'الدلافين', 36)}${em(330, 170, '🐟', 'أسماك', 30)}
+  ${em(190, 330, '🐟', 'مخلوقات الأعماق', 30)}${em(110, 405, '🌋', 'فوهة حرمائية', 28)}${em(300, 408, '🦀', 'سرطان البحر', 26)}${em(380, 410, '🧽', '', 24)}
+  </svg>`;
+}
 function diveDraw(id) {
   const el = document.getElementById(id); if (!el) return;
-  el.innerHTML = `<div class="osim"><div class="omap" id="omap"><div class="m0" onclick="diveTo(0)">🌊 السطح<small>٠ م</small></div>${OL.map((L, i) => `<div class="m${i + 1}" onclick="diveTo(${i + 1})">${L.n}<small>${L.d1 ? ar(L.d1) : '٠'}–${ar(L.d2)} م</small></div>`).join('')}</div>
-    <div class="oview" id="oview"><div class="rays"></div><div class="beam"></div><div class="floor"></div><div id="oani"></div><div class="sub">${SUBSVG}</div>
-      <div class="ttl" id="ottl"></div><div class="gauge"><span>📏 العمق: <b id="odep">٠</b> م</span><span>☀️ الضوء: <b id="olig"></b></span><span>🌡️ الحرارة: <b id="otmp"></b></span></div></div></div>
-    <div class="steps"><button class="btn main" onclick="diveGo(1)">⬇️ غوصي إلى الطبقة التالية</button><button class="btn" onclick="diveGo(-1)">⬆️ اصعدي</button><button class="btn" onclick="diveAuto()">🎬 رحلة كاملة</button></div>
+  el.innerHTML = `<div class="osc" id="osc">${sceneSVG()}<div class="night" id="onight"></div><div class="sub2" id="osub">${SUBSVG}</div></div>
+      <div class="gauge2"><span>📍 <b id="ozn"></b></span><span>☀️ الضوء: <b id="olig"></b></span><span>🌡️ الماء: <b id="otmp"></b></span></div>
+    <div class="ozb">${DIVE.map((d, k) => `<button onclick="diveTo(${k})">${d.t}</button>`).join('')}</div>
+    <div class="steps"><button class="btn main" onclick="diveGo(1)">➡️ المحطة التالية</button><button class="btn" onclick="diveGo(-1)">↩️ السابقة</button><button class="btn" onclick="diveAuto()">🎬 رحلة كاملة</button><button class="btn" onclick="document.getElementById('osc').classList.toggle('sun')">☀️ أشعة الشمس</button></div>
     <div class="oinfo" id="oinfo"></div>
     <div class="msg" id="dverse" style="display:none"></div>`;
+  setTimeout(() => { const o = document.getElementById('osc'); if (o) o.classList.add('sun'); }, 300);
   diveShow();
 }
-let oDepT = null;
 function diveShow() {
-  const d = DIVE[diveK], v = document.getElementById('oview'); if (!v) return;
-  const L = d.L >= 0 ? OL[d.L] : null;
-  v.style.setProperty('--bg', d.bg); v.style.setProperty('--light', d.light);
-  v.classList.toggle('dark', d.light < .3); v.classList.toggle('bottom', !!d.bottom);
-  document.querySelectorAll('#omap div').forEach((x, i) => x.classList.toggle('on', i === diveK));
-  document.getElementById('ottl').innerHTML = L ? `${ar(diveK)}) ${L.n}<small>${L.d}</small>` : d.t;
-  document.getElementById('olig').textContent = L ? L.light : 'قويّ'; document.getElementById('otmp').textContent = d.temp;
-  // عدّاد العمق
-  clearInterval(oDepT); const o = document.getElementById('odep'); let cur = +(o.dataset.v || 0); const tgt = d.depth, st = (tgt - cur) / 30;
-  oDepT = setInterval(() => { cur += st; if ((st >= 0 && cur >= tgt) || (st < 0 && cur <= tgt)) { cur = tgt; clearInterval(oDepT); } o.dataset.v = cur; o.textContent = ar(Math.round(cur)); }, 40);
-  // الحيوانات تسبح
-  const an = L ? L.an.map(([e, n]) => [e, n]) : d.an;
-  document.getElementById('oani').innerHTML = an.map(([e, n], j) => {
-    const bot = d.bottom && /سرطان|خيار|نجم|إسفنج|ديدان|قشريات|بدائيات|أخطبوط/.test(n);
-    const top = bot ? 72 + (j % 2) * 5 : 24 + (j * 46 / Math.max(an.length, 1));
-    return bot ? `<div class="sw bt" style="top:${top}%;left:${4 + j * (84 / Math.max(an.length, 1))}%">${e}<b>${n.split(' (')[0]}</b></div>`
-      : `<div class="sw ${j % 2 ? 'rev' : ''}" style="top:${top}%;--d:${12 + (j % 3) * 3}s;--dl:-${(j * 12 / Math.max(an.length, 1)).toFixed(1)}s">${e}<b>${n.split(' (')[0]}</b></div>`;
-  }).join('');
-  document.getElementById('oinfo').innerHTML = L ? `<b>${ar(diveK)}) ${L.n} – ${L.a}</b> (${L.d})<br>${L.note}<br><b>من يعيش هنا؟</b> <span class="ani">${L.an.map(([e, n]) => `<span>${e} ${n}</span>`).join('')}</span>`
-    : `<b>${d.t}</b>: ${d.s} اضغطي «غوصي إلى الطبقة التالية» ⬇️`;
+  const d = DIVE[diveK], o = document.getElementById('osc'); if (!o) return;
+  const sub = document.getElementById('osub'); sub.style.left = d.x + '%'; sub.style.top = d.y + '%';
+  o.classList.toggle('deep', !!d.deep); o.classList.toggle('d1', diveK === 3); const n = document.getElementById('onight'); n.style.setProperty('--x', d.x + '%'); n.style.setProperty('--y', d.y + '%');
+  document.getElementById('ozn').textContent = OZ[d.z].n; document.getElementById('olig').textContent = d.light; document.getElementById('otmp').textContent = d.temp;
+  document.querySelectorAll('.ozb button').forEach((b, i) => b.classList.toggle('on', i === diveK));
+  document.getElementById('oinfo').innerHTML = `<b>${d.t}:</b> ${d.s} <small>📖 ص١٥٦</small>`;
   const vv = document.getElementById('dverse');
-  if (d.light === 0) { vv.style.display = ''; vv.className = 'msg good dv'; vv.innerHTML = `🕌 <b>﴿أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُّجِّيٍّ يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ مِّن فَوْقِهِ سَحَابٌ ظُلُمَاتٌ بَعْضُهَا فَوْقَ بَعْضٍ إِذَا أَخْرَجَ يَدَهُ لَمْ يَكَدْ يَرَاهَا﴾</b> [النور: ٤٠]<br>💭 <b>العبرة:</b> كلما غصنا أعمق اختفى ضوء الشمس وصار الماء مظلمًا طبقات فوق طبقات… وهذا ما ذكره القرآن الكريم قبل أن يصل الإنسان إلى الأعماق بالغواصات؛ فسبحان الخالق العليم!`; }
+  if (diveK === DIVE.length - 1) { vv.style.display = ''; vv.className = 'msg good dv'; vv.innerHTML = `🕌 <b>﴿أَوْ كَظُلُمَاتٍ فِي بَحْرٍ لُّجِّيٍّ يَغْشَاهُ مَوْجٌ مِّن فَوْقِهِ مَوْجٌ مِّن فَوْقِهِ سَحَابٌ ظُلُمَاتٌ بَعْضُهَا فَوْقَ بَعْضٍ إِذَا أَخْرَجَ يَدَهُ لَمْ يَكَدْ يَرَاهَا﴾</b> [النور: ٤٠]<br>💭 <b>العبرة:</b> كلما غصنا أعمق اختفى ضوء الشمس وصار الماء مظلمًا طبقات فوق طبقات… وهذا ما ذكره القرآن الكريم قبل أن يصل الإنسان إلى الأعماق بالغواصات؛ فسبحان الخالق العليم!`; try { award(1, document.getElementById('oinfo')); } catch (e) {} }
   else vv.style.display = 'none';
-  if (diveK === DIVE.length - 1) { try { award(1, document.getElementById('oinfo')); } catch (e) {} }
   try { chime(1); } catch (e) {}
 }
 function diveTo(k) { clearInterval(diveT); diveK = k; diveShow(); }
