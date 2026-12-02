@@ -755,6 +755,53 @@
   .ozb button.on { background: #1f78bd; color: #fff; }
   .oinfo { margin-top: 6px; background: #eaf6ff; border: 3px solid #2a95d6; border-radius: 16px; padding: 10px 14px; font-size: 19px; line-height: 1.85; }
   .oinfo b { color: #0d4f86; }
+
+  /* ===== محاكاة المياه العذبة (مدمجة) ===== */
+  .fwx { --b: #1f78bd; --pink: #c2366f; --g: #2E8B45; }
+.fwx .scene { position: relative; border-radius: 20px; overflow: hidden; border: 4px solid var(--b); box-shadow: 0 12px 28px rgba(20,70,120,.25); background: #cfeeff; }
+.fwx .scene svg { display: block; width: 100%; height: auto; user-select: none; }
+.fwx .scene .tag { cursor: pointer; } .scene .tag:hover { filter: drop-shadow(0 0 6px #fff) brightness(1.1); }
+.fwx .lbl { font-weight: 900; paint-order: stroke; stroke: #fff; stroke-width: 4px; fill: #0d3b66; }
+.fwx .lblw { font-weight: 900; paint-order: stroke; stroke: #0d3b66; stroke-width: 4px; fill: #fff; }
+.fwx .info { background: #fff; border: 3px solid #9fd0ef; border-radius: 18px; padding: 10px 16px; font-size: 20px; line-height: 1.85; min-height: 60px; }
+.fwx .info b { color: var(--b); } .info .ic { font-size: 30px; vertical-align: middle; margin-left: 6px; }
+.fwx .meter { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.fwx .meter .bar { flex: 1; height: 22px; border-radius: 12px; background: #e5eef5; overflow: hidden; border: 2px solid #9fc5df; }
+.fwx .meter .bar i { display: block; height: 100%; width: 0; border-radius: 10px; transition: width .6s, background .6s; }
+.fwx .found { font-size: 17px; color: #555; text-align: center; }
+input[type=range] { width: 240px; accent-color: var(--b); }
+/* animations */
+@keyframes flow { to { stroke-dashoffset: -400; } }
+.fwx .cur { stroke: #ffffffaa; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 60 140; animation: flow var(--sp, 3s) linear infinite; fill: none; }
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+.fwx .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway calc(var(--sp, 3s) * 1.2) ease-in-out infinite; }
+@keyframes wig { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.fwx .wig { transform-box: fill-box; transform-origin: center; animation: wig 1.6s ease-in-out infinite; }
+@keyframes rip { 0% { r: 4; opacity: .9; } 100% { r: 40; opacity: 0; } }
+.fwx .ripple { fill: none; stroke: #fff; stroke-width: 2; animation: rip 3s ease-out infinite; }
+@keyframes swimx { from { transform: translateX(0); } to { transform: translateX(var(--dx, 300px)); } }
+.fwx .swim { animation: swimx var(--t, 10s) ease-in-out infinite alternate; }
+.fwx .gone { transition: transform 1.6s cubic-bezier(.5,0,.8,.4), opacity 1.6s; transform: translate(-700px, 40px) rotate(-200deg) !important; opacity: 0; }
+.fwx .ghost { opacity: .75; }
+.fwx .hide { display: none; }
+  .fwx .lbl { font-weight: 900; paint-order: stroke; stroke: #fff; stroke-width: 4px; fill: #0d3b66; }
+  .fwx .lblw { font-weight: 900; paint-order: stroke; stroke: #0d3b66; stroke-width: 4px; fill: #fff; }
+  .fwx .hide { display: none; }
+  .fwx .fwrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 6px 0; }
+  .fwx .fwrow .btn { font-size: 16px; padding: 4px 10px; }
+  @keyframes flow { to { stroke-dashoffset: -400; } }
+  @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+  @keyframes wig { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(2deg); } }
+  @keyframes rip { 0% { r: 4; opacity: .9; } 100% { r: 40; opacity: 0; } }
+  @keyframes swimx { from { transform: translateX(0); } to { transform: translateX(var(--dx, 300px)); } }
+  @media (min-width: 900px) and (orientation: landscape) {
+    #stBody .fwx { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 6px 12px; align-items: start; }
+    #stBody .fwx .scene { grid-column: 1; grid-row: 1 / span 8; width: min(100%, calc((100vh - 360px) * 1.9)); margin: 0 auto; }
+    #stBody .fwx > :not(.scene) { grid-column: 2; }
+    #stBody .fwx .info { font-size: 15px; line-height: 1.7; padding: 6px 10px; max-height: 30vh; overflow-y: auto; }
+    #stBody .fwx .fwrow { flex-direction: column; align-items: stretch; margin: 2px 0; } #stBody .fwx .fwrow .btn { font-size: 14px; padding: 3px 8px; }
+    #stBody .fwx .meter { font-size: 14px; } #stBody .fwx input[type=range] { width: 100%; }
+  }
 </style>
 </head>
 <body data-env="sky">
@@ -1233,6 +1280,13 @@ const STATIONS = [
       ${flipH('ما العوالق؟ وما دورها في البرك والبحيرات؟', 'مخلوقات حية مجهرية تعيش تحت سطح الماء، تتغذّى عليها الحشرات والأسماك الصغيرة؛ وبعضها يصنع غذاءه بنفسه بعملية البناء الضوئي، والأنواع الأخرى تتغذّى على غيرها. وتبحث الطيور والأفاعي والراكون عن فرائسها على طول الشاطئ.', 'أستنتج', '0.0442,0.7778,0.4658,0.1765')}
       <div id="gate1"></div>
     </div></div>`, after: () => { sorter('srtF', srtF_I, ['🌿 نباتات', '🐸 حيوانات']); gate('gate1', 'بوابة الجوازات 🛂: من المسطّحات المائية العذبة…', ['البحيرات والأنهار', 'المحيطات', 'البحار المالحة'], 0, 'fresh'); } },
+  { icon: '🪷', name: 'محاكاة: الماء الساكن', page: 154, env: 'sky', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أشاهد وأجرّب وأستنتج</span><h2>🪷 محاكاة: الماء الساكن في البرك والبحيرات</h2>
+    <p style="margin:2px 0">اضغطي على المخلوقات: <b>فوق السطح</b> و<b>تحت السطح</b> و<b>على الشاطئ</b>… واستخدمي المجهر 🔬 (ص١٥٤)</p>
+    <div class="fwx"><div class="scene" id="pondS"></div>
+    <div class="fwrow"><button class="btn" onclick="FW.scope()">🔬 مجهر العوالق</button><button class="btn" onclick="FW.algae()">🟢 غطاء الطحالب</button><button class="btn" onclick="FW.chain()">🔗 من يأكل من؟</button></div>
+    <div class="found" id="pFound"></div>
+    <div class="info" id="pInfo"><span class="ic">👆</span>اضغطي على أي مخلوق: فوق سطح الماء، أو تحته، أو على الشاطئ.</div></div>`, after: () => { FW.pondDraw(); } },
   { icon: '🏞️', name: 'الأنهار والأراضي الرطبة', page: 155, env: 'rain', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> الفهم القرائي – السبب والنتيجة + نشاط</span><h2>🏞️ الأنهار والجداول • الأراضي الرطبة</h2>
     <div class="grid2 body"><div class="pagecol">${page(155)}</div><div class="txt">
@@ -1242,6 +1296,21 @@ const STATIONS = [
       ${flipH('لماذا تُعدّ الأراضي الرطبة مصفاة للمياه؟', 'لأنها تساعد على إزالة الملوّثات المختلفة الناتجة عن العمليات الطبيعية أو الصناعة أو الزراعة.', 'أستنتج', '0.4817,0.5036,0.3819,0.1131')}
       <div id="gate2"></div>
     </div></div>`, after: () => { potsDraw("potsBox"); gate('gate2', 'بوابة الجوازات 🛂: تعمل الأراضي الرطبة…', ['مصفاة للمياه', 'على زيادة الملوّثات', 'على تجفيف الأنهار'], 0, 'wet'); } },
+  { icon: '🌊', name: 'محاكاة: الماء الجاري', page: 155, env: 'sky', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أشاهد وأجرّب وأستنتج</span><h2>🏞️ محاكاة: الماء الجاري في الأنهار والجداول</h2>
+    <p style="margin:2px 0">كيف تتكيّف المخلوقات الحية فلا <b>تنجرف مع الماء</b>؟ جرّبي السباق والتيار القوي (ص١٥٥)</p>
+    <div class="fwx"><div class="scene" id="riverS"></div>
+    <div class="fwrow"><span>🌊 قوة التيار: <b id="rspT">هادئ</b></span><input type="range" min="1" max="3" value="1" id="rsp" oninput="FW.rSpeed(this.value)"></div>
+    <div class="fwrow"><button class="btn" onclick="FW.race()">🏁 سباق ضد التيار</button><button class="btn" onclick="FW.toggleLines()">〰️ خطوط الماء حول السلمون</button><button class="btn" onclick="FW.whatIf()">❓ ماذا لو لم يكن لها تكيّف؟</button><button class="btn" onclick="FW.rReset()">↺ من جديد</button></div>
+    <div class="info" id="rInfo"><span class="ic">👆</span>اضغطي على <b>السلمون</b> أو <b>القصب</b> أو <b>الحيوان على الصخرة</b>.</div></div>`, after: () => { FW.riverDraw(); } },
+  { icon: '🌾', name: 'محاكاة: الأراضي الرطبة', page: 155, env: 'sky', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أشاهد وأجرّب وأستنتج</span><h2>🌾 محاكاة: الأراضي الرطبة مصفاة للمياه</h2>
+    <p style="margin:2px 0">مستوى الماء قريب من سطح التربة… وهي <b>مصفاة طبيعية</b> للمياه (ص١٥٥)</p>
+    <div class="fwx"><div class="scene" id="wetS"></div>
+    <div class="fwrow"><button class="btn" onclick="FW.filterRun()">💧 مرّري ماءً ملوّثًا</button><button class="btn" onclick="FW.wtable()">📏 أين مستوى الماء؟</button><button class="btn" onclick="FW.hatch()">🥚 موسم تكاثر الطيور</button></div>
+    <div class="meter">🟤 قبل: <div class="bar"><i id="mIn" style="background:#8a5a2b"></i></div></div>
+    <div class="meter">💙 بعد: <div class="bar"><i id="mOut" style="background:#3aa7e0"></i></div></div>
+    <div class="info" id="wInfo"><span class="ic">💧</span>الأراضي الرطبة <b>غنيّة بالحياة النباتية</b>… جرّبي الأزرار 👆</div></div>`, after: () => { FW.wetDraw(); } },
   { icon: '🐟', name: 'مصبّات الأنهار', page: 155, env: 'sky', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> الفهم القرائي – أقارن</span><h2>🐟 مصبّات الأنهار</h2>
     <div class="grid2 body"><div class="pagecol">${page(155)}</div><div class="txt">
@@ -1251,6 +1320,14 @@ const STATIONS = [
       ${flipH('كيف تكون ملوحة مياه المصبّ؟ وكيف تكيّفت مخلوقاته؟', 'مياهها أقلّ ملوحة من مياه المحيط، وأكثر ملوحة من مياه النهر؛ وتتكيّف نباتاتها وحيواناتها للعيش مع التغيّر في الملوحة، ويتكاثر فيها كثير من الطيور، وتقضي فيها أسماك كثيرة جزءًا من حياتها.', 'أقارن', '0.4817,0.7358,0.3819,0.1635')}
       <div id="gate3"></div>
     </div></div>`, after: () => { sorter('srtS', srtS_I, ['💧 عذبة', '🐟 مصبّ', '🐋 محيط']); gate('gate3', 'بوابة الجوازات 🛂: مياه مصبّات الأنهار…', ['أكثر ملوحة من المحيط', 'أقلّ ملوحة من المحيط وأكثر ملوحة من النهر', 'عذبة تمامًا'], 1, 'estuary'); } },
+  { icon: '🧪', name: 'محاكاة: مصبّ النهر', page: 155, env: 'sky', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أشاهد وأجرّب وأستنتج</span><h2>🌊 محاكاة: مصبّ النهر والملوحة</h2>
+    <p style="margin:2px 0">حرّكي جهاز قياس الملوحة من <b>النهر</b> إلى <b>المحيط</b>… ماذا يحدث؟ (ص١٥٥)</p>
+    <div class="fwx"><div class="scene" id="estS"></div>
+    <div class="fwrow"><span>🧪 جهاز القياس:</span><input type="range" min="0" max="100" value="5" id="salt" oninput="FW.saltAt(this.value)"></div>
+    <div class="meter">🧂 الملوحة: <div class="bar"><i id="mSalt" style="background:#7a6cf0"></i></div></div>
+    <div class="fwrow"><button class="btn" onclick="FW.tide()">🌊 المدّ: البحر يدخل المصبّ</button><button class="btn" onclick="FW.fishTrip()">🐟 رحلة سمكة</button></div>
+    <div class="info" id="eInfo"><span class="ic">🧪</span>حرّكي جهاز القياس من <b>النهر</b> إلى <b>المحيط</b>.</div></div>`, after: () => { FW.estDraw(); } },
   { icon: '🐋', name: 'ما الذي يعيش في المحيط؟', page: 156, env: 'sky', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> الفهم القرائي – أقرأ الشكل وأغوص</span><h2>🐋 ما الذي يعيش في المحيط؟</h2>
     <div class="grid2 body"><div class="pagecol">${page(156)}</div><div class="txt">
@@ -1376,7 +1453,7 @@ function valve(fromTop) {
 const done = new Set();
 let cur = 0;
 // ───── The little teacher in the corner of every station: a speech bubble explains the station; tap her to hear it
-const LT_TIPS = ["نبدأ الدرس من ص١٥٤: ما الأنظمة البيئية ذات المياه العذبة؟ صنّفي، ثم ختم المياه العذبة 💧", "كيف لا يجرف النهرُ المخلوقات؟ جرّبي نموذج الأصيصين، ثم ختم الأراضي الرطبة 🦆", "أين يلتقي النهر بالبحر؟ صنّفي حسب الملوحة، ثم ختم المصبّات 🐟", "اضغطي مناطق المحيط في الشكل، ثم ختم المحيط 🐋", "اركبي الغواصة وغوصي إلى الأعماق… وتأمّلي آية الظلمات 🚢", "أقرأ الشكل وأفكّر: أين لا تنمو الطحالب؟ ✅", "مراجعة الدرس: أفكّر وأتحدّث وأكتب… ثم المطوية والدليل السياحي 📝", "نربط ما تعلّمناه بديننا ووطننا وحياتنا 🔗"];
+const LT_TIPS = ["نبدأ الدرس من ص١٥٤: ما الأنظمة البيئية ذات المياه العذبة؟ صنّفي، ثم ختم المياه العذبة 💧", "اضغطي على مخلوقات البركة… وجرّبي مجهر العوالق 🔬", "كيف لا يجرف النهرُ المخلوقات؟ جرّبي نموذج الأصيصين، ثم ختم الأراضي الرطبة 🦆", "سباق ضد التيار: من يفوز؟ الانسيابي أم غير الانسيابي؟ 🏁", "مرّري الماء الملوّث… هل يخرج نظيفًا؟ 💧", "أين يلتقي النهر بالبحر؟ صنّفي حسب الملوحة، ثم ختم المصبّات 🐟", "حرّكي جهاز قياس الملوحة من النهر إلى المحيط 🧪", "اضغطي مناطق المحيط في الشكل، ثم ختم المحيط 🐋", "اضغطي المناطق الثلاث: المدّ ثم الشاطئ ثم المحيط 🌊", "اركبي الغواصة وغوصي إلى الأعماق… وتأمّلي آية الظلمات 🚢", "أقرأ الشكل وأفكّر: أين لا تنمو الطحالب؟ ✅", "مراجعة الدرس: أفكّر وأتحدّث وأكتب… ثم المطوية والدليل السياحي 📝", "نربط ما تعلّمناه بديننا ووطننا وحياتنا 🔗"];
 function teach(i) {
   const nav = document.querySelector('#stBody .nav'); if (!nav) return;
   const s = STATIONS[i], tmp = document.createElement('div'); tmp.innerHTML = s.html();
@@ -1910,6 +1987,207 @@ function potsGo() {
 }
 
 
+
+// ===== 💧 محاكاة المياه العذبة (ص١٥٤–١٥٥) – مدمجة من «رحلة في المياه العذبة»
+(function () {
+const $ = (s) => document.querySelector(s);
+let AC; function tone(ok) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); (ok ? [523, 659, 784] : [330, 260]).forEach((f, k) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.14, AC.currentTime + k * .1); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + k * .1 + .25); o.connect(g); g.connect(AC.destination); o.start(AC.currentTime + k * .1); o.stop(AC.currentTime + k * .1 + .3); }); } catch (e) {} }
+const T = (x, y, e, s = 40, extra = '') => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" ${extra}>${e}</text>`;
+const L = (x, y, t, s = 18, cls = 'lbl') => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" class="${cls}">${t}</text>`;
+function say(id, html) { const el = document.getElementById(id); if (!el) return; el.innerHTML = html; el.animate([{ transform: 'scale(.97)', background: '#fff8d6' }, { transform: 'scale(1)', background: '#fff' }], { duration: 500 }); }
+
+/* ═══ الأنهار والجداول */
+const SALMON = (id, cls = '') => `<g id="${id}" class="${cls}"><path d="M0 0 C 30 -26, 110 -26, 150 0 C 110 22, 30 22, 0 0 Z" fill="url(#salG)" stroke="#5a6b7b" stroke-width="2"/>
+  <path d="M150 0 L 185 -22 L 178 0 L 185 22 Z" fill="#8aa0b4" stroke="#5a6b7b" stroke-width="2"/>
+  <path d="M60 -16 L 80 -30 L 92 -15Z" fill="#8aa0b4"/><circle cx="22" cy="-4" r="5" fill="#fff"/><circle cx="21" cy="-4" r="2.6" fill="#111"/>
+  ${[[50, -6], [70, 4], [90, -8], [105, 6], [120, -3], [80, -14], [62, 10]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#2b2b2b" opacity=".7"/>`).join('')}
+  <path d="M30 6 Q 80 14 140 4" stroke="#e98a8a" stroke-width="5" fill="none" opacity=".8"/></g>`;
+const BOXFISH = `<g id="boxF" class="hide"><rect x="0" y="-26" width="120" height="52" rx="6" fill="#d9a441" stroke="#7a5a14" stroke-width="3" stroke-dasharray="6 4"/><path d="M120 0 L 150 -20 L 150 20 Z" fill="#d9a441" stroke="#7a5a14" stroke-width="3"/><circle cx="20" cy="-6" r="5" fill="#fff"/><circle cx="19" cy="-6" r="2.5" fill="#111"/>${L(60, -34, 'جسم غير انسيابي', 15)}</g>`;
+const LARVA = (id, ghost) => `<g id="${id}" class="${ghost ? 'hide ghost' : 'tag'}" ${ghost ? '' : 'onclick="FW.rTell(\'hook\')"'}><ellipse cx="0" cy="0" rx="34" ry="13" fill="${ghost ? '#c9b8e8' : '#7a5ea8'}" stroke="#3d2a5e" stroke-width="2" ${ghost ? 'stroke-dasharray="5 4"' : ''}/>
+  ${[-18, -6, 6, 18].map((x) => `<line x1="${x}" y1="-12" x2="${x}" y2="12" stroke="#3d2a5e" stroke-width="1.5"/>`).join('')}<circle cx="-28" cy="-3" r="3" fill="#111"/>
+  ${ghost ? '' : [-22, -8, 8, 22].map((x) => `<path d="M${x} 12 q 4 10 -4 14" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+function riverDraw() {
+  $('#riverS').innerHTML = `<svg viewBox="0 0 1000 520" id="rsv" style="--sp:3s">
+  <defs><linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6defc"/><stop offset="1" stop-color="#e3f6ff"/></linearGradient>
+    <linearGradient id="rw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc4ef"/><stop offset="1" stop-color="#2a86c4"/></linearGradient>
+    <linearGradient id="salG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7e9ab3"/><stop offset=".5" stop-color="#dfe8ef"/><stop offset="1" stop-color="#f4c6c0"/></linearGradient></defs>
+  <rect width="1000" height="120" fill="url(#rsky)"/>${T(70, 70, '☀️', 46)}${T(420, 60, '☁️', 44)}
+  <path d="M0 95 L1000 95 L1000 125 L0 125Z" fill="#7dbb57"/>${T(140, 110, '🌳', 44)}${T(560, 112, '🌲', 40)}
+  <rect y="125" width="1000" height="290" fill="url(#rw)"/>
+  ${[160, 200, 240, 280, 320, 360, 395].map((y, i) => `<path class="cur" d="M1000 ${y} L 0 ${y}" style="animation-delay:-${i * .4}s"/>`).join('')}
+  <g id="lines" class="hide">${[-40, -25, 25, 40].map((d) => `<path d="M 840 ${250 + d} C 700 ${250 + d}, 650 ${250 + d * 1.7}, 560 ${250 + d * 1.7} C 470 ${250 + d * 1.7}, 420 ${250 + d}, 280 ${250 + d}" stroke="#fffde0" stroke-width="3" fill="none" stroke-dasharray="10 8"/>`).join('')}</g>
+  <path d="M0 415 Q 250 400 500 412 T 1000 408 L1000 520 L0 520Z" fill="#8a6a45"/>
+  <path d="M0 430 L1000 430" stroke="#6e5234" stroke-width="2" stroke-dasharray="4 8"/>
+  ${L(500, 505, '⬇️ قاع النهر', 16, 'lblw')}
+  <g transform="translate(330 418)"><ellipse rx="70" ry="30" fill="#9aa1a8" stroke="#5f666d" stroke-width="3"/></g>
+  <g transform="translate(330 384)">${LARVA('larva', false)}</g><g transform="translate(330 384)">${LARVA('larvaG', true)}</g>
+  <g id="reed" class="tag" onclick="FW.rTell('reed')">
+    <g class="sway">${[0, 18, 36].map((dx) => `<path d="M${870 + dx} 420 C ${866 + dx} 300, ${878 + dx} 200, ${872 + dx} 70" stroke="#4f8a2b" stroke-width="7" fill="none"/><ellipse cx="${872 + dx}" cy="78" rx="7" ry="22" fill="#8a5a2b"/>`).join('')}</g>
+    ${[0, 18, 36].map((dx) => `<path d="M${870 + dx} 422 l -18 40 M${870 + dx} 422 l 4 70 M${870 + dx} 422 l 20 45 M${874 + dx} 460 l -14 30" stroke="#d8c08a" stroke-width="4" fill="none" stroke-linecap="round"/>`).join('')}
+    ${L(895, 512, 'جذور عميقة', 15, 'lblw')}</g>
+  <g id="weakP" class="hide ghost"><path d="M 760 420 C 756 360, 768 320, 762 290" stroke="#8fbf5a" stroke-width="6" fill="none" stroke-dasharray="6 4"/><path d="M760 422 l -6 8 M760 422 l 6 8" stroke="#d8c08a" stroke-width="3"/>${L(762, 280, 'جذور قصيرة', 14)}</g>
+  <g id="salmon" class="tag" onclick="FW.rTell('salmon')" transform="translate(560 250)"><g class="wig">${SALMON('sal')}</g></g>
+  <g id="boxW" transform="translate(560 330)">${BOXFISH}</g>
+  <g><rect x="20" y="138" width="210" height="34" rx="14" fill="#0006"/>${L(125, 162, '⬅️ اتجاه جريان الماء', 17, 'lblw')}</g>
+  ${L(640, 205, 'السلمون المنقّط', 17)}${L(330, 360, 'حيوان له خطاطيف', 15)}${L(905, 60, 'القصب', 17)}
+  </svg>`;
+}
+let raced = false;
+function rSpeed(v) { const sp = { 1: '3s', 2: '1.6s', 3: '.7s' }[v]; $('#rsv').style.setProperty('--sp', sp); $('#rspT').textContent = { 1: 'هادئ', 2: 'متوسط', 3: 'قوي جدًّا' }[v];
+  if (v == 3) say('rInfo', '<span class="ic">🌊</span>التيار <b>قوي جدًّا</b>! ومع ذلك: <b>القصب</b> ثابت بجذوره العميقة، و<b>الحيوان</b> ثابت بخطاطيفه على الصخرة، و<b>السلمون</b> يسبح ضد التيار بجسمه الانسيابي. اضغطي «❓ ماذا لو لم يكن لها تكيّف؟»'); }
+function rTell(k) { tone(true);
+  say('rInfo', { salmon: '<span class="ic">🐟</span><b>السلمون المنقّط:</b> له <b>جسم انسيابي</b> يساعده على السباحة ضد تيارات الماء. لاحظي شكله: رأس مدبّب وجسم ممتدّ… يشقّ الماء بسهولة!', reed: '<span class="ic">🌾</span><b>نبات القصب:</b> له <b>جذور عميقة</b> تثبّته في القاع، فلا يجرفه الماء مهما اشتدّ التيار.', hook: '<span class="ic">🪝</span><b>بعض الحيوانات</b> لها <b>خطاطيف أو مخالب</b> تساعدها على تثبيت نفسها في الصخور، فلا تنجرف مع الماء.' }[k]); }
+function toggleLines() { $('#lines').classList.toggle('hide'); say('rInfo', '<span class="ic">〰️</span>انظري كيف <b>ينساب الماء</b> حول جسم السلمون الانسيابي بسهولة… فيقلّ ما يعيقه وهو يسبح ضد التيار.'); }
+function race() {
+  const s = $('#salmon'), b = $('#boxF'), w = $('#boxW'); b.classList.remove('hide');
+  s.style.transition = 'none'; w.style.transition = 'none'; s.setAttribute('transform', 'translate(300 250)'); w.setAttribute('transform', 'translate(300 330)');
+  $('#rsp').value = 2; rSpeed(2);
+  setTimeout(() => { s.style.transition = 'transform 4s ease-in-out'; w.style.transition = 'transform 4s ease-in'; s.setAttribute('transform', 'translate(690 250)'); w.setAttribute('transform', 'translate(-120 330)'); }, 80);
+  say('rInfo', '<span class="ic">🏁</span>السباق بدأ… السمكتان تسبحان <b>ضد التيار</b> ➡️');
+  setTimeout(() => { if (!document.getElementById('rsv')) return; b.classList.add('hide'); tone(true); say('rInfo', '<span class="ic">🏆</span>فاز <b>السلمون</b>! جسمه <b>الانسيابي</b> ساعده على السباحة ضد تيارات الماء، أما الجسم غير الانسيابي فدفعه الماء إلى الخلف وجرفه.'); }, 4300);
+}
+function whatIf() {
+  $('#rsp').value = 3; rSpeed(3); const g = $('#larvaG'), p = $('#weakP'); g.classList.remove('hide', 'gone'); p.classList.remove('hide', 'gone');
+  say('rInfo', '<span class="ic">❓</span>ظهر حيوان <b>بلا خطاطيف</b> ونبتة <b>بجذور قصيرة</b> (بالخط المتقطّع)… ماذا سيحدث لهما في التيار القوي؟');
+  setTimeout(() => { if (!document.getElementById('rsv')) return; g.classList.add('gone'); p.classList.add('gone'); tone(false); }, 1800);
+  setTimeout(() => say('rInfo', '<span class="ic">💡</span><b>جرفهما الماء!</b> لهذا تكيّفت المخلوقات في الأنهار والجداول: <b>جذور عميقة</b> للقصب، و<b>خطاطيف أو مخالب</b> لبعض الحيوانات، و<b>جسم انسيابي</b> للأسماك.'), 3500);
+}
+function rReset() { riverDraw(); $('#rsp').value = 1; rSpeed(1); say('rInfo', '<span class="ic">👆</span>اضغطي على <b>السلمون</b> أو <b>القصب</b> أو <b>الحيوان على الصخرة</b>.'); }
+
+/* ═══ البرك والبحيرات */
+const PC = {
+  algae: ['🟢', 'الطحالب الخضراء', 'قد يكون هناك <b>غطاءٌ من الطحالب الخضراء على سطح الماء</b>.', 'فوق السطح'],
+  reeds: ['🌾', 'البوص', 'من النباتات التي تنمو هناك <b>البوص</b>.', 'فوق السطح'],
+  lily: ['🪷', 'زنبق الماء', 'من النباتات التي تنمو هناك <b>زنبق الماء</b>.', 'فوق السطح'],
+  insect: ['🦟', 'الحشرات', '<b>تتنزّل الحشرات فوق سطح الماء</b>، وقد تصبح طعامًا للأسماك السابحة تحت السطح.', 'فوق السطح'],
+  fish: ['🐟', 'الأسماك', 'تسبح تحت السطح، وقد تتغذّى على الحشرات التي تتنزّل فوق سطح الماء، وتتغذّى الأسماك الصغيرة على العوالق.', 'تحت السطح'],
+  turtle: ['🐢', 'السلاحف المائية', 'من الحيوانات التي قد تعيش في البرك والبحيرات <b>السلاحف المائية</b>.', 'تحت السطح'],
+  frog: ['🐸', 'الضفادع', 'من الحيوانات التي قد تعيش هناك <b>الضفادع</b>.', 'تحت السطح'],
+  cray: ['🦞', 'جراد البحر', 'من الحيوانات التي قد تعيش هناك <b>جراد البحر</b>.', 'تحت السطح'],
+  plank: ['🦠', 'العوالق', 'مخلوقات حية <b>مجهرية</b> تعيش تحت سطح الماء، تتغذّى عليها الحشرات والأسماك الصغيرة. جرّبي «🔬 مجهر العوالق».', 'تحت السطح'],
+  bird: ['🦩', 'الطيور', '<b>تبحث الطيور</b> عن فريستها على طول الشاطئ.', 'الشاطئ'],
+  snake: ['🐍', 'الأفاعي', '<b>تبحث الأفاعي</b> عن فريستها على طول الشاطئ.', 'الشاطئ'],
+  racc: ['🦝', 'الراكون', '<b>يبحث الراكون</b> عن فريسته على طول الشاطئ.', 'الشاطئ'],
+  otter: ['🦦', 'ثعالب الماء', 'تعيش <b>ثعالب الماء</b> في الأنظمة البيئية ذات المياه العذبة (ص١٥٥).', 'تحت السطح'],
+};
+const pSeen = new Set();
+const PT = (k, x, y, s, inner) => `<g class="tag" onclick="FW.pTell('${k}')">${inner || T(x, y, PC[k][0], s)}</g>`;
+function pondDraw() {
+  $('#pondS').innerHTML = `<svg viewBox="0 0 1000 540" id="psv">
+  <defs><linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient>
+    <linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3c9"/><stop offset="1" stop-color="#2d6f7e"/></linearGradient></defs>
+  <rect width="1000" height="170" fill="url(#psky)"/>${T(80, 70, '☀️', 44)}${T(500, 60, '☁️', 40)}
+  <path d="M0 140 L1000 140 L1000 175 L0 175Z" fill="#6fb24c"/>${T(560, 150, '🌳', 40)}${T(640, 152, '🌳', 34)}${T(460, 152, '🌲', 36)}
+  <path d="M120 175 L880 175 L880 540 L120 540Z" fill="url(#pw)"/>
+  <path d="M0 175 L150 175 C 200 260, 170 420, 230 540 L0 540Z" fill="#b99a64"/><path d="M1000 175 L850 175 C 800 260, 830 420, 770 540 L1000 540Z" fill="#b99a64"/>
+  <path d="M180 500 Q 500 470 820 500 L 820 540 L 180 540Z" fill="#6b5434"/>
+  ${[300, 520, 700].map((x, i) => `<circle class="ripple" cx="${x}" cy="182" style="animation-delay:-${i}s"/>`).join('')}
+  <g id="algae" class="hide">${PT('algae', 0, 0, 0, `<path d="M230 172 q 30 -6 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 t 60 0 l 0 10 l -540 0z" fill="#5fae3a" opacity=".85"/>`)}</g>
+  ${PT('reeds', 0, 0, 0, `<g class="sway" style="--sp:4s">${[170, 190, 820, 840, 805].map((x) => `<path d="M${x} 500 C ${x - 4} 380, ${x + 6} 260, ${x} 120" stroke="#3f7a26" stroke-width="6" fill="none"/><ellipse cx="${x}" cy="128" rx="6" ry="18" fill="#7a4f25"/>`).join('')}</g>`)}
+  ${PT('lily', 0, 0, 0, [[330, 178], [420, 180], [620, 178]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="34" ry="9" fill="#3c9a3a" stroke="#2a6e28" stroke-width="2"/>${T(x + 6, y - 2, '🪷', 26)}`).join(''))}
+  ${PT('frog', 420, 172, 34)}
+  <g id="bug">${PT('insect', 520, 110, 30)}</g>
+  <g class="swim" style="--dx:260px;--t:9s">${PT('fish', 300, 300, 40)}${L(300, 322, 'سمكة', 14)}</g>
+  <g class="swim" style="--dx:-220px;--t:11s">${PT('fish', 700, 380, 34)}</g>
+  <g class="swim" style="--dx:200px;--t:13s">${PT('turtle', 360, 420, 44)}${L(360, 442, 'سلحفاة مائية', 14)}</g>
+  <g class="swim" style="--dx:-180px;--t:10s">${PT('otter', 680, 250, 44)}${L(680, 272, 'ثعلب الماء', 14)}</g>
+  ${PT('cray', 560, 496, 38)}
+  <g class="wig">${PT('plank', 470, 240, 22)}${PT('plank', 600, 300, 18)}${PT('plank', 250, 260, 16)}</g>
+  <g id="jumper" class="hide">${T(0, 0, '🐟', 40)}</g>
+  ${PT('bird', 900, 168, 54)}${PT('snake', 70, 200, 40)}${PT('racc', 940, 250, 44)}
+  ${L(500, 205, '〰️ سطح الماء', 15, 'lblw')}${L(420, 140, 'الضفدع', 14)}${L(560, 530, 'جراد البحر', 14, 'lblw')}${L(900, 200, 'طائر', 14)}${L(70, 225, 'أفعى', 14)}${L(940, 275, 'راكون', 14)}${L(170, 112, 'البوص', 15)}${L(330, 205, 'زنبق الماء', 14, 'lblw')}${L(60, 330, '🏝️ الشاطئ', 16)}${L(940, 330, '🏝️ الشاطئ', 16)}
+  <g id="scopeC" class="hide" onclick="FW.scope()"><circle cx="500" cy="300" r="170" fill="#e9fbff" stroke="#333" stroke-width="12"/><circle cx="500" cy="300" r="170" fill="none" stroke="#aaa" stroke-width="3"/>
+    ${[[430, 240, '#3fae49'], [550, 230, '#53c15f'], [470, 330, '#2e9b3d'], [580, 340, '#46b552']].map(([x, y, c], i) => `<g class="wig" style="animation-delay:-${i * .4}s"><ellipse cx="${x}" cy="${y}" rx="26" ry="12" fill="${c}" stroke="#1d6b27" stroke-width="2"/><circle cx="${x - 8}" cy="${y}" r="3" fill="#ccf2c8"/><circle cx="${x + 8}" cy="${y}" r="3" fill="#ccf2c8"/></g>`).join('')}
+    ${[[430, 380], [520, 300], [560, 400]].map(([x, y], i) => `<g class="wig" style="animation-delay:-${i * .6}s"><circle cx="${x}" cy="${y}" r="16" fill="#e8b45a" stroke="#8a5a14" stroke-width="2"/>${[0, 60, 120, 180, 240, 300].map((a) => `<line x1="${x}" y1="${y}" x2="${x + 26 * Math.cos(a * Math.PI / 180)}" y2="${y + 26 * Math.sin(a * Math.PI / 180)}" stroke="#8a5a14" stroke-width="2"/>`).join('')}</g>`).join('')}
+    ${L(500, 190, '🔬 العوالق (مجهرية)', 18)}${L(500, 455, '🟢 تصنع غذاءها بالبناء الضوئي • 🟠 تتغذّى على غيرها', 15)}</g>
+  </svg>`;
+  pFound();
+}
+function pFound() { $('#pFound').textContent = `🔎 اكتشفتِ ${String(pSeen.size).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d])} من ${'١٣'} مخلوقًا`; }
+function pTell(k) { const c = PC[k]; pSeen.add(k); tone(true); pFound();
+  say('pInfo', `<span class="ic">${c[0]}</span><b>${c[1]}</b> <small style="background:#e6f4fd;border-radius:10px;padding:0 8px">📍 ${c[3]}</small><br>${c[2]}`);
+  if (pSeen.size === 13) setTimeout(() => say('pInfo', '<span class="ic">🏆</span>رائع! اكتشفتِ كل المخلوقات في البركة: <b>فوق السطح</b> و<b>تحت السطح</b> و<b>على الشاطئ</b>.'), 2500); }
+function scope() { const c = $('#scopeC'); c.classList.toggle('hide'); if (!c.classList.contains('hide')) { pSeen.add('plank'); pFound(); say('pInfo', '<span class="ic">🔬</span><b>العوالق</b> مخلوقات حية مجهرية تعيش تحت سطح الماء. <b>بعضها يصنع غذاءه بنفسه بعملية البناء الضوئي</b> 🟢، أما الأنواع الأخرى <b>فتتغذّى على غيرها</b> 🟠. (اضغطي على العدسة لإغلاقها)'); } }
+function algae() { $('#algae').classList.toggle('hide'); pSeen.add('algae'); pFound(); say('pInfo', '<span class="ic">🟢</span>قد يكون هناك <b>غطاء من الطحالب الخضراء</b> على سطح الماء في البرك والبحيرات.'); }
+function chain() { say('pInfo', '<span class="ic">🔗</span><b>العوالق</b> 🦠 ← تتغذّى عليها <b>الحشرات والأسماك الصغيرة</b> 🦟🐟 ← وتنزل <b>الحشرات</b> فوق السطح فتصبح <b>طعامًا للأسماك</b> 🐟 ← و<b>الطيور والأفاعي والراكون</b> 🦩🐍🦝 تبحث عن فرائسها على الشاطئ.'); }
+let jt = 0;
+function jumpLoop() { const bug = $('#bug'), j = $('#jumper'); if (!bug || !j || !document.getElementById('psv')) return;
+  bug.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(-20px, 60px)' }], { duration: 1500, fill: 'forwards' });
+  setTimeout(() => { j.classList.remove('hide'); j.animate([{ transform: 'translate(470px, 260px) rotate(-30deg)' }, { transform: 'translate(495px, 150px) rotate(0deg)' }, { transform: 'translate(520px, 260px) rotate(40deg)' }], { duration: 1200, fill: 'forwards' });
+    setTimeout(() => { bug.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); }, 550);
+    setTimeout(() => { j.classList.add('hide'); bug.animate([{ transform: 'translate(0,-60px)', opacity: 0 }, { transform: 'translate(0,0)', opacity: 1 }], { duration: 900, fill: 'forwards' }); }, 2200); }, 1500); }
+setInterval(jumpLoop, 7000);
+
+/* ═══ الأراضي الرطبة */
+function wetDraw() {
+  $('#wetS').innerHTML = `<svg viewBox="0 0 1000 520" id="wsv">
+  <defs><linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6e3ff"/><stop offset="1" stop-color="#eefaff"/></linearGradient>
+    <pattern id="wt" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#7d5a3a"/><circle cx="7" cy="7" r="3" fill="#5fb3e0"/></pattern></defs>
+  <rect width="1000" height="230" fill="url(#wsky)"/>${T(80, 70, '☀️', 44)}${T(500, 70, '☁️', 40)}
+  <rect y="230" width="1000" height="290" fill="#8a6a45"/>
+  <rect id="wtab" y="252" width="1000" height="268" fill="url(#wt)" opacity=".0"/>
+  <path d="M0 230 L1000 230" stroke="#5c8a3a" stroke-width="10"/>
+  <g id="fwWtl" class="hide"><path d="M0 252 L1000 252" stroke="#1f78bd" stroke-width="4" stroke-dasharray="14 8"/><rect x="560" y="258" width="430" height="34" rx="12" fill="#1f78bd"/>${L(775, 282, '💧 مستوى الماء قريب جدًّا من سطح التربة', 17, 'lblw')}</g>
+  <path d="M120 230 q 70 -14 140 0 z" fill="#4aa3d6"/><path d="M380 230 q 90 -16 180 0 z" fill="#4aa3d6"/><path d="M640 230 q 60 -12 120 0 z" fill="#4aa3d6"/>
+  ${L(190, 255, 'مستنقع', 17, 'lblw')}${L(470, 255, 'سبخة', 17, 'lblw')}
+  <g class="sway" style="--sp:4s">${[60, 100, 140, 290, 330, 370, 560, 600, 780, 820, 860].map((x, i) => `<path d="M${x} 232 C ${x - 3} 190, ${x + 4} 160, ${x} ${120 + (i % 3) * 14}" stroke="#4c8a2a" stroke-width="5" fill="none"/>${i % 2 ? `<ellipse cx="${x}" cy="${128 + (i % 3) * 14}" rx="5" ry="15" fill="#7a4f25"/>` : ''}`).join('')}</g>
+  ${[[30, 228], [220, 226], [260, 228], [430, 226], [700, 228], [740, 226], [900, 228], [950, 226]].map(([x, y]) => T(x, y, '🌿', 30)).join('')}
+  <g id="nest">${T(345, 222, '🪺', 34)}</g><g id="chicks" class="hide">${T(330, 210, '🐣', 26)}${T(360, 210, '🐥', 26)}</g>
+  ${T(400, 180, '🦆', 40)}${T(680, 150, '🦢', 44)}${T(520, 222, '🐸', 30)}${T(160, 200, '🐦', 30)}
+  ${T(940, 160, '🏭', 56)}${T(860, 175, '🚜', 44)}
+  <path id="ch" d="M900 205 C 800 215, 700 200, 600 210 S 400 200, 300 212 S 120 205, 30 290" stroke="#9fd3ef" stroke-width="22" fill="none" opacity=".55" stroke-linecap="round"/>
+  <g id="drops"></g>
+  ${T(30, 310, '🏞️', 34)}${L(60, 350, 'النهر', 15, 'lblw')}
+  </svg>`;
+}
+let fT = null;
+function filterRun() {
+  const g = $('#drops'), path = $('#ch'), len = path.getTotalLength(); g.innerHTML = ''; clearInterval(fT); let t0 = performance.now(), N = 26;
+  for (let i = 0; i < N; i++) g.insertAdjacentHTML('beforeend', `<circle r="13" fill="#7a4a1f" stroke="#fff" stroke-width="2"/>`);
+  const cs = [...g.children]; $('#mIn').style.width = '90%'; $('#mOut').style.width = '0%';
+  say('wInfo', '<span class="ic">🏭</span>ماء <b>ملوّث</b> من المصانع والمزارع يدخل الأرض الرطبة… راقبي لونه وهو يمرّ بين النباتات 👀');
+  function frame(now) { if (!document.getElementById('mOut')) return; const el = (now - t0) / 1000; let done = 0;
+    cs.forEach((c, i) => { const p = Math.min(1, Math.max(0, (el - i * .25) / 6)); if (p >= 1) done++; const pt = path.getPointAtLength(p * len); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+      const clean = Math.min(1, Math.max(0, (p - .15) / .7)); const r = Math.round(122 + (58 - 122) * clean), gg = Math.round(74 + (167 - 74) * clean), b = Math.round(31 + (224 - 31) * clean); c.setAttribute('fill', `rgb(${r},${gg},${b})`); c.setAttribute('opacity', p <= 0 || p >= 1 ? 0 : 1); });
+    $('#mOut').style.width = (Math.min(1, el / 8) * 85) + '%';
+    if (done < N) requestAnimationFrame(frame); else { tone(true); say('wInfo', '<span class="ic">🧹</span>خرج الماء <b>أنقى</b>! لأن الأراضي الرطبة تعمل <b>مصفاةً للمياه</b>؛ فهي تساعد على <b>إزالة الملوّثات</b> المختلفة الناتجة عن العمليات الطبيعية أو الصناعة أو الزراعة.'); } }
+  requestAnimationFrame(frame);
+}
+function wtable() { const w = $('#fwWtl'); w.classList.toggle('hide'); $('#wtab').setAttribute('opacity', w.classList.contains('hide') ? 0 : .55);
+  say('wInfo', '<span class="ic">📏</span>في الأراضي الرطبة يكون <b>مستوى الماء قريبًا من سطح التربة</b> في معظم الأوقات؛ لذلك تكون التربة مشبّعة بالماء، وتظهر المستنقعات والسبخات.'); }
+function hatch() { $('#chicks').classList.remove('hide'); $('#nest').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-8deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(0)' }], { duration: 600, iterations: 2 }); tone(true);
+  say('wInfo', '<span class="ic">🐣</span>الأراضي الرطبة <b>غنيّة بالحياة النباتية</b>، لذلك تُعدّ موطنًا لكثير من المخلوقات الحية، كما أنها <b>تصلح لتكاثر الطيور والحيوانات الأخرى</b>.'); }
+
+/* ═══ مصب النهر */
+function estDraw() {
+  $('#estS').innerHTML = `<svg viewBox="0 0 1000 520" id="esv">
+  <defs><linearGradient id="eg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#8fd6ff"/><stop id="es1" offset=".45" stop-color="#56b4e6"/><stop id="es2" offset=".62" stop-color="#2a7fc0"/><stop offset="1" stop-color="#0e3f7a"/></linearGradient></defs>
+  <rect width="1000" height="520" fill="#d8c48e"/>
+  <path d="M1000 210 C 900 220, 840 200, 760 220 C 680 240, 620 200, 520 190 C 420 170, 330 120, 260 60 L 0 0 L 0 520 L 260 470 C 330 400, 420 360, 520 340 C 620 320, 680 290, 760 300 C 840 310, 900 290, 1000 300 Z" fill="url(#eg)"/>
+  ${[0, 1, 2].map((i) => `<path class="cur" d="M1000 ${245 + i * 18} C 880 ${250 + i * 18}, 760 ${255 + i * 18}, 620 ${260 + i * 10}" style="--sp:3s;animation-delay:-${i}s"/>`).join('')}
+  <g font-weight="900">${L(900, 190, '🏞️ النهر (عذب)', 20)}${L(540, 225, '🌊 المصبّ', 24)}${L(110, 260, '🌊 المحيط / البحر (مالح)', 20, 'lblw')}</g>
+  ${[[700, 205], [640, 330], [460, 160], [430, 375], [820, 205], [800, 318]].map(([x, y]) => T(x, y, '🌿', 30)).join('')}
+  ${T(600, 150, '🦩', 46)}${T(480, 395, '🪺', 30)}${T(520, 400, '🦆', 36)}${T(380, 150, '🐦', 30)}
+  <g id="efish">${T(0, 0, '🐟', 36)}</g>
+  <g id="probe"><line x1="0" y1="-60" x2="0" y2="0" stroke="#333" stroke-width="4"/><circle cx="0" cy="0" r="10" fill="#7a6cf0" stroke="#fff" stroke-width="3"/>${T(0, -64, '🧪', 34)}</g>
+  </svg>`;
+  saltAt(5);
+}
+const EPTS = [[960, 255], [840, 262], [740, 262], [640, 262], [540, 265], [420, 265], [300, 270], [140, 270]];
+function lerpPts(t) { const n = EPTS.length - 1, f = t * n, i = Math.min(n - 1, Math.floor(f)), r = f - i; return [EPTS[i][0] + (EPTS[i + 1][0] - EPTS[i][0]) * r, EPTS[i][1] + (EPTS[i + 1][1] - EPTS[i][1]) * r]; }
+let tideOn = false;
+function saltAt(v) { const t = v / 100, [x, y] = lerpPts(t); $('#probe').setAttribute('transform', `translate(${x} ${y})`);
+  const mixA = tideOn ? .3 : .45, mixB = tideOn ? .5 : .62; const s = t < mixA ? .05 + t * .2 : t < mixB + .15 ? .3 + (t - mixA) * 1.1 : 1; const sv = Math.min(1, s);
+  $('#mSalt').style.width = (sv * 100) + '%';
+  const where = sv < .2 ? ['🏞️ النهر', 'مياه <b>عذبة</b> (قليلة الملوحة جدًّا).'] : sv < .95 ? ['🌊 المصبّ', 'مياهه <b>أقلّ ملوحة من مياه المحيط، ولكنّها أكثر ملوحة من مياه النهر</b>.'] : ['🌊 المحيط', 'مياه <b>مالحة</b>.'];
+  $('#eInfo').innerHTML = `<span class="ic">🧪</span><b>${where[0]}:</b> ${where[1]}`; }
+function tide() { tideOn = !tideOn; $('#es1').setAttribute('offset', tideOn ? .28 : .45); $('#es2').setAttribute('offset', tideOn ? .48 : .62); saltAt($('#salt').value); tone(true);
+  say('eInfo', tideOn ? '<span class="ic">🌊</span><b>المدّ:</b> دخلت مياه البحر المالحة إلى المصبّ، فزادت ملوحته! لهذا <b>تتكيّف النباتات والحيوانات في المصبّ للعيش مع التغيّر في الملوحة</b>. (اضغطي مرة أخرى للجزر)' : '<span class="ic">🏞️</span><b>الجزر:</b> عادت مياه النهر العذبة تملأ المصبّ فقلّت ملوحته… الملوحة في المصبّ <b>تتغيّر</b> باستمرار.'); }
+function fishTrip() { const f = $('#efish'); f.animate([{ transform: 'translate(120px,280px)' }, { transform: 'translate(560px,250px)' }, { transform: 'translate(620px,280px)' }, { transform: 'translate(560px,300px)' }, { transform: 'translate(120px,290px)' }], { duration: 9000, fill: 'forwards' });
+  say('eInfo', '<span class="ic">🐟</span>سمكة تأتي من البحر إلى المصبّ… <b>الكثير من الأسماك تقضي جزءًا من حياتها في هذه البيئة</b>، ثم تعود. ويتكاثر في المصبّ <b>العديد من الطيور والحيوانات</b> 🦩🪺.'); }
+
+window.FW = { riverDraw, pondDraw, wetDraw, estDraw, rTell, pTell, scope, algae, chain, race, toggleLines, whatIf, rReset, rSpeed, filterRun, wtable, hatch, saltAt, tide, fishTrip };
+})();
 // ===== 🌊 مناطق الحياة في المحيط (ص١٥٦): المد – الشاطئ – المحيط + محاكاة الضوء
 var OZ = [
   { k: 'z1', n: 'منطقة المدّ', f: ['📍 الأقرب إلى اليابسة', '💧 ماؤها قليل العمق', '☀️ يصل ضوء الشمس إلى القاع', '🌿 تنمو الطحالب على القاع'],
