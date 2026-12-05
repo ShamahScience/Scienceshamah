@@ -706,6 +706,18 @@
   .sumx { background: #fff8e6; border-right: 6px solid #c98a2b; border-radius: 14px; padding: 6px 12px; margin: 4px 0 8px; font-size: 17px; line-height: 1.8; }
   .sumx ul { margin: 2px 0 0; padding-right: 20px; } .sumx li { margin: 1px 0; } .sumx b { color: #8a5a1f; }
   .bkb { font-size: 16px !important; padding: 3px 12px !important; }
+  .cmw { position: relative; padding-top: 6px; }
+  .cmh { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; font-size: 16px; }
+  .cmc { flex: none; width: 78px; height: 78px; margin: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a8743a, #6b4f2a); color: #fff; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.3; box-shadow: 0 8px 0 #4a3418, 0 0 0 8px #f1e3cc; }
+  .cmg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: relative; }
+  .cmg::before { content: ''; position: absolute; top: -14px; right: 16%; left: 16%; height: 4px; background: #d9c3a0; border-radius: 4px; }
+  .cmx { position: relative; text-align: right; font: inherit; background: #fff; border: 3px solid var(--c); border-top-width: 8px; border-radius: 16px; padding: 4px 10px; cursor: pointer; box-shadow: 0 5px 0 #e8dcc8; color: #3a2a18; }
+  .cmx:hover { transform: translateY(-3px); }
+  .cmx .cmi { font-size: 24px; float: left; }
+  .cmx b { display: block; font-size: 18px; color: var(--c); } .cmx b small { font-size: 14px; color: #8a7a66; }
+  .cmx ul { margin: 2px 0 0; padding-right: 16px; font-size: 14px; line-height: 1.45; }
+  #stBody .cmw { overflow-y: auto; } .cmx li { font-size: 14.5px !important; line-height: 1.5 !important; margin: 0 !important; } .cmh span { font-size: 15px; }
+  @media (max-width: 760px) { .cmg { grid-template-columns: 1fr 1fr; } }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مختبر التربة"><link rel="apple-touch-icon" href="img/guard_face.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></head>
 <body data-env="sky">
@@ -1111,6 +1123,9 @@ const STATIONS = [
         <li><b>حفظُ التربة:</b> حمايةُ التربةِ من التلوّثِ والانجراف.</li></ul></div>
       <p style="margin:4px 0"><button class="btn bkb" onclick="zoom('img/p165.jpg')">📖 مفردات الفكرة العامة للفصل ص١٦٥</button></p>
     </div></div>` },
+  { icon: '🗺️', name: 'خريطة الدرس: التربة في صورة واحدة', page: 166, env: 'lab', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المنظّم البصري – خريطة مفاهيمية تمهيدية</span><h2>🗺️ خريطةُ الدرس: ماذا سنتعلّمُ عن التربة؟</h2>
+    <div class="cmw"><div class="cmh"><div class="cmc">🌱<br>التربة</div><span>هذه خريطةُ درسِنا كاملًا 👇<br>اضغطي على أيّ فرعٍ لتنتقلي إلى محطّته.</span></div><div class="cmg"><button class="cmx" style="--c:#a8743a" onclick="station(STATIONS.findIndex(x=>x.name==='ما التربة؟'))"><span class="cmi">🪨</span><b>ما التربة؟ <small>ص١٦٨</small></b><ul><li>خليط من فتات الصخور وأجزاء نباتات ومخلوقات ميتة</li><li>مورد متجدّد</li></ul></button><button class="cmx" style="--c:#7a8f3a" onclick="station(STATIONS.findIndex(x=>x.name==='ما التربة؟'))"><span class="cmi">🔄</span><b>كيف تتكوّن؟ <small>ص١٦٨</small></b><ul><li>تجوية الصخور ← مخلوقات مجهرية</li><li>← نباتات ← حيوانات ← مواد عضوية</li></ul></button><button class="cmx" style="--c:#6b4f2a" onclick="station(STATIONS.findIndex(x=>x.name==='نطاقات التربة'))"><span class="cmi">🪜</span><b>نطاقاتها <small>ص١٦٩</small></b><ul><li>أ: التربة السطحية + الدُّبال</li><li>ب: دُبال قليل وصخور مفتّتة</li><li>ج: صخور كبيرة</li></ul></button><button class="cmx" style="--c:#2e8b6a" onclick="station(STATIONS.findIndex(x=>x.name==='كيف تُستعمل التربة؟'))"><span class="cmi">🌍</span><b>أنواعها واستعمالها <small>ص١٧٠</small></b><ul><li>الغابات: رقيقة</li><li>الصحراوية: رملية غنية بالمعادن</li><li>العشبية: غنية بالدُّبال</li></ul></button><button class="cmx" style="--c:#c0503a" onclick="station(STATIONS.findIndex(x=>x.name==='مكوّنات التربة والتلوّث'))"><span class="cmi">⚠️</span><b>ما يهدّدها <small>ص١٧٠–١٧١</small></b><ul><li>التعرية بالماء والرياح</li><li>التلوّث: كيميائيات، مبيدات، نفايات</li></ul></button><button class="cmx" style="--c:#2f6fb0" onclick="station(STATIONS.findIndex(x=>x.name==='حفظ التربة'))"><span class="cmi">🛡️</span><b>حفظها <small>ص١٧٢</small></b><ul><li>التسميد • الدورة الزراعية • المصاطب</li><li>الحراثة الكنتورية • مصدّات الرياح</li><li>القوانين • الجهود الفردية • التعليم</li></ul></button></div></div>` },
   { icon: '🔬', name: 'أستكشف: فيمَ تختلف أنواع التربة؟', page: 167, env: 'lab', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> نشاط استقصائي – ألاحظ وأقيس وأقارن وأستنتج</span><h2>🔬 أستكشف: فيمَ تختلفُ أنواعُ التربةِ بعضُها عن بعض؟</h2>
     <div class="grid2 body"><div class="pagecol">${page(167)}</div><div class="txt">
@@ -1294,7 +1309,7 @@ function valve(fromTop) {
 const done = new Set();
 let cur = 0;
 // ───── The little teacher in the corner of every station: a speech bubble explains the station; tap her to hear it
-const LT_TIPS = ["نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ 🌱", "افحصي العينات بالمجهر الرقمي، ثم صبّي الماء وقارني 🔬", "شاهدي كيف تتكوّن التربة مرحلة مرحلة 🪨", "انزلي داخل التربة من السطح إلى الصخور 🪜", "أمطري على الحقلين… لماذا انجرفت التربة؟ 🌧️", "رجّي الوعاء وراقبي ترتيب الحبيبات 🫙", "قارني بين نوعَي الحراثة 🛡️", "اتّخذي قرارك وبرّريه 🧠", "نربط التربة بديننا ووطننا وحياتنا 🔗", "أكملي خريطة المفاهيم 🗺️", "مراجعة الدرس من كتابي ص١٧٣ 📝", "واجبك في منصة مدرستي 🏠"];
+const LT_TIPS = ["نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ 🌱", "هذه خريطة الدرس كاملًا… اضغطي أي فرع لتنتقلي إليه 🗺️", "افحصي العينات بالمجهر الرقمي، ثم صبّي الماء وقارني 🔬", "شاهدي كيف تتكوّن التربة مرحلة مرحلة 🪨", "انزلي داخل التربة من السطح إلى الصخور 🪜", "أمطري على الحقلين… لماذا انجرفت التربة؟ 🌧️", "رجّي الوعاء وراقبي ترتيب الحبيبات 🫙", "قارني بين نوعَي الحراثة 🛡️", "اتّخذي قرارك وبرّريه 🧠", "نربط التربة بديننا ووطننا وحياتنا 🔗", "أكملي خريطة المفاهيم 🗺️", "مراجعة الدرس من كتابي ص١٧٣ 📝", "واجبك في منصة مدرستي 🏠"];
 function teach(i) {
   const nav = document.querySelector('#stBody .nav'); if (!nav) return;
   const s = STATIONS[i], tmp = document.createElement('div'); tmp.innerHTML = s.html();
