@@ -224,6 +224,46 @@ notes(s, 'تجربة محاكية لنشاط أستكشف (ص١٤٧) بعد عر
          '٤ ينتقل ما تبقى إلى طبق آخر وتظهر قطع الصخور وبقايا النباتات مكبّرة. ثم «ماذا وجدنا؟» تُظهر جملة الكتاب (ص١٤٨). '
          'اطلبي من الطالبات الرسم بعد الخطوتين ٣ و٤ كما في الكتاب. الأفضل تنفيذ التجربة الحقيقية أيضًا.')
 
+# ================================================================ 10-c. simulated investigation: explore more (repeat with a different soil)
+s = D.slide(f'{ROOT}/art/bg.jpg', 'push'); s._name = 'sim2'
+tbox(s, 3.2, .2, 6.9, .85, 'مُحَاكَاةٌ: أَسْتَكْشِفُ أَكْثَرَ', 28, '#FFFFFF', BROWN, '#FFFFFF', align='c', lw=3, radius=.4)
+tbox(s, 4.6, 1.12, 8.55, .45, 'أُكَرِّرُ النَّشَاطَ مُسْتَخْدِمًا تُرْبَةً مُخْتَلِفَةً (ص١٤٧)', 15, DBROWN, CREAM, '#D9C3A0', align='c', radius=.5, margin=.02)
+SIMG = lambda n: f'{ROOT}/sim/{n}.png'
+COLS = [(8.95, 'التُّرْبَةُ الْأُولَى', False), (4.65, 'التُّرْبَةُ الثَّانِيَةُ', True)]
+parts = []
+for cx, name, gravelly in COLS:
+    tbox(s, cx + .55, 1.7, 3.0, .42, name, 16, '#FFFFFF', DBROWN, '#FFFFFF', align='c', radius=.5, lw=1.5, margin=.02)
+    plate = pic(s, SIMG('plate'), cx + .6, 3.95, w=2.8)
+    sieve = pic(s, SIMG('sieve'), cx + .55, 2.2, w=2.9)
+    fall = pic(s, SIMG('fall'), cx + 1.2, 3.05, w=.95)
+    if gravelly:
+        top = pic(s, SIMG('fine'), cx + .95, 2.15, w=1.2)
+        stay = pic(s, SIMG('gravel'), cx + .82, 2.18, w=1.6)
+        down = pic(s, SIMG('fine'), cx + 1.45, 3.88, w=1.2)
+        magv, cap = SIMG('mag_gravel'), 'خَشِنَةٌ فِيهَا الْكَثِيرُ مِنَ الْحَصَى'
+    else:
+        top = pic(s, SIMG('fine'), cx + .82, 2.15, w=1.6)
+        stay = None
+        down = pic(s, SIMG('fine'), cx + 1.2, 3.75, w=1.75)
+        magv, cap = SIMG('mag_fine'), 'نَاعِمَةٌ، تَنْزِلُ كُلُّهَا مِنَ الْمِصْفَاةِ'
+    m = pic(s, magv, cx + .25, 5.0, w=1.6)
+    c = tbox(s, cx + 1.95, 5.3, 2.1, 1.05, cap, 15, '#FFFFFF', DGREEN if not gravelly else BROWN, '#FFFFFF', align='c', radius=.25, lw=2, margin=.04)
+    parts.append((sieve, fall, top, stay, down, m, c))
+BTN = ['١ أَهُزُّ مِصْفَاةَ التُّرْبَةِ الْأُولَى', '٢ أَهُزُّ مِصْفَاةَ التُّرْبَةِ الثَّانِيَةِ', '٣ أُلَاحِظُ بِالْعَدَسَةِ وَأُقَارِنُ']
+bs = [tbox(s, .35, 1.3 + i * .9, 3.95, .78, b, 16, '#FFFFFF', [SKY, GREEN, '#8E44AD'][i], '#FFFFFF', align='c', lw=2.5, radius=.4, margin=.03) for i, b in enumerate(BTN)]
+for b, (sieve, fall, top, stay, down, m, c) in zip(bs[:2], parts):
+    trigger_steps(s, b, [sieve, ('spin', 7), S(s, 'pop')], [sieve, ('spin', -14)], [sieve, ('spin', 7)],
+                  ([fall, 'fade'], [top, 'out'], [down, 'rise', S(s, 'chime')]), [fall, 'out'])
+trigger_steps(s, bs[2], ([parts[0][5], 'zoom', S(s, 'sparkle')], [parts[0][6], 'zoom']), ([parts[1][5], 'zoom', S(s, 'sparkle')], [parts[1][6], 'zoom']))
+q = tbox(s, .35, 4.2, 3.95, .7, 'فِيمَ تَخْتَلِفُ التُّرْبَتَانِ؟', 18, INK, '#FFF6D6', GOLD, align='c', lw=2.5, radius=.4)
+ans = tbox(s, .35, 4.98, 4.1, 1.95, [[('من كتابي ص١٤٩: ', '#FFF59D'), ('تَخْتَلِفُ التُّرَبُ فِي لَوْنِهَا وَمَلْمَسِهَا. بَعْضُ أَنْوَاعِ التُّرْبَةِ نَاعِمٌ، وَبَعْضُهَا الْآخَرُ خَشِنٌ فِيهِ الْكَثِيرُ مِنَ الْحَصَى.', '#FFFFFF')]], 14,
+           fill=DGREEN, line='#FFFFFF', lw=2, radius=.25, margin=.05)
+trigger_steps(s, q, ([ans, 'zoom', S(s, 'fanfare')], [star(s, 4.0, 4.05, .5), 'zoom']))
+sig(s)
+notes(s, 'أستكشف أكثر (ص١٤٧): «أكرر النشاط مستخدمًا تربة مختلفة». اضغطي الأزرار بالترتيب: '
+         '١ تهتز مصفاة التربة الأولى فتنزل كلها إلى الطبق، ٢ تهتز مصفاة التربة الثانية فتنزل الحبيبات الصغيرة ويبقى الحصى في المصفاة، '
+         '٣ يظهر المنظر المكبّر للتربتين. ثم «فيمَ تختلف التربتان؟» تُظهر جملة الكتاب ص١٤٩. اطلبي من الطالبات الرسم والمقارنة.')
+
 # ================================================================ 11. components (visual 9)
 s = vis('components', 'مكونات التربة بالصورة: حبيبات صغيرة، وقطع صخور صغيرة، وبقايا نباتات وحيوانات (الدبال).', 'صفحة ١٤٨')
 
@@ -274,6 +314,48 @@ s = vis('layers', 'طبقات التربة. السؤال من الكتاب (ص١
 q = px(s, 40, 790, 1000, 85, '✔ أَيُّ طَبَقَاتِ التُّرْبَةِ أَفْضَلُ لِزِرَاعَةِ النَّبَاتَاتِ؟', 15, INK, '#FFFFFF', RED, align='c', radius=.4, lw=3)
 a = px(s, 40, 885, 1000, 95, [[('الإجابة: ', '#FFF59D'), ('التربة السطحية؛ لأنها تحتوي على بقايا نباتات وحيوانات متحللة.', '#FFFFFF')]], 14, '#FFFFFF', DGREEN, '#FFFFFF', align='c', radius=.3, lw=2)
 reveal(s, q, a, star(s, 7.0, 5.3, .55))
+
+# ================================================================ 18-c. simulated dig: the soil layers (book p150)
+s = D.slide(f'{ROOT}/art/bg.jpg', 'zoom'); s._name = 'simL'
+tbox(s, 3.2, .2, 6.9, .85, 'تَجْرِبَةٌ مُحَاكِيَةٌ: طَبَقَاتُ التُّرْبَةِ', 28, '#FFFFFF', BROWN, '#FFFFFF', align='c', lw=3, radius=.4)
+SIMG = lambda n: f'{ROOT}/sim/{n}.png'
+SX, SY, SW = 4.75, 1.6, 4.4
+SH = SW * 760 / 1000
+k = SH / 760
+pic(s, SIMG('section'), SX, SY, w=SW)
+c1 = tbox(s, SX + .03, SY + 88 * k, SW - .06, 242 * k, 'أَحْفِرُ… 👇', 20, '#FFFFFF', '#9C8A76', '#FFFFFF', align='c', shape='rect', lw=1.5)
+c2 = tbox(s, SX + .03, SY + 330 * k, SW - .06, 425 * k, 'أَحْفِرُ أَعْمَقَ… 👇', 20, '#FFFFFF', '#B5A48F', '#FFFFFF', align='c', shape='rect', lw=1.5)
+shovel = pic(s, SIMG('shovel'), SX + SW - .55, SY - .55, w=.62)
+plant = pic(s, SIMG('seedling'), SX + 1.6, SY - .58, w=1.05)
+CARD = [(SY - .05, 'التُّرْبَةُ السَّطْحِيَّةُ', 'فِيهَا بَقَايَا نَبَاتَاتٍ وَحَيَوَانَاتٍ مُتَحَلِّلَةٌ', 'mag_top', '#4A2E1A'),
+        (SY + 1.9, 'التُّرْبَةُ تَحْتَ السَّطْحِيَّةِ', 'تَحْتَ التُّرْبَةِ السَّطْحِيَّةِ', 'mag_sub', '#B5742E')]
+cards = []
+for y, nm, d, mg, col in CARD:
+    bx = tbox(s, 9.4, y, 3.8, 1.75, '', 10, fill='#FFFFFF', line=col, lw=3, radius=.15)
+    m = pic(s, SIMG(mg), 9.5, y + .27, w=1.2)
+    t = tbox(s, 10.75, y + .1, 2.4, 1.55, [[(nm, col, 16)], [(d, INK, 13)]], 14, align='c', margin=.03)
+    ar = tbox(s, 9.0, y + .6, .45, .45, '', 10, fill=GOLD, shape='arrow')
+    cards.append((bx, m, t, ar))
+BTN = ['١ أَحْفِرُ فِي التُّرْبَةِ', '٢ أَحْفِرُ أَعْمَقَ', '٣ أُلَاحِظُ الطَّبَقَةَ الْأُولَى بِالْعَدَسَةِ', '٤ أُلَاحِظُ الطَّبَقَةَ الثَّانِيَةَ بِالْعَدَسَةِ']
+bs = [tbox(s, .35, 1.3 + i * .88, 3.95, .76, b, 16, '#FFFFFF', [BROWN, DBROWN, GREEN, '#C98A3A'][i], '#FFFFFF', align='c', lw=2.5, radius=.4, margin=.03) for i, b in enumerate(BTN)]
+trigger_steps(s, bs[0], [shovel, ('spin', -25), S(s, 'whoosh')], [shovel, ('spin', 25)], [c1, 'out', S(s, 'pop')])
+trigger_steps(s, bs[1], [shovel, ('spin', -25), S(s, 'whoosh')], [shovel, ('spin', 25)], [c2, 'out', S(s, 'pop')])
+for b, (bx, m, t, ar) in zip(bs[2:], cards):
+    trigger_steps(s, b, ([bx, 'zoom', S(s, 'sparkle')], [m, 'zoom'], [t, 'zoom'], [ar, 'fade']))
+q = tbox(s, .35, 4.95, 3.95, .75, '✔ أَيُّ طَبَقَاتِ التُّرْبَةِ أَفْضَلُ لِزِرَاعَةِ النَّبَاتَاتِ؟', 16, INK, '#FFF6D6', GOLD, align='c', lw=2.5, radius=.3)
+o1 = tbox(s, 2.45, 5.85, 1.85, .55, 'السَّطْحِيَّةُ 🌱', 15, INK, '#FFFFFF', GREEN, align='c', lw=2.5, radius=.5, margin=.02)
+o2 = tbox(s, .35, 5.85, 2.0, .55, 'تَحْتَ السَّطْحِيَّةِ', 13, INK, '#FFFFFF', '#C98A3A', align='c', lw=2.5, radius=.5, margin=.02)
+ok = tbox(s, 4.05, 5.65, .45, .45, '✔', 14, '#FFFFFF', '#27AE60', '#FFFFFF', shape='oval', align='c', margin=0)
+no = tbox(s, 2.1, 5.65, .45, .45, '✘', 14, '#FFFFFF', '#D23B3B', '#FFFFFF', shape='oval', align='c', margin=0)
+ans = tbox(s, 4.75, 6.1, 8.45, .85, [[('من كتابي ص١٥٠: ', '#FFF59D'), ('التُّرْبَةُ السَّطْحِيَّةُ هِيَ الْأَفْضَلُ لِنُمُوِّ النَّبَاتَاتِ؛ لِأَنَّهَا تَحْتَوِي عَلَى بَقَايَا نَبَاتَاتٍ وَحَيَوَانَاتٍ مُتَحَلِّلَةٍ.', '#FFFFFF')]], 15,
+           fill=DGREEN, line='#FFFFFF', lw=2, radius=.25, margin=.05)
+trigger_steps(s, o1, ([ok, 'zoom', S(s, 'chime')], [plant, 'rise']), ([ans, 'zoom', S(s, 'fanfare')], [star(s, 4.4, 5.9, .5), 'zoom']))
+trigger_steps(s, o2, ([no, 'zoom', S(s, 'wrong')],))
+sig(s)
+notes(s, 'محاكاة طبقات التربة (ص١٥٠): ١ «أحفر» يحرك المجرفة ويكشف الطبقة الأولى، ٢ «أحفر أعمق» يكشف الطبقة الثانية، '
+         '٣ و٤ تظهر الطبقة مكبّرة باسمها من الكتاب: التربة السطحية فيها بقايا نباتات وحيوانات متحللة، ثم التربة تحت السطحية. '
+         'ثم سؤال الكتاب: تختار الطالبة الطبقة؛ «السطحية» ✔ وتنمو النبتة وتظهر جملة الكتاب، و«تحت السطحية» ✘. '
+         'الكتاب يسمي طبقتين فقط؛ صورتكِ قبلها فيها «الطبقة الصخرية» أيضًا.')
 
 # ================================================================ 18-a. video: soil layers
 video_slide('v_layers', f'{ROOT}/vid/layers.mp4', f'{ROOT}/vid/layers.jpg', 10,
@@ -330,7 +412,7 @@ META = {'welcome': ('التهيئة – الترحيب', 0), 'title': ('الته
         'components': ('التعلم البصري', 1), 'p148': ('القراءة الموجهة', 1), 'types': ('الملاحظة والمقارنة', 2),
         'p149': ('القراءة الموجهة – أقرأ الصورة', 2), 'compare': ('المقارنة بالجداول', 2), 'formation': ('التتابع', 3),
         'p150': ('القراءة الموجهة', 3), 'layers': ('أقرأ الشكل', 3), 'p151h': ('القراءة الموجهة', 1), 'p151': ('فكّر – زاوج – شارك', 3),
-        'link': ('الربط بالحياة والوطن', 0), 'formative': ('تقويم تكويني', 2), 'exit': ('تذكرة الخروج', 0), 'sim': ('تجربة محاكية', 1), 'v_types': ('التعلم بالفيديو – ألاحظ', 2), 'v_layers': ('التعلم بالفيديو – أقرأ الشكل', 3)}
+        'link': ('الربط بالحياة والوطن', 0), 'formative': ('تقويم تكويني', 2), 'exit': ('تذكرة الخروج', 0), 'sim': ('تجربة محاكية', 1), 'sim2': ('محاكاة – أستكشف أكثر', 2), 'simL': ('محاكاة – أقرأ الشكل', 3), 'v_types': ('التعلم بالفيديو – ألاحظ', 2), 'v_layers': ('التعلم بالفيديو – أقرأ الشكل', 3)}
 for s in D.slides:
     st, k = META[s._name]
     tbox(s, 2.35, 7.02, 3.9, .38, [[('الاستراتيجية: ', '#FFF59D', 12), (st, '#FFFFFF', 12)]], 12, fill=DBROWN, line='#FFFFFF', align='c', radius=.5, lw=1.5, margin=.02)
