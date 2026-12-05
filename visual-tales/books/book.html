@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Reem+Kufi+Fun:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:1050px;background:radial-gradient(ellipse at 50% 40%,#c99a6b,#8a5a36);font-family:Cairo,sans-serif;color:#2b2140;display:grid;place-items:center;overflow:hidden}
+.book{position:relative;width:1500px;height:960px;display:flex;filter:drop-shadow(0 22px 28px rgba(0,0,0,.45))}
+.cover{position:absolute;inset:-14px -18px;background:var(--c);border-radius:18px}
+.page{position:relative;width:750px;height:960px;background:#fffaf0;padding:46px 52px 40px;display:flex;flex-direction:column;gap:18px}
+.page.r{border-radius:6px 10px 10px 6px;background:linear-gradient(90deg,#e9dcc3 0,#fffaf0 7%,#fffaf0 100%)}
+.page.l{border-radius:10px 6px 6px 10px;background:linear-gradient(270deg,#e9dcc3 0,#fffaf0 7%,#fffaf0 100%)}
+.page::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 43px,rgba(123,104,160,.08) 43px 44px);pointer-events:none;border-radius:inherit}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:#cbb894;z-index:2}
+.head{text-align:center;border-bottom:3px dashed var(--c);padding-bottom:12px}
+.tag{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 18px;font-weight:700;font-size:20px}
+h1{font-family:"Reem Kufi Fun",Cairo;font-size:66px;line-height:1.25;color:var(--c)}
+.by{font-size:25px;font-weight:700}
+.fr{flex:1;display:flex;gap:20px;align-items:center}
+.pic{width:350px;aspect-ratio:160/130;flex:none;border:4px solid #2b2140;border-radius:10px;overflow:hidden;background:#eaf6fb;position:relative}
+.pic svg{width:100%;height:100%;display:block}
+.pic b{position:absolute;top:6px;right:6px;background:#fdf3c4;border:2px solid #2b2140;border-radius:6px;padding:0 8px;font-size:16px}
+.tx{flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.tx h3{font-size:21px;color:var(--c)}
+.tx p{font-size:21px;line-height:1.6;font-weight:600}
+.say{background:#fff;border:2px solid #2b2140;border-radius:16px;padding:4px 14px;font-size:20px;font-weight:700;box-shadow:3px 3px 0 #2b2140;align-self:flex-start}
+.end{border:3px solid var(--c);border-radius:14px;padding:14px 18px;background:#fff;display:grid;gap:6px}
+.end div{font-size:21px;font-weight:700}
+.end span{color:var(--c)}
+.pn{position:absolute;bottom:12px;font-size:16px;opacity:.6}.r .pn{left:24px}.l .pn{right:24px}
+</style></head><body>
+<div class="book" id="book"></div>
+<script>
+const F=(x,o)=>{o=Object.assign({s:1,skin:"#f4c7a1",dress:"#e0a44a",scarf:null,hair:"#3b2a1f",mood:"smile",tear:false,arm:null,ghutra:false},o);
+ const s=o.s,y=o.y||92,hy=y-33*s,r=7*s;let g="";
+ g+=`<rect x="${x-6*s}" y="${y-26*s}" width="${12*s}" height="${26*s}" rx="${3*s}" fill="${o.dress}"/>`;
+ if(o.arm)g+=`<path d="M${x+(o.arm>0?5:-5)*s} ${y-20*s}L${x+o.arm*s} ${y-14*s}" stroke="${o.dress}" stroke-width="${3.4*s}" stroke-linecap="round"/>`;
+ if(o.ghutra)g+=`<path d="M${x-r-3*s} ${hy+9*s}L${x-r-1*s} ${hy-4*s}Q${x} ${hy-r-5*s} ${x+r+1*s} ${hy-4*s}L${x+r+3*s} ${hy+9*s}z" fill="#fff" stroke="#c0392b" stroke-width="${0.8*s}"/>`;
+ else if(o.scarf)g+=`<circle cx="${x}" cy="${hy}" r="${r+2.6*s}" fill="${o.scarf}"/><path d="M${x-r-2*s} ${hy+2*s}Q${x} ${hy+r+8*s} ${x+r+2*s} ${hy+2*s}" fill="${o.scarf}"/>`;
+ else g+=`<circle cx="${x}" cy="${hy-1.5*s}" r="${r+1*s}" fill="${o.hair}"/>`;
+ g+=`<circle cx="${x}" cy="${hy}" r="${r}" fill="${o.skin}"/>`;
+ if(o.ghutra)g+=`<rect x="${x-r-1*s}" y="${hy-r-0.5*s}" width="${2*r+2*s}" height="${2*s}" rx="${1*s}" fill="#222"/><path d="M${x-2.4*s} ${hy+4.8*s}h${4.8*s}" stroke="#ddd" stroke-width="${1.6*s}"/>`;
+ g+=`<circle cx="${x-2.6*s}" cy="${hy-1*s}" r="${0.9*s}" fill="#231b33"/><circle cx="${x+2.6*s}" cy="${hy-1*s}" r="${0.9*s}" fill="#231b33"/>`;
+ g+=o.mood==="smile"?`<path d="M${x-2.6*s} ${hy+2.4*s}Q${x} ${hy+5*s} ${x+2.6*s} ${hy+2.4*s}" stroke="#231b33" stroke-width="${0.9*s}" fill="none"/>`
+   :o.mood==="sad"?`<path d="M${x-2.4*s} ${hy+4.4*s}Q${x} ${hy+2*s} ${x+2.4*s} ${hy+4.4*s}" stroke="#231b33" stroke-width="${0.9*s}" fill="none"/>`
+   :`<circle cx="${x}" cy="${hy+3.4*s}" r="${1.1*s}" fill="#231b33"/>`;
+ if(o.tear)g+=`<path d="M${x-3*s} ${hy+1*s}q-1.4 ${3*s} 0 ${3.6*s}q1.4 -${0.6*s} 0 -${3.6*s}" fill="#5aa9e6"/>`;
+ return g};
+const G=(c,sky)=>`<rect width="160" height="130" fill="${sky||"#eaf6fb"}"/><rect y="92" width="160" height="38" fill="${c||"#d5ece5"}"/>`;
+const school=`<rect x="6" y="40" width="70" height="52" fill="#f6ead3" stroke="#2b2140" stroke-width="1.2"/><path d="M2 42L41 20L80 42z" fill="#c0796b"/><rect x="34" y="68" width="14" height="24" fill="#a77b52"/><rect x="14" y="52" width="12" height="10" fill="#bfe1f0"/><rect x="56" y="52" width="12" height="10" fill="#bfe1f0"/>`;
+const wallet=(x,y)=>`<rect x="${x}" y="${y}" width="12" height="8" rx="2" fill="#d63b3b" stroke="#7a1d1d" stroke-width=".8"/><circle cx="${x+9}" cy="${y+4}" r="1.2" fill="#ffd166"/>`;
+const heart=(x,y,k=1)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 0c-3-5-10-2-7 3l7 7 7-7c3-5-4-8-7-3z" fill="#f29bb0"/>`;
+const star=(x,y)=>`<path transform="translate(${x} ${y})" d="M0 -6l2 4 4.4.6-3.2 3 .8 4.4-4-2.2-4 2.2.8-4.4-3.2-3 4.4-.6z" fill="#e0a44a"/>`;
+const palm=(x,y,k,c)=>{let g=`<path d="M${x} ${y}q${2*k} -${18*k} 0 -${34*k}" stroke="#8a5a36" stroke-width="${3.2*k}" fill="none"/>`;[[-16,-6],[16,-6],[-12,6],[12,6],[0,-12]].forEach(([dx,dy])=>{g+=`<path d="M${x} ${y-34*k}q${dx*k*.5} ${(dy-8)*k} ${dx*k} ${(dy+4)*k}" stroke="${c}" stroke-width="${3*k}" fill="none" stroke-linecap="round"/>`});return g};
+const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#ffc83d"/>`+[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<line x1="${x+16*Math.cos(a)}" y1="${y+16*Math.sin(a)}" x2="${x+21*Math.cos(a)}" y2="${y+21*Math.sin(a)}" stroke="#ffc83d" stroke-width="2.4" stroke-linecap="round"/>`}).join("");
+const cloud=(x,y,rain)=>`<g fill="#8d99ae"><circle cx="${x}" cy="${y}" r="10"/><circle cx="${x+12}" cy="${y-5}" r="12"/><circle cx="${x+25}" cy="${y}" r="9"/><rect x="${x}" y="${y}" width="25" height="9"/></g>`+(rain?[0,1,2,3,4].map(i=>`<path d="M${x+2+i*6} ${y+14}l-3 8" stroke="#5aa9e6" stroke-width="2" stroke-linecap="round"/>`).join(""):"");
+const dust=`<g stroke="#c49a6c" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"><path d="M10 40q15-8 30 0t30 0"/><path d="M30 56q15-8 30 0t30 0"/><path d="M4 72q15-8 30 0t30 0"/></g>`;
+const mural=(x,y,w,h,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1e7b4a" stroke="#2b2140" stroke-width="1.2"/>`+(st==="ruined"?`<path d="M${x+w*.5} ${y}q-6 ${h*.3} 4 ${h*.5}t-6 ${h*.5}H${x+w}V${y}z" fill="#9bb6a4"/><g stroke="#cfe" stroke-width="1"><path d="M${x+w*.6} ${y+8}v14M${x+w*.75} ${y+12}v16M${x+w*.9} ${y+6}v12"/></g>`:"")+palm(x+w*.3,y+h-8,.5,"#fff")+`<path d="M${x+w*.3-12} ${y+h-6}l24 -6M${x+w*.3-12} ${y+h-12}l24 6" stroke="#fff" stroke-width="1.6"/>`+(st==="done"?`<text x="${x+w*.72}" y="${y+h*.55}" font-size="7" font-family="Cairo" fill="#fff" text-anchor="middle">همة حتى القمة</text>`:"");
+const can=(x,y)=>`<rect x="${x}" y="${y}" width="11" height="9" rx="2" fill="#4c9bd6"/><path d="M${x} ${y+2}l-7 -4" stroke="#4c9bd6" stroke-width="2"/><path d="M${x-8} ${y-3}l-3 6M${x-6} ${y-2}l-2 6" stroke="#5aa9e6" stroke-width="1"/>`;
+const G1={scarf:"#7b68a0",dress:"#c9bfe0",s:1.35};
+const books=[
+{c:"#c0453a",title:"المحفظة الحمراء",by:"شهد العقيل",value:"الأمانة",chars:"ريم (البطلة) · المعلمة نورة (المساعدة) · لمى (الخصم)",fr:[
+ {h:"البداية",p:"في الفسحة كانت ريم تمشي في ساحة المدرسة، وشافت محفظة حمراء على الأرض.",say:"محفظة! لمن هذي؟",svg:G("#f6ead3")+school+F(118,G1)+wallet(92,96)},
+ {h:"المشكلة",p:"فتحتها وحصلت فيها فلوس كثير. جات صاحبتها لمى وقالت: «خذيها، ما أحد شافك!»",say:"هل هذا صح؟",svg:G()+F(105,Object.assign({},G1,{mood:"o",arm:-10}))+F(50,{s:1.3,scarf:"#e0a44a",dress:"#f6d49a",arm:10})+wallet(82,74)+`<ellipse cx="128" cy="20" rx="18" ry="11" fill="#fff" stroke="#2b2140" stroke-width="1.2" stroke-dasharray="3 2"/><text x="128" y="25" font-size="13" text-anchor="middle" font-family="Cairo" fill="#2b2140">؟</text>`},
+ {h:"الأحداث",p:"تذكرت كلام أمها: «الأمانة تاج على راس صاحبها». وراحت للمعلمة نورة وعطتها المحفظة.",say:"أحسنتِ يا ريم!",svg:G()+school+F(112,{s:1.6,scarf:"#2b2140",dress:"#4a3b6b"})+F(140,Object.assign({},G1,{arm:-12}))+wallet(118,72)},
+ {h:"الحل والنهاية",p:"جات بنت صغيرة من أول ابتدائي تبكي من الفرحة: «هذي فلوس هدية أختي!» ولمى قالت: «تعلمت منك يا ريم».",say:"الحمد لله",svg:G("#f6ead3")+F(120,G1)+F(80,{s:.95,hair:"#5b3a24",dress:"#f29bb0",tear:true})+F(40,{s:1.3,scarf:"#e0a44a",dress:"#f6d49a"})+heart(100,26,1.3)+star(140,24)}
+]},
+{c:"#2f8f5b",title:"نخلة جدي",by:"رفيف الرسيني",value:"العزيمة والصبر",chars:"رفوف (البطلة) · الجد والأخ (المساعدان) · عاصفة الغبار (الخصم)",fr:[
+ {h:"البداية",p:"عطاني جدي فسيلة نخلة صغيرة وقال: «ازرعيها يا رفوف واهتمي فيها». زرعتها في حوش بيتنا.",say:"بأهتم فيها يا جدي!",svg:G("#e8d3a8")+F(120,{s:1.6,ghutra:true,dress:"#fff",skin:"#e8b48c"})+F(70,Object.assign({},G1,{arm:-10}))+palm(40,92,.55,"#3fa66a")},
+ {h:"المشكلة",p:"جا الصيف والشمس حارة مرة، وهبّت عاصفة غبار قوية، وصارت أوراق النخلة صفراء.",say:"لا! نخلتي بتموت!",svg:G("#e8d3a8","#f7e6c4")+sun(130,24)+dust+palm(50,92,.55,"#d6b740")+F(112,Object.assign({},G1,{mood:"sad",tear:true}))},
+ {h:"الأحداث",p:"ما استسلمت! صرت أسقيها كل يوم الصبح بدري، وسويت لها مظلة من الكرتون مع أخوي.",say:"الصبر مفتاح الفرج",svg:G("#e8d3a8")+`<path d="M22 50h56l-6 -10H28z" fill="#c9a06a" stroke="#7a5532"/><path d="M28 50v42M72 50v42" stroke="#7a5532" stroke-width="1.5"/>`+palm(50,92,.55,"#8fbf5a")+F(102,Object.assign({},G1,{arm:-12}))+can(80,64)+F(140,{s:1.1,hair:"#2a1d14",dress:"#7fb7d9"})},
+ {h:"الحل والنهاية",p:"بعد شهور طلعت لها ورقة خضراء جديدة! ركضت لجدي وقلت: «نخلتنا عاشت!»",say:"لأنك ما تركتيها",svg:G("#e8d3a8")+palm(48,92,.75,"#2f9e5a")+F(100,G1)+F(136,{s:1.6,ghutra:true,dress:"#fff",skin:"#e8b48c"})+star(80,20)+heart(30,18)}
+]},
+{c:"#1e7b4a",title:"لوحة الوطن",by:"تالين بعباد",value:"التعاون والانتماء الوطني",chars:"تالين (البطلة) · البنات وأم محمد (المساعدات) · المطر (الخصم)",fr:[
+ {h:"البداية",p:"قبل اليوم الوطني قررنا نرسم لوحة كبيرة للوطن على جدار الممر، ورسمت النخلة والسيفين.",say:"بتكون أحلى لوحة!",svg:G("#e9e4f2","#f3f0f8")+mural(14,22,80,58)+F(128,Object.assign({},G1,{arm:-14}))+`<path d="M108 70l-10 -8" stroke="#8a5a36" stroke-width="2"/><circle cx="97" cy="61" r="2.4" fill="#1e7b4a"/>`},
+ {h:"المشكلة",p:"في الليل نزل مطر قوي ودخل الماء من الشباك، وخرّب نص اللوحة.",say:"تعبنا كله راح!",svg:G("#e9e4f2","#d9dbe6")+cloud(112,16,true)+mural(14,22,80,58,"ruined")+F(128,Object.assign({},G1,{mood:"sad",tear:true}))+F(106,{s:1.15,scarf:"#e0a44a",dress:"#f6d49a",mood:"sad"})},
+ {h:"الأحداث",p:"قلت: «لا تزعلون، نعيدها مع بعض!» كل بنت مسكت جزء، والعاملة أم محمد جابت لنا قماش ننشّف فيه.",say:"مع بعض نقدر!",svg:G("#e9e4f2","#f3f0f8")+mural(14,22,80,58,"ruined")+F(30,{s:1.15,scarf:"#e0a44a",dress:"#f6d49a",arm:8})+F(70,{s:1.15,scarf:"#3fa66a",dress:"#bfe3cd",arm:-8})+F(112,Object.assign({},G1,{arm:-12}))+F(144,{s:1.45,scarf:"#5a4885",dress:"#a77b52"})},
+ {h:"الحل والنهاية",p:"خلصت اللوحة قبل الطابور، وقالت المديرة: «هذي أجمل لوحة، لأنكم سويتوها بالتعاون».",say:"وطننا يستاهل!",svg:G("#e9e4f2","#f3f0f8")+mural(10,16,84,62,"done")+F(140,{s:1.6,scarf:"#2b2140",dress:"#4a3b6b"})+F(112,G1)+F(40,{s:1.1,scarf:"#e0a44a",dress:"#f6d49a",y:116})+F(70,{s:1.1,scarf:"#3fa66a",dress:"#bfe3cd",y:116})+star(118,20)}
+]}];
+const i=+new URLSearchParams(location.search).get("i")||0,b=books[i];
+document.documentElement.style.setProperty("--c",b.c);
+const fr=(f,n)=>`<div class="fr"><div class="pic"><svg viewBox="0 0 160 130" preserveAspectRatio="xMidYMid meet">${f.svg}</svg><b>${"١٢٣٤"[n]}</b></div><div class="tx"><h3>${f.h}</h3><p>${f.p}</p><div class="say">${f.say}</div></div></div>`;
+document.getElementById("book").innerHTML=`<div class="cover"></div>
+<div class="page r"><div class="head"><span class="tag">حكايات مرئية</span><h1>${b.title}</h1><div class="by">تأليف الطالبة: ${b.by} · الصف الرابع</div></div>${fr(b.fr[0],0)}${fr(b.fr[1],1)}<span class="pn">١</span></div>
+<div class="page l">${fr(b.fr[2],2)}${fr(b.fr[3],3)}<div class="end"><div>⭐ <span>القيمة:</span> ${b.value}</div><div>👤 <span>الشخصيات:</span> ${b.chars}</div></div><span class="pn">٢</span></div>
+<div class="spine"></div>`;
+</script></body></html>
