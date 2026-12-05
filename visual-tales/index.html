@@ -1,0 +1,157 @@
+<title>حكايات مرئية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, girls in upper primary
+   IDEA a comic page: each activity sits in a panel with a speech bubble
+   PICTURE a four-panel comic strip of Noura's story at the top
+   COLOUR white ground, programme purple, mint, sand
+   TYPE Cairo 800 + Cairo
+   LAYOUT title over the strip, three activity panels in one column; phone same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131c);--ink:light-dark(#231b33,#f1ecf8);--pur:light-dark(#7b68a0,#a996d1);--mint:light-dark(#d5ece5,#20362f);--sand:light-dark(#f6ead3,#3a3020);--line:light-dark(#2b2140,#cfc4e6);--ok:light-dark(#0f8a5f,#4fd6a0);--okbg:light-dark(#e2f6ee,#123326);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde7e5,#3a1714);--card:light-dark(#fff,#1e1a26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Cairo",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+.hero{background:var(--pur);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.1;margin:0 0 6px;font-weight:800}
+.hero p{margin:0 0 16px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.panel{background:#fff;border:3px solid #2b2140;border-radius:6px;aspect-ratio:1/1;position:relative;overflow:hidden}
+.panel svg{position:absolute;inset:0;width:100%;height:100%}
+.panel b{position:absolute;top:4px;right:6px;font-size:12px;color:#2b2140;background:#f6ead3;border-radius:4px;padding:0 6px}
+.score{display:inline-block;margin-top:14px;background:#fff;color:#5a4885;font-weight:800;border-radius:999px;padding:6px 18px}
+h2{font-size:23px;margin:0 0 4px;font-weight:800}
+.hint{margin:0 0 12px;opacity:.85;font-size:15px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:8px;padding:20px;margin-bottom:22px;box-shadow:6px 6px 0 var(--pur)}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pur);color:#fff;font-weight:800;margin-left:8px}
+.row{border-top:1px dashed var(--line);padding-block:12px}
+.row:first-of-type{border-top:0}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border-radius:10px;border:2px solid var(--line);background:var(--mint);color:var(--ink);cursor:pointer}
+button:hover{background:var(--sand)}
+button:focus-visible{outline:3px solid var(--pur);outline-offset:2px}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+button:disabled{cursor:default}
+.fb{margin-top:8px;font-size:15px;min-height:1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.steps{display:grid;gap:8px}
+.steps button{text-align:right;width:100%}
+.order{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.order li{counter-increment:s;background:var(--okbg);border-radius:10px;padding:8px 12px;border:2px solid var(--ok)}
+.order li::before{content:"إطار " counter(s) ": ";font-weight:800;color:var(--ok)}
+.reset{background:transparent;margin-top:10px}
+.end{background:var(--sand);text-align:center}
+.end h2{font-size:28px}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.06)}}}
+</style>
+
+<header class="band hero" dir="rtl">
+  <div class="wrap">
+    <h1>حكايات مرئية</h1>
+    <p>مجال الثقافة والفنون · أنشطة قصيرة عن القصة المصوّرة</p>
+    <div class="strip" aria-label="قصة نورة في أربعة إطارات">
+      <div class="panel"><b>البداية</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#d5ece5"/><circle cx="74" cy="44" r="20" fill="none" stroke="#7b68a0" stroke-width="3"/><path d="M74 24v40M54 44h40" stroke="#7b68a0" stroke-width="2"/><circle cx="30" cy="48" r="7" fill="#f4c7a1"/><rect x="25" y="55" width="10" height="17" rx="3" fill="#e0a44a"/><circle cx="52" cy="60" r="5" fill="#f4c7a1"/><rect x="48" y="65" width="8" height="10" rx="2" fill="#7fb7d9"/></svg></div>
+      <div class="panel"><b>المشكلة</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#f6ead3"/><circle cx="38" cy="44" r="8" fill="#f4c7a1"/><rect x="32" y="52" width="12" height="20" rx="3" fill="#e0a44a"/><circle cx="62" cy="54" r="6" fill="#f4c7a1"/><rect x="57" y="60" width="10" height="12" rx="2" fill="#7fb7d9"/><ellipse cx="72" cy="24" rx="20" ry="11" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M64 33l-4 9 9-7" fill="#fff" stroke="#2b2140" stroke-width="2"/><text x="72" y="28" font-size="11" text-anchor="middle" fill="#2b2140">ضعت!</text></svg></div>
+      <div class="panel"><b>الأحداث</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#d5ece5"/><g fill="#c9bfe0"><circle cx="15" cy="52" r="6"/><rect x="10" y="57" width="10" height="15"/><circle cx="88" cy="50" r="6"/><rect x="83" y="55" width="10" height="17"/></g><circle cx="44" cy="46" r="7" fill="#f4c7a1"/><rect x="39" y="53" width="10" height="19" rx="3" fill="#e0a44a"/><circle cx="58" cy="56" r="5" fill="#f4c7a1"/><rect x="54" y="61" width="8" height="11" rx="2" fill="#7fb7d9"/><path d="M49 60l6 2" stroke="#2b2140" stroke-width="2"/></svg></div>
+      <div class="panel"><b>الحل</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#f6ead3"/><circle cx="60" cy="38" r="8" fill="#f4c7a1"/><rect x="53" y="46" width="14" height="26" rx="4" fill="#7b68a0"/><circle cx="50" cy="54" r="5" fill="#f4c7a1"/><rect x="46" y="59" width="8" height="12" rx="2" fill="#7fb7d9"/><circle cx="26" cy="46" r="7" fill="#f4c7a1"/><rect x="21" y="53" width="10" height="19" rx="3" fill="#e0a44a"/><path d="M78 20l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#e0a44a"/></svg></div>
+    </div>
+    <span class="score" id="score">نقاطي: ٠ من ١٢</span>
+  </div>
+</header>
+
+<main class="band" dir="rtl">
+  <div class="wrap">
+    <section class="card">
+      <h2><span class="num">١</span>ما دور الشخصية؟</h2>
+      <p class="hint">في كل قصة مصوّرة شخصيات لها أدوار. اختاري الدور المناسب.</p>
+      <div id="roles"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">٢</span>رتّبي إطارات قصة نورة</h2>
+      <p class="hint">الحبكة أربع مراحل: البداية، المشكلة، الأحداث المتصاعدة، الحل والنهاية. اضغطي على الإطارات بالترتيب.</p>
+      <div class="steps" id="steps"></div>
+      <ol class="order" id="order"></ol>
+      <div class="fb" id="stepsFb"></div>
+      <button class="reset" id="stepsReset" type="button">أعيدي الترتيب</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">٣</span>صح أم خطأ؟</h2>
+      <p class="hint">عن القصة المصوّرة ورسم الشخصيات.</p>
+      <div id="tf"></div>
+    </section>
+
+    <section class="card end">
+      <h2 id="endTitle">أنا مبدعة الحكايات</h2>
+      <p class="hint" style="margin:0">ارسمي شخصيتك، واكتبي قصتها في أربعة إطارات، ولوّنيها، وحرّكيها!</p>
+    </section>
+  </div>
+</main>
+
+<script>
+{
+const roles=[
+  {q:"نورة التي ساعدت الطفل الضائع حتى وجد أمه",a:"البطلة",o:["البطلة","الخصم","المساعِدة"]},
+  {q:"الموظف الذي دلّ نورة على مكان المفقودات",a:"المساعِد",o:["البطلة","المساعِد","الخصم"]},
+  {q:"الشخصية التي تحاول منع البطل من الوصول إلى هدفه",a:"الخصم",o:["الخصم","المساعِد","البطلة"]},
+  {q:"ما الذي يجعل الشخصية تتصرف هكذا في القصة؟",a:"الدافع",o:["اللون","الدافع","الإطار"]}
+];
+const frames=["نورة تزور مدينة الملاهي وتلاحظ طفلًا يقف وحده","الطفل يقول بخوف: ضعت… لا أجد أمي","نورة تمسك يده وتسأل الموظفين وسط الزحام","الطفل يجد أمه، ونورة تبتسم: الحمد لله"];
+const tf=[
+  {q:"القصة المصوّرة تجمع الصور والنصوص داخل إطارات متتابعة.",a:true,why:"وتُرتَّب الإطارات حسب تسلسل الأحداث."},
+  {q:"كلما أكثرنا التفاصيل في المشهد صار أوضح.",a:false,why:"الهدف وضوح المشهد، وكثرة التفاصيل تشتّت النظر."},
+  {q:"الشخصية الكرتونية تُرسم بخطوط بسيطة وأشكال واضحة.",a:true,why:"وقد نكبّر الرأس أو العيون لإظهار المشاعر."},
+  {q:"نهاية القصة الجيدة تحل المشكلة وتحمل قيمة نتعلمها.",a:true,why:"مثل التعاون أو الأمانة أو مساعدة الآخرين."}
+];
+const total=roles.length+4+tf.length;let pts=0;
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const scoreEl=document.getElementById("score");
+const add=n=>{pts+=n;scoreEl.textContent="نقاطي: "+ar(pts)+" من "+ar(total);scoreEl.classList.remove("pop");void scoreEl.offsetWidth;scoreEl.classList.add("pop");if(pts>=total)document.getElementById("endTitle").textContent="أحسنتِ يا مبدعة الحكايات!"};
+scoreEl.textContent="نقاطي: ٠ من "+ar(total);
+
+const rHost=document.getElementById("roles");
+roles.forEach(it=>{
+  const row=document.createElement("div");row.className="row";
+  const q=document.createElement("div");q.className="q";q.textContent=it.q;row.appendChild(q);
+  const box=document.createElement("div");box.className="opts";const fb=document.createElement("div");fb.className="fb";
+  it.o.forEach(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;
+    b.addEventListener("click",()=>{if(row.dataset.done)return;
+      if(t===it.a){b.classList.add("ok");row.dataset.done=1;box.querySelectorAll("button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="صحيح، أحسنتِ!";add(row.dataset.tried?0:1)}
+      else{b.classList.add("no");b.disabled=true;row.dataset.tried=1;fb.className="fb no";fb.textContent="حاولي مرة أخرى."}});
+    box.appendChild(b)});
+  row.appendChild(box);row.appendChild(fb);rHost.appendChild(row);
+});
+
+const stepsHost=document.getElementById("steps"),orderEl=document.getElementById("order"),stepsFb=document.getElementById("stepsFb");
+let next=0,mistakes=0,done=false;
+function drawSteps(){
+  stepsHost.innerHTML="";orderEl.innerHTML="";next=0;mistakes=0;stepsFb.textContent="";stepsFb.className="fb";
+  [2,0,3,1].forEach(i=>{const b=document.createElement("button");b.type="button";b.textContent=frames[i];
+    b.addEventListener("click",()=>{
+      if(i===next){const li=document.createElement("li");li.textContent=frames[i];orderEl.appendChild(li);b.hidden=true;next++;stepsFb.className="fb ok";stepsFb.textContent="صحيح، استمري.";
+        if(next===frames.length){stepsFb.textContent=mistakes?"رتّبتِ القصة! جرّبي مرة أخرى بدون أخطاء.":"ممتاز! رتّبتِ الحبكة كاملة.";if(!done){done=true;add(mistakes===0?4:mistakes<3?2:1)}}}
+      else{mistakes++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600);stepsFb.className="fb no";stepsFb.textContent="ليس هذا الإطار التالي، فكري في تسلسل الأحداث."}});
+    stepsHost.appendChild(b)});
+}
+drawSteps();document.getElementById("stepsReset").addEventListener("click",drawSteps);
+
+const tfHost=document.getElementById("tf");
+tf.forEach(it=>{
+  const row=document.createElement("div");row.className="row";
+  row.innerHTML='<div class="q"></div><div class="opts"><button type="button" data-v="1">صح ✔</button><button type="button" data-v="0">خطأ ✘</button></div><div class="fb"></div>';
+  row.querySelector(".q").textContent=it.q;const fb=row.querySelector(".fb");
+  row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(row.dataset.done)return;row.dataset.done=1;
+    const right=(b.dataset.v==="1")===it.a;b.classList.add(right?"ok":"no");
+    if(!right)row.querySelector('[data-v="'+(it.a?1:0)+'"]').classList.add("ok");
+    row.querySelectorAll("button").forEach(x=>x.disabled=true);
+    fb.className="fb "+(right?"ok":"no");fb.textContent=(right?"صحيح! ":"الإجابة الصحيحة: "+(it.a?"صح":"خطأ")+". ")+it.why;if(right)add(1)}));
+  tfHost.appendChild(row);
+});
+}
+</script>
