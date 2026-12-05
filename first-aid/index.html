@@ -1,0 +1,205 @@
+<title>المسعفة الماهرة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for girls in upper primary
+   IDEA a first-aid kit opened on a table: each activity is a compartment
+   PICTURE a big drawn first-aid bag with its tools, the score as its badge
+   COLOUR white ground, Red Crescent red, deep ink, mint for correct
+   TYPE Cairo 800 + Cairo
+   LAYOUT title and kit across the top, four activity cards in one column below; phone same order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141214);--ink:light-dark(#1b1520,#f4eef2);--red:light-dark(#d62839,#ff5466);--soft:light-dark(#fdeef0,#2a1a1e);--ok:light-dark(#0f9d6b,#3ad49a);--okbg:light-dark(#e3f7ef,#123326);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde7e5,#3a1714);--line:light-dark(#ecd9dd,#3b2b30);--card:light-dark(#fff,#1d191c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Cairo",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto}
+.hero{background:var(--red);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:20px;align-items:center}
+h1{font-size:clamp(34px,6vw,50px);line-height:1.1;margin:0 0 8px;font-weight:800}
+.hero p{margin:0;font-size:18px}
+.score{display:inline-block;margin-top:14px;background:#fff;color:#b01828;font-weight:800;border-radius:999px;padding:6px 18px}
+.kit svg{width:100%;height:auto;display:block}
+h2{font-size:24px;margin:0 0 4px;font-weight:800}
+.hint{margin:0 0 14px;opacity:.8;font-size:15px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-left:8px;font-size:17px}
+.row{border-top:1px dashed var(--line);padding-block:12px}
+.row:first-of-type{border-top:0}
+.q{font-weight:700;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;min-height:44px;padding:6px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red)}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+button.no{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+button:disabled{cursor:default}
+.fb{margin-top:8px;font-size:15px;min-height:1em}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.steps{display:grid;gap:8px}
+.steps button{text-align:right;width:100%}
+.order{counter-reset:s;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.order li{counter-increment:s;background:var(--okbg);color:var(--ink);border-radius:12px;padding:8px 12px;border:1.5px solid var(--ok)}
+.order li::before{content:counter(s) ". ";font-weight:800;color:var(--ok)}
+.reset{background:transparent;margin-top:10px}
+.end{background:var(--soft);border:0;text-align:center}
+.end h2{font-size:30px}
+.rule{font-size:19px;font-weight:700;line-height:1.8;margin:10px 0 0}
+.sos{font-size:44px;font-weight:800;color:var(--red);line-height:1}
+@media(max-width:600px){.hero .wrap{grid-template-columns:1fr}.kit{max-width:220px;margin:0 auto}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.06)}}}
+</style>
+
+<header class="band hero" dir="rtl">
+  <div class="wrap">
+    <div>
+      <h1>المسعفة الماهرة</h1>
+      <p>برنامج الإسعافات الأولية · أنشطة تفاعلية للطالبات. أجيبي على الأنشطة الأربعة واجمعي النقاط.</p>
+      <span class="score" id="score">نقاطي: ٠ من ١٨</span>
+    </div>
+    <div class="kit" aria-hidden="true">
+      <svg viewBox="0 0 260 200">
+        <ellipse cx="130" cy="188" rx="110" ry="9" fill="#000" opacity=".18"/>
+        <path d="M95 52 v-18 a12 12 0 0 1 12-12 h46 a12 12 0 0 1 12 12 v18" fill="none" stroke="#fff" stroke-width="12"/>
+        <rect x="22" y="48" width="216" height="136" rx="22" fill="#fff"/>
+        <rect x="22" y="48" width="216" height="26" rx="13" fill="#f3d4d8"/>
+        <rect x="22" y="160" width="216" height="24" rx="12" fill="#f3d4d8"/>
+        <rect x="112" y="84" width="36" height="88" rx="6" fill="#d62839"/>
+        <rect x="86" y="110" width="88" height="36" rx="6" fill="#d62839"/>
+        <rect x="30" y="96" width="44" height="18" rx="9" fill="#ffd9a8" transform="rotate(-18 52 105)"/>
+        <circle cx="52" cy="105" r="3" fill="#e6b27a"/>
+        <rect x="188" y="92" width="34" height="56" rx="8" fill="#9fd8f0"/>
+        <rect x="188" y="92" width="34" height="14" rx="7" fill="#5bb7e0"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="band" dir="rtl">
+  <div class="wrap">
+
+    <section class="card">
+      <h2><span class="num">١</span>أداة لكل إصابة</h2>
+      <p class="hint">اختاري الأداة المناسبة لكل إصابة.</p>
+      <div id="match"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">٢</span>رتّبي خطوات إسعاف الجرح البسيط</h2>
+      <p class="hint">اضغطي على الخطوات بالترتيب الصحيح من الأولى إلى الأخيرة.</p>
+      <div class="steps" id="steps"></div>
+      <ol class="order" id="order"></ol>
+      <div class="fb" id="stepsFb"></div>
+      <button class="reset" id="stepsReset" type="button">أعيدي الترتيب</button>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">٣</span>صح أم خطأ؟</h2>
+      <p class="hint">فكري جيدًا قبل الإجابة.</p>
+      <div id="tf"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">٤</span>ماذا أفعل لو...؟</h2>
+      <p class="hint">اختاري التصرف الصحيح في كل موقف.</p>
+      <div id="sit"></div>
+    </section>
+
+    <section class="card end">
+      <div class="sos">٩٩٧</div>
+      <p class="hint" style="margin-top:6px">رقم الإسعاف (هيئة الهلال الأحمر السعودي). الكبار هم من يتصلون، ودوري الإبلاغ الفوري.</p>
+      <h2 id="endTitle">القاعدة الذهبية</h2>
+      <p class="rule">أهدأ · أحمي نفسي بالقفازات · أسعف الإصابة البسيطة بخطوات منظمة · أبلّغ شخصًا بالغًا فورًا</p>
+    </section>
+
+  </div>
+</main>
+
+<script>
+{
+const match=[
+  {q:"جرح بسيط في اليد",a:"شاش معقم ولاصق طبي",o:["شاش معقم ولاصق طبي","كمادة باردة","قطن داخل الجرح"]},
+  {q:"كدمة في الركبة",a:"كمادة باردة ملفوفة بقماش",o:["لاصق طبي","كمادة باردة ملفوفة بقماش","ماء ساخن"]},
+  {q:"رعاف (نزيف من الأنف)",a:"الضغط على الجزء اللين من الأنف",o:["قطن داخل الأنف","إرجاع الرأس للخلف","الضغط على الجزء اللين من الأنف"]},
+  {q:"قبل أي إسعاف",a:"لبس القفازات",o:["لبس القفازات","رباط الشاش","لا شيء"]}
+];
+const steps=["أهدأ وأطمئن المصابة","أغسل يديّ وألبس القفازات","أغسل الجرح بماء نظيف أو محلول ملحي","أضغط بشاش نظيف حتى يتوقف النزف","أغطي الجرح باللاصق الطبي","أبلّغ المعلمة أو ممرضة المدرسة"];
+const tf=[
+  {q:"في الرعاف نُميل الرأس قليلًا إلى الأمام.",a:true,why:"حتى لا ينزل الدم إلى الحلق."},
+  {q:"نضع الثلج مباشرة على الجلد.",a:false,why:"نلفّه بقماش نظيف حتى لا يتضرر الجلد."},
+  {q:"نضع القطن داخل الأنف عند الرعاف.",a:false,why:"لا ندخل القطن في الأنف ولا في الجرح."},
+  {q:"نفرك الكدمة بقوة لتخف.",a:false,why:"الفرك يزيد الألم والتورم."},
+  {q:"لا ألمس دم شخص آخر مباشرة.",a:true,why:"أحمي نفسي وغيري بلبس القفازات."},
+  {q:"الكمادة الباردة توضع ١٠ إلى ١٥ دقيقة.",a:true,why:"تخفف الألم والتورم."}
+];
+const sit=[
+  {q:"سقطت زميلتك وجُرحت يدها جرحًا بسيطًا.",a:"ألبس القفازات وأضغط بشاش ثم أبلّغ المعلمة",o:["أتركها وأكمل اللعب","ألبس القفازات وأضغط بشاش ثم أبلّغ المعلمة","أضع عليها تربة"]},
+  {q:"رأيت إصابة كبيرة ونزيفًا شديدًا.",a:"أبلّغ شخصًا بالغًا فورًا",o:["أحاول إسعافها وحدي","أبلّغ شخصًا بالغًا فورًا","أنتظر حتى تنتهي الحصة"]},
+  {q:"ماذا أقول عند الإبلاغ عن إصابة؟",a:"من المصابة؟ أين هي؟ ماذا حدث؟ ماذا فعلت؟",o:["اسمي فقط","من المصابة؟ أين هي؟ ماذا حدث؟ ماذا فعلت؟","أصرخ بصوت عالٍ"]},
+  {q:"أُصبت في المنزل بكدمة.",a:"أريح العضو وأضع كمادة باردة وأخبر والديّ",o:["أريح العضو وأضع كمادة باردة وأخبر والديّ","أضع عليها شيئًا ساخنًا","أخفيها عن والديّ"]}
+];
+const total=match.length+tf.length+sit.length+4;
+let pts=0;
+const ar=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const scoreEl=document.getElementById("score");
+const add=n=>{pts+=n;scoreEl.textContent="نقاطي: "+ar(pts)+" من "+ar(total);scoreEl.classList.remove("pop");void scoreEl.offsetWidth;scoreEl.classList.add("pop");if(pts>=total){document.getElementById("endTitle").textContent="أحسنتِ يا مسعفة ماهرة!"}};
+scoreEl.textContent="نقاطي: ٠ من "+ar(total);
+
+function mcq(host,list,getText){
+  list.forEach((it,i)=>{
+    const row=document.createElement("div");row.className="row";
+    const q=document.createElement("div");q.className="q";q.textContent=it.q;row.appendChild(q);
+    const box=document.createElement("div");box.className="opts";
+    const fb=document.createElement("div");fb.className="fb";
+    it.o.forEach(t=>{
+      const b=document.createElement("button");b.type="button";b.textContent=t;
+      b.addEventListener("click",()=>{
+        if(row.dataset.done)return;
+        if(t===it.a){b.classList.add("ok");row.dataset.done=1;box.querySelectorAll("button").forEach(x=>x.disabled=true);fb.className="fb ok";fb.textContent="إجابة صحيحة، أحسنتِ!";add(row.dataset.tried?0:1)}
+        else{b.classList.add("no");b.disabled=true;row.dataset.tried=1;fb.className="fb no";fb.textContent="حاولي مرة أخرى."}
+      });
+      box.appendChild(b);
+    });
+    row.appendChild(box);row.appendChild(fb);host.appendChild(row);
+  });
+}
+mcq(document.getElementById("match"),match);
+mcq(document.getElementById("sit"),sit);
+
+const tfHost=document.getElementById("tf");
+tf.forEach(it=>{
+  const row=document.createElement("div");row.className="row";
+  row.innerHTML='<div class="q"></div><div class="opts"><button type="button" data-v="1">صح ✔</button><button type="button" data-v="0">خطأ ✘</button></div><div class="fb"></div>';
+  row.querySelector(".q").textContent=it.q;
+  const fb=row.querySelector(".fb");
+  row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    if(row.dataset.done)return;row.dataset.done=1;
+    const right=(b.dataset.v==="1")===it.a;
+    b.classList.add(right?"ok":"no");
+    if(!right)row.querySelector('[data-v="'+(it.a?1:0)+'"]').classList.add("ok");
+    row.querySelectorAll("button").forEach(x=>x.disabled=true);
+    fb.className="fb "+(right?"ok":"no");fb.textContent=(right?"صحيح! ":"الإجابة الصحيحة: "+(it.a?"صح":"خطأ")+". ")+it.why;
+    if(right)add(1);
+  }));
+  tfHost.appendChild(row);
+});
+
+const stepsHost=document.getElementById("steps"),orderEl=document.getElementById("order"),stepsFb=document.getElementById("stepsFb");
+let next=0,mistakes=0,stepsDone=false;
+function drawSteps(){
+  stepsHost.innerHTML="";orderEl.innerHTML="";next=0;mistakes=0;stepsFb.textContent="";stepsFb.className="fb";
+  const mixed=steps.map((t,i)=>({t,i})).sort((a,b)=>((a.i*7+3)%6)-((b.i*7+3)%6));
+  mixed.forEach(s=>{
+    const b=document.createElement("button");b.type="button";b.textContent=s.t;
+    b.addEventListener("click",()=>{
+      if(s.i===next){const li=document.createElement("li");li.textContent=s.t;orderEl.appendChild(li);b.hidden=true;next++;stepsFb.className="fb ok";stepsFb.textContent="صحيح، استمري.";
+        if(next===steps.length){stepsFb.textContent=mistakes?"رتّبتِ الخطوات كلها! حاولي مرة أخرى بدون أخطاء للنقاط الكاملة.":"ممتاز! رتّبتِ الخطوات كلها بدون أخطاء.";if(!stepsDone){stepsDone=true;add(mistakes===0?4:mistakes<3?2:1)}}}
+      else{mistakes++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),600);stepsFb.className="fb no";stepsFb.textContent="ليست هذه الخطوة التالية، فكري مرة أخرى."}
+    });
+    stepsHost.appendChild(b);
+  });
+}
+drawSteps();
+document.getElementById("stepsReset").addEventListener("click",drawSteps);
+}
+</script>
