@@ -4,10 +4,10 @@
 <style>
 /* VOICE everyday, girls in upper primary
    IDEA a comic page: each activity sits in a panel with a speech bubble
-   PICTURE a four-panel comic strip of Noura's story at the top
+   PICTURE a six-panel comic of Noura's story, read before the questions
    COLOUR white ground, programme purple, mint, sand
    TYPE Cairo 800 + Cairo
-   LAYOUT title over the strip, three activity panels in one column; phone same order */
+   LAYOUT title, the comic, then, three activity panels in one column; phone same order */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#16131c);--ink:light-dark(#231b33,#f1ecf8);--pur:light-dark(#7b68a0,#a996d1);--mint:light-dark(#d5ece5,#20362f);--sand:light-dark(#f6ead3,#3a3020);--line:light-dark(#2b2140,#cfc4e6);--ok:light-dark(#0f8a5f,#4fd6a0);--okbg:light-dark(#e2f6ee,#123326);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fde7e5,#3a1714);--card:light-dark(#fff,#1e1a26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -17,7 +17,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Cairo",Tahoma
 .hero{background:var(--pur);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
 h1{font-size:clamp(34px,6vw,50px);line-height:1.1;margin:0 0 6px;font-weight:800}
 .hero p{margin:0 0 16px}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .panel{background:#fff;border:3px solid #2b2140;border-radius:6px;aspect-ratio:1/1;position:relative;overflow:hidden}
 .panel svg{position:absolute;inset:0;width:100%;height:100%}
 .panel b{position:absolute;top:4px;right:6px;font-size:12px;color:#2b2140;background:#f6ead3;border-radius:4px;padding:0 6px}
@@ -46,27 +45,48 @@ button:disabled{cursor:default}
 .reset{background:transparent;margin-top:10px}
 .end{background:var(--sand);text-align:center}
 .end h2{font-size:28px}
-@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.story{background:var(--sand)}
+.story h2{font-size:28px}
+.comic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.fr{background:#fff;color:#231b33;border:3px solid #2b2140;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.cap{background:#fdf3c4;border-bottom:3px solid #2b2140;padding:6px 10px;font-size:15px;line-height:1.55;font-weight:700}
+.cap i{font-style:normal;display:inline-block;background:#7b68a0;color:#fff;border-radius:4px;padding:0 6px;margin-left:6px;font-size:12px;vertical-align:2px}
+.scene{position:relative;aspect-ratio:16/11}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.bub{position:absolute;top:6%;max-width:58%;background:#fff;border:2px solid #2b2140;border-radius:16px;padding:3px 10px;font-size:14px;font-weight:700;line-height:1.45;box-shadow:2px 2px 0 #2b2140}
+.bub::after{content:"";position:absolute;bottom:-9px;width:12px;height:12px;background:#fff;border-right:2px solid #2b2140;border-bottom:2px solid #2b2140;transform:rotate(45deg)}
+.bub.r{right:4%}.bub.r::after{right:22%}
+.bub.l{left:4%}.bub.l::after{left:22%;transform:rotate(45deg)}
+.bub.think{border-style:dashed}
+.two .bub{max-width:46%}
+.moral{margin-top:14px;background:#7b68a0;color:#fff;border-radius:10px;padding:10px 16px;font-weight:700}
+.go{display:inline-block;margin-top:12px;font-weight:800;color:#5a4885;background:#fff;border-radius:999px;padding:6px 18px;text-decoration:none}
+@media(max-width:760px){.comic{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.comic{grid-template-columns:minmax(0,1fr)}.bub{font-size:15px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease}@keyframes pop{50%{transform:scale(1.06)}}}
 </style>
 
 <header class="band hero" dir="rtl">
   <div class="wrap">
     <h1>حكايات مرئية</h1>
-    <p>مجال الثقافة والفنون · أنشطة قصيرة عن القصة المصوّرة</p>
-    <div class="strip" aria-label="قصة نورة في أربعة إطارات">
-      <div class="panel"><b>البداية</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#d5ece5"/><circle cx="74" cy="44" r="20" fill="none" stroke="#7b68a0" stroke-width="3"/><path d="M74 24v40M54 44h40" stroke="#7b68a0" stroke-width="2"/><circle cx="30" cy="48" r="7" fill="#f4c7a1"/><rect x="25" y="55" width="10" height="17" rx="3" fill="#e0a44a"/><circle cx="52" cy="60" r="5" fill="#f4c7a1"/><rect x="48" y="65" width="8" height="10" rx="2" fill="#7fb7d9"/></svg></div>
-      <div class="panel"><b>المشكلة</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#f6ead3"/><circle cx="38" cy="44" r="8" fill="#f4c7a1"/><rect x="32" y="52" width="12" height="20" rx="3" fill="#e0a44a"/><circle cx="62" cy="54" r="6" fill="#f4c7a1"/><rect x="57" y="60" width="10" height="12" rx="2" fill="#7fb7d9"/><ellipse cx="72" cy="24" rx="20" ry="11" fill="#fff" stroke="#2b2140" stroke-width="2"/><path d="M64 33l-4 9 9-7" fill="#fff" stroke="#2b2140" stroke-width="2"/><text x="72" y="28" font-size="11" text-anchor="middle" fill="#2b2140">ضعت!</text></svg></div>
-      <div class="panel"><b>الأحداث</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#d5ece5"/><g fill="#c9bfe0"><circle cx="15" cy="52" r="6"/><rect x="10" y="57" width="10" height="15"/><circle cx="88" cy="50" r="6"/><rect x="83" y="55" width="10" height="17"/></g><circle cx="44" cy="46" r="7" fill="#f4c7a1"/><rect x="39" y="53" width="10" height="19" rx="3" fill="#e0a44a"/><circle cx="58" cy="56" r="5" fill="#f4c7a1"/><rect x="54" y="61" width="8" height="11" rx="2" fill="#7fb7d9"/><path d="M49 60l6 2" stroke="#2b2140" stroke-width="2"/></svg></div>
-      <div class="panel"><b>الحل</b><svg viewBox="0 0 100 100"><rect y="72" width="100" height="28" fill="#f6ead3"/><circle cx="60" cy="38" r="8" fill="#f4c7a1"/><rect x="53" y="46" width="14" height="26" rx="4" fill="#7b68a0"/><circle cx="50" cy="54" r="5" fill="#f4c7a1"/><rect x="46" y="59" width="8" height="12" rx="2" fill="#7fb7d9"/><circle cx="26" cy="46" r="7" fill="#f4c7a1"/><rect x="21" y="53" width="10" height="19" rx="3" fill="#e0a44a"/><path d="M78 20l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#e0a44a"/></svg></div>
-    </div>
+    <p>مجال الثقافة والفنون · اقرئي قصة نورة المصوّرة، ثم أجيبي عن الأسئلة</p>
     <span class="score" id="score">نقاطي: ٠ من ١٢</span>
   </div>
 </header>
 
+<section class="band story" dir="rtl" aria-labelledby="stT">
+  <div class="wrap">
+    <h2 id="stT">قصة نورة في مدينة الملاهي</h2>
+    <p class="hint" style="margin:0">اقرئي الإطارات بالترتيب من اليمين إلى اليسار، ولاحظي الشخصيات وكلامها.</p>
+    <div class="comic" id="comic"></div>
+    <div class="moral">💜 القيمة: مساعدة الآخرين تجعل يومنا أجمل، والتعاون يحل المشكلات.</div>
+    <a class="go" href="#q1">انتهيتُ من القراءة، إلى الأسئلة ←</a>
+  </div>
+</section>
+
 <main class="band" dir="rtl">
   <div class="wrap">
-    <section class="card">
+    <section class="card" id="q1">
       <h2><span class="num">١</span>ما دور الشخصية؟</h2>
       <p class="hint">في كل قصة مصوّرة شخصيات لها أدوار. اختاري الدور المناسب.</p>
       <div id="roles"></div>
@@ -94,6 +114,48 @@ button:disabled{cursor:default}
   </div>
 </main>
 
+<script>
+{
+const F=(x,o)=>{o=Object.assign({s:1,skin:"#f4c7a1",dress:"#e0a44a",scarf:null,hair:"#3b2a1f",mood:"smile",tear:false,cap:null,arm:null},o);
+ const s=o.s,y=o.y||88,hy=y-33*s,r=7*s;let g="";
+ g+=`<rect x="${x-6*s}" y="${y-26*s}" width="${12*s}" height="${26*s}" rx="${3*s}" fill="${o.dress}"/>`;
+ if(o.arm)g+=`<path d="M${x+(o.arm>0?5:-5)*s} ${y-20*s}L${x+o.arm*s} ${y-14*s}" stroke="${o.dress}" stroke-width="${3.4*s}" stroke-linecap="round"/>`;
+ if(o.scarf)g+=`<circle cx="${x}" cy="${hy}" r="${r+2.6*s}" fill="${o.scarf}"/><path d="M${x-r-2*s} ${hy+2*s}Q${x} ${hy+r+8*s} ${x+r+2*s} ${hy+2*s}" fill="${o.scarf}"/>`;
+ else g+=`<circle cx="${x}" cy="${hy-1.5*s}" r="${r+1*s}" fill="${o.hair}"/>`;
+ g+=`<circle cx="${x}" cy="${hy}" r="${r}" fill="${o.skin}"/>`;
+ if(o.cap)g+=`<path d="M${x-r} ${hy-2*s}Q${x} ${hy-r-4*s} ${x+r} ${hy-2*s}z" fill="${o.cap}"/><rect x="${x-r-3*s}" y="${hy-3*s}" width="${r+4*s}" height="${2*s}" fill="${o.cap}"/>`;
+ g+=`<circle cx="${x-2.6*s}" cy="${hy-1*s}" r="${0.9*s}" fill="#231b33"/><circle cx="${x+2.6*s}" cy="${hy-1*s}" r="${0.9*s}" fill="#231b33"/>`;
+ g+=o.mood==="smile"?`<path d="M${x-2.6*s} ${hy+2.4*s}Q${x} ${hy+5*s} ${x+2.6*s} ${hy+2.4*s}" stroke="#231b33" stroke-width="${0.9*s}" fill="none"/>`
+   :o.mood==="sad"?`<path d="M${x-2.4*s} ${hy+4.4*s}Q${x} ${hy+2*s} ${x+2.4*s} ${hy+4.4*s}" stroke="#231b33" stroke-width="${0.9*s}" fill="none"/>`
+   :`<circle cx="${x}" cy="${hy+3.4*s}" r="${1.1*s}" fill="#231b33"/>`;
+ if(o.tear)g+=`<path d="M${x-3*s} ${hy+1*s}q-1.4 ${3*s} 0 ${3.6*s}q1.4 -${0.6*s} 0 -${3.6*s}" fill="#5aa9e6"/>`;
+ return g};
+const noura=(x,o)=>F(x,Object.assign({s:1.25,scarf:"#7b68a0",dress:"#c9bfe0"},o));
+const boy=(x,o)=>F(x,Object.assign({s:0.85,dress:"#7fb7d9",hair:"#2a1d14"},o));
+const ground=c=>`<rect width="160" height="110" fill="#eaf6fb"/><rect y="88" width="160" height="22" fill="${c||"#d5ece5"}"/>`;
+const wheel=(x,y,r)=>{let g=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#8f7cc0" stroke-width="2"/>`;for(let i=0;i<8;i++){const a=i*Math.PI/4;g+=`<line x1="${x}" y1="${y}" x2="${x+r*Math.cos(a)}" y2="${y+r*Math.sin(a)}" stroke="#8f7cc0" stroke-width="1"/><rect x="${x+r*Math.cos(a)-3}" y="${y+r*Math.sin(a)-2}" width="6" height="5" rx="1" fill="${["#e0a44a","#aad3c8","#f29bb0","#7fb7d9"][i%4]}"/>`}return g+`<path d="M${x-10} 88L${x} ${y}L${x+10} 88" stroke="#8f7cc0" stroke-width="2" fill="none"/>`};
+const balloon=(x,y,c)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="6.5" fill="${c}"/><path d="M${x} ${y+6.5}q2 8 -1 16" stroke="#555" stroke-width=".6" fill="none"/>`;
+const crowd=()=>{let g="";[[8,"#b9b1cf"],[22,"#c7c0db"],[138,"#b9b1cf"],[152,"#c7c0db"],[120,"#d3cde4"]].forEach(([x,c])=>{g+=`<circle cx="${x}" cy="55" r="7" fill="${c}"/><rect x="${x-7}" y="62" width="14" height="27" rx="4" fill="${c}"/>`});return g};
+const panels=[
+ {tag:"البداية",cap:"في يوم الإجازة ذهبت نورة مع أسرتها إلى مدينة الملاهي.",bub:[["r","ما أجمل الألوان والألعاب!"]],
+  svg:ground()+wheel(42,44,26)+balloon(132,46,"#f29bb0")+balloon(144,42,"#e0a44a")+balloon(138,54,"#aad3c8")+noura(100,{arm:12})},
+ {tag:"البداية",cap:"فجأة لاحظت نورة طفلًا صغيرًا يقف وحده قرب الدولاب ويبكي.",bub:[["r","لماذا يقف هذا الطفل وحده؟","think"]],
+  svg:ground()+wheel(48,44,26)+noura(118,{mood:"o"})+boy(58,{mood:"sad",tear:true})},
+ {tag:"المشكلة",cap:"اقتربت منه نورة بهدوء، فقال الطفل وهو خائف:",bub:[["l","ضعتُ… لا أجد أمي!"],["r","لا تخف، ما اسمك؟"]],
+  svg:ground("#f6ead3")+noura(110,{arm:-12})+boy(56,{mood:"sad",tear:true,s:1})},
+ {tag:"الأحداث المتصاعدة",cap:"قال: «اسمي سعود». كان الزحام شديدًا، فأمسكت نورة يده.",bub:[["r","تعال معي، سنسأل الموظفين."]],
+  svg:ground()+crowd()+noura(88,{arm:-10})+boy(68,{mood:"o",s:0.95})},
+ {tag:"الأحداث المتصاعدة",cap:"ساعدهما الموظف أبو خالد ودلّهما على مكتب المفقودات.",bub:[["l","تعاليا، سننادي على أمه الآن."]],
+  pos:"left:26%",svg:ground()+`<rect x="98" y="40" width="58" height="48" fill="#f6ead3" stroke="#2b2140" stroke-width="1.5"/><rect x="102" y="50" width="50" height="12" rx="2" fill="#7b68a0"/><text x="127" y="58.3" font-size="6" text-anchor="middle" fill="#fff" font-family="Cairo,Tahoma">مكتب المفقودات</text><rect x="116" y="66" width="18" height="22" fill="#d9cdb0" stroke="#2b2140" stroke-width="1"/>`+F(82,{s:1.3,dress:"#2f8f7b",cap:"#2f8f7b",hair:"#2a1d14",arm:12})+noura(30)+boy(50,{mood:"o",s:0.95})},
+ {tag:"الحل والنهاية",cap:"جاءت أم سعود مسرعة واحتضنته، وشكرت نورة على مساعدتها.",bub:[["l","شكرًا يا نورة، جزاكِ الله خيرًا!"],["r","الحمد لله"]],
+  svg:ground("#f6ead3")+F(56,{s:1.35,scarf:"#2b2140",dress:"#4a3b6b",arm:12})+boy(70,{s:0.95})+noura(122)+`<path d="M92 22c-3-5-10-2-7 3l7 7 7-7c3-5-4-8-7-3z" fill="#f29bb0"/><path d="M140 18l2 4 4 .6-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.6z" fill="#e0a44a"/>`}
+];
+const host=document.getElementById("comic");
+panels.forEach((p,i)=>{const f=document.createElement("figure");f.className="fr";f.style.margin="0";
+ f.innerHTML=`<figcaption class="cap"><i>${"١٢٣٤٥٦"[i]} – ${p.tag}</i>${p.cap}</figcaption><div class="scene${p.bub.length>1?" two":""}"><svg viewBox="0 0 160 110" aria-hidden="true">${p.svg}</svg>${p.bub.map(b=>`<div class="bub ${b[0]} ${b[2]||""}"${p.pos?` style="${p.pos}"`:""}>${b[1]}</div>`).join("")}</div>`;
+ host.appendChild(f)});
+}
+</script>
 <script>
 {
 const roles=[
