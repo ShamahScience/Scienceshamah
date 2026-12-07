@@ -725,6 +725,14 @@
   .mmsg { font-size: 14px; line-height: 1.6; min-height: 44px; margin-top: 4px; color: #4a3418; }
   .mleg { text-align: center; font-size: 14px; margin: 4px 0; }
   @keyframes mdrop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(150px); opacity: 0; } }
+  .slide.exm.on { display: flex; align-items: center; justify-content: center; }
+  .exm .eb { width: min(92%, 900px); max-height: 100%; background: linear-gradient(#fff, #f3faef); border: 4px double var(--leaf, #2E8B45); border-radius: 22px; padding: 2.5vh 3vw; text-align: center; box-shadow: 0 8px 24px #0002; }
+  .exm .ei { font-size: 7vh; line-height: 1; }
+  .exm h2 { font-size: clamp(30px, 8vh, 70px); color: #1f6b35; margin: 1vh 0; line-height: 1.3; }
+  .exm .es { font-size: clamp(20px, 4vh, 34px); color: #c2366f; font-weight: 900; }
+  .exm .ed { display: inline-block; margin: 2vh 0; font-size: clamp(20px, 4vh, 34px); background: #fff; border: 2px solid #2E8B45; border-radius: 14px; padding: 1vh 2vw; line-height: 1.7; }
+  .exm .eu { font-size: clamp(18px, 3.4vh, 30px); }
+  .exm .eg { margin-top: 1.5vh; font-size: clamp(20px, 3.8vh, 32px); color: #1f6b35; font-weight: 900; }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مختبر التربة"><link rel="apple-touch-icon" href="img/guard_face.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></head>
 <body data-env="sky">
@@ -752,6 +760,7 @@
 <section class="panel on" id="start">
   <div class="show">
     <div class="slide on"><div style="position:relative;height:100%;aspect-ratio:1671/941;max-width:100%;margin:0 auto"><img src="img/r_gate.jpg" alt="بوابة مختبر التربة الرقمي" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:14px"><b id="gday" style="position:absolute;left:72%;top:9.3%;width:18%;text-align:center;font-size:2.2vh;color:#5a3820"></b><b id="gdate" style="position:absolute;left:9%;top:9.3%;width:21%;text-align:center;font-size:2vh;color:#5a3820"></b></div><script>(function(){var d=new Date();try{document.getElementById("gday").textContent=d.toLocaleDateString("ar-SA",{weekday:"long"});document.getElementById("gdate").textContent=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});}catch(e){}})();</script></div>
+    <div class="slide exm"><div class="eb"><div class="ei">📝</div><h2>اختبار علوم الفترة الثانية</h2><div class="es">الصف السادس الابتدائي</div><div class="ed">📅 <b id="exday"></b><br><b id="exdate"></b></div><div class="eu">أجهزة الجسم • الأنظمة البيئية</div><div class="eg">بالتوفيق يا عالماتي 💗</div></div><script>(function(){var d=new Date();try{document.getElementById("exday").textContent=d.toLocaleDateString("ar-SA",{weekday:"long"});document.getElementById("exdate").textContent=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});}catch(e){}})();</script></div>
     <div class="slide"><img src="img/morning.jpg" alt="صباح العلم والعطاء"></div>
     <div class="slide"><img src="img/greet.jpg" alt="صباح الخير طالباتي الجميلات"></div>
     <div class="slide"><img src="img/rules.jpg" alt="القوانين الصفية"></div>
@@ -1123,92 +1132,8 @@ function fStep(d) { fsi = d < -1 ? 0 : Math.min(5, fsi + d); LQA('#fsvg .fst').f
 // ===== رحلة داخل نطاقات التربة (الصورة الحقيقية)
 var HZ = [['🌳 السطح', 1050, 330, .62, 'نبدأ منْ سطحِ الأرضِ… كلُّ طبقةٍ منْ طبقاتِ التربةِ تسمّى نطاقَ التربة.'], ['🅰️ النطاق أ', 760, 420, 1.35, 'التربةُ السطحية: يحملُ معظمَ المغذّياتِ ويحوي الدُّبال، وتنمو فيها معظمُ جذورِ النباتات.'],
   ['🅱️ النطاق ب', 900, 590, 1.35, 'التربةُ تحتَ السطحية: دُبالٌ قليلٌ ونسبةٌ كبيرةٌ منَ الصخورِ المفتّتة.'], ['🅲 النطاق ج', 1150, 800, 1.35, 'قطعٌ كبيرةٌ منْ صخورِ التجويةِ، صلبةٌ فوقَ الصخورِ غيرِ المجوّاة.'], ['🪨 الصخور', 1100, 880, 2.1, 'الصخورُ غيرُ المجوّاة… ويختلفُ سُمكُ كلِّ نطاقٍ منْ منطقةٍ إلى أخرى.']];
-// ===== نطاقات التربة ثلاثية الأبعاد (مكعب تربة يتحرّك بالسحب)
-(function () {
-  const css = `
-.s3wrap{position:relative;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,#fffaf0,#f1e2c4 70%);border:2px solid #e2cba0;overflow:hidden}
-.s3stage{direction:ltr;height:400px;perspective:1100px;perspective-origin:50% 35%;touch-action:none;cursor:grab;user-select:none;position:relative}
-.s3stage:active{cursor:grabbing}
-.s3scene{position:absolute;left:50%;top:48%;width:0;height:0;transform-style:preserve-3d;transition:transform .08s linear}
-.s3slab{position:absolute;left:0;top:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .3s;cursor:pointer}
-.s3f{position:absolute;left:0;top:0;backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
-.s3f.front{display:flex;align-items:center;justify-content:center}
-.s3f.front b{font:700 15px 'Noto Naskh Arabic',serif;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.6);background:rgba(0,0,0,.18);border-radius:10px;padding:0 10px;white-space:nowrap}
-.s3slab.dim{filter:saturate(.55) brightness(.8)}
-.s3slab.on .s3f{box-shadow:inset 0 0 0 3px #ffd54a}
-.s3plant{position:absolute;left:0;top:0;font-size:30px;transform-origin:50% 100%;line-height:1}
-.s3tip{position:absolute;bottom:8px;left:10px;font-size:13px;color:#7a5a2c;background:#fff8e8;border-radius:10px;padding:2px 10px}
-.s3help{position:absolute;top:8px;right:10px;font-size:13px;color:#7a5a2c;background:#fff8e8;border-radius:10px;padding:2px 10px}
-@media(max-width:600px){.s3stage{height:330px}}
-`;
-  const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-})();
-var S3 = { rx: -20, ry: -32, ex: 0, on: 0, mode: '3d' };
-// [label, front colour/texture, top colour, height]
-var S3L = [
-  ['🌳 السطح', 'linear-gradient(#5aa63a,#3f7f27)', 'radial-gradient(circle at 20% 30%,#7cc24f 0 6px,transparent 7px),radial-gradient(circle at 70% 60%,#6db343 0 7px,transparent 8px),#5aa63a', 16],
-  ['🅰️ النطاق أ • التربة السطحية', 'radial-gradient(circle at 15% 30%,#2a1a0e 0 2px,transparent 3px),radial-gradient(circle at 55% 70%,#2a1a0e 0 2px,transparent 3px),radial-gradient(circle at 85% 40%,#6b4a2b 0 3px,transparent 4px),repeating-linear-gradient(100deg,transparent 0 22px,rgba(230,205,160,.55) 23px 24px,transparent 25px 47px),#4b301c', '#4b301c', 70],
-  ['🅱️ النطاق ب • تحت السطحية', 'radial-gradient(circle at 20% 35%,#c9a77c 0 5px,transparent 6px),radial-gradient(circle at 60% 65%,#b8936a 0 6px,transparent 7px),radial-gradient(circle at 85% 30%,#d2b38c 0 4px,transparent 5px),radial-gradient(circle at 40% 80%,#a98159 0 5px,transparent 6px),#8a5a33', '#8a5a33', 80],
-  ['🅲 النطاق ج • صخور مجوّاة', 'radial-gradient(ellipse 20px 14px at 18% 35%,#9a9187 0 90%,transparent),radial-gradient(ellipse 26px 16px at 55% 60%,#8d857c 0 90%,transparent),radial-gradient(ellipse 18px 13px at 85% 30%,#a59c91 0 90%,transparent),radial-gradient(ellipse 22px 14px at 35% 85%,#958d83 0 90%,transparent),#b07a45', '#b07a45', 86],
-  ['🪨 الصخور غير المجوّاة', 'repeating-linear-gradient(35deg,transparent 0 30px,rgba(0,0,0,.18) 31px 32px,transparent 33px 60px),linear-gradient(#8c8c94,#6e6e76)', '#7d7d84', 56],
-];
-function s3Build(host) {
-  const W = 300, D = 190, H = S3L.reduce((a, l) => a + l[3], 0);
-  let y = -H / 2;
-  const slabs = S3L.map(([n, fr, tp, h], i) => {
-    const cy = y + h / 2; y += h;
-    const f = (cls, w, hh, tr, bg, inner = '') => `<div class="s3f ${cls}" style="width:${w}px;height:${hh}px;transform:translate(${-w / 2}px,${-hh / 2}px) ${tr};background:${bg}">${inner}</div>`;
-    const side = fr.replace(/repeating-linear-gradient\(100deg[^)]*\),/, '');
-    const plants = i === 0 ? `<div style="position:absolute;left:0;top:0;transform-style:preserve-3d;transform:translateY(${-h / 2}px)">${[[-110, -50, '🌳'], [-30, 40, '🌿'], [60, -30, '🌱'], [110, 50, '🌾'], [10, -70, '🌼']].map(([x, z, e]) => `<span class="s3plant" style="transform:translate(${x - 15}px,-30px) translateZ(${z}px) rotateY(${-S3.ry}deg)" data-bb="1">${e}</span>`).join('')}</div>` : '';
-    return `<div class="s3slab" data-i="${i}" data-cy="${cy}" data-h="${h}" onclick="dig(${i})">
-      ${f('front', W, h, `translateZ(${D / 2}px)`, fr, i ? `<b>${n}</b>` : '')}
-      ${f('back', W, h, `rotateY(180deg) translateZ(${D / 2}px)`, side)}
-      ${f('right', D, h, `rotateY(90deg) translateZ(${W / 2}px)`, side)}
-      ${f('left', D, h, `rotateY(-90deg) translateZ(${W / 2}px)`, side)}
-      ${f('top', W, D, `rotateX(90deg) translateZ(${h / 2}px)`, tp)}
-      ${f('bottom', W, D, `rotateX(-90deg) translateZ(${h / 2}px)`, tp)}${plants}</div>`;
-  }).join('');
-  host.innerHTML = `<div class="s3wrap"><div class="s3stage" id="s3stage"><div class="s3scene" id="s3scene">${slabs}</div></div><span class="s3help">👆 اسحبي المكعب لتدويره</span><span class="s3tip" id="s3tip"></span></div>`;
-  const stg = host.querySelector('#s3stage'); let d = null, sx, sy, a, b;
-  stg.addEventListener('pointerdown', (e) => { if (e.target.closest('.s3slab') && e.pointerType === 'mouse' && e.button !== 0) return; d = e.pointerId; sx = e.clientX; sy = e.clientY; a = S3.rx; b = S3.ry; S3.mv = false; });
-  stg.addEventListener('pointermove', (e) => { if (d !== e.pointerId) return; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) + Math.abs(dy) > 5) { S3.mv = true; try { stg.setPointerCapture(e.pointerId); } catch (_) {} } S3.ry = b + dx * .45; S3.rx = Math.max(-70, Math.min(10, a - dy * .35)); s3Place(); });
-  const up = (e) => { if (d === e.pointerId) d = null; };
-  stg.addEventListener('pointerup', up); stg.addEventListener('pointercancel', up);
-  stg.addEventListener('click', (e) => { if (S3.mv) { e.stopPropagation(); e.preventDefault(); S3.mv = false; } }, true);
-  s3Place();
-}
-function s3Place() {
-  const sc = document.getElementById('s3scene'); if (!sc) return;
-  sc.style.transform = `scale(${S3.sc || .8}) rotateX(${S3.rx}deg) rotateY(${S3.ry}deg)`;
-  sc.querySelectorAll('.s3slab').forEach((s) => {
-    const i = +s.dataset.i, gap = S3.ex * (i - 2) * 34, on = S3.on === i && S3.mode === '3d';
-    s.style.transform = `translateY(${+s.dataset.cy + gap}px) translateZ(${on ? 70 : 0}px)`;
-    s.classList.toggle('on', on); s.classList.toggle('dim', S3.on != null && !on && S3.ex === 0 && S3.on > 0);
-  });
-  sc.querySelectorAll('.s3plant').forEach((p) => { p.style.transform = p.style.transform.replace(/rotateY\([^)]*\)/, `rotateY(${-S3.ry}deg)`); });
-}
-function s3Explode() { S3.ex = S3.ex ? 0 : 1; s3Place(); const b = LQ('#s3ex'); if (b) b.textContent = S3.ex ? '🧱 أعيدي الطبقات' : '🪜 افصلي الطبقات'; ltone(S3.ex ? 520 : 330, .2, 'sine', .1); }
-function s3Mode() {
-  S3.mode = S3.mode === '3d' ? 'photo' : '3d';
-  const host = LQ('#s3host'); if (!host) return;
-  if (S3.mode === 'photo') { host.innerHTML = `<div class="prof"><img id="pimg" src="img/r_profile.jpg" alt="مقطع حقيقي في التربة"><span class="plab" id="plab"></span></div>`; }
-  else s3Build(host);
-  LQ('#s3mode').textContent = S3.mode === '3d' ? '📷 الصورة الحقيقية' : '🧊 المجسّم ثلاثي الأبعاد';
-  LQ('#s3ex').style.display = S3.mode === '3d' ? '' : 'none';
-  dig(hzi);
-}
-function profDraw(id) {
-  S3.mode = '3d'; S3.ex = 0;
-  document.getElementById(id).innerHTML = `<div id="s3host"></div><div class="lnav">${HZ.map(([n], i) => `<button class="btn" onclick="dig(${i})">${n}</button>`).join('')}<button class="btn" onclick="openScope(['A','A','B','C','C'][hzi])">🔬 افحصي بالمجهر</button><button class="btn" id="s3ex" onclick="s3Explode()">🪜 افصلي الطبقات</button><button class="btn" id="s3mode" onclick="s3Mode()">📷 الصورة الحقيقية</button></div><p class="hcap" id="hcap"></p>`;
-  s3Build(LQ('#s3host')); dig(0);
-}
-var hzi = 0;
-function dig(i) {
-  hzi = i; const [n, cx, cy, mz, t] = HZ[i];
-  if (S3.mode === '3d') { S3.on = i; s3Place(); const tp = LQ('#s3tip'); if (tp) tp.textContent = n; }
-  else { const P = LQ('.prof'), W = P.clientWidth || 560, H = P.clientHeight || 330, z = W / 1672 * [1, 2.4, 2.4, 2.4, 3.2][i]; LQ('#pimg').style.transform = `translate(${Math.min(0, Math.max(W - 1672 * z, W / 2 - cx * z))}px, ${Math.min(0, Math.max(H - 941 * z, H / 2 - cy * z))}px) scale(${z})`; LQ('#plab').textContent = n; }
-  LQ('#hcap').textContent = t; LQA('.lnav .btn').forEach((bb, k2) => bb.classList.toggle('main', k2 === i)); ltone(300 - i * 30, .25, 'triangle', .12);
-}
+function profDraw(id) { document.getElementById(id).innerHTML = `<div class="prof"><img id="pimg" src="img/r_profile.jpg" alt="مقطع حقيقي في التربة"><span class="plab" id="plab"></span></div><div class="lnav">${HZ.map(([n], i) => `<button class="btn" onclick="dig(${i})">${n}</button>`).join('')}<button class="btn" onclick="openScope(['A','A','B','C','C'][hzi])">🔬 افحصي بالمجهر</button></div><p class="hcap" id="hcap"></p>`; dig(0); }
+var hzi = 0; function dig(i) { hzi = i; const [n, cx, cy, mz, t] = HZ[i], P = LQ('.prof'), W = P.clientWidth || 560, H = P.clientHeight || 330, z = W / 1672 * [1, 2.4, 2.4, 2.4, 3.2][i]; LQ('#pimg').style.transform = `translate(${Math.min(0, Math.max(W - 1672 * z, W / 2 - cx * z))}px, ${Math.min(0, Math.max(H - 941 * z, H / 2 - cy * z))}px) scale(${z})`; LQ('#plab').textContent = n; LQ('#hcap').textContent = t; LQA('.lnav .btn').forEach((bb, k2) => bb.classList.toggle('main', k2 === i)); ltone(300 - i * 30, .25, 'triangle', .12); }
 
 // ===== التعرية (الصورة الحقيقية)
 function eroDraw(id) { document.getElementById(id).innerHTML = `<div class="eimg" id="eimg"><img src="img/r_erosion.jpg" alt="تربة بلا حماية وتربة محمية"><div class="rainov"></div><span class="el l">🌧️ بلا نباتات: التربةُ تنجرف</span><span class="el r">🌳 جذور ومصاطب ومصدّات: التربةُ ثابتة</span></div><div class="rrow"><button class="btn main" onclick="rain()">🌧️ أمطري بغزارة</button></div>`; }
