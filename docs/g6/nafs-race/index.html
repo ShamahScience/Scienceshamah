@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-game="nafs-race" data-title="سباق نافس الذهبي">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سباق نافس الذهبي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --g: #2E8B45; --gd: #1f6b35; --gold: #f2b416; --pink: #c2366f; --ink: #1d2b22; --bg: #f3faef; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Tajawal, Tahoma, sans-serif; font-weight: 700; color: var(--ink);
+    background: radial-gradient(circle at 15% 10%, #fff7d6 0, transparent 40%), radial-gradient(circle at 90% 90%, #dff3e4 0, transparent 45%), var(--bg); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 14px 16px 40px; }
+  .must { background: linear-gradient(90deg, #c2366f, #e2557a); color: #fff; text-align: center; border-radius: 14px; padding: 8px 12px; font-size: 18px; font-weight: 800; box-shadow: 0 4px 12px #c2366f44; }
+  .card { background: #fff; border-radius: 22px; padding: 18px; margin-top: 14px; box-shadow: 0 8px 24px #1f6b3522; border: 2px solid #e3f1e3; }
+  .hero { text-align: center; }
+  .hero .logo { height: 70px; }
+  h1 { font-family: Lalezar, Tajawal, sans-serif; font-weight: 400; color: var(--gd); font-size: clamp(34px, 9vw, 54px); margin: 6px 0 0; line-height: 1.25; }
+  .sub { color: var(--pink); font-size: 19px; margin: 4px 0 10px; }
+  .stations { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .stations div { border-radius: 14px; padding: 8px; font-size: 16px; color: #fff; text-align: center; }
+  .how { background: #fff8e1; border: 2px dashed var(--gold); border-radius: 14px; padding: 10px 14px; font-size: 16px; line-height: 1.9; text-align: right; }
+  label { display: block; margin: 12px 0 4px; font-size: 17px; }
+  input, select { width: 100%; font: inherit; font-size: 19px; padding: 10px 12px; border: 2px solid var(--g); border-radius: 12px; background: #fff; }
+  .btn { font: inherit; font-weight: 800; font-size: 20px; border: 0; border-radius: 16px; padding: 12px 22px; cursor: pointer; background: var(--g); color: #fff; box-shadow: 0 5px 0 var(--gd); transition: transform .1s; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--gd); }
+  .btn.gold { background: var(--gold); color: #3d2a00; box-shadow: 0 5px 0 #b88200; }
+  .btn.pink { background: var(--pink); box-shadow: 0 5px 0 #8e2350; }
+  .btn.w { width: 100%; margin-top: 14px; }
+  .top { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-top: 12px; }
+  .chip { border-radius: 999px; padding: 6px 14px; font-size: 16px; color: #fff; }
+  .score { background: #fff; border: 2px solid var(--gold); border-radius: 999px; padding: 4px 14px; font-size: 18px; }
+  .bar { height: 12px; background: #e6efe6; border-radius: 99px; overflow: hidden; margin-top: 10px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--g), var(--gold)); transition: width .4s; }
+  .oc { display: flex; gap: 10px; align-items: center; background: #f3f0fb; border: 2px solid #9b8bd6; border-radius: 14px; padding: 8px 12px; font-size: 15px; color: #3e2f7a; line-height: 1.7; }
+  .oc img { height: 38px; }
+  .qn { font-size: 15px; color: #6b7b70; }
+  .q { font-size: 22px; line-height: 1.8; margin: 6px 0 10px; }
+  .qimg { display: block; max-width: 100%; max-height: 200px; margin: 0 auto 10px; border-radius: 12px; }
+  .ops { display: grid; gap: 10px; }
+  .op { font: inherit; font-weight: 700; font-size: 20px; text-align: right; background: #fff; border: 2.5px solid #cfe3d2; border-radius: 16px; padding: 12px 14px; cursor: pointer; display: flex; gap: 10px; align-items: center; }
+  .op b { background: #eef6e9; color: var(--gd); border-radius: 10px; min-width: 34px; text-align: center; padding: 2px 0; }
+  .op.ok { background: #dff3d8; border-color: var(--g); }
+  .op.no { background: #fde3e8; border-color: #d23b5b; animation: shake .35s; }
+  .op:disabled { cursor: default; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .msg { min-height: 30px; margin-top: 10px; font-size: 19px; text-align: center; }
+  .msg.good { color: var(--g); } .msg.bad { color: #c0392b; }
+  .done { text-align: center; }
+  .medal { font-size: 80px; animation: pop .6s; }
+  @keyframes pop { 0% { transform: scale(.2) rotate(-30deg); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  .cert img { width: 100%; border-radius: 12px; box-shadow: 0 6px 18px #0003; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 14px; }
+  .send { background: #fff0f6; border: 2.5px solid var(--pink); border-radius: 16px; padding: 12px; text-align: center; font-size: 19px; line-height: 1.8; margin-top: 14px; color: #8e2350; }
+  .foot { text-align: center; color: var(--gd); margin-top: 18px; font-size: 16px; }
+  .conf { position: fixed; top: -20px; font-size: 26px; pointer-events: none; animation: fall 2.6s linear forwards; z-index: 9; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="must">📌 مهمة أدائية – ضرورية الإرسال</div>
+
+  <section id="start" class="card hero">
+    <img class="logo" src="img/logo.png" alt="نافس">
+    <h1>🏁 سباق نافس الذهبي</h1>
+    <div class="sub">مهارات نافس: أجهزة الجسم • الأنظمة البيئية — الصف السادس</div>
+    <div class="stations" id="stList"></div>
+    <div class="how">
+      🎯 أربع محطات، في كل محطة <b>٥ أسئلة</b> من تدريبات نافس التي حللناها.<br>
+      ⭐ كل إجابة صحيحة من أول محاولة = درجة (المجموع ٢٠).<br>
+      🏆 في النهاية تظهر <b>شهادتك باسمك</b>… احفظيها وأرسليها في مجموعة الفصل.
+    </div>
+    <label for="nm">✍️ اكتبي اسمك الثلاثي (يظهر في الشهادة):</label>
+    <input id="nm" autocomplete="name" placeholder="اسم الطالبة">
+    <label for="cl">🏫 الفصل:</label>
+    <select id="cl"><option value="سادس أول">سادس أول</option><option value="سادس ثاني">سادس ثاني</option></select>
+    <button class="btn w" id="go">ابدئي السباق 🚀</button>
+  </section>
+
+  <section id="game" hidden>
+    <div class="top"><span class="chip" id="stChip"></span><span class="score">⭐ <span id="sc">٠</span> / ٢٠</span></div>
+    <div class="bar"><i id="bar" style="width:0"></i></div>
+    <div class="card" id="qbox"></div>
+  </section>
+
+  <section id="end" class="card" hidden>
+    <div class="done"><div class="medal">🏆</div><h1 style="font-size:38px">أحسنتِ يا <span id="eName"></span>!</h1>
+      <div class="sub" id="eScore"></div></div>
+    <div class="cert"><img id="certImg" alt="الشهادة"></div>
+    <div class="send">📤 <b>مهمة أدائية ضرورية الإرسال</b><br>احفظي صورة الشهادة، وأرسليها في مجموعة الفصل.</div>
+    <div class="row">
+      <button class="btn" id="save">💾 حفظ الشهادة (صورة)</button>
+      <button class="btn gold" id="pdf">📄 الشهادة PDF</button>
+      <button class="btn pink" id="again">🔁 أعيدي السباق</button>
+    </div>
+    <p class="foot" id="hint" style="font-size:15px;color:#6b7b70">إن لم يبدأ الحفظ: اضغطي على صورة الشهادة مطوّلًا ثم «حفظ الصورة».</p>
+  </section>
+
+  <div class="foot">معلمة المادة: أ/ شامه البقمي 💚</div>
+</div>
+<canvas id="cv" hidden></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const ST = [{"k": "sys", "ic": "🫁", "n": "محطة أجهزة الجسم", "c": "#e2557a", "o": "تحديد أجهزة الجسم الرئيسة وأعضائها المتخصصة وربطها بوظائفها لدعم نمو المخلوقات الحية النبات والحيوان وبقائها", "qs": [{"oc": "sys", "q": "إذا توقف عمل الرئتين، فما النتيجة التي تحدث لبقية أجهزة الجسم؟", "o": ["تعمل بشكل أفضل", "يقل الأكسجين فلا تعمل بكفاءة", "تستمر بالعمل كالمعتاد", "تزداد عملية الهضم"], "a": 1, "img": ""}, {"oc": "sys", "q": "ما الذي يشترك فيه الطيور والثدييات؟", "o": ["تستخدم الأجنحة في الطيران", "تعيش في الماء", "لها ريش يغطي أجسامها", "تستخدم الرئات في التنفس"], "a": 3, "img": ""}, {"oc": "sys", "q": "تقوم العضلات بالعمل في أزواج متقابلة. ماذا سيحدث إذا انقبضت العضلة الأولى في الزوج دون أن تنبسط العضلة المقابلة لها؟", "o": ["ستصبح الحركة أكثر مرونة", "ستنكسر العظمة بسبب الشد", "ستنقلب العظمة في الاتجاه المعاكس", "ستبقى العظمة ثابتة ولا تتحرك"], "a": 3, "img": ""}, {"oc": "sys", "q": "الديدان المفلطحة والحلازين والبزّاقات تتبادل الغازات عن طريق:", "o": ["القشور", "الانتشار", "القصيبات", "الرئات"], "a": 1, "img": "snails"}, {"oc": "sys", "q": "أي من الحيوانات التالية تمتلك رئات تشبه صفحات الكتاب؟", "o": ["العنكبوت", "السمك", "الطيور", "الضفدع"], "a": 0, "img": ""}]}, {"k": "eco1", "ic": "🌳", "n": "محطة النظام البيئي", "c": "#2E8B45", "o": "وصف مكونات النظام البيئي، وتفسير أثر توافر الموارد المختلفة في النظم البيئية على بقاء المخلوقات الحية فيها واستمرارها، واقتراح حلول للمشكلات المؤثرة في استقرار النظام البيئي", "qs": [{"oc": "eco1", "q": "إذا ماتت جماعة الضفادع في البركة، فإن ذلك سيؤثر على:", "o": ["جماعة الضفادع فقط", "النباتات فقط", "لا يؤثر أبداً", "المجتمع الحيوي كله"], "a": 3, "img": ""}, {"oc": "eco1", "q": "لماذا تكون المجتمعات الحيوية أكبر في الغابات الاستوائية من المناطق القطبية؟", "o": ["لوجود عدد أكبر من الحيوانات المفترسة", "لأن الغابات توفر موارد أكثر للحياة", "لأن الحيوانات في الغابات أصغر حجماً", "بسبب كثرة الثلوج"], "a": 1, "img": ""}, {"oc": "eco1", "q": "العلاقة بين النمل وشجر الأكاسيا مثال على:", "o": ["علاقة تبادل منفعة", "علاقة تنافس", "علاقة تعايش", "افتراس"], "a": 0, "img": ""}, {"oc": "eco1", "q": "أيّ من التالي يُعد نظاماً بيئياً صغيراً؟", "o": ["الصحراء", "جذع شجرة", "المحيط", "الغابة"], "a": 1, "img": ""}, {"oc": "eco1", "q": "القندس عندما يبني سداً في النهر، فإنّه:", "o": ["يغيّر النظام البيئي", "يزيد عدد النباتات", "يحمي الحيوانات من الانقراض", "يجعل الماء أكثر نقاءً"], "a": 0, "img": ""}]}, {"k": "eco2", "ic": "☀️", "n": "محطة الطاقة وتدوير المادة", "c": "#e09a12", "o": "تمثيل العلاقات بين المخلوقات الحية والتي تؤدي إلى تدوير المادة في النظام البيئي، وتحديد العلاقة بين النباتات وطاقة الشمس لإنتاج الغذاء", "qs": [{"oc": "eco2", "q": "الأفعى قد تكون مفترساً حين تبتلع فأراً، وقد تكون فريسة عندما يأكلها الصقر. ما الذي يوضحه ذلك؟", "o": ["جميع المخلوقات تنتج غذاءها بنفسها", "الصقر منتج", "المحللات تأكل الأفاعي دائماً", "قد تكون مفترسات أو فرائس في أوقات مختلفة"], "a": 3, "img": ""}, {"oc": "eco2", "q": "إذا انقرضت المنتجات من النظام البيئي، فما الذي سيحدث لبقية المخلوقات الحية؟", "o": ["ستزداد أعدادها", "لن تتأثر", "ستبقى كما هي", "ستنقرض"], "a": 3, "img": ""}, {"oc": "eco2", "q": "أي المخلوقات تُنتج أكثر من نصف عمليات البناء الضوئي على الأرض؟", "o": ["الفطريات", "الطيور", "العوالق النباتية", "الثعالب"], "a": 2, "img": ""}, {"oc": "eco2", "q": "لماذا تمتلك آكلات الأعشاب أسناناً مسطحة في مؤخرة الفم؟", "o": ["للدفاع عن نفسها", "لتمزيق اللحوم", "لطحن الطعام", "للتهوية"], "a": 2, "img": ""}, {"oc": "eco2", "q": "إذا لم يحدث البناء الضوئي على الأرض، فما النتيجة المتوقعة؟", "o": ["تزداد أعداد المفترسات", "تزداد أعداد المحللات", "يقل الأكسجين وتنقرض المخلوقات الحية", "لا يحدث أي تغير"], "a": 2, "img": ""}]}, {"k": "adp", "ic": "🦆", "n": "محطة التكيّف والبقاء", "c": "#1f78bd", "o": "وصف تأثير التغيرات البيئية على النباتات والحيوانات التي تعيش في بيئات محددة، واستنتاج دور التكيفات التركيبية والسلوكية في مساعدتها على البقاء في مواطنها", "qs": [{"oc": "adp", "q": "ما الذي يحدث عندما تتجاوز أعداد الفهود السعة التحملية للغابة؟", "o": ["تنتقل الفهود إلى مناطق عشبية", "تتناقص كمية الأمطار", "يصعب على الفهود الحصول على الغذاء", "تزداد أعداد الفرائس"], "a": 2, "img": ""}, {"oc": "adp", "q": "أي مما يلي يُعد مثالاً على التكيف التركيبي؟", "o": ["سير الفيلة في قطعان", "البيات الشتوي للدببة", "هجرة الطيور في الشتاء", "أرجل البط الملتصقة الأصابع"], "a": 3, "img": ""}, {"oc": "adp", "q": "ما الهدف من إفراز بعض النباتات مواد كيميائية كريهة الطعم أو سامة؟", "o": ["الحماية من الحيوانات المفترسة", "منع فقدان الماء", "زيادة معدل النمو", "جذب ناقلات حبوب اللقاح"], "a": 0, "img": ""}, {"oc": "adp", "q": "تفقد أشجار البلوط أوراقها في الشتاء، لماذا؟", "o": ["لتجنب فقدان الماء", "كمية مياه الأمطار ودرجة الحرارة", "هجرة الطيور الموسمية", "وجود الحيوانات المفترسة"], "a": 0, "img": ""}, {"oc": "adp", "q": "في منطقة عشبية نجد آكلات الأعشاب أكثر من الصحراء، السبب:", "o": ["قلة الماء في العشب", "كثرة المفترسات في الصحراء", "قلة الفرائس في العشب", "كثرة الغذاء في العشب"], "a": 3, "img": ""}]}];
+const $ = (id) => document.getElementById(id);
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const L = ['أ', 'ب', 'ج', 'د'];
+const PRAISE = ['أحسنتِ! 🌟', 'رائعة! 👏', 'إجابة ذهبية! 🥇', 'ممتاز! 💚', 'بطلة نافس! 🏅'];
+let state = { s: 0, i: 0, score: 0, name: '', cls: 'سادس أول', tries: 0 };
+
+$('stList').innerHTML = ST.map((s) => `<div style="background:${s.c}">${s.ic} ${s.n}</div>`).join('');
+// اسم الطالبة من هوية المنصة إن وُجدت
+setTimeout(() => { try { const m = window.currentStudent && window.currentStudent(); if (m) { if (!$('nm').value) $('nm').value = m.name; $('cl').value = m.cls === '6b' ? 'سادس ثاني' : 'سادس أول'; } } catch (e) {} }, 600);
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function confetti(n) { const e = ['⭐', '🎉', '💚', '🏆', '✨']; for (let k = 0; k < (n || 24); k++) { const d = document.createElement('div'); d.className = 'conf'; d.textContent = e[k % e.length]; d.style.left = Math.random() * 100 + 'vw'; d.style.animationDelay = Math.random() * .8 + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 3600); } }
+function done() { return ST.slice(0, state.s).reduce((a, s) => a + s.qs.length, 0) + state.i; }
+
+$('go').onclick = () => {
+  state.name = $('nm').value.trim(); state.cls = $('cl').value;
+  if (state.name.length < 3) { $('nm').focus(); $('nm').style.borderColor = '#d23b5b'; $('nm').placeholder = 'اكتبي اسمك أولًا 🙏'; return; }
+  state.s = 0; state.i = 0; state.score = 0;
+  $('start').hidden = true; $('game').hidden = false; stationIntro();
+};
+
+function head() {
+  const s = ST[state.s];
+  $('stChip').textContent = `${s.ic} ${s.n} (${ar(state.s + 1)}/٤)`; $('stChip').style.background = s.c;
+  $('sc').textContent = ar(state.score); $('bar').style.width = (done() / 20 * 100) + '%';
+}
+function stationIntro() {
+  head(); const s = ST[state.s];
+  $('qbox').innerHTML = `<div class="done"><div class="medal">${s.ic}</div><h1 style="font-size:34px;color:${s.c}">${s.n}</h1></div>
+    <div class="oc"><img src="img/logo.png" alt=""><span><b>ناتج التعلم:</b> ${s.o}</span></div>
+    <button class="btn w" id="sgo">ابدئي أسئلة المحطة ←</button>`;
+  $('sgo').onclick = showQ; scrollTo(0, 0);
+}
+function showQ() {
+  head(); const s = ST[state.s], q = s.qs[state.i]; state.tries = 0;
+  const order = shuffle([0, 1, 2, 3]);
+  $('qbox').innerHTML = `<div class="qn">السؤال ${ar(done() + 1)} من ٢٠</div><p class="q">${q.q}</p>${q.img ? `<img class="qimg" src="img/${q.img}.png" alt="">` : ''}
+    <div class="ops">${order.map((k, n) => `<button class="op" data-k="${k}"><b>${L[n]}</b><span>${q.o[k]}</span></button>`).join('')}</div><div class="msg" id="msg"></div>`;
+  $('qbox').querySelectorAll('.op').forEach((b) => b.onclick = () => pick(b, q));
+}
+function pick(b, q) {
+  const k = +b.dataset.k, m = $('msg');
+  if (k === q.a) {
+    b.classList.add('ok'); if (state.tries === 0) state.score++;
+    m.className = 'msg good'; m.textContent = state.tries === 0 ? PRAISE[done() % PRAISE.length] + ' +١ ⭐' : 'صحيح ✔ (الدرجة للمحاولة الأولى فقط)';
+    $('qbox').querySelectorAll('.op').forEach((x) => x.disabled = true); head();
+    setTimeout(nextQ, 1100);
+  } else {
+    state.tries++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); b.disabled = true;
+    m.className = 'msg bad'; m.textContent = 'حاولي مرة أخرى 💡';
+  }
+}
+function nextQ() {
+  state.i++;
+  if (state.i < ST[state.s].qs.length) return showQ();
+  const s = ST[state.s]; state.s++; state.i = 0; confetti(14);
+  if (state.s >= ST.length) return finish();
+  $('qbox').innerHTML = `<div class="done"><div class="medal">🏅</div><h1 style="font-size:32px;color:${s.c}">أنهيتِ ${s.n}!</h1><div class="sub">درجتك حتى الآن: ${ar(state.score)} من ${ar(done())}</div>
+    <button class="btn w" id="nx">إلى المحطة التالية ←</button></div>`;
+  $('nx').onclick = stationIntro; $('bar').style.width = (done() / 20 * 100) + '%';
+}
+
+function hijri() { try { return new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+function loadImg(src) { return new Promise((r) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
+function star(g, x, y, r, c) { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.closePath(); g.fillStyle = c; g.fill(); }
+async function drawCert() {
+  const cv = $('cv'), W = 1754, H = 1240; cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const [logo, moe] = await Promise.all([loadImg('img/logo.png'), loadImg('img/moe.svg')]);
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#f1fbef'); bg.addColorStop(.5, '#fffdf4'); bg.addColorStop(1, '#fff1f6'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 36; i++) star(g, (i * 331) % W, i % 2 ? (i * 97) % 40 + 18 : H - (i * 89) % 40 - 18, 6 + (i % 4) * 3, i % 3 ? '#ffe08a' : '#cde9d3');
+  const gold = g.createLinearGradient(0, 0, W, 0); gold.addColorStop(0, '#e9a90c'); gold.addColorStop(.5, '#ffe69a'); gold.addColorStop(1, '#e9a90c');
+  g.lineWidth = 22; g.strokeStyle = gold; g.strokeRect(50, 50, W - 100, H - 100);
+  g.lineWidth = 6; g.strokeStyle = '#2E8B45'; g.strokeRect(86, 86, W - 172, H - 172);
+  if (moe) g.drawImage(moe, 130, 120, 190, 190 * moe.height / moe.width || 150);
+  if (logo) { const h = 130, w = h * logo.width / logo.height; g.drawImage(logo, W - 130 - w, 130, w, h); }
+  g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = '#1f6b35'; g.font = "800 34px Tajawal, sans-serif"; g.fillText('الابتدائية ٢٠ لتحفيظ القرآن الكريم • إدارة تعليم الرياض', W / 2, 160);
+  g.fillStyle = '#c2366f'; g.font = "800 36px Tajawal, sans-serif"; g.fillText('📌 مهمة أدائية', W / 2, 225);
+  g.fillStyle = '#1f6b35'; g.font = "96px Lalezar, Tajawal, sans-serif"; g.fillText('🏆 شهادة سباق نافس الذهبي', W / 2, 340);
+  g.fillStyle = '#5d6f62'; g.font = "700 42px Tajawal, sans-serif"; g.fillText('تُمنح للطالبة المتميزة', W / 2, 450);
+  g.fillStyle = '#2b2140'; g.font = "800 96px Tajawal, sans-serif"; g.fillText(state.name, W / 2, 555);
+  g.strokeStyle = gold; g.lineWidth = 7; g.beginPath(); g.moveTo(W / 2 - 430, 625); g.lineTo(W / 2 + 430, 625); g.stroke();
+  g.fillStyle = '#1d2b22'; g.font = "700 40px Tajawal, sans-serif";
+  g.fillText(`الصف السادس – ${state.cls}`, W / 2, 685);
+  g.fillText('لإتمامها سباق مهارات نافس في: أجهزة الجسم • الأنظمة البيئية', W / 2, 750);
+  g.fillStyle = '#c2366f'; g.font = "800 58px Tajawal, sans-serif"; g.fillText(`الدرجة: ${ar(state.score)} / ٢٠`, W / 2, 850);
+  const n = Math.max(1, Math.round(state.score / 4)); for (let k = 0; k < 5; k++) star(g, W / 2 + 160 - k * 80, 935, 28, k < n ? '#f2b416' : '#e4e4e4');
+  g.fillStyle = '#1f6b35'; g.font = "800 42px Tajawal, sans-serif"; g.fillText('معلمة المادة: أ/ شامه البقمي', W / 2, 1040);
+  g.fillStyle = '#5d6f62'; g.font = "700 32px Tajawal, sans-serif"; g.fillText('التاريخ: ' + hijri(), W / 2, 1100);
+  return cv.toDataURL('image/png');
+}
+async function finish() {
+  $('game').hidden = true; $('end').hidden = false; scrollTo(0, 0); confetti(40);
+  $('eName').textContent = state.name; $('eScore').textContent = `درجتك: ${ar(state.score)} من ٢٠ ⭐`;
+  try { window.reportGame && window.reportGame(state.score, 20); } catch (e) {}
+  if (document.fonts) { try { await document.fonts.load("96px Lalezar"); await document.fonts.load("800 40px Tajawal"); await document.fonts.ready; } catch (e) {} }
+  $('certImg').src = await drawCert();
+}
+$('save').onclick = () => { const a = document.createElement('a'); a.href = $('certImg').src; a.download = 'شهادة-سباق-نافس-' + state.name + '.png'; document.body.appendChild(a); a.click(); a.remove(); };
+$('pdf').onclick = () => { try { const { jsPDF } = window.jspdf; const p = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' }); p.addImage($('cv').toDataURL('image/jpeg', .93), 'JPEG', 0, 0, 297, 210); p.save('شهادة-سباق-نافس-' + state.name + '.pdf'); } catch (e) { alert('احفظي صورة الشهادة بالضغط عليها مطوّلًا.'); } };
+$('again').onclick = () => { $('end').hidden = true; $('start').hidden = false; scrollTo(0, 0); };
+</script>
+<script src="../../assets/student.js"></script>
+</body>
+</html>

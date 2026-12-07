@@ -46,6 +46,7 @@
     <a class="card" href="movement/index.html" data-page="movement"><span class="ic">🦴</span><span class="t">درس الحركة والإحساس التفاعلي</span><span class="d">الجهاز الهيكلي والعضلي والعصبي، ونموذج افتراضي للعضلات، وأربع مهمات: أتذكّر، أقارن، أصنّف، أركّب.</span><span class="tag">تُسجَّل الزيارة</span></a>
     <a class="card" href="respiration-game.html" data-page="respiration"><span class="ic">🫁</span><span class="t">رحلة الهواء والدم</span><span class="d">رتّبي رحلة الهواء ورحلة الدم، ثم تحدي العالمة الصغيرة. (التنفس والدوران)</span><span class="tag res">النتيجة تصل للمعلمة</span></a>
     <a class="card" href="microscope.html" data-page="microscope"><span class="ic">🔬</span><span class="t">عالم تحت المجهر</span><span class="d">رحلة بالعدسة الذهبية بين الطلائعيات والبكتيريا والبدائيات والفطريات، مع شهادة.</span><span class="tag res">النتيجة تصل للمعلمة</span></a>
+    <a class="card" href="nafs-race/index.html" data-page="nafs-race"><span class="ic">🏁</span><span class="t">سباق نافس الذهبي</span><span class="d">مهمة أدائية: ٢٠ سؤالًا من تدريبات نافس (أجهزة الجسم • الأنظمة البيئية) في ٤ محطات، مع شهادة باسمك.</span><span class="tag res">النتيجة تصل للمعلمة</span></a>
     <a class="card" href="nafs-skills.html" data-page="nafs-skills"><span class="ic">🌟</span><span class="t">بمهاراتي أنافس</span><span class="d">مراجعة مهارات نافس الوطنية: ٢٠ سؤالًا في ٤ مجموعات.</span><span class="tag res">النتيجة تصل للمعلمة</span></a>
     <a class="card" href="../index.html" data-page="activities"><span class="ic">📝</span><span class="t">أنشطة المعلمة</span><span class="d">الأنشطة التي تفتحها المعلمة في الحصة.</span><span class="tag res">النتيجة تصل للمعلمة</span></a>
   </div>
@@ -71,7 +72,7 @@
       e.preventDefault();
       const go = () => location.href = a.href;
       // الألعاب تسجّل زيارتها بنفسها؛ نسجّل هنا المحاكاة والفيديو فقط
-      const self = ['circulation', 'respiration', 'microscope', 'nafs-skills'].includes(a.dataset.page);
+      const self = ['circulation', 'respiration', 'microscope', 'nafs-skills', 'nafs-race'].includes(a.dataset.page);
       const p = !self && window.studentVisit ? window.studentVisit(a.dataset.page) : null;
       Promise.race([p || Promise.resolve(), new Promise(r => setTimeout(r, 900))]).then(go);
     });
