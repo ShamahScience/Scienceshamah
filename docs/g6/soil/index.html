@@ -725,6 +725,14 @@
   .mmsg { font-size: 14px; line-height: 1.6; min-height: 44px; margin-top: 4px; color: #4a3418; }
   .mleg { text-align: center; font-size: 14px; margin: 4px 0; }
   @keyframes mdrop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(150px); opacity: 0; } }
+  .slide.exm.on { display: flex; align-items: center; justify-content: center; }
+  .exm .eb { width: min(92%, 900px); max-height: 100%; background: linear-gradient(#fff, #f3faef); border: 4px double var(--leaf, #2E8B45); border-radius: 22px; padding: 2.5vh 3vw; text-align: center; box-shadow: 0 8px 24px #0002; }
+  .exm .ei { font-size: 7vh; line-height: 1; }
+  .exm h2 { font-size: clamp(30px, 8vh, 70px); color: #1f6b35; margin: 1vh 0; line-height: 1.3; }
+  .exm .es { font-size: clamp(20px, 4vh, 34px); color: #c2366f; font-weight: 900; }
+  .exm .ed { display: inline-block; margin: 2vh 0; font-size: clamp(20px, 4vh, 34px); background: #fff; border: 2px solid #2E8B45; border-radius: 14px; padding: 1vh 2vw; line-height: 1.7; }
+  .exm .eu { font-size: clamp(18px, 3.4vh, 30px); }
+  .exm .eg { margin-top: 1.5vh; font-size: clamp(20px, 3.8vh, 32px); color: #1f6b35; font-weight: 900; }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مختبر التربة"><link rel="apple-touch-icon" href="img/guard_face.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></head>
 <body data-env="sky">
@@ -752,6 +760,7 @@
 <section class="panel on" id="start">
   <div class="show">
     <div class="slide on"><div style="position:relative;height:100%;aspect-ratio:1671/941;max-width:100%;margin:0 auto"><img src="img/r_gate.jpg" alt="بوابة مختبر التربة الرقمي" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:14px"><b id="gday" style="position:absolute;left:72%;top:9.3%;width:18%;text-align:center;font-size:2.2vh;color:#5a3820"></b><b id="gdate" style="position:absolute;left:9%;top:9.3%;width:21%;text-align:center;font-size:2vh;color:#5a3820"></b></div><script>(function(){var d=new Date();try{document.getElementById("gday").textContent=d.toLocaleDateString("ar-SA",{weekday:"long"});document.getElementById("gdate").textContent=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});}catch(e){}})();</script></div>
+    <div class="slide exm"><div class="eb"><div class="ei">📝</div><h2>اختبار علوم الفترة الثانية</h2><div class="es">الصف السادس الابتدائي</div><div class="ed">📅 <b id="exday"></b><br><b id="exdate"></b></div><div class="eu">أجهزة الجسم • الأنظمة البيئية</div><div class="eg">بالتوفيق يا عالماتي 💗</div></div><script>(function(){var d=new Date();try{document.getElementById("exday").textContent=d.toLocaleDateString("ar-SA",{weekday:"long"});document.getElementById("exdate").textContent=d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});}catch(e){}})();</script></div>
     <div class="slide"><img src="img/morning.jpg" alt="صباح العلم والعطاء"></div>
     <div class="slide"><img src="img/greet.jpg" alt="صباح الخير طالباتي الجميلات"></div>
     <div class="slide"><img src="img/rules.jpg" alt="القوانين الصفية"></div>
