@@ -733,6 +733,13 @@
   .exm .ed { display: inline-block; margin: 2vh 0; font-size: clamp(20px, 4vh, 34px); background: #fff; border: 2px solid #2E8B45; border-radius: 14px; padding: 1vh 2vw; line-height: 1.7; }
   .exm .eu { font-size: clamp(18px, 3.4vh, 30px); }
   .exm .eg { margin-top: 1.5vh; font-size: clamp(20px, 3.8vh, 32px); color: #1f6b35; font-weight: 900; }
+  .rigwrap { position: relative; } .rigwrap .rigx, .rigwrap .righ { display: none; }
+  .rigwrap.big { position: fixed; inset: 0; z-index: 9000; background: #fffaf0; padding: 14px 18px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .rigwrap.big .rigx { display: inline-block; position: absolute; top: 12px; left: 14px; } .rigwrap.big .righ { display: block; margin: 0 60px 4px; text-align: center; font-size: 24px; }
+  .rigwrap.big #rbig { display: none; } .rigwrap.big .rig { gap: 6vw; } .rigwrap.big .cup { transform: scale(1.35); transform-origin: top center; margin-bottom: 95px; }
+  .rigwrap.big #chart { width: min(720px, 95vw); } .rigwrap.big #pred { font-size: 22px; }
+  .c1 { position: relative; } .c1 .w { position: absolute; left: 0; right: 0; top: 0; height: 0; background: #7fc2f0cc; transition: height 1s; z-index: 1; }
+  .rrow #pred { font-size: 17px; } .rrow .btn { touch-action: manipulation; }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مختبر التربة"><link rel="apple-touch-icon" href="img/guard_face.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></head>
 <body data-env="sky">
@@ -1106,16 +1113,33 @@ function obsDraw(id) { const OBS = [['العينة', 'حجم الحبيبات', 
     <table class="obs">${OBS.map((r, i) => '<tr>' + r.map((c, j) => i === 0 || j === 0 ? `<th>${c}</th>` : `<td class="sh0" onclick="this.classList.remove('sh0');ltone(640,.07)">${c}</td>`).join('') + '</tr>').join('')}</table>`;
   LQA('#' + id + ' canvas').forEach((cv) => { TEX[cv.dataset.t] = TEX[cv.dataset.t] || makeTex(cv.dataset.t); cv.getContext('2d').drawImage(TEX[cv.dataset.t], 0, 0, 620, 230, 0, 0, 300, 110); }); }
 var DR = [['🏖️ رملية', '#e6c78e', [18, 30, 36, 39, 40], .35], ['🌱 زراعية', '#5a3b24', [8, 15, 20, 23, 25], .8], ['🧱 طينية', '#9c5a33', [2, 4, 6, 7, 8], 2.2]], drPred = null;
-function rigDraw(id) { document.getElementById(id).innerHTML = `<div class="rig" id="rig">${DR.map(([n, c, v, sp], i) => `<div class="cup"><button class="btn" onclick="rigPred(${i})">${n}</button><div class="c1"><div class="s" style="background:${c}"></div><div class="w"></div></div><div class="drip" style="--sp:${sp}s"><i></i><i style="animation-delay:${sp / 2}s"></i></div><div class="cyl"><b>٠ مل</b><div class="lv"></div></div></div>`).join('')}</div>
-  <div class="rrow"><span id="pred">🤔 توقّعي أولًا: أيّ كأس يتسرّب منها ماء أكثر؟ (اضغطي عليها)</span><button class="btn main" id="pour" onclick="rigPour()" disabled>💧 صبّي ٥٠ مل</button><b id="clock">⏱ ٠ د</b></div><svg id="chart" viewBox="0 0 480 200"></svg><p class="note">القيم في المحاكاة توضيحية</p>`; rigChart(0); }
-function rigPred(i) { drPred = i; LQA('#rig .cup .btn').forEach((b, k) => b.classList.toggle('main', k === i)); LQ('#pred').textContent = '✍️ توقّعكِ: ' + DR[i][0]; LQ('#pour').disabled = false; ltone(600, .07); }
+function rigDraw(id) { document.getElementById(id).innerHTML = `<div class="rigwrap" id="rigW"><button class="btn rigx" onclick="rigBig(0)">✖ إغلاق</button><h3 class="righ">💧 تجربة التسرّب: ٥٠ مل ماء في كل كأس… ونقيس الماء المتسرّب كل دقيقة</h3>
+  <div class="rig" id="rig">${DR.map(([n, c, v, sp], i) => `<div class="cup"><button class="btn" onclick="rigPred(${i})">${n}</button><div class="c1"><div class="w"></div><div class="s" style="background:${c}"></div></div><div class="drip" style="--sp:${sp}s"><i></i><i style="animation-delay:${sp / 2}s"></i></div><div class="cyl"><b>٠ مل</b><div class="lv"></div></div></div>`).join('')}</div>
+  <div class="rrow"><span id="pred">🤔 توقّعي أولًا: أيّ كأس يتسرّب منها ماء أكثر؟ (اضغطي على اسمها)</span></div>
+  <div class="rrow"><button class="btn main" id="pour" onclick="rigPour()">💧 صبّي ٥٠ مل</button><button class="btn" id="rreset" onclick="rigReset()">↺ أعيدي التجربة</button><button class="btn" id="rbig" onclick="rigBig(1)">⛶ شاشة كاملة</button><b id="clock">⏱ ٠ د</b></div>
+  <svg id="chart" viewBox="0 0 480 200"></svg><p class="note">القيم في المحاكاة توضيحية</p></div>`; rigChart(0); }
+var rigT = null;
 function rigChart(m) { const px = (t) => 40 + t * 85, py = (v) => 175 - v * 3.8; let s = `<line x1="40" y1="175" x2="470" y2="175" stroke="#6b4226"/><line x1="40" y1="15" x2="40" y2="175" stroke="#6b4226"/>`;
   for (let t = 1; t <= 5; t++) s += `<text x="${px(t)}" y="194" font-size="14" text-anchor="middle">${lar(t)} د</text>`; for (let v = 0; v <= 40; v += 10) s += `<text x="34" y="${py(v) + 4}" font-size="13" text-anchor="end">${lar(v)}</text><line x1="40" x2="470" y1="${py(v)}" y2="${py(v)}" stroke="#e8d8bd"/>`;
   DR.forEach(([n, c, v]) => { const col = c === '#e6c78e' ? '#c99a40' : c, pts = [[0, 0]].concat(v.slice(0, m).map((x, t) => [t + 1, x])); s += `<polyline fill="none" stroke="${col}" stroke-width="4" points="${pts.map(([t, x]) => px(t) + ',' + py(x)).join(' ')}"/>`; if (m) s += `<text x="${px(m) + 6}" y="${py(v[m - 1]) - 6}" font-size="15" font-weight="800">${n.split(' ')[1]}</text>`; });
   LQ('#chart').innerHTML = s; }
-function rigPour() { LQ('#pour').disabled = true; LQ('#rig').classList.add('run'); LQA('#rig .w').forEach((w) => w.style.height = '38%'); let m = 0;
-  const T = setInterval(() => { m++; LQ('#clock').textContent = '⏱ ' + lar(m) + ' د'; DR.forEach(([n, c, v], i) => { const cup = LQA('#rig .cup')[i]; LQ('.lv', cup).style.height = (v[m - 1] / 50 * 100) + '%'; LQ('.cyl b', cup).textContent = lar(v[m - 1]) + ' مل'; }); rigChart(m); ltone(800, .05);
-    if (m === 5) { clearInterval(T); LQ('#rig').classList.remove('run'); LQ('#pred').textContent = drPred === 0 ? '✔ توقّعكِ صحيح! الماء تسرّب أسرع خلال التربة الرملية.' : '🔎 النتيجة: التربة الرملية سرّبت أكثر ماء… قارني بتوقّعك!'; if (drPred === 0) lgood(LQ('#pred')); } }, 1200); }
+var rigHome = null;
+function rigBig(on) { const w = LQ('#rigW'); if (!w) return;
+  if (on && w.parentNode !== document.body) { rigHome = document.createComment('rig'); w.parentNode.insertBefore(rigHome, w); document.body.appendChild(w); }
+  if (!on && rigHome && rigHome.parentNode) { rigHome.parentNode.insertBefore(w, rigHome); rigHome.remove(); rigHome = null; }
+  if (!on && rigHome && !rigHome.parentNode) { w.remove(); rigHome = null; }
+  w.classList.toggle('big', !!on); ltone(520, .06); }
+function rigPred(i) { if (rigT) return; drPred = i; LQA('#rig .cup .btn').forEach((b, k) => b.classList.toggle('main', k === i)); LQ('#pred').textContent = '✍️ توقّعكِ: ' + DR[i][0] + ' … الآن اضغطي «صبّي ٥٠ مل»'; ltone(600, .07); }
+function rigReset() { if (rigT) { clearInterval(rigT); rigT = null; } drPred = null; LQ('#rig').classList.remove('run');
+  LQA('#rig .cup').forEach((cup) => { LQ('.lv', cup).style.height = '0'; LQ('.cyl b', cup).textContent = '٠ مل'; LQ('.w', cup).style.height = '0'; LQ('.btn', cup).classList.remove('main'); });
+  LQ('#clock').textContent = '⏱ ٠ د'; LQ('#pred').textContent = '🤔 توقّعي أولًا: أيّ كأس يتسرّب منها ماء أكثر؟ (اضغطي على اسمها)'; LQ('#pour').disabled = false; rigChart(0); }
+function rigPour() { if (rigT) return; if (drPred === null) LQ('#pred').textContent = '💧 نبدأ التجربة… راقبي أيّ مخبار يمتلئ أسرع!';
+  LQ('#pour').disabled = true; LQA('#rig .cup').forEach((cup) => { LQ('.lv', cup).style.height = '0'; LQ('.cyl b', cup).textContent = '٠ مل'; LQ('.w', cup).style.height = '45%'; }); rigChart(0);
+  setTimeout(() => LQ('#rig') && LQ('#rig').classList.add('run'), 300); let m = 0;
+  rigT = setInterval(() => { if (!LQ('#rig')) { clearInterval(rigT); rigT = null; return; } m++; LQ('#clock').textContent = '⏱ ' + lar(m) + ' د';
+    DR.forEach(([n, c, v], i) => { const cup = LQA('#rig .cup')[i]; LQ('.lv', cup).style.height = (v[m - 1] / 50 * 100) + '%'; LQ('.cyl b', cup).textContent = lar(v[m - 1]) + ' مل'; LQ('.w', cup).style.height = (45 * (1 - v[m - 1] / 50)) + '%'; }); rigChart(m); ltone(800, .05);
+    if (m === 5) { clearInterval(rigT); rigT = null; LQ('#rig').classList.remove('run'); LQ('#pour').disabled = false;
+      LQ('#pred').textContent = drPred === 0 ? '✔ توقّعكِ صحيح! الماء تسرّب أسرع خلال التربة الرملية… والطينية احتفظت بالماء مدّة أطول.' : '🔎 النتيجة: التربة الرملية سرّبت أكثر ماء، والطينية احتفظت بالماء مدّة أطول.'; if (drPred === 0) lgood(LQ('#pred')); } }, 1200); }
 
 // ===== تكوّن التربة
 var FS = [['🪨 صخور', 'صخرٌ صلبٌ على سطحِ الأرض.'], ['⚡ تجوية', 'تتعرّضُ الصخورُ لعواملِ تجويةٍ تؤدّي إلى تشقّقِها وتكسّرِها.'], ['🦠 مخلوقات مجهرية', 'تنمو مخلوقاتٌ حيّةٌ مجهريةٌ في الشقوق، وتفكّكُ الصخورَ إلى موادَّ كيميائيةٍ مناسبةٍ لتغذيةِ النبات.'], ['🌿 حشائش ثم شجيرات', 'تنمو الحشائشُ ثمَّ الشجيرات.'], ['🐇 حيوانات', 'تأتي حيواناتٌ لتتغذّى على النباتاتِ التي نمَت.'], ['🍂 دبال وتربة', 'تموتُ النباتاتُ والحيواناتُ فتتحوّلُ إلى موادَّ عضويّةٍ في التربة.']], fsi = 0;
@@ -1389,7 +1413,7 @@ function ltSay() {
   try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.textContent.replace(/[^؀-ۿ\s،.؟!«»:0-9٠-٩]/g, '')); u.lang = 'ar-SA'; u.rate = .9;
     const v = speechSynthesis.getVoices().find((x) => /^ar/.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
 }
-function station(i) {
+function station(i) { if (window.rigHome !== undefined && rigHome) { const w = document.getElementById('rigW'); if (w && w.parentNode === document.body) w.remove(); rigHome = null; }
   cur = i; done.add(i);
   $('#stList').innerHTML = STATIONS.map((s, k) => `<button class="st ${k === i ? 'on' : ''} ${done.has(k) ? 'done' : ''}" onclick="station(${k})"><span class="n">ص${ar(s.page)}</span>${s.icon} ${s.name}</button>`).join('');
   const s = STATIONS[i]; document.body.dataset.env = s.env || 'sky';
