@@ -740,6 +740,9 @@
   .rigwrap.big #chart { width: min(720px, 95vw); } .rigwrap.big #pred { font-size: 22px; }
   .c1 { position: relative; } .c1 .w { position: absolute; left: 0; right: 0; top: 0; height: 0; background: #7fc2f0cc; transition: height 1s; z-index: 1; }
   .rrow #pred { font-size: 17px; } .rrow .btn { touch-action: manipulation; }
+  #stBody .body.rvw { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important; }
+  .pgtabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 2px 0 6px; } .pgtabs .btn { font-size: 17px; padding: 3px 14px; }
+  .pgh { background: linear-gradient(90deg, #8a5a34, #b5652b); color: #fff; border-radius: 12px; padding: 3px 14px; margin: 10px 0 4px; font-weight: 800; font-size: 17px; cursor: pointer; }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مختبر التربة"><link rel="apple-touch-icon" href="img/guard_face.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></head>
 <body data-env="sky">
@@ -884,10 +887,21 @@ let HAS_VID = false;
 const CRIT = /التفكير الناقد|أتحدّى نفسي|أستنتج/;
 const flip = (q, a, k) => `<div class="flip" data-stars="${CRIT.test((k || '') + q) ? 2 : 1}" onclick="openFlip(this)">${k ? `<span class="k">${k}</span>` : ''}${q} <span class="hint">👆</span><div class="a">✔ ${a}</div></div>`;
 const flipH = (q, a, k, hl) => flip(q, a, k).replace('class="flip"', `class="flip" data-hl="${hl}"`);
+const flipP = (q, a, k, pg, hl) => flipH(q, a, k, hl).replace('class="flip"', `class="flip" data-pg="${pg}"`);
+function rvTabs(n) { document.querySelectorAll('#pgTabs button').forEach((b) => b.classList.toggle('main', +b.dataset.pg === n)); }
+function rvPage(n) {
+  const img = document.querySelector('#stBody .pagecol img.page'); if (!img) return;
+  const src = 'img/p' + n + '.jpg'; rvTabs(n);
+  if (img.getAttribute('src') === src) return;
+  img.setAttribute('src', src);
+  if (document.querySelector('#stBody .pagecol .rd')) { RINK[cur] = null; try { readingBoard(cur); } catch (e) {} }
+}
 function hlShow(v) {
   const pw = document.querySelector('#stBody .pw'); if (!pw) return; const [x, y, w, h] = v.split(',').map(Number);
   const d = document.createElement('div'); d.className = 'autohl'; Object.assign(d.style, { left: x * 100 + '%', top: y * 100 + '%', width: w * 100 + '%', height: h * 100 + '%' }); pw.appendChild(d);
-  const box = pw.closest('.rbox'); if (box) box.scrollTo({ top: Math.max(0, d.offsetTop - 60), behavior: 'smooth' });
+  const box = pw.closest('.rbox'), im = pw.querySelector('img');
+  const go = () => { if (box) box.scrollTo({ top: Math.max(0, d.offsetTop - 60), behavior: 'smooth' }); };
+  if (im && !im.complete) im.addEventListener('load', () => setTimeout(go, 50), { once: true }); else go();
 }
 const page = (n) => `<img class="page" src="img/p${n}.jpg" alt="صفحة ${ar(n)} من الكتاب" onclick="zoom(this.src)"><div class="cap">📖 صفحة ${ar(n)} من كتابي <button class="sbr" onclick="zoom('img/p${n}.jpg')">✏️ السبورة</button></div>`;
 
@@ -926,6 +940,7 @@ function award(n, el) {
 }
 function resetStars() { starTotal = 0; document.getElementById('starN').textContent = ar(0); }
 function openFlip(el) {
+  if (el.dataset.pg && !el.classList.contains('open')) rvPage(+el.dataset.pg);
   el.classList.toggle('open'); if (el.classList.contains('open') && el.dataset.hl) hlShow(el.dataset.hl);
   if (el.classList.contains('open') && !el.dataset.got) { el.dataset.got = 1; award(+el.dataset.stars || 1, el); }
 }
@@ -1395,6 +1410,22 @@ const STATIONS = [
     </div>` },
   { icon: '🗺️', name: 'خريطة المفاهيم', page: 173, env: 'lab', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> خريطة المفاهيم – أنظّم أفكاري</span><h2>🗺️ خريطةُ مفاهيمِ التربة: اضغطي كل ❓</h2><p style="margin:4px 0"><button class="btn bkb" onclick="zoom('img/p173.jpg')">📖 صفحة الكتاب ص١٧٣</button></p><div id="cmapBox"></div>`, after: () => cmapDraw('cmapBox') },
+  { icon: '✅', name: 'حل أقرأ الشكل وأختبر نفسي', page: 169, env: 'lab', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التقويم – أقرأ الشكل وأختبر نفسي</span><h2>✅ حلُّ «أقرأُ الشكلَ» و«أختبرُ نفسي» في درسِ التربة</h2>
+    <div class="pgtabs" id="pgTabs">${[169, 171, 172].map((n) => `<button class="btn" data-pg="${n}" onclick="rvPage(${n})">📖 صفحة ${ar(n)}</button>`).join('')}</div>
+    <div class="grid2 body rvw"><div class="pagecol">${page(169)}</div><div class="txt">
+      <div class="pgh" onclick="rvPage(169)">📖 صفحة ١٦٩ – نطاقات التربة</div>
+      ${flipP('كيفَ يختلفُ النطاقُ (أ) عنِ النطاقِ (ج)؟ «إرشاد: أنظرُ إلى حجمِ الصخور»', 'النطاقُ (أ) تربةٌ سطحيةٌ دقيقةُ الحبيباتِ غنيةٌ بالدُّبالِ والمغذّيات، أمّا (ج) فمعظمُهُ قطعٌ كبيرةٌ منْ صخورِ التجويةِ فوقَ الصخورِ غيرِ المجوّاة.', 'أقرأ الشكل', 169, '0.25,0.565,0.34,0.10')}
+      ${flipP('ألخّصُ: ما الخطواتُ الرئيسةُ في تكوينِ التربة؟', 'تتعرّضُ الصخورُ لعواملِ التجويةِ فتتشقّقُ وتتكسّر، ثمَّ تنمو في الشقوقِ مخلوقاتٌ حيّةٌ دقيقةٌ تفكّكُها، ثمَّ تنمو الحشائشُ والشجيراتُ وتأتي الحيوانات، وعندما تموتُ تتحلّلُ وتصبحُ موادَّ عضويةً (دُبالًا) في التربة.', 'أختبر نفسي', 169, '0.45,0.772,0.52,0.045')}
+      ${flipP('التفكيرُ الناقد: كيفَ يمكنُ للتعريةِ أنْ تغيّرَ نطاقاتِ التربة؟ وكيفَ تؤثّرُ في النباتاتِ التي تنمو في التربة؟', 'تجرفُ التعريةُ التربةَ السطحيةَ (النطاقَ أ) فيقلُّ سمكُها أوْ تختفي، فتفقدُ النباتاتُ الدُّبالَ والمغذّياتِ فيضعفُ نموُّها.', 'أختبر نفسي', 169, '0.45,0.812,0.52,0.065')}
+      <div class="pgh" onclick="rvPage(171)">📖 صفحة ١٧١ – مكوّنات التربة والتلوّث</div>
+      ${flipP('ألخّصُ: ما خصائصُ التربةِ الجيدةِ للزراعة؟', 'غنيةٌ بالدُّبالِ والموادِّ المغذّية، وتحتفظُ بالماء، مثلُ تربةِ الأراضي العشبية.', 'أختبر نفسي', 171, '0.5,0.498,0.47,0.04')}
+      ${flipP('التفكيرُ الناقد: كيفَ يمكنُ مكافحةُ الحشراتِ والآفاتِ منْ دونِ استخدامِ الموادِّ الكيميائيةِ الملوّثةِ للتربة؟', 'بالمكافحةِ الحيويةِ (الأعداءِ الطبيعيةِ كالطيور)، والدورةِ الزراعية، والأسمدةِ العضوية، ونزعِ الأعشابِ يدويًّا.', 'أختبر نفسي', 171, '0.5,0.535,0.47,0.075')}
+      <div class="pgh" onclick="rvPage(172)">📖 صفحة ١٧٢ – حفظ التربة</div>
+      ${flipP('أيُّ طرقِ حفظِ التربةِ تظهرُ في الصورة؟ وكيفَ تؤدّي هذهِ الطريقةُ إلى حفظِ التربة؟ «إرشاد: أنظرُ إلى أنماطِ الزراعةِ في الحقل»', 'الحراثةُ الكنتوريةُ والأشرطةُ المتبادلة: الزراعةُ في صفوفٍ منحنيةٍ عكسَ ميلِ المنحدرِ تقلّلُ سرعةَ جريانِ الماءِ فلا يجرفُ التربةَ السطحية.', 'أقرأ الشكل', 172, '0.52,0.752,0.46,0.155')}
+      ${flipP('ألخّصُ: ما طرقُ حمايةِ التربةِ التي نستخدمُها؟', 'التسميد، والدورةُ الزراعية، والحراثةُ الكنتورية، والمصاطبُ (المدرجات)، ومصدّاتُ الرياح، والأشرطةُ المتبادلة، والقوانين، والجهودُ الفردية، والتعليم.', 'أختبر نفسي', 172, '0.03,0.8,0.45,0.04')}
+      ${flipP('التفكيرُ الناقد: لماذا لا تحوي قممُ الجبالِ تربةً سطحية، أوْ تحوي القليلَ منها فقط؟', 'لأنَّ شدّةَ انحدارِها تجعلُ الماءَ والرياحَ يجرفانِ فتاتَ الصخورِ إلى الأسفلِ قبلَ تراكمِه، وقلّةُ النباتاتِ فيها تزيدُ التعرية.', 'أختبر نفسي', 172, '0.03,0.838,0.45,0.065')}
+    </div></div>`, after: () => rvTabs(169) },
   { icon: '📝', name: 'مراجعة الدرس', page: 173, env: 'lab', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> التقويم – أفكّر وأتحدّث وأكتب</span><h2>📝 مراجعةُ الدرس: أفكّرُ وأتحدّثُ وأكتبُ</h2>
     <div class="grid2 body"><div class="pagecol">${page(173)}</div><div class="txt">
