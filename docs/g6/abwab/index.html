@@ -908,6 +908,9 @@
   @media (max-width: 899px), (orientation: portrait) { #stBody .body.wsv, #stBody .body.rvw { grid-template-columns: minmax(0, 1fr) !important; } }
   @media (max-width: 700px) { #stBody .lt { display: none; } .wcd img { width: 70px; height: 70px; flex-basis: 70px; } }
   .wcd .slot { overflow-wrap: anywhere; }
+  #stBody .lt img { width: 70px !important; height: auto !important; }
+  #stBody .ltb { animation: ltFade 7s forwards; } #stBody .ltb.pop { animation: ltFade 7s forwards; }
+  @keyframes ltFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
 </style>
 </head>
