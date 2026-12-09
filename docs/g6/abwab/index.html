@@ -912,6 +912,9 @@
   #stBody .ltb { animation: ltFade 7s forwards; } #stBody .ltb.pop { animation: ltFade 7s forwards; }
   @keyframes ltFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
+  .slide.vslide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 14px; background: #073b45; }
+  .slide.vslide .wtnbtn { top: auto; bottom: 14px; }
+
 </style>
 </head>
 <body data-env="door">
@@ -937,7 +940,7 @@
 <!-- ═════ البداية -->
 <section class="panel on" id="start">
   <div class="show">
-    <div class="slide on"><img src="img/intro.jpg" alt="أبواب المعرفة – مراجعة شاملة للاختبارات المركزية"></div>
+    <div class="slide vslide on"><video id="tvid" src="vid/intro.mp4" poster="img/intro.jpg" controls playsinline preload="auto"></video><button class="btn main wtnbtn" onclick="const v=document.getElementById('tvid');v.currentTime=0;v.muted=false;v.play()">🎬 شغّلي فيديو أبواب المعرفة</button></div>
     <div class="slide gatex"><div class="gt">
       <div class="gt-top">
         <div class="gt-sign">✅ مراجعةٌ منظّمة<br>✅ تعزيزُ المهارات<br>✅ نماذجُ متنوّعة</div>
@@ -1730,6 +1733,9 @@ function certMaster() {
 gateBuild(); qDoors(); masterBuild(); station(0);
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { if (t.dataset.p === 'master') masterBuild(); }));
 document.addEventListener('click', (e) => { const im = e.target.closest('main img'); if (im && !im.classList.contains('page') && !im.closest('.slide') && !im.closest('.chh') && !im.closest('.wcd')) zoom(im.src); });
+
+// tvid autoplay: the intro video starts by itself when the browser allows it (otherwise the play button)
+try { const tv = document.getElementById('tvid'); tv.play().catch(() => {}); } catch (e) {}
 
 </script>
 <script src="../../assets/draw.js"></script>
