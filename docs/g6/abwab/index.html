@@ -1545,7 +1545,7 @@ function station(i, p) {
     <span class="strat"><b>الاستراتيجية:</b> السبورة والفهم القرائي • خرائط المفاهيم • ورقة العمل التفاعلية</span>
     <div class="chh"><img src="img/${c.img}.jpg" alt=""><div><div class="dn">🚪 الباب ${ar(i + 1)} – الفصل ${c.n}</div><div class="dt">${c.t}</div></div></div>
     <div class="pgtabs" id="pgTabs">${c.pages.map(([t], k) => `<button class="btn ${t.includes('ورقة') ? 'ws' : ''}" data-k="${k}" onclick="pgShow(${k})">${t}</button>`).join('')}
-      ${keys.map((n, k) => `<button class="btn" onclick="zoom('img/${c.pre}_${n}.jpg')">✅ نموذج الإجابة${keys.length > 1 ? ' ' + ar(k + 1) : ''}</button>`).join('')}</div>
+      ${keys.map((n, k) => `<button class="btn" onclick="zoom('img/${c.pre}_${n}.jpg')">✅ نموذج الإجابة${keys.length > 1 ? ' ' + ar(k + 1) : ''}</button>`).join('')}<a class="btn" href="ws${i + 1}.html" target="_blank" style="text-decoration:none">📱 ورقة الطالبات بعد الدرس</a></div>
     <div class="grid2 body rvw"><div class="pagecol"><img class="page" src="img/${c.pre}_${c.pages[0][1]}.jpg" alt="الورقة البصرية"><div class="cap">📄 الورقة البصرية</div></div><div class="txt" id="side"></div></div>
     <div class="nav">
       ${i > 0 ? `<button class="btn" onclick="station(${i - 1})">→ الباب السابق</button>` : ''}
