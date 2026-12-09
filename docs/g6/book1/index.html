@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مراجعة علوم السادس – الكتاب الأول</title>
+<meta name="claude:search" content="صفحة مراجعة عربية لكتاب العلوم للصف السادس الابتدائي، الجزء الأول، بستة فصول. فيها لكل فصل نواتج تعلم يمكن تعليمها بعلامة، وخريطة ذهنية قابلة للطي، وملخص بصور من الكتاب، وبطاقات مفردات تُقلب، واختبار قصير. بألوان مختلفة لكل فصل وخط رقعة للعناوين.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2a3a;--mut:#5b6b7b;--bg:#fbf8f3;--card:#fff;--line:#e8e1d6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',sans-serif;line-height:1.75;font-size:16px}
+.ruq{font-family:'Aref Ruqaa','Tajawal',serif;font-weight:700}
+header.hero{padding:34px 18px 26px;text-align:center;background:linear-gradient(135deg,#1f8a8a,#2d6fb3 55%,#b0407a);color:#fff}
+header.hero{position:relative}
+.hero h1{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.3}
+.hero p{margin:6px auto 0;max-width:640px;opacity:.95}
+.bar{max-width:420px;margin:16px auto 0;background:rgba(255,255,255,.28);border-radius:20px;height:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#ffd166;transition:width .4s}
+.barlbl{font-size:13px;margin-top:4px}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:20px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+main{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+h2.sec{font-size:26px;margin:30px 0 10px}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.ocard{border-radius:18px;padding:14px 16px;color:var(--ink);text-decoration:none;border:2px solid;display:block}
+.ocard b{font-size:13px;opacity:.8;display:block}
+.ocard .t{font-size:20px;font-weight:700}
+.ocard small{color:var(--mut)}
+.chap{margin:44px 0;border-radius:26px;overflow:hidden;background:var(--card);border:2px solid var(--c);box-shadow:0 6px 22px rgba(0,0,0,.06)}
+.chead{background:var(--c);color:#fff;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.chead .num{font-size:60px;line-height:1;background:rgba(255,255,255,.2);border-radius:20px;padding:6px 18px}
+.chead .u{font-size:13px;opacity:.9}
+.chead h2{margin:0;font-size:clamp(22px,4vw,34px);line-height:1.35}
+.chead .pg{font-size:13px;opacity:.9}
+.body{padding:18px 20px}
+.big{background:var(--soft);border-radius:16px;padding:12px 16px;font-size:18px;margin-bottom:18px;border-right:6px solid var(--c)}
+h3{font-size:22px;margin:22px 0 8px;color:var(--c)}
+.outs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.outs li label{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:9px 12px;cursor:pointer}
+.outs input{width:20px;height:20px;accent-color:var(--c);margin-top:4px;flex:0 0 auto}
+.outs li.done label{opacity:.65;text-decoration:line-through}
+.mm{display:flex;flex-direction:column;align-items:center}
+.mm .root{background:var(--c);color:#fff;padding:10px 26px;border-radius:30px;font-size:22px;position:relative;z-index:1}
+.mm .stem{width:3px;height:22px;background:var(--c)}
+.mm .rail{width:92%;height:3px;background:var(--c)}
+.mm .brs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%}
+.br{display:flex;flex-direction:column;align-items:center}
+.br .drop{width:3px;height:16px;background:var(--c)}
+.br .h{background:var(--soft);border:2.5px solid var(--c);border-radius:14px;padding:6px 8px;text-align:center;font-weight:700;font-size:15px;width:100%;cursor:pointer}
+.br .leaves{display:flex;flex-direction:column;gap:5px;margin-top:6px;width:100%}
+.br .leaf{background:#fff;border:1.5px dashed var(--c);border-radius:10px;padding:4px 7px;font-size:13px;line-height:1.5;text-align:center}
+.br.shut .leaves{display:none}
+@media(max-width:820px){.mm .brs{grid-template-columns:1fr 1fr}.mm .rail{display:none}.mm .stem{display:none}.mm .root{margin-bottom:12px}.br .drop{display:none}}
+@media(max-width:520px){.mm .brs{grid-template-columns:1fr}}
+.hint{font-size:13px;color:var(--mut);text-align:center;margin-top:6px}
+.les{border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;margin:10px 0}
+.les h4{margin:0 0 6px;font-size:19px}
+.les ul{margin:0;padding:0 18px}
+.les li{margin:5px 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:10px}
+.fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:zoom-in}
+.fig img{width:100%;display:block;max-height:340px;object-fit:contain;background:#fff}
+.fig figcaption{background:var(--soft);padding:4px 10px;font-size:13px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fc{perspective:700px;height:130px;cursor:pointer}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.fc .f{background:var(--c);color:#fff;font-size:22px}
+.fc .b{background:var(--soft);border:2.5px solid var(--c);transform:rotateY(180deg);font-size:14px;line-height:1.55}
+.q{background:var(--soft);border-radius:16px;padding:12px 14px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:700}
+.q .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:560px){.q .opts{grid-template-columns:1fr}}
+.q button{font:inherit;border:2px solid var(--c);background:#fff;border-radius:12px;padding:7px 10px;cursor:pointer;text-align:right}
+.q button.ok{background:#c8f0cf;border-color:#2e9e45}
+.q button.no{background:#fbd0d0;border-color:#cc3b3b}
+.q .why{display:none;margin-top:8px;font-size:14px;color:#2b4a2b}
+.q.answered .why{display:block}
+.score{font-weight:700;margin-top:6px}
+.tips{background:#fff;border:2px dashed #b0407a;border-radius:20px;padding:14px 20px;margin-top:30px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:94vh;background:#fff;border-radius:10px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media print{nav,.bar,.hint{display:none}.chap{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a href="../index.html" style="position:absolute;right:14px;top:10px;color:#fff;text-decoration:underline;font-size:14px">← ألعاب الصف السادس</a>
+  <div style="font-size:42px">📘</div>
+  <h1 class="ruq">مراجعة العلوم – الصف السادس</h1>
+  <p>ملخص مرتّب للكتاب الأول بخرائط ذهنية، ونواتج تعلّم تتابعها بنفسك، وبطاقات مفردات، واختبارات قصيرة، وصور من الكتاب.</p>
+  <div class="bar"><i id="barfill"></i></div>
+  <div class="barlbl" id="barlbl">أنجزتِ ٠ من ٠ ناتج</div>
+</header>
+<nav id="nav"></nav>
+<main>
+  <h2 class="sec ruq">خريطة الكتاب</h2>
+  <div class="overview" id="overview"></div>
+  <div id="chapters"></div>
+  <div class="tips">
+    <h3 class="ruq" style="margin-top:0;color:#b0407a">كيف أراجع بذكاء؟</h3>
+    <ul>
+      <li>ابدئي بالخريطة الذهنية، واضغطي على عنوان أي فرع لإظهار تفاصيله أو إخفائها.</li>
+      <li>اقلبي بطاقات المفردات وحاولي تذكّر المعنى قبل القلب.</li>
+      <li>حلّي الأسئلة القصيرة ثم علّمي الناتج الذي أتقنتِه بعلامة ✓.</li>
+    </ul>
+  </div>
+</main>
+<footer>الصور مأخوذة من كتاب العلوم للصف السادس الابتدائي (الفصل الدراسي الأول ١٤٤٨هـ) للمراجعة التعليمية.<br>إعداد المعلمة: أ/ شامه البقمي</footer>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+<script src="data.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+let store={};
+try{store=JSON.parse(localStorage.getItem('g6book1:outcomes')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('g6book1:outcomes',JSON.stringify(store))}catch(e){}}
+const nav=$('#nav'),ov=$('#overview'),wrap=$('#chapters');
+let total=0;
+BOOK.forEach(c=>{
+  total+=c.outcomes.length;
+  nav.insertAdjacentHTML('beforeend',`<a href="#${c.id}" style="border-color:${c.color}">${c.icon} الفصل ${c.n}</a>`);
+  ov.insertAdjacentHTML('beforeend',`<a class="ocard" href="#${c.id}" style="background:${c.soft};border-color:${c.color}"><b>${c.unit}</b><div class="t ruq">${c.icon} الفصل ${c.n}: ${c.title}</div><small>${c.lessons.map(l=>l.t.split(': ')[0]).join(' · ')} — ${c.pages}</small></a>`);
+  const outs=c.outcomes.map((o,i)=>{const k=c.id+'-'+i;return `<li class="${store[k]?'done':''}"><label><input type="checkbox" data-k="${k}" ${store[k]?'checked':''}><span>${o}</span></label></li>`}).join('');
+  const m=c.map;
+  const br=m.branches.map(b=>`<div class="br"><div class="drop"></div><div class="h">${b.t}</div><div class="leaves">${b.c.map(x=>`<div class="leaf">${x}</div>`).join('')}</div></div>`).join('');
+  const les=c.lessons.map(l=>`<div class="les"><h4 class="ruq">${l.t}</h4><ul>${l.pts.map(p=>`<li>${p}</li>`).join('')}</ul>${l.img?`<div class="figs">${l.img.map(([f,cap])=>`<figure class="fig"><img loading="lazy" src="img/${f}.jpg" alt="${cap}"><figcaption>${cap}</figcaption></figure>`).join('')}</div>`:''}</div>`).join('');
+  const cards=c.vocab.map(v=>`<div class="fc"><div class="in"><div class="f ruq">${v[0]}</div><div class="b">${v[1]}</div></div></div>`).join('');
+  const qs=c.quiz.map((q,qi)=>`<div class="q" data-a="${q[2]}"><p>${qi+1}) ${q[0]}</p><div class="opts">${q[1].map((o,oi)=>`<button data-o="${oi}">${o}</button>`).join('')}</div><div class="why">✔ ${q[3]}</div></div>`).join('');
+  wrap.insertAdjacentHTML('beforeend',`
+  <section class="chap" id="${c.id}" style="--c:${c.color};--soft:${c.soft}">
+    <div class="chead"><div class="num ruq">${c.n}</div><div><div class="u">${c.unit}</div><h2 class="ruq">${c.icon} ${c.title}</h2><div class="pg">${c.pages}</div></div></div>
+    <div class="body">
+      <div class="big"><b>السؤال الكبير:</b> ${c.big}</div>
+      <h3 class="ruq">🎯 نواتج التعلم (علّمي ما أتقنتِه)</h3><ul class="outs">${outs}</ul>
+      <h3 class="ruq">🗺️ الخريطة الذهنية</h3>
+      <div class="mm"><div class="root ruq">${m.center}</div><div class="stem"></div><div class="rail"></div><div class="brs">${br}</div></div>
+      <div class="hint">اضغطي على عنوان الفرع لطيّه أو فتحه</div>
+      <h3 class="ruq">📖 الملخص والصور</h3>${les}
+      <h3 class="ruq">🃏 بطاقات المفردات (اضغطي للقلب)</h3><div class="cards">${cards}</div>
+      <h3 class="ruq">✏️ اختبري نفسك</h3><div class="quiz">${qs}<div class="score" data-s></div></div>
+    </div>
+  </section>`);
+});
+function prog(){
+  const d=Object.values(store).filter(Boolean).length;
+  $('#barfill').style.width=(100*d/total)+'%';
+  $('#barlbl').textContent=`أنجزتِ ${d} من ${total} ناتجًا`;
+}
+document.addEventListener('change',e=>{
+  const k=e.target.dataset&&e.target.dataset.k; if(!k)return;
+  store[k]=e.target.checked; e.target.closest('li').classList.toggle('done',e.target.checked); save(); prog();
+});
+document.addEventListener('click',e=>{
+  const h=e.target.closest('.br .h'); if(h){h.parentElement.classList.toggle('shut');return}
+  const f=e.target.closest('.fc'); if(f){f.classList.toggle('flip');return}
+  const img=e.target.closest('.fig img'); if(img){$('#lbimg').src=img.src;$('#lb').classList.add('on');return}
+  if(e.target.closest('#lb')){$('#lb').classList.remove('on');return}
+  const b=e.target.closest('.q button'); if(b){
+    const q=b.closest('.q'); if(q.classList.contains('answered'))return;
+    q.classList.add('answered');
+    const a=+q.dataset.a; q.querySelectorAll('button').forEach((x,i)=>{if(i===a)x.classList.add('ok')});
+    if(+b.dataset.o!==a)b.classList.add('no'); else q.dataset.right=1;
+    const quiz=q.parentElement,all=quiz.querySelectorAll('.q'),done=quiz.querySelectorAll('.q.answered');
+    if(done.length===all.length){const r=quiz.querySelectorAll('.q[data-right]').length;quiz.querySelector('[data-s]').textContent=`نتيجتك: ${r} من ${all.length} ${r===all.length?'🌟 ممتازة!':r>=all.length-1?'👏 قريبة جدًا':'📚 راجعي الملخص وأعيدي المحاولة'}`}
+  }
+});
+prog();
+</script>
+</body>
+</html>
