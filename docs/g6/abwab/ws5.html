@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-ch="4" data-game="abwab-ws5" data-title="ورقة عمل الفصل الخامس: الأنظمة البيئية">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ورقة عمل الفصل الخامس: الأنظمة البيئية – أبواب المعرفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--c:#0f8b8d;--deep:#073b45;--coral:#ff7a5c;--gold:#f2b53c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Noto Naskh Arabic',Tahoma,serif;font-weight:700;color:#1f2a30;background:linear-gradient(180deg,#d9f3f1,#f6fcfb 40%,#fdeee6) fixed;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#073b45));color:#fff;padding:8px 14px 10px;box-shadow:0 4px 14px #0003}
+.hd{display:flex;align-items:center;gap:10px;max-width:900px;margin:auto}
+.hd img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #ffe39a;background:#fff}
+.hd h1{margin:0;font-family:'Aref Ruqaa',serif;font-size:24px;line-height:1.3}
+.hd p{margin:0;font-size:14px;opacity:.95}
+.pg{max-width:900px;margin:6px auto 0;background:#ffffff44;border-radius:10px;height:10px;overflow:hidden}
+#prog{height:100%;width:0;background:linear-gradient(90deg,#ffe39a,#f2b53c);transition:width .4s}
+#pt{max-width:900px;margin:3px auto 0;font-size:14px;text-align:center}
+main{max-width:900px;margin:auto;padding:10px 12px 40px}
+.intro{background:#fff;border:3px dashed var(--coral);border-radius:16px;padding:8px 12px;font-size:16px;line-height:1.8;margin:6px 0}
+.sheet{background:#fff;border:3px solid var(--c);border-radius:20px;padding:10px;margin:12px 0;box-shadow:0 6px 16px #0b5e6b22}
+.sheet h2{margin:0;font-family:'Aref Ruqaa',serif;color:var(--c);font-size:28px;text-align:center}
+.vw{text-align:center;margin:4px 0}
+.wpart{border-top:2px dashed #cfe7e4;padding-top:6px;margin-top:8px}
+.wq{font-size:18px;color:var(--deep);background:#e6f6f4;border-radius:10px;padding:4px 10px;margin:4px 0}
+.btn{font:inherit;font-size:16px;border:2.5px solid #23293a;background:#fffdf6;border-radius:14px;padding:5px 14px;cursor:pointer;box-shadow:0 3px 0 #23293a33;color:#23293a}
+.btn.main{background:linear-gradient(135deg,#0f8b8d,#0b5e6b);color:#fff;border-color:#0b5e6b}
+.btn.ok{background:#dff5e3;border-color:#2e8b45;color:#1d6b31}.btn.no{background:#fde2e2;border-color:#d23b3b;opacity:.7}
+.chip{font:inherit;font-size:16px;padding:4px 12px;border-radius:14px;background:#fff1cc;border:2px solid #b9a24a;cursor:pointer;color:#3a2f10}
+.chip.on{outline:3px solid var(--coral);transform:scale(1.06)}.chip.used{opacity:.3;pointer-events:none}.chip.okc{background:#dff5e3;border-color:#2e8b45}
+.bank2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#fff8e6;border:2px solid var(--gold);border-radius:14px;padding:6px;margin:6px 0;position:sticky;top:calc(var(--hh,90px) + 4px);z-index:2}
+.wgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.wgr.one{grid-template-columns:1fr}
+.wcd{display:flex;gap:8px;align-items:center;border:3px solid #9fd8d3;border-radius:14px;padding:6px;background:#fff;cursor:pointer}
+.wcd img{width:86px;height:86px;object-fit:cover;border-radius:10px;flex:0 0 86px}
+.wcd .em{font-size:32px;flex:0 0 40px;text-align:center}
+.wb2{flex:1;min-width:0}.nm2{font-size:17px;color:var(--deep)}.nm2.sm{font-size:15px}
+.lab{font-size:13px;color:#8a5a34}
+.slot{display:block;min-height:34px;border:2.5px dashed #b9a24a;border-radius:10px;margin:3px 0;padding:2px 6px;font-size:15px;color:#999;overflow-wrap:anywhere}
+.wcd.sel{outline:4px solid var(--coral)}.wcd.ok{border-color:#2e8b45;background:#f0fbf2}.wcd.ok .slot{border-style:solid;border-color:#2e8b45;color:#1d6b31}
+.ds2{display:none;font-size:14px;color:#1d6b31;line-height:1.5}.wcd.ok .ds2{display:block}
+.wcd.no{animation:shk .4s}@keyframes shk{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.w1{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:10px;align-items:start}.w1>img{width:100%;border-radius:14px;border:3px solid #9fd8d3}
+@media(max-width:600px){.w1{grid-template-columns:1fr}.w1>img{max-height:240px;object-fit:contain}.wcd img{width:68px;height:68px;flex-basis:68px}}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0}
+.row .sl{min-width:84px;min-height:36px;border:2.5px dashed #9fd8d3;border-radius:12px;padding:4px 10px;font-size:15px;text-align:center;background:#fff}
+.row .sl.f{border-style:solid;background:#e6f6f4;color:var(--deep)}.row i{font-style:normal;color:var(--coral);font-size:20px}
+.mq2{border:2px solid #e6eef0;border-radius:12px;padding:6px 8px;margin:6px 0}.mq2 p{margin:0 0 4px;font-size:17px}.op{display:flex;flex-wrap:wrap;gap:6px}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bin{border:3px solid #9fd8d3;border-radius:14px;min-height:80px;padding:6px;background:#fbfefd;cursor:pointer;text-align:center}.bin b{display:block;color:var(--deep);margin-bottom:4px}.bin .chip{margin:2px}
+.pun2{border-collapse:collapse;margin:6px auto;direction:ltr;font-size:24px}.pun2 th,.pun2 td{width:78px;height:58px;text-align:center;border:3px solid #9fd8d3}.pun2 th{background:#e6f6f4}
+.pun2 td button{width:100%;height:100%;border:0;background:#fff;font:inherit;font-size:24px;cursor:pointer;color:#6a4bc4}.pun2 td.ok button{background:#f0fbf2;color:#1d6b31}
+.tip{text-align:center;font-size:14px;margin:2px}
+.pick2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.msg{min-height:0;font-size:16px;text-align:center;border-radius:10px;margin:4px 0}.msg.good{background:#e7f7ea;color:#1d6b31;padding:4px}.msg.bad{background:#fdeceb;color:#b3261e;padding:4px}
+.done{background:#fff;border:4px solid var(--gold);border-radius:22px;padding:14px;text-align:center;margin:14px 0}
+.done .big{font-size:60px}.done h2{font-family:'Aref Ruqaa',serif;color:#c23a5d;font-size:32px;margin:0}.done .sc{font-size:24px;color:var(--deep);margin:6px 0}
+.zoom{display:none;position:fixed;inset:0;z-index:50;background:#000c;padding:10px;overflow:auto}.zoom.on{display:block}.zoom img{max-width:100%;margin:auto;display:block;border-radius:10px}
+.zoom .x{position:sticky;top:0;display:block;margin:0 auto 8px}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:60;animation:fall 2.2s linear forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+footer{text-align:center;color:var(--deep);padding:10px}
+@media(max-width:600px){.hd p{display:none}.hd h1{font-size:19px}.hd img{width:40px;height:40px}}
+</style></head>
+<body>
+<header><div class="hd"><img id="chI" alt=""><div><h1>✍️ <span id="chT"></span></h1><p>أبواب المعرفة • ورقة عمل تفاعلية • العلوم – الصف السادس • أ/ شامه البقمي</p></div></div>
+<div class="pg"><div id="prog"></div></div><div id="pt"></div></header>
+<main>
+<div class="intro">💚 عالمتي: اقرئي كلَّ سؤال، واضغطي البطاقة ثمّ الإجابة من البنك. النجمة ⭐ للإجابة الصحيحة من أول محاولة، وفي النهاية تصل نتيجتك إلى معلمتك.</div>
+<div id="ws"></div><div id="end"></div>
+</main>
+<footer>أ/ شامه البقمي 💚</footer>
+<div class="zoom" id="zoom" onclick="if(event.target===this)this.classList.remove('on')"><button class="btn main x" onclick="document.getElementById('zoom').classList.remove('on')">✕ إغلاق</button><img id="zimg" alt=""></div>
+<script>
+// ═════ أبواب المعرفة – بيانات المراجعة (من الأوراق البصرية وأوراق العمل فقط)
+const CH = [
+  { n: 'الأول', t: 'الخلايا', ic: '🔬', c: '#0f8b8d', img: 'w_animalcell', pre: 'c1',
+    pages: [['🔬 نظرية الخلية', 1], ['🧵 الأنسجة ومكوّنات الخلية', 2], ['🌿 الخلية النباتية والحيوانية', 3], ['🚪 نقل المواد والطاقة', 4], ['✍️ ورقة العمل', 5]], key: 6,
+    maps: [
+      { c: 'نظرية الخلية', n: [['ما الخلية؟', 'الوحدةُ الأساسيةُ للمخلوقِ الحي، وأصغرُ جزءٍ فيه قادرٍ على الحياة'], ['مَن سمّاها «خلية»؟', 'هوك ١٦٦٥م عندما فحصَ الفلّين'], ['أفكارُ النظرية', 'كلُّ المخلوقاتِ من خلايا • الخليةُ وحدةُ التركيبِ والوظيفة • الخلايا تنتجُ عن خلايا موجودة'], ['مستوياتُ التنظيم', 'خلية ← نسيج ← عضو ← جهاز ← مخلوق حي']] },
+      { c: 'الأنسجة ومكوّنات الخلية', n: [['أنسجةُ الحيوان', 'العضلي • الضامّ • العصبي • الطلائي'], ['العنصر', 'مادةٌ نقيةٌ لا تتجزّأ «نوعٌ واحدٌ من الذرّات»'], ['المركّب', 'اتحادٌ بين عنصرين أو أكثر، مثل الماء'], ['أكبرُ مكوّنٍ في خليةِ الإنسان', 'الماء ٧٠٪']] },
+      { c: 'الخلية النباتية والحيوانية', n: [['أجزاءٌ مشتركة', 'الغشاء البلازمي • النواة • السيتوبلازم • الميتوكندريا • الفجوات'], ['الجدار الخلوي', 'طبقةٌ صلبةٌ تدعمُ الخليةَ النباتيةَ وتحميها'], ['البلاستيدات الخضراء', 'تصنعُ الغذاء، وفيها الكلوروفيل'], ['الفجوة', 'في النباتِ أكبرُ منها في الحيوان']] },
+      { c: 'نقل المواد والطاقة', n: [['النقل السلبي', 'بلا طاقة: من التركيزِ المرتفعِ إلى المنخفض «الانتشار والأسموزية»'], ['الخاصية الأسموزية', 'انتشارُ الماء فقط'], ['النقل النشط', 'يحتاجُ طاقة: من المنخفضِ إلى المرتفع «البلعمة»'], ['التنفّس الهوائي', 'بوجودِ الأكسجين ← ماء + CO₂ + طاقة']] },
+    ] },
+  { n: 'الثاني', t: 'الخلية والوراثة', ic: '🧬', c: '#6a4bc4', img: 'w_mitosis', pre: 'c2',
+    pages: [['🧬 انقسام الخلايا', 1], ['🌸 الوراثة والصفات', 2], ['✍️ ورقة العمل', 3]], key: 4,
+    maps: [
+      { c: 'انقسام الخلايا', n: [['الانقسامُ المتساوي', 'انقسامٌ واحد ← خليتان مثلُ الأصل «خلايا الجسم ٤٦»'], ['الانقسامُ المنصّف', 'انقسامان ← ٤ خلايا جنسية «٢٣ كروموسومًا»'], ['في النبات', 'تتكوّنُ صفيحةٌ خلوية'], ['في الحيوان', 'يضيقُ الغشاءُ من الوسط']] },
+      { c: 'الوراثة والصفات', n: [['الوراثة', 'انتقالُ الصفاتِ من الآباءِ إلى الأبناء'], ['الغريزة', 'سلوكٌ يولدُ مع المخلوقِ ولا يُتعلّم «بناءُ العنكبوتِ شبكتَه»'], ['السائدة والمتنحّية', 'P تمنعُ صفةً أخرى من الظهور • p تحجبُها السائدة'], ['Pp × Pp', '٣ أرجواني : ١ أبيض']] },
+    ] },
+  { n: 'الثالث', t: 'عمليات الحياة في النباتات والمخلوقات الحية الدقيقة', s: 'النباتات والمخلوقات الدقيقة', ic: '🌿', c: '#2e8b45', img: 'w_tree', pre: 'c3',
+    pages: [['🌱 النبات وأجزاؤه', 1], ['☀️ النقل والبناء الضوئي', 2], ['🌸 التكاثر في النبات', 3], ['🦠 المخلوقات الدقيقة', 4], ['🧬 تكاثر المخلوقات الدقيقة', 5], ['✍️ ورقة عمل النبات', 6], ['✍️ ورقة عمل الدقيقة', 7]], key: [8, 9],
+    maps: [
+      { c: 'النبات وأجزاؤه', n: [['الجذور', 'تثبّتُ النباتَ وتمتصُّ الماءَ والأملاح'], ['الساق', 'دعامةٌ تنقلُ الماءَ والغذاءَ وتخزّنُه'], ['الأوراق', 'تصنعُ الغذاء، وفيها الثغور'], ['تصنيفُ النباتات', 'وعائية «بذرية ولا بذرية» • لا وعائية «الحزازيات»']] },
+      { c: 'النقل والبناء الضوئي', n: [['الخشب', 'ينقلُ الماءَ والأملاحَ إلى أعلى'], ['اللحاء', 'ينقلُ الغذاءَ من الأوراقِ إلى أسفل'], ['معادلةُ البناء الضوئي', 'ماء + CO₂ + ضوء ← جلوكوز + أكسجين'], ['الثغور والنتح', 'فتحاتٌ تفقدُ منها الورقةُ الماء']] },
+      { c: 'التكاثر في النبات', n: [['البذرية', 'الأزهار والمخاريط – تكاثرٌ جنسي'], ['اللابذرية', 'الأبواغ – تعاقبُ الأجيال'], ['التلقيح', 'انتقالُ حبوبِ اللقاحِ من المتكِ إلى الميسم'], ['الإخصاب', 'اندماجُ الأمشاج في المبيض ← ثمرةٌ فيها بذور']] },
+      { c: 'المخلوقات الدقيقة', n: [['تعريفُها', 'مخلوقاتٌ لا تُرى بالعينِ المجرّدة، نشاهدُها بالمجهر'], ['البكتيريا', 'وحيدةُ الخلية: ضارّةٌ ونافعة «الزبادي»'], ['الطلائعيات', 'اليوجلينا والبراميسيوم والأميبا'], ['الفطريات', 'الخميرة «الخبز» والبنسيليوم «المضادات الحيوية»']] },
+      { c: 'تكاثر المخلوقات الدقيقة', n: [['الانشطار الثنائي', 'ينقسمُ إلى مخلوقين متماثلين «البكتيريا»'], ['التبرعم', 'بروزٌ يكبرُ ثمّ ينفصل «الخميرة»'], ['الأبواغ', 'خلايا تنتشرُ فتكوّنُ مخلوقًا جديدًا «الفطريات»'], ['عفنُ الخبز يحتاجُ', 'بيئةً دافئةً ورطبة']] },
+    ] },
+  { n: 'الرابع', t: 'عمليات الحياة في الإنسان والحيوانات', s: 'الإنسان والحيوانات', ic: '🫀', c: '#d23b5b', img: 'w_heart', pre: 'c4',
+    pages: [['🍎 الهضم والإخراج', 1], ['🫁 التنفّس', 2], ['❤️ الدوران وحرارة الجسم', 3], ['🦴 الهيكلي والعضلي', 4], ['🧠 العصبي والغدد', 5], ['✍️ ورقة العمل', 6]], key: 7,
+    maps: [
+      { c: 'الهضم والإخراج', n: [['الهضم', 'تحويلُ الغذاءِ المعقّدِ إلى موادَّ بسيطة'], ['الإخراج', 'التخلّصُ من الفضلاتِ إلى خارجِ الجسم'], ['دودة الأرض', 'فتحتان، ولها قانصة'], ['أعضاءُ الإخراج', 'الكليتان والرئتان والكبد والجلد']] },
+      { c: 'التنفّس', n: [['التنفّس', 'إطلاقُ الطاقةِ المختزنةِ في الجلوكوز بوجودِ الأكسجين'], ['رحلةُ الهواء', 'الأنف ← البلعوم ← الحنجرة ← القصبة ← الشعيبتان ← الحويصلات'], ['تبادلُ الغازات', 'في الحويصلاتِ الهوائية'], ['الأسماك والحشرات', 'الخياشيم • القُصيبات']] },
+      { c: 'الدوران وحرارة الجسم', n: [['الدوران', 'حركةُ الأكسجينِ والجلوكوزِ والفضلاتِ في الجسم'], ['دورانٌ مفتوح', 'الجرادة: يضخُّ القلبُ الدمَ إلى الأنسجةِ مباشرة'], ['دورانٌ مغلق', 'الفقاريات: الدمُ داخلَ الأوعيةِ دائمًا'], ['حرارةُ الجسم', 'ثابتة: الثدييات والطيور • متغيّرة: الزواحف والبرمائيات']] },
+      { c: 'الهيكلي والعضلي', n: [['الأربطة', 'تربطُ العظامَ بعضَها ببعض'], ['الأوتار', 'تربطُ العظامَ بالعضلات'], ['العضلات', 'تسحبُ ولا تدفع؛ لذلك تعملُ في أزواج'], ['الهيكلُ الخارجي', 'غطاءٌ صلبٌ للمفصليات، تتخلّصُ منه بالانسلاخ']] },
+      { c: 'العصبي والغدد', n: [['الجهازُ العصبي', 'الدماغ والحبل الشوكي والأعصاب وأعضاء الحس'], ['الغدد الصمّاء', 'تفرزُ الهرموناتِ في الدمِ مباشرة'], ['الأدرينالين', 'يسرعُ القلبُ والتنفّسُ عند الخطر'], ['تكاملُ الأجهزة', 'تعملُ معًا؛ فلا يعملُ جهازٌ وحدَه']] },
+    ] },
+  { n: 'الخامس', t: 'الأنظمة البيئية', ic: '🌍', c: '#1f78bd', img: 'w_rain', pre: 'c5',
+    pages: [['🌍 ما المناطق الحيوية؟', 1], ['🥶 مناطق ذات مناخ قاسٍ', 2], ['🌾 العشبية والغابات', 3], ['✍️ ورقة العمل', 4]], key: 5,
+    maps: [
+      { c: 'المناطق الحيوية', n: [['المنطقة الحيوية', 'نظامٌ بيئيٌّ واسعٌ على اليابسة له مناخٌ معيّن'], ['المناخ', 'متوسّطُ حالةِ الطقسِ مدّةً طويلة: درجةُ الحرارةِ والهطل'], ['عوامل تؤثّر في المناخ', 'أشعة الشمس • أنماط الرياح • التيارات البحرية • السلاسل الجبلية'], ['المناطقُ الست', 'التندرا • التايجا • الصحراء • العشبية • المتساقطة الأوراق • الاستوائية المطيرة']] },
+      { c: 'مناطق ذات مناخ قاسٍ', n: [['التندرا', 'تربةٌ دائمةُ التجمّد، باردةٌ وجافّة'], ['التايجا', 'أشجارٌ مخروطيةٌ دائمةُ الخضرة: الصنوبر والتنوب'], ['الصحراء', 'أمطارُها أقلُّ من ٢٥ سم في العام'], ['في وطني', 'الدهناء والربع الخالي']] },
+      { c: 'العشبية والغابات', n: [['الأراضي العشبية', 'الأعشابُ المكوّنُ الرئيس، وتربتُها من أخصبِ الترب'], ['المتساقطة الأوراق', 'تتلوّنُ أوراقُها في الخريفِ ثمّ تتساقط'], ['الاستوائية المطيرة', 'حارّةٌ رطبةٌ قربَ خطِّ الاستواء'], ['أمطارُها', 'تزيدُ على مترين في السنة']] },
+    ] },
+  { n: 'السادس', t: 'موارد الأرض والحفاظ عليها', s: 'التربة', ic: '🪨', c: '#8a5a34', img: 'w_profile', pre: 'c6',
+    pages: [['🪨 ما التربة؟', 1], ['🌍 مقارنة أنواع التربة', 2], ['✍️ ورقة العمل', 3]], key: 4,
+    maps: [
+      { c: 'التربة', n: [['التربة', 'خليطٌ من فتاتِ الصخورِ وأجزاءِ نباتاتٍ ومخلوقاتٍ ميتة'], ['الدُّبال', 'جزءٌ من التربةِ من الموادِّ العضويةِ المتحلّلة'], ['كيف تتكوّن؟', 'تجويةُ الصخور ← مخلوقاتٌ مجهرية ← نباتات ← حيوانات ← تحلّل'], ['نطاقُ التربة', 'كلُّ طبقةٍ من طبقاتِ التربة']] },
+      { c: 'أنواع التربة', n: [['تربة الغابات', 'رقيقة، قليلةُ الدُّبال'], ['التربة الصحراوية', 'رملية، غنيةٌ بالمعادن، تحتاجُ إلى الريّ'], ['تربة الأراضي العشبية', 'غنيةٌ بالدُّبال، صالحةٌ للزراعة'], ['تحمي التربة', 'جذورُ النباتاتِ تثبّتُها من التعرية']] },
+    ] },
+];
+
+// ═════ أوراق العمل التفاعلية (نفس أسئلة الورقة الورقية)
+const WS = [
+  [[ // الخلايا
+    { k: 'cards', t: '١) اختاري وظيفةَ كلِّ جزءٍ من أجزاءِ الخلية', lab: '⚙️ وظيفته', items: [
+      ['الجدار الخلوي', 'طبقةٌ صلبةٌ تدعمُ الخليةَ النباتيةَ وتحميها'], ['البلاستيدات الخضراء', 'تصنعُ الغذاء، وفيها الكلوروفيل'], ['النواة', 'مركزُ التحكّم، وفيها الكروموسومات'],
+      ['الميتوكندريا', 'مصدرُ الطاقة'], ['الغشاء البلازمي', 'يُدخلُ الموادَّ ويُخرجها'], ['الفجوة', 'تخزّنُ الماءَ والغذاءَ والفضلات']], text: 1 },
+    { k: 'sort', t: '٢) أين يوجدُ كلُّ جزء؟ «✔ نباتية ✔ حيوانية»', bins: ['🌿 النباتية فقط', '🌿🐾 في الخليتين'], items: [['الجدار الخلوي', 0], ['البلاستيدات الخضراء', 0], ['النواة', 1], ['الميتوكندريا', 1], ['الغشاء البلازمي', 1], ['الفجوة', 1]],
+      hint: ['الجدارُ الخلويُّ والبلاستيداتُ الخضراءُ تنفردُ بهما الخليةُ النباتية.', 'هذا الجزءُ مشتركٌ في الخليتين.'] },
+    { k: 'order', t: '٣) رتّبي مستوياتِ التنظيم', seq: ['خلية', 'نسيج', 'عضو', 'جهاز', 'مخلوق حي'] },
+  ]],
+  [[ // الخلية والوراثة
+    { k: 'mcq', t: '١) أكملي', qs: [
+      ['عددُ الانقسامات في الانقسامِ المنصّف:', ['انقسامان', 'انقسامٌ واحد', 'أربعة'], 0], ['عددُ الكروموسومات في خلايا جسمِ الإنسان:', ['٢٣', '٤٦', '٩٢'], 1],
+      ['عددُ الكروموسومات في الخليةِ الجنسية:', ['٤٦', '١٢', '٢٣'], 2], ['الحرفُ الكبير P يرمزُ إلى الصفة:', ['المتنحّية', 'السائدة', 'المكتسبة'], 1],
+      ['الهجينُ يُرمَزُ له بـ:', ['PP', 'pp', 'Pp'], 2], ['بناءُ العنكبوتِ شبكتَه مثالٌ على:', ['الغريزة', 'الصفة المكتسبة', 'الهجين'], 0], ['إجادةُ السباحةِ صفة:', ['تورَّث', 'مكتسبة «لا تورَّث»', 'سائدة'], 1]] },
+    { k: 'punnett', t: '٢) أكملي مربعَ التلقيح Pp × Pp ثمّ النسبة' },
+  ]],
+  [[ // النباتات والدقيقة
+    { k: 'cards', t: '١) أجزاءُ النبات: اختاري اسمَ كلِّ جزء', img1: 'w_tree', lab: '✍️ اسم الجزء', items: [['الأوراق', 'تصنعُ الغذاءَ بالبناءِ الضوئي، وفيها الثغور', '🍃'], ['الساق', 'تدعمُ النباتَ وتنقلُ الماءَ «الخشب» والغذاءَ «اللحاء»', '🪵'], ['الجذور', 'تثبّتُ النباتَ وتمتصُّ الماءَ والأملاح', '🌱']], byDesc: 1 },
+    { k: 'mcq', t: '٢) سؤال', qs: [['أين يحدثُ البناءُ الضوئي؟', ['في الجذور', 'في البلاستيداتِ الخضراء، وتوجدُ بكثرةٍ في الأوراق', 'في اللحاء'], 1]] },
+  ], [
+    { k: 'cards', t: '١) المخلوقاتُ الدقيقة: اختاري اسمَ كلِّ مخلوق', lab: '✍️ اسم المخلوق', items: [
+      ['البكتيريا', 'الانشطار الثنائي', 'w_bact'], ['البراميسيوم «طلائعيات»', 'الانشطار الثنائي أو الاقتران', 'w_param'], ['اليوجلينا «طلائعيات»', 'تصنعُ غذاءَها بنفسِها', 'w_eug'],
+      ['الأميبا «طلائعيات»', 'تتحرّكُ بالأقدامِ الكاذبة', 'w_amoeba'], ['الخميرة «فطريات»', 'التبرعم', 'w_yeast'], ['عفن الخبز «فطريات»', 'الأبواغ', 'w_mold']], img: 1 },
+    { k: 'mcq', t: '٢) سؤال', qs: [['ما الظروفُ التي يحتاجُها عفنُ الخبزِ لينمو؟', ['بيئةٌ باردةٌ وجافّة', 'بيئةٌ دافئةٌ ورطبة', 'ضوءُ الشمسِ المباشر'], 1]] },
+  ]],
+  [[ // الإنسان والحيوانات
+    { k: 'cards', t: '١) اختاري اسمَ الجهازِ في كلِّ صورة', lab: '✍️ اسم الجهاز', items: [
+      ['الجهاز الهضمي', 'يحوّلُ الغذاءَ إلى موادَّ بسيطةٍ تستفيدُ منها الخلايا', 'w_dig'], ['الجهاز التنفسي', 'يزوّدُ الجسمَ بالأكسجين ويخلّصُه من ثاني أكسيد الكربون', 'w_lungs'],
+      ['جهاز الدوران', 'ينقلُ الأكسجينَ والغذاءَ والفضلاتِ في الجسم', 'w_heart'], ['أعضاء الإخراج', 'تخلّصُ الجسمَ من الفضلات', 'w_excr'],
+      ['الجهاز الهيكلي والعضلي', 'يدعمُ الجسمَ ويحميه ويحرّكُه', 'w_skel'], ['الجهاز العصبي', 'يستقبلُ المؤثّراتِ ويستجيبُ لها، وينظّمُ الأنشطة', 'w_nerv']], img: 1 },
+    { k: 'order', t: '٢) أكملي رحلةَ الهواء', seq: ['الأنف والفم', 'البلعوم', 'الحنجرة', 'القصبة الهوائية', 'الشعيبتان', 'الحويصلات الهوائية'], given: [0, 5] },
+  ]],
+  [[ // الأنظمة البيئية
+    { k: 'cards', t: '١) انظري إلى الصورة، واختاري اسمَ المنطقةِ الحيوية', lab: '✍️ اسم المنطقة', items: [
+      ['التندرا', 'شتاءٌ باردٌ جدًّا وصيفٌ قصير • تربةٌ دائمةُ التجمّد', 'w_tundra'], ['التايجا', 'شتاءٌ باردٌ جدًّا وصيفٌ قصيرٌ دافئ • أشجارٌ مخروطيةٌ دائمةُ الخضرة', 'w_taiga'],
+      ['الصحراء', 'أمطارُها أقلُّ من ٢٥ سم في العام • نباتاتٌ تحتفظُ بالماء', 'w_desert'], ['الأراضي العشبية', 'أمطارٌ غيرُ غزيرةٍ وغيرُ منتظمة • تربتُها من أخصبِ الترب', 'w_grass'],
+      ['الغابات المتساقطة الأوراق', 'تفقدُ أوراقَها قبلَ الشتاء • أشجار البلوط والزان', 'w_decid'], ['الغابات الاستوائية المطيرة', 'مناخُها حارٌّ رطب • أمطارٌ غزيرةٌ تزيدُ على مترين', 'w_rain']], img: 1 },
+    { k: 'pick', t: '٢) اختاري العواملَ الأربعةَ التي تؤثّرُ في المناخ', ok: ['☀️ كمية أشعة الشمس', '🌬️ أنماط الرياح', '🌊 التيارات البحرية', '⛰️ السلاسل الجبلية'], no: ['🐪 عدد الحيوانات', '🟫 لون التربة'] },
+    { k: 'mcq', t: '٣) أكملي', qs: [['كلّما اتّجهنا نحوَ خطِّ الاستواء ………… كميةُ أشعةِ الشمسِ المباشرة.', ['ازدادت', 'قلّت', 'لا تتغيّر'], 0], ['كلّما صعدنا إلى ارتفاعاتٍ أعلى عن سطحِ البحر ………… درجةُ الحرارة.', ['زادت', 'قلّت', 'لا تتغيّر'], 1]] },
+  ]],
+  [[ // موارد الأرض: التربة
+    { k: 'cards', t: '١) اختاري اسمَ كلِّ نطاقٍ من الأعلى إلى الأسفل', img1: 'w_profile', lab: '✍️ اسم النطاق', items: [
+      ['النطاق أ «التربة السطحية»', 'فيه معظمُ المغذّياتِ والدُّبال، وتنمو فيه معظمُ جذورِ النباتات', '١'], ['النطاق ب «التربة تحت السطحية»', 'دُبالٌ قليل، وصخورٌ مفتّتةٌ كثيرة', '٢'],
+      ['النطاق ج', 'قطعٌ كبيرةٌ من صخورِ التجوية', '٣'], ['الصخور غير المجوّاة', 'صخورٌ صلبةٌ لم تتعرّض للتجوية', '٤']], byDesc: 1 },
+    { k: 'mcq', t: '٢) سؤال', qs: [['أيُّ النطاقاتِ أغنى بالدُّبال؟', ['النطاق ج', 'النطاق أ «التربة السطحية»', 'الصخور غير المجوّاة'], 1]] },
+  ]],
+];
+
+// ═════ تحدّي الأبواب: أسئلة منوّعة لكل فصل (من أوراق العمل)
+const QZ = [
+  [ ['🕵️ من أنا؟ طبقةٌ صلبةٌ تدعمُ الخليةَ النباتيةَ وتحميها.', ['الغشاء البلازمي', 'الجدار الخلوي', 'الفجوة'], 1], ['🕵️ من أنا؟ مركزُ التحكّمِ في الخلية، وفيَّ الكروموسومات.', ['النواة', 'الميتوكندريا', 'السيتوبلازم'], 0],
+    ['🕵️ من أنا؟ مصدرُ الطاقةِ في الخلية.', ['الفجوة', 'الميتوكندريا', 'الجدار الخلوي'], 1], ['⚡ صح أم خطأ: توجدُ البلاستيداتُ الخضراءُ في الخليةِ الحيوانية.', ['صح', 'خطأ'], 1],
+    ['⚡ صح أم خطأ: الغشاءُ البلازميُّ يُدخلُ الموادَّ إلى الخليةِ ويُخرجُها.', ['صح', 'خطأ'], 0], ['🧩 المستوى الذي يأتي بعدَ النسيج:', ['الجهاز', 'العضو', 'الخلية'], 1],
+    ['🧩 تخزّنُ الماءَ والغذاءَ والفضلات، وهي في النباتِ أكبر:', ['الفجوة', 'النواة', 'البلاستيدات الخضراء'], 0], ['🕰️ أوّلُ من فحصَ الفلّينَ وسمّاها «خلية»:', ['شفان', 'هوك', 'براون'], 1] ],
+  [ ['🔢 عددُ الانقساماتِ في الانقسامِ المنصّف:', ['انقسامٌ واحد', 'انقسامان', 'ثلاثة'], 1], ['🔢 عددُ الكروموسوماتِ في خلايا جسمِ الإنسان:', ['٤٦', '٢٣', '٤'], 0],
+    ['🔢 عددُ الكروموسوماتِ في الخليةِ الجنسية:', ['٤٦', '٢٣', '٩٢'], 1], ['🔤 الحرفُ الكبير P يرمزُ إلى الصفة:', ['السائدة', 'المتنحّية', 'المكتسبة'], 0],
+    ['🔤 الهجينُ يُرمَزُ له بـ:', ['pp', 'PP', 'Pp'], 2], ['🕷️ بناءُ العنكبوتِ شبكتَه:', ['صفةٌ مكتسبة', 'غريزة', 'هجين'], 1],
+    ['⚡ صح أم خطأ: إجادةُ السباحةِ صفةٌ تورَّث.', ['صح', 'خطأ'], 1], ['🌸 نتيجةُ التلقيح Pp × Pp:', ['كلّها أرجوانية', '٣ أرجواني : ١ أبيض', '١ أرجواني : ٣ أبيض'], 1] ],
+  [ ['🍃 تصنعُ الغذاءَ بالبناءِ الضوئي، وفيها الثغور:', ['الجذور', 'الساق', 'الأوراق'], 2], ['🪵 تدعمُ النباتَ وتنقلُ الماءَ والغذاء:', ['الساق', 'الأوراق', 'الزهرة'], 0],
+    ['🌱 تثبّتُ النباتَ وتمتصُّ الماءَ والأملاح:', ['الأوراق', 'الجذور', 'الثمرة'], 1], ['☀️ يحدثُ البناءُ الضوئيُّ في:', ['البلاستيدات الخضراء', 'الجذور', 'اللحاء'], 0],
+    ['🦠 تتكاثرُ البكتيريا بـ:', ['التبرعم', 'الانشطار الثنائي', 'البذور'], 1], ['🍞 تتكاثرُ الخميرةُ بـ:', ['التبرعم', 'الأقدام الكاذبة', 'الانشطار الثنائي'], 0],
+    ['🕵️ من أنا؟ أتحرّكُ بالأقدامِ الكاذبة.', ['اليوجلينا', 'الأميبا', 'البكتيريا'], 1], ['⚡ صح أم خطأ: اليوجلينا تصنعُ غذاءَها بنفسِها.', ['صح', 'خطأ'], 0],
+    ['🍞 يحتاجُ عفنُ الخبزِ لينمو إلى بيئةٍ:', ['باردةٍ وجافّة', 'دافئةٍ ورطبة', 'مشمسةٍ وجافّة'], 1] ],
+  [ ['🍎 يحوّلُ الغذاءَ إلى موادَّ بسيطةٍ تستفيدُ منها الخلايا:', ['الجهاز الهضمي', 'الجهاز العصبي', 'جهاز الدوران'], 0], ['🫁 يزوّدُ الجسمَ بالأكسجين ويخلّصُه من ثاني أكسيد الكربون:', ['الهيكلي', 'التنفسي', 'الهضمي'], 1],
+    ['❤️ ينقلُ الأكسجينَ والغذاءَ والفضلاتِ في الجسم:', ['جهاز الدوران', 'أعضاء الإخراج', 'الجهاز العصبي'], 0], ['🫘 تخلّصُ الجسمَ من الفضلات:', ['أعضاء الإخراج', 'العضلات', 'الغدد'], 0],
+    ['🦴 يدعمُ الجسمَ ويحميه ويحرّكُه:', ['الجهاز الهيكلي والعضلي', 'الجهاز الهضمي', 'الجهاز التنفسي'], 0], ['🧠 يستقبلُ المؤثّراتِ ويستجيبُ لها:', ['الجهاز العصبي', 'جهاز الدوران', 'الجهاز الهضمي'], 0],
+    ['🌬️ في رحلةِ الهواء، بعدَ الحنجرةِ مباشرةً:', ['البلعوم', 'القصبة الهوائية', 'الحويصلات الهوائية'], 1], ['🔄 يحدثُ تبادلُ الغازاتِ في:', ['الحويصلات الهوائية', 'البلعوم', 'الأنف'], 0] ],
+  [ ['❄️ تربتُها دائمةُ التجمّد:', ['التايجا', 'التندرا', 'الصحراء'], 1], ['🌲 أشجارٌ مخروطيةٌ دائمةُ الخضرة مثل الصنوبر والتنوب:', ['التايجا', 'الأراضي العشبية', 'الغابات المطيرة'], 0],
+    ['🏜️ أمطارُها أقلُّ من ٢٥ سم في العام:', ['التندرا', 'الصحراء', 'الأراضي العشبية'], 1], ['🌾 الأعشابُ مكوّنُها الرئيس، وتربتُها من أخصبِ الترب:', ['الأراضي العشبية', 'الصحراء', 'التايجا'], 0],
+    ['🍂 تتلوّنُ أوراقُها في الخريفِ ثمّ تتساقط:', ['الغابات الاستوائية المطيرة', 'الغابات المتساقطة الأوراق', 'التندرا'], 1], ['🦜 حارّةٌ رطبة، وأمطارُها تزيدُ على مترين في السنة:', ['الغابات الاستوائية المطيرة', 'الصحراء', 'التايجا'], 0],
+    ['🌦️ من العواملِ التي تؤثّرُ في المناخ:', ['لون التربة', 'التيارات البحرية', 'عدد الحيوانات'], 1], ['☀️ كلّما اتّجهنا نحوَ خطِّ الاستواء كميةُ أشعةِ الشمس:', ['تزداد', 'تقلّ', 'لا تتغيّر'], 0],
+    ['⛰️ كلّما صعدنا إلى ارتفاعاتٍ أعلى درجةُ الحرارة:', ['تزداد', 'تقلّ', 'لا تتغيّر'], 1] ],
+  [ ['🟫 النطاقُ الأغنى بالدُّبال، وتنمو فيه معظمُ الجذور:', ['النطاق أ «التربة السطحية»', 'النطاق ج', 'الصخور غير المجوّاة'], 0], ['🪨 دُبالٌ قليل وصخورٌ مفتّتةٌ كثيرة:', ['النطاق أ', 'النطاق ب «التربة تحت السطحية»', 'النطاق ج'], 1],
+    ['🧱 قطعٌ كبيرةٌ من صخورِ التجوية:', ['النطاق ب', 'النطاق ج', 'النطاق أ'], 1], ['🍂 الدُّبال:', ['موادُّ عضويةٌ متحلّلة', 'صخورٌ صلبة', 'رملٌ ناعم'], 0],
+    ['⛰️ صخورٌ صلبةٌ لم تتعرّض للتجوية:', ['الصخور غير المجوّاة', 'التربة السطحية', 'الدُّبال'], 0], ['🏜️ التربةُ الصحراوية:', ['غنيةٌ بالدُّبال', 'رمليةٌ غنيةٌ بالمعادن', 'دائمةُ التجمّد'], 1],
+    ['🌾 تربةُ الأراضي العشبية:', ['غنيةٌ بالدُّبال وصالحةٌ للزراعة', 'رقيقةٌ قليلةُ الدُّبال', 'متجمّدة'], 0], ['⚡ صح أم خطأ: جذورُ النباتاتِ تثبّتُ التربةَ وتحميها من التعرية.', ['صح', 'خطأ'], 0] ],
+];
+
+// ═════ ورقة عمل تفاعلية لفصل واحد – تُرسل للطالبات بعد الدرس، وتصل النتيجة إلى المعلمة
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = (s) => document.querySelector(s);
+const shuf = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+const praise = () => ['أحسنتِ يا عالمتي! 🌟', 'رائع! إجابة صحيحة 👏', 'ممتاز! أنتِ مبدعة ✨', 'بطلة! استمري 💪'][Math.floor(Math.random() * 4)];
+const CI = +document.documentElement.dataset.ch, C = CH[CI];
+let score = 0, total = 0, left = 0, sent = false;
+function msgEl(el, ok, t) { el.className = 'msg ' + (ok ? 'good' : 'bad'); el.textContent = t; }
+let actx = null;
+function beep(ok) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime;
+  (ok ? [784, 1046.5] : [330, 262]).forEach((f, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = f; o.type = 'triangle';
+    g.gain.setValueAtTime(.0001, t + i * .1); g.gain.exponentialRampToValueAtTime(.12, t + i * .1 + .02); g.gain.exponentialRampToValueAtTime(.0001, t + i * .1 + .35); o.connect(g).connect(actx.destination); o.start(t + i * .1); o.stop(t + i * .1 + .4); }); } catch (e) {} }
+function confetti() { for (let k = 0; k < 16; k++) { const s = document.createElement('div'); s.className = 'conf'; s.textContent = ['⭐', '💚', '✨', '🌸'][k % 4]; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDelay = Math.random() * .4 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 2300); } }
+// one point per item answered right on the first try
+function got(first) { if (first) score++; left--; beep(true); bar(); if (left === 0) finish(); }
+function bar() { $('#prog').style.width = ((total - left) / total * 100) + '%'; $('#pt').textContent = `⭐ ${ar(score)} • أنجزتِ ${ar(total - left)} من ${ar(total)}`; }
+function partDone(d) { msgEl(d.querySelector('.msg'), true, '🏆 أحسنتِ! أكملتِ هذا السؤال'); confetti(); }
+
+function wCards(d, p) {
+  const text = !!p.text, ans = (it) => text ? it[1] : it[0];
+  const face = (it) => text ? '' : p.img ? `<img src="img/${it[2]}.jpg" alt="">` : `<span class="em">${it[2] || '❓'}</span>`;
+  const shown = (it) => text ? `<div class="nm2">🧩 ${it[0]}</div>` : p.byDesc ? `<div class="nm2 sm">${it[1]}</div>` : '';
+  const after = (it) => text || p.byDesc ? '' : `<div class="ds2">🔎 ${it[1]}</div>`;
+  const cards = p.items.map((it, k) => `<div class="wcd" data-k="${k}">${face(it)}<div class="wb2">${shown(it)}<span class="lab">${p.lab}:</span><span class="slot">اضغطي هنا ثمّ اختاري من البنك</span>${after(it)}</div></div>`).join('');
+  d.querySelector('.wpb').innerHTML = `<div class="bank2">${shuf(p.items.map(ans)).map((b) => `<button class="chip" data-v="${b}">${b}</button>`).join('')}</div>` +
+    (p.img1 ? `<div class="w1"><img src="img/${p.img1}.jpg" alt=""><div class="wgr one">${cards}</div></div>` : `<div class="wgr">${cards}</div>`);
+  total += p.items.length;
+  let selC = null, selB = null; const tries = {}; const m = d.querySelector('.msg');
+  const tryMatch = () => {
+    if (!selC || !selB) return;
+    const k = +selC.dataset.k, it = p.items[k];
+    if (selB.dataset.v === ans(it)) {
+      selC.classList.remove('sel'); selC.classList.add('ok'); selC.querySelector('.slot').textContent = '✔ ' + selB.dataset.v; selB.classList.add('used'); selB.classList.remove('on');
+      msgEl(m, true, praise()); got(!tries[k]); if (!d.querySelector('.wcd:not(.ok)')) partDone(d); selC = null;
+    } else { tries[k] = 1; beep(false); selC.classList.remove('no'); void selC.offsetWidth; selC.classList.add('no'); selB.classList.remove('on'); msgEl(m, false, '💡 ليست هذه… حاولي مرة أخرى'); }
+    selB = null;
+  };
+  d.querySelectorAll('.wcd').forEach((c) => c.onclick = () => { if (c.classList.contains('ok')) return; d.querySelectorAll('.wcd').forEach((x) => x.classList.toggle('sel', x === c)); selC = c; if (!selB) msgEl(m, true, '👇 الآن اختاري الإجابة من البنك'); tryMatch(); });
+  d.querySelectorAll('.bank2 .chip').forEach((b) => b.onclick = () => { d.querySelectorAll('.bank2 .chip').forEach((x) => x.classList.toggle('on', x === b)); selB = b; if (!selC) msgEl(m, false, '👆 اختاري البطاقة التي تناسبها'); tryMatch(); });
+}
+function wSort(d, p) {
+  total += p.items.length; let sel = null; const tries = {}; const m = d.querySelector('.msg');
+  d.querySelector('.wpb').innerHTML = `<div class="bank2">${shuf(p.items.map((x, k) => k)).map((k) => `<button class="chip" data-k="${k}">${p.items[k][0]}</button>`).join('')}</div>
+    <div class="bins">${p.bins.map((b, i) => `<div class="bin" data-b="${i}"><b>${b}</b><div class="bc"></div></div>`).join('')}</div>`;
+  d.querySelectorAll('.bank2 .chip').forEach((c) => c.onclick = () => { d.querySelectorAll('.bank2 .chip').forEach((x) => x.classList.toggle('on', x === c)); sel = c; msgEl(m, true, '👇 اضغطي المربع المناسب'); });
+  d.querySelectorAll('.bin').forEach((bx) => bx.onclick = () => {
+    if (!sel) { msgEl(m, false, 'اختاري بطاقة أولًا 👆'); return; }
+    const k = +sel.dataset.k, ok = p.items[k][1] === +bx.dataset.b;
+    if (ok) { bx.querySelector('.bc').appendChild(sel); sel.classList.remove('on'); sel.classList.add('okc'); sel.disabled = true; msgEl(m, true, praise()); got(!tries[k]); sel = null; if (!d.querySelector('.bank2 .chip')) partDone(d); }
+    else { tries[k] = 1; beep(false); msgEl(m, false, '💡 ' + p.hint[p.items[k][1]] + ' حاولي مرة أخرى.'); }
+  });
+}
+function wOrder(d, p) {
+  const given = p.given || [], rest = p.seq.map((s, k) => k).filter((k) => !given.includes(k));
+  total += rest.length;
+  d.querySelector('.wpb').innerHTML = `<div class="row">${p.seq.map((s, k) => `<span class="sl ${given.includes(k) ? 'f' : ''}" data-k="${k}">${given.includes(k) ? s : '…'}</span>`).join('<i>←</i>')}</div>
+    <div class="bank2">${shuf(rest).map((k) => `<button class="chip" data-k="${k}">${p.seq[k]}</button>`).join('')}</div>`;
+  const m = d.querySelector('.msg'); let miss = 0;
+  d.querySelectorAll('.bank2 .chip').forEach((b) => b.onclick = () => {
+    const next = d.querySelector('.sl:not(.f)'); if (!next) return;
+    if (+b.dataset.k === +next.dataset.k) { next.textContent = b.textContent; next.classList.add('f'); b.classList.add('used'); msgEl(m, true, praise()); got(!miss); miss = 0; if (!d.querySelector('.sl:not(.f)')) partDone(d); }
+    else { miss = 1; beep(false); msgEl(m, false, '💡 ليست هذه الخطوة التالية… حاولي مرة أخرى'); }
+  });
+}
+function wMcq(d, p) {
+  total += p.qs.length;
+  d.querySelector('.wpb').innerHTML = p.qs.map(([q, o, a], k) => `<div class="mq2" data-a="${a}"><p>${p.qs.length > 1 ? ar(k + 1) + ') ' : ''}${q}</p><div class="op">${o.map((x, j) => `<button class="btn" data-j="${j}">${x}</button>`).join('')}</div></div>`).join('');
+  const m = d.querySelector('.msg');
+  d.querySelectorAll('.mq2').forEach((q) => { let t = 0; q.querySelectorAll('.btn').forEach((b) => b.onclick = () => {
+    if (q.dataset.ok) return;
+    if (+b.dataset.j === +q.dataset.a) { b.classList.add('ok'); q.dataset.ok = 1; msgEl(m, true, praise()); got(!t); if (!d.querySelector('.mq2:not([data-ok])')) partDone(d); }
+    else { t = 1; beep(false); b.classList.add('no'); b.disabled = true; msgEl(m, false, 'حاولي مرة أخرى 💡'); }
+  }); });
+}
+function wPun(d) {
+  total += 2; const A = ['PP', 'Pp', 'Pp', 'pp'], V = ['؟', 'PP', 'Pp', 'pp'];
+  d.querySelector('.wpb').innerHTML = `<table class="pun2"><tr><th></th><th>P</th><th>p</th></tr><tr><th>P</th><td><button data-k="0">؟</button></td><td><button data-k="1">؟</button></td></tr><tr><th>p</th><td><button data-k="2">؟</button></td><td><button data-k="3">؟</button></td></tr></table>
+    <p class="tip">اضغطي المربعَ أكثرَ من مرّة لتغيّري الحروف</p><p style="text-align:center"><button class="btn main" id="punChk">✔ تحقّقي</button></p>
+    <div class="mq2" style="display:none" id="punR"><p>النسبة: أرجواني : أبيض</p><div class="op"><button class="btn" data-j="0">٣ : ١</button><button class="btn" data-j="1">١ : ٣</button><button class="btn" data-j="2">٢ : ٢</button></div></div>`;
+  const m = d.querySelector('.msg'); let t = 0, t2 = 0, ok1 = 0;
+  d.querySelectorAll('.pun2 td button').forEach((b) => b.onclick = () => { if (ok1) return; const v = (V.indexOf(b.textContent) + 1) % V.length || 1; b.textContent = V[v]; b.parentNode.classList.remove('ok'); });
+  d.querySelector('#punChk').onclick = () => {
+    if (ok1) return; let ok = 0; d.querySelectorAll('.pun2 td button').forEach((b) => { const r = b.textContent === A[+b.dataset.k]; b.parentNode.classList.toggle('ok', r); ok += r; });
+    if (ok === 4) { ok1 = 1; msgEl(m, true, '👏 صحيح! PP و Pp و Pp و pp'); got(!t); d.querySelector('#punR').style.display = ''; }
+    else { t = 1; beep(false); msgEl(m, false, `💡 ${ar(ok)} من ٤ صحيحة… كلُّ مربعٍ يأخذُ حرفًا من الأب وحرفًا من الأم`); }
+  };
+  const r = d.querySelector('#punR');
+  r.querySelectorAll('.btn').forEach((b) => b.onclick = () => { if (r.dataset.ok) return; if (+b.dataset.j === 0) { b.classList.add('ok'); r.dataset.ok = 1; got(!t2); partDone(d); } else { t2 = 1; beep(false); b.classList.add('no'); b.disabled = true; msgEl(m, false, 'عدّي المربعات التي فيها P الكبير 💡'); } });
+}
+function wPick(d, p) {
+  total += p.ok.length;
+  d.querySelector('.wpb').innerHTML = `<div class="pick2">${shuf(p.ok.concat(p.no)).map((x) => `<button class="btn" data-v="${x}">${x}</button>`).join('')}</div>`;
+  const m = d.querySelector('.msg'); let miss = 0, n = 0;
+  d.querySelectorAll('.pick2 .btn').forEach((b) => b.onclick = () => {
+    if (b.classList.contains('ok') || b.disabled) return;
+    if (p.ok.includes(b.dataset.v)) { b.classList.add('ok'); n++; msgEl(m, true, `${praise()} (${ar(n)} من ${ar(p.ok.length)})`); got(!miss); miss = 0; if (n === p.ok.length) partDone(d); }
+    else { miss = 1; beep(false); b.classList.add('no'); b.disabled = true; msgEl(m, false, '💡 هذا لا يؤثّر في المناخ… حاولي مرة أخرى'); }
+  });
+}
+
+function build() {
+  document.documentElement.style.setProperty('--c', C.c);
+  $('#chT').textContent = `الفصل ${C.n}: ${C.t}`; $('#chI').src = `img/${C.img}.jpg`;
+  const wsPages = C.pages.filter(([t]) => t.includes('ورقة')).map(([t, n]) => [t, n]), keys = [].concat(C.key);
+  const box = $('#ws'); box.innerHTML = ''; score = 0; total = 0; sent = false; $('#end').innerHTML = '';
+  WS[CI].forEach((parts, w) => {
+    const sec = document.createElement('section'); sec.className = 'sheet';
+    sec.innerHTML = `<h2>${wsPages.length > 1 ? wsPages[w][0] : '✍️ ورقة العمل'}</h2><p class="vw"><button class="btn" onclick="zoom('img/${C.pre}_${wsPages[w][1]}.jpg')">📄 شاهدي الورقة البصرية</button></p>`;
+    parts.forEach((p) => { const d = document.createElement('div'); d.className = 'wpart'; d.innerHTML = `<div class="wq">${p.t}</div><div class="wpb"></div><div class="msg"></div>`; sec.appendChild(d);
+      ({ cards: wCards, sort: wSort, order: wOrder, mcq: wMcq, punnett: wPun, pick: wPick })[p.k](d, p); });
+    box.appendChild(sec);
+  });
+  left = total; bar();
+  window.KEYS = keys.map((n) => `img/${C.pre}_${n}.jpg`);
+}
+function finish() {
+  confetti(); setTimeout(confetti, 700);
+  const stars = score >= total * .9 ? '⭐⭐⭐' : score >= total * .6 ? '⭐⭐' : '⭐';
+  $('#end').innerHTML = `<div class="done"><div class="big">🏆</div><h2>أنهيتِ ورقة عمل الفصل ${C.n}!</h2><div class="sc">${stars}<br>${ar(score)} من ${ar(total)} من أول محاولة</div>
+    <p>${score >= total * .9 ? 'ممتاز يا عالمتي! أتقنتِ الفصل 💚' : 'أحسنتِ! راجعي الورقة البصرية، وأعيدي الحلّ لتحصلي على نجومٍ أكثر 💪'}</p>
+    <p>${window.KEYS.map((k, i) => `<button class="btn main" onclick="zoom('${k}')">✅ قارني بنموذج الإجابة${window.KEYS.length > 1 ? ' ' + ar(i + 1) : ''}</button>`).join(' ')}</p>
+    <p><button class="btn" onclick="build();scrollTo({top:0,behavior:'smooth'})">🔄 أعيدي الحلّ</button></p></div>`;
+  $('#end').scrollIntoView({ behavior: 'smooth' });
+  if (!sent) { sent = true; try { window.reportGame && window.reportGame(score, total); } catch (e) {} }
+}
+function zoom(src) { $('#zimg').src = src; $('#zoom').classList.add('on'); }
+build();
+const hh = () => document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px'); hh(); addEventListener('resize', hh);
+
+</script>
+<script src="../../assets/student.js"></script>
+</body></html>
