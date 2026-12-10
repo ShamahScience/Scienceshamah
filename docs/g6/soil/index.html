@@ -83,6 +83,7 @@
   .opts { display: grid; gap: 8px; }
   .opts .btn { text-align: right; }
   .pic { width: 220px; max-width: 70%; margin: 6px auto; border-radius: 16px; border: 3px solid var(--leaf); }
+  .svb { display: grid; gap: 6px; margin: 8px 0; } .svb > div { display: flex; align-items: center; gap: 8px; font-size: 16px; } .svb span { flex: none; width: 128px; } .svb i { flex: 1; height: 14px; border-radius: 8px; background: #eee; overflow: hidden; display: block; } .svb i b { display: block; height: 100%; transition: width .4s; } .svb em { flex: none; width: 48px; font-style: normal; text-align: left; }
   .msg { min-height: 30px; text-align: center; font-size: 19px; margin-top: 6px; }
   .msg.good { color: var(--leaf); } .msg.bad { color: var(--red); }
   .score { text-align: center; font-size: 18px; }
@@ -1286,6 +1287,68 @@ function hill(m) { LQ('#hs').classList.toggle('main', !m); LQ('#hc').classList.t
   else { for (let i = 0; i < 7; i++) s += `<path d="M0 ${80 + i * 26} Q270 ${45 + i * 30} 540 ${215 + i * 4}" stroke="${i % 2 ? '#5a3b24' : '#4f6b1e'}" stroke-width="9" fill="none"/>`; s += Array.from({ length: 5 }, (_, i) => `<path class="flow" style="--fs:3s" d="M${80 + i * 90} ${70 + i * 18} l40 2" stroke="#3e8ed6" stroke-width="5" fill="none"/>`).join(''); }
   LQ('#hsvg').innerHTML = s; const f = LQ('#hfb'); f.className = 'msg ' + (m ? 'good' : 'bad'); f.textContent = m ? '✔ الأخاديد عبر المنحدر تبطئ الماء فتبقى التربة السطحية في مكانها.' : '⚠️ الماء يجري بسرعة مع الميل فيجرف التربة السطحية الغنية إلى أسفل التل.'; ltone(m ? 700 : 240, .2); }
 
+// ===== محاكاة طرق حفظ التربة
+function saveDraw(id) {
+  const M = [['ter', '🪜', 'المصاطب'], ['con', '〰️', 'الحراثة الكنتورية'], ['str', '🌾', 'الأشرطة المتبادلة'], ['wnd', '🌳', 'مصدّات الرياح'], ['rot', '🔄', 'الدورة الزراعية'], ['fer', '🧪', 'التسميد']];
+  const D = { ter: 'المصاطب (المدرجات): تقلّلُ سرعةَ الماءِ على المنحدر.', con: 'الحراثةُ الكنتورية: حراثةٌ عرضيةٌ على المنحدرِ تُبطئُ الماء.', str: 'الأشرطةُ المتبادلة: صفوفُ أعشابٍ بينَ المزروعاتِ تثبّتُ التربة.', wnd: 'مصدّاتُ الرياح: أشجارٌ طويلةٌ على حدودِ المزرعةِ تقلّلُ سرعةَ الرياح.', rot: 'الدورةُ الزراعية: زراعةُ أنواعٍ مختلفةٍ في مواسمَ متتالية (ومنها البقولياتُ) تحفظُ خصوبةَ التربة.', fer: 'التسميد: يعيدُ المغذّياتِ التي استهلكتْها النباتات.' };
+  document.getElementById(id).innerHTML = `<div class="rrow">${M.map(([k, e, t]) => `<button class="btn" data-k="${k}" aria-pressed="false">${e} ${t}</button>`).join('')}</div>
+    <canvas id="${id}c" width="620" height="300" style="width:100%;height:auto;border-radius:14px;display:block" role="img" aria-label="محاكاة تل زراعي يتعرّض للمطر والرياح"></canvas>
+    <div class="svb"><div><span>🟤 التربة المفقودة</span><i><b id="${id}L" style="width:0;background:#c0392b"></b></i><em id="${id}Lt">٠٪</em></div><div><span>🌱 خصوبة التربة</span><i><b id="${id}F" style="background:#4f9d2f"></b></i><em id="${id}Ft"></em></div></div>
+    <div class="rrow"><button class="btn main" id="${id}R">🌧️ أمطري</button><button class="btn main" id="${id}W">💨 هبّي رياحًا</button><button class="btn" id="${id}X">↺ تربة جديدة</button></div>
+    <div class="msg" id="${id}m">اختاري طريقةً أو أكثر، ثم جرّبي المطرَ والرياحَ وقارني الفقد. (محاكاة تقريبية)</div>`;
+  const cv = document.getElementById(id + 'c'), g = cv.getContext('2d'), W = 620, H = 300, $i = (x) => document.getElementById(id + x);
+  const on = {}; let drops = [], parts = [], spawned = 0, lost = 0, lostAll = 0, mode = '';
+  const gy = (x) => on.ter ? 95 + (Math.floor(Math.min(x, W - 1) / 155) * 155 + 77) * 0.25 : 95 + Math.min(x, W) * 0.25;
+  const fert = () => 35 + (on.fer ? 30 : 0) + (on.rot ? 30 : 0);
+  const th = () => 26 * (1 - 0.85 * Math.min(1, lostAll / 300));
+  function tree(x) { const y = gy(x); g.fillStyle = '#6b4226'; g.fillRect(x - 3, y - 34, 6, 36); g.fillStyle = '#2c6e31'; g.beginPath(); g.arc(x, y - 46, 17, 0, 7); g.fill(); g.fillStyle = '#3f8f3f'; g.beginPath(); g.arc(x - 5, y - 52, 9, 0, 7); g.fill(); }
+  function draw() {
+    g.clearRect(0, 0, W, H); const sk = g.createLinearGradient(0, 0, 0, H); sk.addColorStop(0, mode === 'wind' ? '#e4e9ee' : mode === 'rain' ? '#bcc9d6' : '#d8efff'); sk.addColorStop(1, '#f4fbff'); g.fillStyle = sk; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#ffd35a'; g.beginPath(); g.arc(560, 40, 16, 0, 7); g.fill();
+    const t = th(); g.fillStyle = '#9a9a96'; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 2) g.lineTo(x, gy(x) + t); g.lineTo(W, H); g.fill();
+    g.fillStyle = '#6b4226'; g.beginPath(); g.moveTo(0, gy(0)); for (let x = 0; x <= W; x += 2) g.lineTo(x, gy(x)); for (let x = W; x >= 0; x -= 2) g.lineTo(x, gy(x) + t); g.fill();
+    if (on.con) { g.fillStyle = '#4a2d18'; for (let x = 24; x < W; x += 46) { g.beginPath(); g.ellipse(x, gy(x) + 1, 9, 4, 0, Math.PI, 0); g.fill(); } }
+    const f = fert(), col = f >= 65 ? '#5fae2e' : f >= 45 ? '#9bb53a' : '#c3b04a', h = 5 + f / 100 * 11;
+    for (let x = 6; x < W; x += 9) { const st = on.str && Math.floor(x / 78) % 2 === 1; g.strokeStyle = st ? '#2f7d2f' : col; g.lineWidth = st ? 4 : 2.5; g.beginPath(); g.moveTo(x, gy(x)); g.lineTo(x - 1, gy(x) - (st ? 15 : h)); g.stroke(); }
+    if (on.wnd) { tree(548); tree(574); tree(600); }
+    drops.forEach((d) => { g.strokeStyle = '#3e8ed6'; g.lineWidth = 2; g.beginPath(); g.moveTo(d.x, d.y); g.lineTo(d.x - 1.5, d.y - 9); g.stroke(); });
+    parts.forEach((p) => { g.fillStyle = p.t === 'w' ? '#5a3b24' : '#c9a66b'; g.beginPath(); g.arc(p.x, p.y, 2.6, 0, 7); g.fill(); });
+    g.font = '700 14px sans-serif'; g.fillStyle = '#5a3b24'; g.fillText('⬇ اتجاه انحدار التل', 14, 20); if (mode === 'wind') { g.fillText('💨 💨 💨', 14, 44); }
+  }
+  function meters(pct) { $i('L').style.width = pct + '%'; $i('Lt').textContent = ar(pct) + '٪'; const f = fert(); $i('F').style.width = f + '%'; $i('Ft').textContent = ar(f) + '٪'; }
+  function say(t, c) { const m = $i('m'); m.className = 'msg ' + (c || ''); m.textContent = t; }
+  function lock(v) { $i('R').disabled = v; $i('W').disabled = v; $i('X').disabled = v; }
+  function finish() {
+    const pct = Math.round(lost / 150 * 100); lostAll += lost; meters(pct); draw(); lock(false);
+    const rain = mode === 'rain', ok = rain ? (on.ter || on.con || on.str) : (on.wnd || on.str);
+    const best = rain ? 'المصاطب والحراثة الكنتورية والأشرطة المتبادلة تُبطئُ الماء' : 'مصدّاتُ الرياحِ والأشرطةُ المتبادلة تقلّلانِ أثرَ الرياح';
+    if (pct >= 60) { say(`⚠️ ضاعَ ${ar(pct)}٪ من التربةِ السطحيةِ ${rain ? 'مع الماء' : 'مع الرياح'}! جرّبي: ${best}.`, 'bad'); ltone(240, .25); }
+    else if (pct >= 25) { say(`⚠️ ما زالَ ${ar(pct)}٪ يضيع. زيدي طريقةً أخرى: ${best}.`, 'bad'); ltone(300, .2); }
+    else { say(`✔ لم يضِعْ إلا ${ar(pct)}٪ فقط! ${ok ? best + ' فتبقى التربةُ السطحيةُ في مكانِها.' : ''}`, 'good'); lgood(); }
+    if ((on.fer || on.rot) && !ok && pct >= 25) say(`⚠️ ضاعَ ${ar(pct)}٪. التسميدُ والدورةُ الزراعيةُ يحفظانِ الخصوبةَ لكنهما لا يمنعانِ الانجراف؛ أضيفي ${best}.`, 'bad');
+    mode = '';
+  }
+  function step() {
+    if (!document.body.contains(cv)) return;
+    if (mode === 'rain') { for (let i = 0; i < 5 && spawned < 150; i++, spawned++) drops.push({ x: Math.random() * W, y: -10, v: 7 + Math.random() * 3 }); }
+    if (mode === 'wind') { const pw = .9 * (on.str ? .7 : 1); for (let i = 0; i < 4 && spawned < 150; i++, spawned++) if (Math.random() < pw) { const x = Math.random() * W * .87; parts.push({ x, y: gy(x) - 3, t: 'a', vx: 2.2 + Math.random() * 2, vy: -(1 + Math.random() * 1.5), b: 400 + Math.random() * 700 }); } }
+    const pr = .85 * (on.con ? .8 : 1) * (on.str ? .75 : 1) * (on.ter ? .6 : 1), bud = Math.min(9999, on.con ? 170 : 9999, on.str ? 200 : 9999, on.ter ? 70 : 9999);
+    drops.forEach((d) => { d.y += d.v; if (d.y >= gy(d.x)) { d.dead = 1; if (Math.random() < pr) parts.push({ x: d.x, y: gy(d.x) - 2, t: 'w', b: bud }); } });
+    parts.forEach((p) => {
+      if (p.t === 'w') { p.x += 1.8; p.y = gy(p.x) - 2; p.b -= 1.8; if (p.x >= W - 3) { p.dead = 1; lost++; } else if (p.b <= 0) p.dead = 1; }
+      else { p.x += p.vx; p.y += p.vy; p.vy += .045; p.b -= p.vx; if (on.wnd && !p.pass && p.x >= 546 && p.x < 554) { p.pass = 1; if (Math.random() < .85 && p.y > gy(p.x) - 75) { p.vx = .3; p.b = 0; p.vy = 1.6; } }
+        if (p.b <= 0) p.vy += .25; if (p.x >= W - 2) { p.dead = 1; lost++; } else if (p.y >= gy(p.x) - 1 && p.vy > 0) p.dead = 1; }
+    });
+    drops = drops.filter((d) => !d.dead); parts = parts.filter((p) => !p.dead); draw();
+    if (spawned >= 150 && !drops.length && !parts.length) finish(); else requestAnimationFrame(step);
+  }
+  function run(m) { if (mode) return; mode = m; spawned = 0; lost = 0; drops = []; parts = []; lock(true); say(m === 'rain' ? '🌧️ المطرُ ينهمر على التل…' : '💨 الرياحُ تهبُّ على الحقل…'); requestAnimationFrame(step); }
+  $i('R').onclick = () => run('rain'); $i('W').onclick = () => run('wind');
+  $i('X').onclick = () => { if (mode) return; lostAll = 0; drops = []; parts = []; meters(0); draw(); say('تربةٌ جديدة. اختاري الطرقَ وجرّبي من جديد.'); };
+  document.querySelectorAll('#' + id + ' [data-k]').forEach((b) => b.onclick = () => { if (mode) return; const k = b.dataset.k; on[k] = !on[k]; b.classList.toggle('main', !!on[k]); b.setAttribute('aria-pressed', !!on[k]); draw(); meters(0); say((on[k] ? '✔ ' : '✖ ') + D[k], on[k] ? 'good' : ''); ltone(on[k] ? 660 : 420, .08); });
+  meters(0); draw();
+}
+
 // ===== خريطة المفاهيم
 function cmapDraw(id) { const N = [['تتكوّن من', 260, 90, 'فتات الصخور + الدُّبال + الماء + الهواء', '#b5652b'], ['نطاقاتها', 650, 70, 'أ: التربة السطحية • ب: تحت السطحية • ج: صخور كبيرة', '#8a5a34'], ['أنواعها', 1040, 90, 'رملية • طينية • زراعية (حجم الحبيبات والاحتفاظ بالماء)', '#c99a40'],
   ['تُستعمل', 220, 470, 'الغابات: رقيقة • الصحراء: رملية غنية بالمعادن • العشبية: غنية بالدُّبال', '#7f9a3a'], ['تُهدَّد بـ', 650, 520, 'التعرية بالماء والرياح • التلوّث بالمواد الكيميائية والمبيدات والنفايات', '#b8402d'], ['نحافظ عليها بـ', 1080, 470, 'التسميد • الدورة الزراعية • الأشرطة المتبادلة • الحراثة الكنتورية • المصاطب • مصدّات الرياح', '#3f7d2c']];
@@ -1397,13 +1460,13 @@ const STATIONS = [
       <div class="sumx"><b>📘 الشرح المبسّط من كتابي:</b><ul><li><b>حفظُ التربة:</b> حمايةُ التربةِ من التلوّثِ والانجراف.</li><li><b>التسميد:</b> يعيدُ المغذّيات. <b>الدورة الزراعية:</b> زراعةُ أنواعٍ مختلفةٍ في مواسمَ متتالية.</li><li><b>الأشرطة المتبادلة:</b> صفوفُ أعشابٍ بين المزروعات. <b>الحراثة الكنتورية:</b> حراثةٌ عرضيةٌ على المنحدر.</li><li><b>المصاطب (المدرجات):</b> تقلّلُ سرعةَ الماءِ على المنحدر. <b>مصدّات الرياح:</b> أشجارٌ على حدودِ المزرعة.</li><li><b>القوانين، والجهود الفردية، والتعليم</b> تحمي التربةَ أيضًا.</li></ul></div>
       
       ${flipH('ما حفظُ التربة؟', 'حمايةُ التربةِ والمحافظةُ عليها منَ التلوّثِ والانجراف.', 'المفردة', '0.5670,0.0948,0.3906,0.0753')}
-      <div class="lab-mid"><h3>〰️ قارني: حراثة مع الميل أم حراثة كنتورية؟</h3><div id="hillBox"></div></div><div id="gSave"></div>
+      <div class="lab-mid"><h3>〰️ قارني: حراثة مع الميل أم حراثة كنتورية؟</h3><div id="hillBox"></div></div><div class="lab-mid"><h3>🛡️ محاكاة: جرّبي طرق حفظ التربة بالمطر والرياح</h3><div id="saveBox"></div></div><div id="gSave"></div>
       ${flipH('كيفَ يحافظُ التسميدُ والدورةُ الزراعيةُ على التربة؟', 'الأسمدةُ تحلُّ محلَّ المغذّياتِ التي استهلكتْها النباتات، والدورةُ الزراعيةُ تزرعُ أنواعًا مختلفةً ومنها البقولياتُ التي تثبّتُ النيتروجين.', 'أقرأ', '0.5670,0.2950,0.3906,0.1399')}
       ${flipH('لماذا تُستعملُ الحراثةُ الكنتوريةُ والمصاطبُ في التلال؟', 'لأنّهما تقلّلانِ منْ سرعةِ الماءِ المتدفّقِ إلى أسفلِ المنحدرِ فلا تنجرفُ التربةُ السطحيةُ الغنية.', 'السبب والنتيجة', '0.0379,0.1249,0.4654,0.1346')}
       ${flipH('ما فائدةُ مصدّاتِ الرياح؟', 'أشجارٌ طويلةٌ على حدودِ المزرعةِ تقلّلُ سرعةَ الرياحِ فيقلُّ تأثيرُها في التربةِ السطحية.', 'أقرأ', '0.0379,0.4101,0.4654,0.1098')}
       ${flipH('لماذا لا تحوي قممُ الجبالِ تربةً سطحية، أوْ تحوي القليلَ منها فقط؟', 'لأنَّ شدّةَ انحدارِها تجعلُ الماءَ والرياحَ يجرفانِ فتاتَ الصخورِ إلى الأسفلِ قبلَ تراكمِه، وقلّةُ النباتاتِ فيها تزيدُ التعرية.', 'التفكير الناقد', '0.0379,0.8149,0.4654,0.0700')}
       
-    </div></div>`, after: () => { hillDraw('hillBox'); lgate('gSave', 'ما الطريقة المناسبة لتلٍّ شديد الانحدار؟', ['المصاطب (المدرجات)', 'التسميد', 'القوانين'], 0, 'save'); } },
+    </div></div>`, after: () => { hillDraw('hillBox'); saveDraw('saveBox'); lgate('gSave', 'ما الطريقة المناسبة لتلٍّ شديد الانحدار؟', ['المصاطب (المدرجات)', 'التسميد', 'القوانين'], 0, 'save'); } },
   { icon: '🧠', name: 'التفكير الناقد: قرار المستكشفة', page: 172, env: 'lab', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> التفكير الناقد – أتّخذ قرارًا وأبرّره</span><h2>🧠 قرارُ المستكشفة: مزرعةُ الجبل</h2><p style="margin:4px 0"><button class="btn bkb" onclick="zoom('img/p172.jpg')">📖 صفحة الكتاب ص١٧٢</button></p>
     <img src="img/r_terrace.jpg" alt="مدرجات وجذور" style="width:100%;max-height:280px;object-fit:cover;border-radius:16px">
