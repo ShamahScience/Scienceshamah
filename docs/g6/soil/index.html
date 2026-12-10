@@ -745,6 +745,19 @@
   .flip .tq, .flip .ta { display: block; margin: 4px 0; } .flip .tq b { color: #8a5a34; } .flip .ta b { color: #2E8B45; }
   .pgtabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 2px 0 6px; } .pgtabs .btn { font-size: 17px; padding: 3px 14px; }
   .pgh { background: linear-gradient(90deg, #8a5a34, #b5652b); color: #fff; border-radius: 12px; padding: 3px 14px; margin: 10px 0 4px; font-weight: 800; font-size: 17px; cursor: pointer; }
+
+  .svtabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 8px; } .svtabs .btn { font-size: 16px; padding: 3px 10px; }
+  .svv { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .svimg { position: relative; } .svimg img { width: 100%; max-height: max(260px, calc(100vh - 430px)); object-fit: contain; border-radius: 18px; border: 4px solid #8a5a34; background: #fff; cursor: zoom-in; }
+  .svimg .sbr { position: absolute; bottom: 10px; left: 10px; }
+  .svtx { background: #fffaf0; border: 3px dashed #c99a40; border-radius: 18px; padding: 10px 14px; }
+  .svtx h3 { margin: 2px 0 6px; font-size: 26px; color: #2E8B45; } .svn { float: left; color: #8a5a34; font-size: 15px; }
+  .svtx .svg { display: inline-block; background: #e3f4d7; border: 2px solid #4f9d2f; color: #1f5e22; border-radius: 14px; padding: 2px 12px; font-size: 16px; }
+  .svtx p { font-size: 19px; line-height: 1.8; margin: 8px 0; } .svtx p b { color: #8a5a34; }
+  .svnav { display: flex; gap: 8px; justify-content: center; margin: 8px 0; } .svtip { font-size: 15px !important; color: #555; background: #fff; border-radius: 12px; padding: 4px 8px; }
+  @media (max-width: 760px) { .svv { grid-template-columns: 1fr; } }
+  #svGal { overflow-y: auto; min-height: 0; flex: 1; }
+  @media (max-width: 700px) { header { flex-wrap: wrap; justify-content: center; } header > div { flex: 1 1 70%; } header .teacher { display: none; } #stBody .lt { display: none; } }
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مختبر التربة"><link rel="apple-touch-icon" href="img/guard_face.png"><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});</script></head>
 <body data-env="sky">
@@ -1287,6 +1300,26 @@ function hill(m) { LQ('#hs').classList.toggle('main', !m); LQ('#hc').classList.t
   else { for (let i = 0; i < 7; i++) s += `<path d="M0 ${80 + i * 26} Q270 ${45 + i * 30} 540 ${215 + i * 4}" stroke="${i % 2 ? '#5a3b24' : '#4f6b1e'}" stroke-width="9" fill="none"/>`; s += Array.from({ length: 5 }, (_, i) => `<path class="flow" style="--fs:3s" d="M${80 + i * 90} ${70 + i * 18} l40 2" stroke="#3e8ed6" stroke-width="5" fill="none"/>`).join(''); }
   LQ('#hsvg').innerHTML = s; const f = LQ('#hfb'); f.className = 'msg ' + (m ? 'good' : 'bad'); f.textContent = m ? '✔ الأخاديد عبر المنحدر تبطئ الماء فتبقى التربة السطحية في مكانها.' : '⚠️ الماء يجري بسرعة مع الميل فيجرف التربة السطحية الغنية إلى أسفل التل.'; ltone(m ? 700 : 240, .2); }
 
+// ===== طرق حفظ التربة بالصور (صور توضيحية من إعداد المعلمة)
+const SVP = [
+  ['ter', '🪜', 'المصاطب (المدرجات)', 'تمنع انجراف التربة بالماء 💧', 'درجاتٌ زراعيةٌ تُبنى على سفحِ الجبلِ مثلَ الدرج.', 'تقلّلُ سرعةَ الماءِ النازلِ على المنحدر، فتبقى التربةُ في مكانِها.'],
+  ['con', '〰️', 'الحراثة الكنتورية', 'تمنع انجراف التربة بالماء 💧', 'نحرثُ الأرضَ بالعرضِ حولَ التلّ، لا من الأعلى إلى الأسفل.', 'خطوطُ الحراثةِ تصيرُ مثلَ حواجزَ صغيرةٍ تُبطئُ الماء.'],
+  ['str', '🌾', 'الأشرطة المتبادلة', 'تمنع انجراف التربة بالماء والرياح', 'صفوفُ أعشابٍ خضراءَ نزرعُها بينَ صفوفِ المحاصيل.', 'جذورُ الأعشابِ تمسكُ التربةَ وتثبّتُها.'],
+  ['wnd', '🌳', 'مصدّات الرياح', 'تمنع انجراف التربة بالرياح 🌬️', 'صفُّ أشجارٍ طويلةٍ على حدودِ المزرعة.', 'تقلّلُ سرعةَ الرياحِ فلا تطيّرُ التربةَ السطحية.'],
+  ['rot', '🔄', 'الدورة الزراعية', 'تحافظ على خصوبة التربة 🌱', 'نزرعُ محصولًا مختلفًا كلَّ موسم: قمح ← بقوليات ← ذرة.', 'لا تُستهلكُ مغذّياتُ التربةِ نفسُها كلَّ مرّة، والبقولياتُ تزيدُ خصوبتَها.'],
+  ['fer', '🧪', 'التسميد', 'تحافظ على خصوبة التربة 🌱', 'نضيفُ السمادَ إلى التربة.', 'يعيدُ إلى التربةِ المغذّياتِ التي أخذتْها النباتات.'],
+];
+let svI = 0;
+function svGal(id, k) {
+  const el = document.getElementById(id); if (!el) return; if (k !== undefined) svI = (k + SVP.length) % SVP.length;
+  const [key, e, t, grp, what, why] = SVP[svI];
+  el.innerHTML = `<div class="svtabs">${SVP.map((x, i) => `<button class="btn ${i === svI ? 'main' : ''}" onclick="svGal('${id}',${i})">${x[1]} ${x[2]}</button>`).join('')}</div>
+    <div class="svv"><div class="svimg"><img class="page" src="img/sv_${key}.jpg" alt="${t}" onclick="zoom(this.src)"><button class="btn sbr" onclick="zoom('img/sv_${key}.jpg')">✏️ السبورة</button></div>
+    <div class="svtx"><div class="svn">${ar(svI + 1)} / ${ar(SVP.length)}</div><h3>${e} ${t}</h3><span class="svg">${grp}</span>
+      <p><b>ما هي؟</b> ${what}</p><p><b>كيف تحمي التربة؟</b> ${why}</p>
+      <div class="svnav"><button class="btn" onclick="svGal('${id}',${svI - 1})">→ السابقة</button><button class="btn main" onclick="svGal('${id}',${svI + 1})">التالية ←</button></div>
+      <p class="svtip">💡 جذورُ النباتاتِ تثبّتُ التربة • التسميدُ والدورةُ الزراعيةُ يحفظانِ الخصوبةَ لكنْ لا يمنعانِ الانجراف.</p></div></div>`;
+}
 // ===== محاكاة طرق حفظ التربة
 function saveDraw(id) {
   const M = [['ter', '🪜', 'المصاطب'], ['con', '〰️', 'الحراثة الكنتورية'], ['str', '🌾', 'الأشرطة المتبادلة'], ['wnd', '🌳', 'مصدّات الرياح'], ['rot', '🔄', 'الدورة الزراعية'], ['fer', '🧪', 'التسميد']];
@@ -1454,6 +1487,9 @@ const STATIONS = [
       ${flipH('كيفَ يمكنُ مكافحةُ الحشراتِ والآفاتِ منْ دونِ استخدامِ الموادِّ الكيميائيةِ الملوّثةِ للتربة؟', 'بالمكافحةِ الحيويةِ (الأعداءِ الطبيعيةِ كالطيور)، والدورةِ الزراعية، والأسمدةِ العضوية، ونزعِ الأعشابِ يدويًّا.', 'التفكير الناقد', '0.4799,0.5005,0.3962,0.1144')}
       
     </div></div>`, after: () => { jarDraw0('jarBox'); lgate('gPol', 'التلوّث هو…', ['إضافة موادّ ضارّة إلى التربة أو الماء أو الهواء', 'زراعة الأشجار', 'إضافة الدبال'], 0, 'pol'); } },
+  { icon: '🖼️', name: 'طرق حفظ التربة بالصور', page: 172, env: 'lab', html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التعلّم بالصور – أشاهدُ وأشرحُ لزميلتي</span><h2>🖼️ طرقُ حفظِ التربة بالصور</h2>
+    <div id="svGal"></div>`, after: () => svGal('svGal') },
   { icon: '🛡️', name: 'حفظ التربة', page: 172, env: 'lab', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> أقرأ الشكل – أقارن + حل المشكلات</span><h2>🛡️ كيفَ تتمُّ المحافظةُ على التربة؟</h2>
     <div class="grid2 body"><div class="pagecol">${page(172)}</div><div class="txt">
@@ -1589,7 +1625,7 @@ function valve(fromTop) {
 const done = new Set();
 let cur = 0;
 // ───── The little teacher in the corner of every station: a speech bubble explains the station; tap her to hear it
-const LT_TIPS = ["هذه ورقة التربة الأولى… نقرؤها ونظلّل الإجابة قبل أن نبدأ 📄", "هذه ورقة التربة الثانية: تربة الغابات والأراضي العشبية 🌲🌾", "نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ 🌱", "هذه خريطة الدرس كاملًا… اضغطي أي فرع لتنتقلي إليه 🗺️", "افحصي العينات بالمجهر الرقمي، ثم صبّي الماء وقارني 🔬", "شاهدي كيف تتكوّن التربة مرحلة مرحلة 🪨", "انزلي داخل التربة من السطح إلى الصخور 🪜", "أمطري على الحقلين… لماذا انجرفت التربة؟ 🌧️", "رجّي الوعاء وراقبي ترتيب الحبيبات 🫙", "قارني بين نوعَي الحراثة 🛡️", "اتّخذي قرارك وبرّريه 🧠", "نربط التربة بديننا ووطننا وحياتنا 🔗", "أكملي خريطة المفاهيم 🗺️", "مراجعة الدرس من كتابي ص١٧٣ 📝", "واجبك في منصة مدرستي 🏠"];
+const LT_TIPS = ["هذه ورقة التربة الأولى… نقرؤها ونظلّل الإجابة قبل أن نبدأ 📄", "هذه ورقة التربة الثانية: تربة الغابات والأراضي العشبية 🌲🌾", "نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ 🌱", "هذه خريطة الدرس كاملًا… اضغطي أي فرع لتنتقلي إليه 🗺️", "افحصي العينات بالمجهر الرقمي، ثم صبّي الماء وقارني 🔬", "شاهدي كيف تتكوّن التربة مرحلة مرحلة 🪨", "انزلي داخل التربة من السطح إلى الصخور 🪜", "أمطري على الحقلين… لماذا انجرفت التربة؟ 🌧️", "رجّي الوعاء وراقبي ترتيب الحبيبات 🫙", "شاهدي صور طرق حفظ التربة… وكل صورة اشرحيها لزميلتك 🖼️", "قارني بين نوعَي الحراثة 🛡️", "اتّخذي قرارك وبرّريه 🧠", "نربط التربة بديننا ووطننا وحياتنا 🔗", "أكملي خريطة المفاهيم 🗺️", "نحلّ «أقرأ الشكل» و«أختبر نفسي» صفحة صفحة 📝", "مراجعة الدرس من كتابي ص١٧٣ 📝", "واجبك في منصة مدرستي 🏠"];
 function teach(i) {
   const nav = document.querySelector('#stBody .nav'); if (!nav) return;
   const s = STATIONS[i], tmp = document.createElement('div'); tmp.innerHTML = s.html();
