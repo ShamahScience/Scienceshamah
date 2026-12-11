@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حماة الأرض – الدرس الثاني: حماية الموارد – درس تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+
+  :root { --green: #1b5e20; --leaf: #2f8a3a; --mint: #e3f4d7; --cream: #fffbef; --ink: #23293a; --pink: #c2366f; --red: #d23b3b; --gold: #f5c242; --sky: #dff1fb; --rose: #fde4ec; --yel: #fff3c4; --lav: #FBF6E9; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: 'Noto Naskh Arabic', Tahoma, serif; font-weight: 700; color: var(--ink); background: #EEF7E8; }
+  img { max-width: 100%; display: block; }
+  main img { cursor: zoom-in; }
+  .flags { width: 100%; height: 70px; object-fit: cover; object-position: center top; }
+  header { max-width: 1100px; margin: 0 auto; padding: 8px 14px 0; display: flex; align-items: center; gap: 12px; }
+  header img.girl { width: 64px; height: 64px; object-fit: cover; object-position: center 20%; border-radius: 50%; border: 3px solid var(--leaf); background: #fff; }
+  header h1 { margin: 0; font-size: 26px; color: var(--green); line-height: 1.4; }
+  header p { margin: 0; font-size: 16px; color: #4a5468; }
+  .tabs { max-width: 1100px; margin: 10px auto 0; padding: 0 14px; display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: #EEF7E8; padding-bottom: 8px; }
+  .tab { flex: 1; min-width: 120px; border: 3px solid var(--green); background: #fff; color: var(--green); border-radius: 16px; padding: 10px 8px; font: inherit; font-size: 19px; cursor: pointer; }
+  .tab.on { background: var(--green); color: #fff; box-shadow: 0 4px 0 #0f3a13; }
+  main { max-width: 1100px; margin: 0 auto; padding: 6px 14px 30px; }
+  .panel { display: none; } .panel.on { display: block; }
+  .box { background: #fff; border: 3px solid var(--green); border-radius: 22px; padding: 16px; box-shadow: 0 5px 0 #c8dfc0; margin-bottom: 14px; }
+  .strat { display: inline-block; background: var(--cream); border: 2px dashed var(--gold); border-radius: 30px; padding: 2px 14px; font-size: 16px; margin-bottom: 8px; }
+  .strat b { color: var(--pink); }
+  h2 { margin: 2px 0 8px; color: var(--green); font-size: 24px; }
+  p, li { font-size: 19px; line-height: 1.9; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .page { border: 3px solid var(--leaf); border-radius: 14px; cursor: zoom-in; }
+  .cap { text-align: center; font-size: 14px; color: #5a6785; margin-top: 4px; }
+  .flip { border: 3px solid var(--ink); border-radius: 16px; background: var(--yel); padding: 10px 12px; margin: 10px 0; cursor: pointer; font-size: 19px; line-height: 1.8; }
+  .flip .a { display: none; margin-top: 6px; padding-top: 6px; border-top: 2px dashed #b9a24a; color: var(--leaf); }
+  .flip.open { background: #f3fbe9; border-color: var(--leaf); }
+  .flip.open .a { display: block; }
+  .flip .k { font-size: 14px; color: #2E6B30; display: block; }
+  .flip .hint { font-size: 13px; color: #7a869e; }
+  /* stations layout like a video chapter list */
+  .stations { display: grid; grid-template-columns: 290px 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 860px) { .stations { grid-template-columns: 1fr; } }
+  .list { background: linear-gradient(180deg, #1b5e20, #2f8a3a); border-radius: 22px; padding: 12px; color: #fff; position: sticky; top: 70px; }
+  @media (max-width: 860px) { .list { position: static; } }
+  .list h3 { margin: 4px 6px 8px; font-size: 20px; }
+  .list small { display: block; margin: -6px 6px 8px; font-size: 13px; opacity: .85; }
+  .st { display: flex; align-items: center; gap: 8px; width: 100%; background: rgba(255,255,255,.12); border: 2px solid transparent; color: #fff; border-radius: 14px; padding: 8px 10px; margin: 6px 0; font: inherit; font-size: 17px; cursor: pointer; text-align: right; }
+  .st .n { background: #fff; color: var(--green); border-radius: 8px; padding: 0 8px; font-size: 14px; }
+  .st.on { background: #fff; color: var(--green); border-color: var(--gold); }
+  .st.done::after { content: '✔'; margin-inline-start: auto; color: #c9f0c0; }
+  .st.on.done::after { color: var(--leaf); }
+  .nav { display: flex; gap: 10px; margin-top: 10px; }
+  .btn { border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); color: var(--ink); font: inherit; font-size: 18px; padding: 9px 14px; cursor: pointer; }
+  .btn.main { background: var(--leaf); border-color: var(--green); color: #fff; }
+  .btn.ok { background: #c9f0c0; border-color: var(--leaf); }
+  .btn.no { background: #fde2e2; border-color: var(--red); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .ce { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 6px; align-items: center; margin: 6px 0; }
+  .ce .c { background: var(--rose); border-radius: 12px; padding: 6px 10px; font-size: 18px; }
+  .ce .e { background: var(--sky); border-radius: 12px; padding: 6px 10px; font-size: 18px; }
+  .ce .e.hide { color: transparent; background: repeating-linear-gradient(45deg, #eef2f7, #eef2f7 8px, #e2e8f0 8px, #e2e8f0 16px); cursor: pointer; }
+  .ce .ar { text-align: center; font-size: 22px; color: #e67e22; }
+  .verse { text-align: center; font-size: 24px; color: var(--green); background: var(--mint); border-radius: 14px; padding: 8px; margin: 8px 0; }
+  .vocab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .vocab { grid-template-columns: repeat(2, 1fr); } }
+  .vocab .flip { text-align: center; margin: 0; }
+  /* virtual experiment */
+  .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+  .pot { background: #fbfdf9; border: 3px dashed var(--leaf); border-radius: 18px; padding: 8px; }
+  .pot svg { width: 100%; max-width: 220px; height: auto; }
+  .day { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
+  .day input { width: 220px; accent-color: var(--leaf); }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 16px; }
+  th, td { border: 2px solid #9cc79a; padding: 5px; text-align: center; }
+  th { background: var(--green); color: #fff; }
+  /* games */
+  .gamecards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .gamecards { grid-template-columns: 1fr; } }
+  .gcard { border: 3px solid var(--green); border-radius: 20px; background: var(--cream); padding: 12px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
+  .gcard .ic { font-size: 46px; }
+  .gcard b { display: block; font-size: 20px; color: var(--green); }
+  .play { margin-top: 12px; }
+  .opts { display: grid; gap: 8px; }
+  .opts .btn { text-align: right; }
+  .pic { width: 220px; max-width: 70%; margin: 6px auto; border-radius: 16px; border: 3px solid var(--leaf); }
+  .svb { display: grid; gap: 6px; margin: 8px 0; } .svb > div { display: flex; align-items: center; gap: 8px; font-size: 16px; } .svb span { flex: none; width: 128px; } .svb i { flex: 1; height: 14px; border-radius: 8px; background: #eee; overflow: hidden; display: block; } .svb i b { display: block; height: 100%; transition: width .4s; } .svb em { flex: none; width: 48px; font-style: normal; text-align: left; }
+  .msg { min-height: 30px; text-align: center; font-size: 19px; margin-top: 6px; }
+  .msg.good { color: var(--leaf); } .msg.bad { color: var(--red); }
+  .score { text-align: center; font-size: 18px; }
+  .level { display: inline-block; border-radius: 10px; padding: 0 10px; font-size: 15px; margin-bottom: 4px; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 20; padding: 12px; }
+  .zoom.on { display: flex; }
+  footer { text-align: center; color: #2E6B30; font-size: 18px; padding: 10px; }
+  .confetti { position: fixed; top: -20px; font-size: 26px; animation: fall 1.6s linear forwards; pointer-events: none; z-index: 30; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: .2; } }
+
+  /* ── Computer screen: everything fits in one landscape screen, no page scrolling ── */
+  .teacher { margin-inline-start: auto; background: var(--rose); border: 2px solid #e7a9c1; color: #2E6B30; border-radius: 30px; padding: 4px 16px; font-size: 19px; white-space: nowrap; }
+  .fs { border: 3px solid var(--green); background: #fff; color: var(--green); border-radius: 14px; padding: 6px 14px; font: inherit; font-size: 17px; cursor: pointer; white-space: nowrap; }
+  @media (min-width: 900px) and (orientation: landscape) and (max-height: 720px) {
+    header p { display: none; } header img.girl { width: 40px; height: 40px; } header h1 { font-size: 21px; }
+    .tab { padding: 4px 8px; font-size: 17px; } .box { padding: 10px 14px; }
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    .flags { height: 6vh; min-height: 34px; }
+    header, .tabs, main { max-width: none; width: 100%; }
+    header { padding: 4px 18px 0; }
+    header img.girl { width: 52px; height: 52px; }
+    header h1 { font-size: 24px; }
+    .tabs { margin-top: 6px; padding: 0 18px 6px; position: static; }
+    .tab { padding: 6px 8px; font-size: 19px; }
+    main { flex: 1; min-height: 0; padding: 4px 18px 4px; }
+    footer { padding: 0 0 4px; font-size: 15px; }
+    .panel.on { height: 100%; }
+    .box { margin-bottom: 0; }
+    .scroll { overflow-y: auto; min-height: 0; }
+    /* start: rules | flag | goals */
+    #start.on { display: flex; flex-direction: column; }
+    #start .show { flex: 1; height: auto; min-height: 0; }
+    /* stations: list | content (book page | explanation) */
+    .stations { height: 100%; grid-template-columns: 260px 1fr; }
+    .list { position: static; height: 100%; overflow-y: auto; }
+    #stBody, #stBody > .box { height: 100%; min-height: 0; }
+    #stBody > .box { display: flex; flex-direction: column; }
+    #stBody .body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; }
+    #stBody .body > .pagecol { min-height: 0; position: relative; }
+    #stBody .body > .pagecol img.page { position: absolute; top: 0; right: 0; left: 0; bottom: 24px; width: 100%; height: calc(100% - 24px); object-fit: contain; border: 0; }
+    #stBody .body > .pagecol .cap { position: absolute; bottom: 0; right: 0; left: 0; }
+    #stBody .body > .txt { overflow-y: auto; min-height: 0; padding-inline-end: 4px; }
+    #stBody .extra { display: none; }
+    #stBody > .box { overflow: hidden; }
+    #stBody .nav { flex: none; }
+    #stBody .txt img { max-height: 15vh; width: auto; margin: 0 auto; }
+    #stBody .txt .flip { margin: 6px 0; padding: 6px 10px; font-size: 17px; line-height: 1.6; }
+    #stBody .txt p { font-size: 17px; line-height: 1.7; margin: 4px 0; }
+    #stBody .txt h2 { font-size: 18px !important; margin: 4px 0; }
+    #stBody .txt .verse { font-size: 18px !important; padding: 4px; margin: 4px 0; }
+    #stBody .txt .ce { margin: 3px 0; } #stBody .txt .ce .c, #stBody .txt .ce .e { font-size: 16px; padding: 3px 8px; }
+    #stBody .txt .grid2 { gap: 8px; }
+    #stBody .txt .cap { font-size: 12px; margin: 0; }
+    #stBody .txt .lab svg { max-height: 16vh; }
+    #stBody .txt .vocab .flip { font-size: 15px; padding: 4px; }
+    #stBody > .box h2 { font-size: 21px; margin: 0 0 4px; }
+    .nav { margin-top: 6px; }
+    /* questions: three columns */
+    #questions.on { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    #questions .box { overflow-y: auto; min-height: 0; }
+    /* games: games | exit ticket */
+    #games.on { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    #games .box { overflow-y: auto; min-height: 0; }
+    #games .gamecards { grid-template-columns: repeat(3, 1fr); }
+    .gcard .ic { font-size: 36px; }
+    .pic { width: auto; max-height: 22vh; }
+    #play .opts { grid-template-columns: repeat(3, 1fr); }
+    #play .opts .btn { text-align: center; }
+  }
+
+  /* start slideshow: one picture at a time, always shown whole */
+  .show { position: relative; height: 62vh; min-height: 260px; }
+  .slide { display: none; position: absolute; inset: 0; }
+  .slide.on { display: block; }
+  .slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+  .slide.goals { overflow-y: auto; }
+  .slide.goals .box { max-width: 760px; margin: 0 auto; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; font-size: 18px; }
+
+  .zoom { flex-direction: column; gap: 8px; padding: 8px; background: rgba(24, 36, 26, .92); }
+  .zoom .tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; background: #fff; border-radius: 16px; padding: 6px 10px; border: 3px solid var(--green); }
+  .zoom .tools button { font: inherit; font-size: 16px; border: 2px solid #c9d3c2; background: #fff; border-radius: 12px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  .zoom .tools .tl.on, .zoom .tools .sz.on { background: var(--mint); border-color: var(--leaf); }
+  .zoom .tools .cl { width: 32px; height: 32px; border-radius: 50%; padding: 0; }
+  .zoom .tools .cl.on { outline: 4px solid var(--green); outline-offset: 2px; }
+  .zoom .tools .sz { width: 40px; height: 36px; padding: 0; line-height: 1; color: var(--ink); }
+  .zoom .tools .close { background: var(--red); color: #fff; border-color: var(--red); }
+  .zoom .tools .sep { width: 2px; height: 26px; background: #dde5d7; }
+  .stage { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .stage img { max-width: 100%; max-height: 100%; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
+  .stage canvas { position: absolute; touch-action: none; cursor: crosshair; }
+
+  .startot { border: 3px solid var(--gold); background: #fff8dc; color: #8a6400; border-radius: 30px; padding: 4px 14px; font: inherit; font-size: 18px; cursor: pointer; white-space: nowrap; margin-inline-start: auto; }
+  .startot.snd { margin-inline-start: auto; padding: 4px 10px; }
+  .startot.snd + .startot { margin-inline-start: 0; }
+  .startot.bump { animation: bump .5s; } @keyframes bump { 40% { transform: scale(1.25); } }
+  .teacher { margin-inline-start: 0 !important; }
+  .award { position: fixed; z-index: 40; pointer-events: none; text-align: center; transform: translate(-50%, -50%); animation: rise 1.6s ease-out forwards; }
+  .award .s { font-size: 54px; line-height: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+  .award .t { display: inline-block; margin-top: 4px; background: #fff; border: 3px solid var(--gold); color: var(--pink); border-radius: 20px; padding: 2px 14px; font-size: 20px; white-space: nowrap; }
+  .award.two .t { background: #2E6B30; color: #fff; border-color: #fff3c4; }
+  @keyframes rise { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.4); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 70% { opacity: 1; transform: translate(-50%, -80%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -140%) scale(.9); } }
+  .flip[data-stars="2"] .k::after { content: ' ⭐⭐'; }
+  /* الجولة الافتراضية والصمام */
+  .vr { background: #0f1e2e; border-radius: 16px; padding: 6px; }
+  .vr svg { width: 100%; height: auto; max-height: 46vh; display: block; margin: auto; }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .steps .btn { font-size: 16px; padding: 4px 10px; }
+  .steps .btn.on { background: var(--green); color: #fff; }
+  .tube { position: relative; width: 80px; height: 230px; margin: 4px auto; background: #f3e6d3; border: 6px solid #c9a27a; border-radius: 10px; }
+  .flapv { position: absolute; height: 8px; width: 32px; background: #5aa9e6; border: 1px solid #2f80c8; transition: transform .4s; }
+  .flapv.l { right: 3px; transform-origin: right center; } .flapv.r { left: 3px; transform-origin: left center; }
+  .seed { position: absolute; width: 13px; height: 15px; border-radius: 50%; background: #8b5a2b; transition: top 1.2s ease-in; }
+  .animals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .animals img { border-radius: 10px; height: 13vh; width: 100%; object-fit: cover; }
+  @media (min-width: 900px) and (orientation: landscape) { #stBody .txt .vr svg { max-height: 44vh; } #stBody .txt .animals img { max-height: 12vh; } }
+  /* صندوق المفاجآت */
+  .gifts { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; margin-top: 10px; }
+  .gift { position: relative; border: 3px solid var(--pink); background: var(--rose); border-radius: 16px; padding: 6px 0 4px; font: inherit; cursor: pointer; box-shadow: 0 4px 0 #e7a9c0; transition: transform .15s; }
+  .gift:hover { transform: translateY(-3px) rotate(-3deg); }
+  .gift .e { font-size: 38px; display: block; line-height: 1.2; }
+  .gift .n { font-size: 18px; color: var(--pink); }
+  .gift.shake { animation: gshake .12s linear infinite; }
+  @keyframes gshake { 0% { transform: rotate(-8deg) scale(1.08); } 50% { transform: rotate(8deg) scale(1.12); } 100% { transform: rotate(-8deg) scale(1.08); } }
+  .gift.done { background: #f1f1f1; border-color: #bbb; box-shadow: none; cursor: default; opacity: .55; }
+  .gift.done:hover { transform: none; }
+  .reveal { position: fixed; inset: 0; background: rgba(20, 40, 25, .55); display: none; align-items: center; justify-content: center; z-index: 40; }
+  .reveal.on { display: flex; }
+  .reveal .card { background: #fff; border: 5px solid var(--gold); border-radius: 30px; padding: 22px 34px; text-align: center; max-width: 620px; width: 90%; box-shadow: 0 10px 0 #d9a520; animation: pop .55s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes pop { from { transform: scale(.2) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+  .reveal .big { font-size: 96px; line-height: 1.1; }
+  .reveal .kind { display: inline-block; background: var(--yel); border-radius: 30px; padding: 2px 16px; font-size: 18px; color: #8a6400; }
+  .reveal h3 { margin: 8px 0 4px; font-size: 34px; color: var(--pink); }
+  .reveal p { font-size: 24px; margin: 6px 0 14px; color: var(--green); }
+  .sbr { font: inherit; font-size: 15px; border: 2px solid var(--green); background: var(--mint); color: var(--green); border-radius: 12px; padding: 0 10px; cursor: pointer; }
+  #stBody .body > .pagecol .cap { display: flex; gap: 8px; justify-content: center; align-items: center; }
+  /* سبورة الفهم القرائي على صفحة الكتاب نفسها */
+  .rd { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rbar { flex: none; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center; background: #fff; border: 2px solid var(--leaf); border-radius: 14px; padding: 4px 6px; }
+  .rbar button { font: inherit; font-size: 14px; border: 2px solid #c9d3c2; background: #fff; border-radius: 10px; padding: 1px 7px; cursor: pointer; }
+  .rbar .c { width: 28px; height: 28px; border-radius: 50%; padding: 0; }
+  .rbar .hl { width: 34px; height: 24px; border-radius: 6px; padding: 0; }
+  .rbar .sel { outline: 3px solid var(--green); outline-offset: 2px; }
+  .rbox { position: relative; flex: 1; min-height: 0; overflow-y: auto; border: 2px solid var(--leaf); border-radius: 12px; }
+  .rbox .pw { position: relative; }
+  .rbox img.page { position: static !important; display: block; width: 100% !important; height: auto !important; cursor: crosshair; border: none; border-radius: 0; }
+  .rbox canvas { position: absolute; touch-action: none; cursor: crosshair; }
+  .rd .cap { position: static !important; }
+  /* الربط */
+  .links { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 860px) { .links { grid-template-columns: 1fr; } }
+  .lk { border-radius: 18px; padding: 8px 12px; border: 3px solid; }
+  .lk h3 { margin: 0 0 6px; font-size: 21px; }
+  .lk .flip { font-size: 16px !important; line-height: 1.6; margin: 6px 0; padding: 6px 10px; }
+  .lk.din { background: #f3fbe9; border-color: var(--leaf); } .lk.din h3 { color: var(--green); }
+  .lk.watan { background: #eef8f0; border-color: #0d7a3e; } .lk.watan h3 { color: #0d7a3e; }
+  .lk.hayah { background: #fff4f7; border-color: var(--pink); } .lk.hayah h3 { color: var(--pink); }
+  .hadith { font-size: 17px !important; line-height: 1.9; background: #fff !important; border: 2px dashed var(--gold); }
+  .verse span { font-size: 13px; color: #6b7280; }
+  .pulse { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 6px 0; font-size: 16px; flex-wrap: wrap; }
+  .pulse .btn { font-size: 16px; padding: 4px 10px; }
+  .pulse input { width: 70px; font: inherit; font-size: 18px; text-align: center; border: 2px solid var(--pink); border-radius: 10px; }
+  .pt { font-size: 30px; color: var(--pink); min-width: 46px; text-align: center; }
+  .lk .msg { font-size: 16px; min-height: 0; }
+  /* الفيديو */
+  .vbox { position: fixed; inset: 0; background: rgba(10, 20, 14, .9); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; z-index: 25; }
+  .vbox.on { display: flex; }
+  .vbox video { max-width: 94vw; max-height: 82vh; border-radius: 14px; background: #000; }
+  .vidb { display: block; width: 100%; margin: 0 0 6px; background: var(--pink); border-color: #8f1f4f; color: #fff; font-size: 18px; padding: 5px; }
+  .vidb[hidden] { display: none; }
+  @media (min-width: 900px) and (orientation: landscape) { #stBody .txt .vr svg { max-height: 36vh; } }
+  .mbs { margin: 0 0 6px; text-align: center; }
+  .mbs img { width: 100%; max-height: 24vh; object-fit: cover; object-position: center 25%; border-radius: 14px; border: 3px solid #0d7a3e; }
+  .mbs figcaption { font-size: 14px; color: #0d7a3e; line-height: 1.6; margin-top: 3px; }
+  .vbody { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; }
+  .vcol { display: flex; flex-direction: column; min-height: 0; }
+  .vcol video { width: 100%; flex: 1; min-height: 0; max-height: 100%; object-fit: contain; background: #000; border-radius: 14px; border: 3px solid var(--leaf); }
+  .vcol .cap { flex: none; }
+  .slide.tam { display: none; flex-direction: column; align-items: center; gap: 6px; }
+  .slide.tam.on { display: flex; }
+  .tamh { flex: none; background: var(--green); color: #fff; border-radius: 30px; padding: 4px 22px; font-size: 22px; }
+  .slide.tam video { flex: 1; min-height: 0; max-width: 100%; border-radius: 14px; background: #000; border: 3px solid var(--leaf); }
+  .gift .e { font-family: inherit; }
+  .rvx { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .rvx:empty { display: none; }
+  .rvx input { font: inherit; font-size: 20px; border: 3px solid var(--gold); border-radius: 14px; padding: 4px 12px; text-align: center; }
+  #starCard { display: none; }
+  @media print {
+    @page { size: A5 landscape; margin: 8mm; }
+    body.printing > *:not(#starCard) { display: none !important; }
+    body.printing { background: #fff !important; overflow: visible !important; height: auto !important; display: block !important; }
+    body.printing #starCard { display: block; }
+    #starCard .sc-in { border: 6px double #d4a017; border-radius: 22px; padding: 10mm; text-align: center; color: #1b5e20; background: #fffdf3; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #starCard .sc-st { font-size: 60px; line-height: 1; }
+    #starCard h1 { font-size: 40px; color: #c2366f; margin: 4px 0; }
+    #starCard .sc-to { font-size: 18px; margin: 4px; color: #333; }
+    #starCard .sc-name { font-size: 32px; border-bottom: 3px solid #d4a017; display: inline-block; min-width: 60%; padding: 0 20px 4px; margin: 4px 0 10px; }
+    #starCard .sc-msg { font-size: 22px; margin: 6px; }
+    #starCard .sc-l { font-size: 15px; color: #555; margin: 4px; }
+    #starCard .sc-f { display: flex; justify-content: space-between; font-size: 16px; margin-top: 10px; }
+  }
+  .txin { position: fixed; z-index: 70; min-width: 160px; font-family: 'Noto Naskh Arabic', Tahoma, serif; font-weight: 700; background: rgba(255,255,255,.92); border: 2px dashed #2E6B30; border-radius: 8px; padding: 0 6px; direction: rtl; outline: none; }
+  /* القرعة */
+  #drawBox { display: flex; flex-direction: column; gap: 8px; }
+  @media (min-width: 900px) and (orientation: landscape) { #draw.on, #drawBox { height: 100%; } }
+  .dr-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .dr-top .strat { margin: 0; }
+  .dr-nr { font-size: 16px; margin-inline-start: auto; } .dr-top .btn { font-size: 16px; padding: 4px 12px; }
+  .dr-msg { margin: 0; text-align: center; font-size: 17px; color: #2E6B30; }
+  .dr-cols { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .dr-col { border: 3px solid var(--green); border-radius: 20px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 0; background: #f7fbf3; }
+  .dr-col[data-c="6b"] { border-color: var(--pink); background: #fff6f9; }
+  .dr-h { text-align: center; font-size: 24px; color: var(--green); } .dr-h span { background: var(--gold); color: #3b2c00; border-radius: 10px; padding: 0 10px; font-size: 20px; }
+  .dr-col[data-c="6b"] .dr-h { color: var(--pink); }
+  .dr-big { text-align: center; font-size: 40px; min-height: 70px; line-height: 70px; background: #fff; border: 3px dashed var(--gold); border-radius: 16px; color: var(--ink); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .dr-big.win { background: var(--gold); color: #3b2c00; border-style: solid; animation: bump .6s; box-shadow: 0 0 24px #f5c242; }
+  .dr-go { font-size: 22px !important; }
+  .dr-chips { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; justify-content: center; }
+  .dr-chip { background: #fff; border: 2px solid #c9d3c2; border-radius: 12px; padding: 2px 10px; font-size: 17px; transition: transform .08s; }
+  .dr-chip.hot { background: #fff3c4; border-color: var(--gold); transform: scale(1.15); }
+  .dr-chip.win { background: var(--gold); transform: scale(1.3); }
+  .dr-chip.out { opacity: .35; text-decoration: line-through; }
+  .dr-reset { font-size: 15px !important; padding: 3px 10px !important; align-self: center; }
+  .dr-edit { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; } .dr-edit[hidden] { display: none; }
+  .dr-edit label { font-size: 15px; } .dr-edit textarea { width: 100%; height: 110px; font: inherit; font-size: 16px; border: 2px solid var(--leaf); border-radius: 10px; }
+  .dr-edit .note { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+  .nhead { display: flex; gap: 10px; align-items: center; background: #F3FAEE; border: 2px solid #24402A; border-radius: 14px; padding: 4px 10px; font-size: 15px; line-height: 1.7; color: #2d2670; margin: 6px 0; }
+  .nhead img { width: 74px; flex: none; }
+  .nlab { background: #3fb5a8; color: #fff; border-radius: 10px; padding: 0 8px; font-size: 13px; } .nlab.sub { background: #4E9A3E; } .nlab.sk { background: #f0a23b; }
+  #nafs .box { overflow-y: auto; }
+  .sbtn { position: absolute; bottom: 10px; left: 10px; z-index: 3; font-size: 16px; padding: 4px 12px; box-shadow: 0 2px 8px #0003; }
+  /* the envelope opens and the letter slides out */
+  .reveal .card.envcard { background: transparent; border: 0; box-shadow: none; padding: 0; max-width: 520px; animation: pop .45s ease-out; }
+  .envc { position: relative; width: min(460px, 86vw); height: 250px; margin: 210px auto 16px; perspective: 900px; }
+  .env-back { position: absolute; inset: 0; background: #c3a9f0; border-radius: 14px; }
+  .letter { position: absolute; left: 18px; right: 18px; bottom: 12px; height: 226px; background: #fffdf6; border: 2px solid #e8dcc0; border-radius: 12px; padding: 14px 14px 0; text-align: center;
+    z-index: 2; transform: translateY(0); transition: transform 1s .75s cubic-bezier(.2, .9, .25, 1); box-shadow: 0 4px 12px #0002; overflow: hidden;
+    background-image: repeating-linear-gradient(#fffdf6 0 34px, #EEF7E8 34px 36px); }
+  .envc.go .letter { transform: translateY(-200px); }
+  .letter .big { display: none; } .letter .kind { background: #EEF7E8; color: #2E6B30; }
+  .letter h3 { margin: 6px 0 2px; } .letter p { margin: 4px 0; font-size: 23px; color: #4a2a7a; line-height: 1.6; }
+  .env-front { position: absolute; inset: 0; z-index: 3; background: #b293ea; border-radius: 14px; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); box-shadow: inset 0 -6px 0 #9d7bdf; }
+  .env-flap { position: absolute; left: 0; right: 0; top: 0; height: 58%; z-index: 4; background: #9f7fe0; clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center; transition: transform .7s ease-in-out, z-index 0s .35s; }
+  .env-flap span { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); font-size: 34px; transition: opacity .3s; }
+  .envc.go .env-flap { transform: rotateX(180deg); z-index: 1; } .envc.go .env-flap span { opacity: 0; }
+  .envcard .btn { opacity: 0; transition: opacity .4s 1.6s; } .reveal.on .envc.go ~ .btn { opacity: 1; }
+  @media (max-height: 700px) { .envc { margin-top: 190px; } .envc.go .letter { transform: translateY(-185px); } }
+  .gifts { grid-template-columns: repeat(8, 1fr); }
+
+  .vids2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .vids2 .vidb { margin: 0 0 6px; font-size: 15px; }
+  .sbody { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) !important; }
+  .scol { min-height: 0; display: flex; } .scol svg { width: 100%; height: 100%; border-radius: 16px; transition: transform .05s; }
+  .vit { display: flex; gap: 10px; justify-content: center; font-size: 17px; } .vit span { background: #fff3f3; border: 2px solid #ef9a9a; border-radius: 12px; padding: 2px 10px; } .vit b { color: #c62828; font-size: 20px; }
+  .stxt { background: #1a2340; color: #fff; border-radius: 14px; padding: 8px 12px; font-size: 17px !important; line-height: 1.8 !important; min-height: 92px; margin: 6px 0 !important; } .stxt b { color: #ffd54f; } .stxt .sn { background: #ffd54f; color: #1a2340; border-radius: 8px; padding: 0 6px; font-size: 13px; }
+  .sysg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .sysb { font: inherit; font-size: 13px; border: 3px solid var(--c); background: #fff; border-radius: 12px; padding: 3px; cursor: pointer; line-height: 1.3; } .sysb span { display: block; font-size: 22px; } .sysb.on { background: var(--c); box-shadow: 0 0 10px var(--c); transform: scale(1.05); }
+  .slide.tam > img.tamimg { position: static; width: auto; height: auto; flex: 1; min-height: 0; max-width: 100%; object-fit: contain; border-radius: 14px; border: 3px solid var(--leaf); }
+  .model, .armbox { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px; align-items: center; background: #f7fbf3; border: 2px dashed var(--leaf); border-radius: 14px; padding: 6px; margin: 6px 0; }
+  .arm { width: 100%; max-height: 24vh; display: block; }
+  .leg { display: flex; gap: 10px; justify-content: center; font-size: 13px; }
+  .m4 .arm { max-height: 20vh; } .m4 .prt { margin: 2px 0; } .m4 .card4 p { font-size: 15px !important; }
+  .mctl { display: flex; flex-direction: column; gap: 6px; } .mctl .btn { font-size: 16px; padding: 5px 8px; } .mctl .msg { font-size: 15px; text-align: right; }
+  .chain { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; direction: rtl; }
+  .chain .nd { background: #fff; border: 2px solid #c9d3c2; border-radius: 12px; padding: 2px 8px; font-size: 14px; text-align: center; transition: .3s; }
+  .chain .nd span { display: block; font-size: 24px; }
+  .chain .nd.lit { background: #fff3c4; border-color: var(--gold); transform: scale(1.1); box-shadow: 0 0 12px #f5c242; }
+  .chain .ar { color: #e67e22; }
+  .horm { margin: 6px 0; background: #fde4ec; border-radius: 12px; padding: 4px 10px; font-size: 15px; opacity: .45; transition: .4s; text-align: center; }
+  .horm.lit { opacity: 1; box-shadow: 0 0 12px #f48fb1; }
+  .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; font-size: 15px; text-align: center; }
+  .pgrid input { display: block; width: 100%; font: inherit; font-size: 18px; text-align: center; border: 2px solid var(--pink); border-radius: 10px; margin-top: 2px; }
+  .bars { display: flex; gap: 14px; align-items: flex-end; justify-content: center; height: 150px; margin: 8px 0; position: relative; padding-bottom: 18px; }
+  .bar { width: 70px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: 15px; }
+  .bv { background: linear-gradient(#ef5350, #c62828); border-radius: 8px 8px 0 0; transition: height .5s; position: relative; min-height: 2px; }
+  .bv span { position: absolute; top: -22px; left: 0; right: 0; color: #c62828; font-size: 15px; }
+  .bars small { position: absolute; bottom: -4px; font-size: 12px; color: #7a869e; }
+  .fold { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+  .fold div { background: #2e7d32; color: #fff; border-radius: 10px; padding: 6px; font-size: 14px; text-align: center; line-height: 1.5; }
+  .fold b { display: block; color: #ffe082; font-size: 15px; }
+  /* المهمات */
+  #missions.on { display: flex; flex-direction: column; gap: 10px; }
+  .alb { flex: none; text-align: center; background: linear-gradient(90deg, #2E6B30, #c2366f); color: #fff; border-radius: 14px; padding: 4px 10px; font-size: 18px; } .alb b { color: #ffe082; }
+  .revb { background: #e3f2fd; border: 2px solid #1e88e5; color: #0d47a1; border-radius: 12px; padding: 0 10px; font-size: 14px; } .revb.s0 { background: #fff3e0; border-color: #fb8c00; color: #8a4b00; } .revb.s1 { background: #fce4ec; border-color: #ec407a; color: #880e4f; } .revb.s2 { background: #ffebee; border-color: #e53935; color: #b71c1c; } .revb.s3 { background: #fffde7; border-color: #fbc02d; color: #6d5200; } .revb.s4 { background: #f1f8e9; border-color: #7cb342; color: #33691e; }
+  .nhead { display: flex; gap: 10px; align-items: center; background: #F3FAEE; border: 2px solid #24402A; border-radius: 14px; padding: 4px 10px; font-size: 15px; line-height: 1.7; color: #2d2670; }
+  .nhead img { width: 74px; flex: none; }
+  .nlab.pg { background: #1e5fd8; font-size: 14px; } .nlab.pg.mine { background: #8d6e63; }
+  .nlab { background: #3fb5a8; color: #fff; border-radius: 10px; padding: 0 8px; font-size: 13px; } .nlab.sub { background: #4E9A3E; } .nlab.sk { background: #f0a23b; }
+  .nq { display: flex; align-items: center; justify-content: center; gap: 14px; } .nq img { max-height: 80px; } .nq .mq { margin: 4px 0; }
+  .mcard .nlogo { height: 34px; display: block; margin: 0 auto; }
+  .nout { display: block; text-align: center; background: #eef6ff; border: 2px dashed #1e5fd8; color: #1e3a8a; border-radius: 12px; padding: 2px 10px; font-size: 15px; margin: 4px 0; }
+  .mcards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; flex: none; }
+  .mcard { position: relative; border: 3px solid var(--green); border-radius: 18px; background: #fff; padding: 6px 8px; font: inherit; cursor: pointer; color: var(--ink); text-align: center; line-height: 1.4; }
+  .mcard .mi { font-size: 22px; } .mcard b { display: block; color: var(--green); font-size: 18px; } .mcard span { display: block; font-size: 17px; color: var(--pink); } .mcard small { font-size: 13px; color: #7a869e; }
+  .mcard.on { background: var(--green); } .mcard.on b, .mcard.on span, .mcard.on small { color: #fff; }
+  .mcard.done::after { content: '✔'; position: absolute; top: 4px; left: 10px; color: var(--leaf); font-size: 20px; } .mcard.on.done::after { color: #c9f0c0; }
+  #mbody { flex: 1; min-height: 0; overflow-y: auto; margin: 0; }
+  .mq { font-size: 24px !important; text-align: center; }
+  #mbody .opts { grid-template-columns: repeat(3, 1fr); } #mbody .opts.o4 { grid-template-columns: repeat(2, 1fr); } #mbody .opts .btn { text-align: center; font-size: 20px; }
+  .mend { text-align: center; } .mend .big { font-size: 70px; }
+  .cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; align-items: start; }
+  .ctab { font-size: 15px; } .ctab td { vertical-align: top; width: 33%; } .ctab th:nth-child(2) { background: #2E6B30; }
+  .chip { display: inline-block; margin: 3px; padding: 3px 10px; border-radius: 12px; background: var(--yel); border: 2px solid #b9a24a; font: inherit; font-size: 15px; }
+  .chip.fixd { background: #fde2e2; border-color: var(--red); }
+  .ctab .chip { display: block; }
+  .pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 40px; margin: 6px 0; }
+  .pick { cursor: pointer; font-size: 17px; } .pick.sel { background: var(--gold); transform: scale(1.12); box-shadow: 0 0 10px var(--gold); }
+  .binz { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .bin { border: 3px dashed var(--leaf); border-radius: 16px; min-height: 140px; cursor: pointer; background: #f7fbf3; }
+  .bin .bh { background: var(--green); color: #fff; border-radius: 12px 12px 0 0; padding: 4px; text-align: center; font-size: 17px; }
+  .bin.shake { animation: shake .35s; border-color: var(--red); }
+  .m4 { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 14px; }
+  .prt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 4px 0; } .prt span { min-width: 120px; font-size: 17px; color: var(--pink); } .prt .btn { font-size: 15px; padding: 3px 10px; }
+  .m4 .model { opacity: .55; } .m4 .model:has(.built), .m4 .model .arm.built { opacity: 1; }
+  .card4 { background: var(--cream); border: 3px solid var(--gold); border-radius: 18px; padding: 8px 12px; }
+  .card4 h3 { margin: 0 0 4px; color: var(--pink); } .card4 p { font-size: 16px !important; margin: 3px 0; line-height: 1.7; }
+  .rub { font-size: 13px; margin: 6px 0; } .rub td, .rub th { padding: 3px; }
+  .rx { margin: 8px auto; width: min(100%, 520px); height: 170px; border-radius: 20px; background: #c62828; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; user-select: none; }
+  .rx.wait { background: #ef6c00; } .rx.go { background: #2e7d32; }
+
+
+  .slimg { display: block; width: 100%; max-height: 24vh; object-fit: contain; border-radius: 12px; border: 3px solid #8CC46E; margin: 4px 0; cursor: zoom-in; background: #fff; }
+  .srt { background: #f7f3ff; border: 2px dashed #8CC46E; border-radius: 14px; padding: 6px; margin: 6px 0; }
+  .spool { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; min-height: 34px; }
+  .spool .pick.on { outline: 3px solid var(--gold); transform: scale(1.06); }
+  .sbins { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+  .sbin { background: #fff; border: 3px solid #8CC46E; border-radius: 12px; min-height: 70px; cursor: pointer; padding: 3px; }
+  .sbh { text-align: center; font-size: 15px; color: #5b3a9e; } .sbc { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; }
+  .sbc .pick { font-size: 13px; padding: 1px 6px; } .sbc .pick.ok { background: #e6f6ea; border-color: #2f8a3a; } .sbc .pick.fx { background: #fff3e0; border-color: #e67e22; }
+  .pyr2 { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 6px 0; }
+  .pyl { text-align: center; background: #ede6fb; border: 2px solid #8CC46E; border-radius: 8px; padding: 3px; font-size: 15px; transition: .5s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pyl.on { background: linear-gradient(90deg, #ffe082, #f5c242); border-color: #e0a800; } .pyl .pe { font-size: 18px; } .pyl .pv { color: #c2366f; }
+  .pyn { font-size: 13px; color: #6b5a8e; text-align: center; }
+  .cmpimg img { display: block; width: 100%; max-height: 30vh; object-fit: contain; border: 3px solid var(--leaf); border-radius: 12px; cursor: zoom-in; background: #fff; }
+  .cmpimg .cap { margin: 2px 0 4px; }
+  .labw .txt .steps { margin: 3px 0; } .labw .tray { min-height: 30px; padding: 2px; } .ls { font-size: 12px; }
+  .labw { grid-template-columns: minmax(0, .45fr) minmax(0, 1.55fr) !important; }
+  .lsteps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .ls { font: inherit; font-size: 13px; border: 2px solid #c9d3c2; background: #fff; border-radius: 10px; padding: 2px; cursor: pointer; }
+  .ls b { display: block; width: 22px; height: 22px; line-height: 22px; margin: 0 auto; border-radius: 50%; background: #c9d3c2; color: #fff; }
+  .ls.on { border-color: var(--leaf); background: var(--mint); } .ls.on b { background: var(--leaf); } .ls.done b { background: var(--gold); }
+  .lmsg { background: #1a2340; color: #fff; border-radius: 10px; padding: 3px 10px; font-size: 14px; margin: 3px 0; min-height: 40px; line-height: 1.5; } .lmsg b { color: #ffd54f; }
+  .labbox { background: linear-gradient(#fdfbf5, #f3ecdc); border: 2px solid #d7c4a3; border-radius: 12px; }
+  #labsvg { width: 100%; height: 24vh; display: block; } #labsvg .str { stroke: #8d6e63; stroke-width: 1.5; } #labsvg .str.cut { stroke: #ccc; stroke-dasharray: 3 3; }
+  #labsvg .hc { animation: drop .5s ease-out; } #labsvg .hc.fall { opacity: .45; filter: grayscale(1); transform: translateY(6px); transition: .6s; }
+  @keyframes drop { from { transform: translateY(-30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .tray { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-height: 40px; background: #efe6d2; border-radius: 10px; padding: 4px; margin-top: 4px; }
+  .tc { font: inherit; font-size: 15px; border: 2px solid var(--c); background: #fff; border-radius: 7px; padding: 0 4px; cursor: pointer; line-height: 1.1; animation: drop .3s; }
+  .tc small { display: block; font-size: 10px; } .tc.go { box-shadow: 0 0 8px var(--c); transform: scale(1.08); }
+  .tnote { font-size: 14px; color: #8d6e63; }
+  .obs { display: flex; gap: 6px; align-items: center; font-size: 15px; } .obs input { width: 60px; font: inherit; text-align: center; border: 2px solid var(--leaf); border-radius: 8px; }
+  .wr { background: #f3f8ff; border: 2px dashed #1e5fd8; border-radius: 12px; padding: 6px 10px; margin: 6px 0; font-size: 16px; }
+  .wr textarea { width: 100%; height: 60px; font: inherit; font-size: 17px; border: 2px solid #1e5fd8; border-radius: 10px; margin: 4px 0; }
+  .sim { background: #f7fbf3; border: 2px dashed var(--leaf); border-radius: 14px; padding: 6px; margin: 6px 0; }
+  #hang .lvl { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; align-items: center; cursor: pointer; padding: 2px; border-radius: 10px; transition: .4s; }
+  #hang .lvl:hover { background: #fff3c4; } #hang .lb { font-size: 13px; color: #555; margin-inline-end: 6px; } #hang .org { font-size: 22px; }
+  #hang .lvl.dead { opacity: .45; filter: grayscale(1); } #hang { display: flex; flex-direction: column-reverse; }
+  #hang .ar2 { text-align: center; font-size: 11px; color: #e67e22; }
+  .chain2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px; }
+  .cn { font: inherit; border: 2px solid #c9d3c2; background: #fff; border-radius: 12px; padding: 2px 6px; cursor: pointer; text-align: center; line-height: 1.3; transition: .3s; }
+  .cn .e { display: block; font-size: 26px; } .cn b { display: block; font-size: 13px; } .cn small { display: none; font-size: 12px; color: var(--pink); }
+  .cn.rv small { display: block; } .cn.lit { border-color: var(--gold); background: #fff3c4; transform: scale(1.08); box-shadow: 0 0 10px #f5c242; }
+  .fa { color: #bbb; font-style: normal; font-size: 18px; } .fa.lit { color: #e67e22; }
+  #web { position: relative; height: 230px; } #web svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #web line { stroke: #e67e22; stroke-width: .5; transition: .4s; } #web line.cut { stroke: #ddd; stroke-dasharray: 1 1; }
+  .wn { position: absolute; transform: translate(-50%, -50%); font: inherit; font-size: 11px; border: 2px solid var(--leaf); background: #fff; border-radius: 10px; padding: 0 4px; cursor: pointer; line-height: 1.2; text-align: center; }
+  .wn span { display: block; font-size: 20px; } .wn.gone { opacity: .25; filter: grayscale(1); text-decoration: line-through; } .wn.warn { border-color: var(--red); background: #fde2e2; }
+  #pyr { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .py { text-align: center; background: #e8efe4; border-radius: 6px; padding: 3px; font-size: 14px; transition: .4s; white-space: nowrap; overflow: hidden; }
+  .py.on { background: linear-gradient(90deg, #ffe082, #f5c242); } .py span { font-size: 18px; }
+  .slots { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; margin: 8px 0; }
+  .slots i { font-style: normal; color: #e67e22; font-size: 20px; } .sun { font-size: 18px; }
+  .slot { min-width: 120px; min-height: 40px; border: 3px dashed #b9a24a; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; color: #999; padding: 2px 6px; }
+  .slot.ok { border-style: solid; border-color: var(--leaf); color: var(--ink); background: #f3fbe9; font-size: 18px; } .slot.glow { box-shadow: 0 0 12px #f5c242; background: #fff3c4; }
+  .lt { position: relative; margin-inline-start: auto; width: min(470px, 46%); height: 46px; cursor: pointer; flex: none; }
+  .lt img { position: absolute; left: 0; bottom: -8px; height: 118px; filter: drop-shadow(0 3px 4px #0003); animation: ltbob 3s ease-in-out infinite; transform-origin: bottom center; }
+  .ltb { position: absolute; left: 96px; right: 0; bottom: 2px; background: #fff; border: 2px solid #E9A5C0; border-radius: 16px; padding: 4px 10px; font-size: 14px; line-height: 1.45; color: #4a2a5a; box-shadow: 0 2px 8px #0002; animation: ltin .5s ease-out; }
+  .ltb::before { content: ''; position: absolute; left: -10px; bottom: 12px; border: 8px solid transparent; border-right-color: #E9A5C0; border-left: 0; }
+  .ltb.pop { animation: ltin .4s ease-out; }
+  @keyframes ltbob { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-3deg) translateY(-2px); } }
+  @keyframes ltin { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+  @media (max-width: 860px) { .lt { width: 100%; } }
+  #stBody .txt { padding-bottom: 64px; }
+  .slide.wtn.on { display: flex; align-items: center; justify-content: center; }
+  .wbox { position: relative; height: 100%; max-width: 100%; aspect-ratio: 1672 / 941; }
+  .wbox > img { width: 100%; height: 100%; display: block; border-radius: 14px; }
+  .wbox video { position: absolute; left: 36.4%; top: 29.4%; width: 36.5%; height: 38.7%; background: #000; object-fit: contain; border-radius: 6px; }
+  .wtnbtn { position: absolute; z-index: 4; top: 8px; left: 50%; transform: translateX(-50%); z-index: 3; font-size: 20px; padding: 6px 22px; box-shadow: 0 3px 10px #0004; }
+  .wplay { position: absolute; left: 36.4%; top: 29.4%; width: 36.5%; height: 38.7%; background: transparent; border: 0; cursor: pointer; border-radius: 6px; }
+  .wplay:hover { box-shadow: 0 0 0 4px #ffd54f; }
+  /* forest identity */
+  :root { --green: #2E6B30; --leaf: #4E9A3E; --mint: #EEF7E8; --pink: #D9628E; --rose: #FCE4EE; --cream: #FBF6E9; --yel: #FFF7D1; }
+  body { background: #e6f1dd url(img/forest_bg.jpg) center / cover fixed !important; }
+  .flags { display: none !important; }
+  header { background: rgba(255,255,252,.93); border: 3px solid #8CC46E; border-top: 0; border-radius: 0 0 24px 24px; padding-bottom: 6px !important; }
+  header img.girl { object-fit: contain !important; object-position: center top !important; background: #FBF6E9 !important; border-color: #E9A5C0 !important; }
+  header h1 { color: #2E6B30 !important; }
+  .tabs { background: rgba(255,255,252,.75); border-radius: 18px; padding: 6px !important; }
+  .tab { border-color: #8CC46E !important; color: #2E6B30 !important; background: #fff; }
+  .tab.on { background: #4E9A3E !important; color: #fff !important; border-color: #2E6B30 !important; box-shadow: 0 4px 0 #2E6B30 !important; }
+  .box { border-color: #8CC46E !important; box-shadow: 0 5px 0 #cfe6c3 !important; background: #FFFFFC; }
+  .list { background: linear-gradient(180deg, #4E9A3E, #8CC46E) !important; }
+  .box h2 { display: inline-block; background: #FCE4EE; border: 2px solid #E9A5C0; border-radius: 30px; padding: 2px 20px; color: #2E6B30 !important; }
+  .btn.on, .btn.primary { background: #4E9A3E !important; }
+  .msg.good { color: #2f8a3a; } .btn.ok { border-color: #2f8a3a; }
+  .lt img { height: 128px !important; }
+  .slimg { max-height: 31vh !important; border-radius: 16px !important; }
+  /* biomes: background colour follows the environment of each station */
+  body[data-env] { background-attachment: fixed !important; transition: background .6s; }
+  body[data-env="sky"] { background: linear-gradient(180deg, #d4ecfa 0%, #eef7ff 45%, #f7efdd 100%) fixed !important; }
+  body[data-env="forest"] { background: linear-gradient(180deg, #d5ecc8 0%, #eef7e8 60%, #e3d9c0 100%) fixed !important; }
+  body[data-env="desert"] { background: linear-gradient(180deg, #fde9c2 0%, #f8dca6 60%, #ecc88a 100%) fixed !important; }
+  body[data-env="ice"] { background: linear-gradient(180deg, #e9f4fc 0%, #f7fbff 60%, #dfe9f2 100%) fixed !important; }
+  .slide.tam > img.tamimg { object-fit: contain; }
+  /* trip */
+  .trip { display: grid; grid-template-columns: 1fr 54px; gap: 8px; align-items: center; }
+  .wmap { width: 100%; height: auto; display: block; border-radius: 14px; border: 3px solid #8CC46E; background: #bfe3f7; }
+  .therm { position: relative; height: 170px; display: flex; flex-direction: column; align-items: center; }
+  .therm .tube { width: 18px; flex: 1; border: 3px solid #555; border-bottom: 0; border-radius: 10px 10px 0 0; background: #fff; position: relative; overflow: hidden; }
+  .therm .fill { position: absolute; bottom: 0; left: 0; right: 0; background: #e5484d; transition: height .2s, background .4s; }
+  .therm .bulb { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #555; background: #e5484d; margin-top: -4px; }
+  .therm b { font-size: 26px; }
+  .tlab { text-align: center; font-size: 19px; color: #2b5d86; background: #fff; border-radius: 12px; padding: 4px 8px; margin: 6px 0; border: 2px dashed #7cc8ff; }
+  /* map */
+  .mapgrid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  @media (max-width: 860px) { .mapgrid { grid-template-columns: minmax(0, 1fr); } }
+  .wmap .pin { cursor: pointer; transition: transform .2s; }
+  .wmap .pin:hover, .wmap .pin.on { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 3px 3px #0006); }
+  .wmap .pin.on path { stroke: #222; stroke-width: 3; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .legend .lg { font: inherit; font-size: 15px; border: 2px solid var(--c); background: #fff; border-radius: 30px; padding: 2px 10px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .legend .lg i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .legend .lg.on { background: var(--c); color: #fff; }
+  .mcard .mc0 { border: 3px dashed #8CC46E; border-radius: 18px; padding: 16px; text-align: center; font-size: 20px; background: #fff; }
+  .mcard .mc { border: 4px solid var(--c); border-radius: 18px; background: #fff; padding: 10px 12px; animation: pop .35s; }
+  .mcard .mc h3 { margin: 0 0 6px; color: var(--c); font-size: 24px; }
+  .mcard .mc img { width: 100%; max-height: 190px; object-fit: cover; border-radius: 12px; cursor: zoom-in; }
+  .mcard .mc p { font-size: 18px; line-height: 1.7; margin: 6px 0; }
+  .mcard .pgb { background: #fff3c4; border-radius: 20px; padding: 1px 10px; font-size: 14px; } .mcard .soon { color: #8a6ad4; font-size: 14px; }
+  .mprog { margin-top: 8px; color: #2E6B30; font-size: 16px; }
+  @keyframes pop { from { transform: scale(.94); opacity: .3; } to { transform: none; opacity: 1; } }
+  /* passport */
+  .pbtn { background: #1f6b3a !important; color: #fff !important; border-color: #1f6b3a !important; }
+  .passbox { position: fixed; inset: 0; background: #0008; display: none; place-items: center; z-index: 90; padding: 16px; }
+  .passbox.on { display: grid; }
+  .pbook { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 0; width: min(920px, 100%); background: #fffdf5; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 50px #0006; position: relative; max-height: 92vh; overflow-y: auto; }
+  @media (max-width: 700px) { .pbook { grid-template-columns: minmax(0, 1fr); } }
+  .pcover { background: #1f5a33; color: #f5d77a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px; text-align: center; }
+  .pcover img { width: 150px; border-radius: 10px; box-shadow: 0 6px 14px #0005; } .pcover b { font-size: 22px; } .pcover small { color: #fff; }
+  .pcount { background: #f5d77a; color: #1f5a33; border-radius: 20px; padding: 2px 12px; }
+  .ppage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 16px; background: repeating-linear-gradient(45deg, #fffdf5 0 12px, #f6f0dc 12px 13px); }
+  @media (max-width: 700px) { .ppage { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pslot { aspect-ratio: 1; display: grid; place-items: center; border: 2px dashed #d8ccb0; border-radius: 50%; }
+  .pslot .empty { text-align: center; color: #b9ab8a; font-size: 30px; filter: grayscale(1); opacity: .7; line-height: 1.2; } .pslot .empty small { display: block; font-size: 12px; }
+  .stamp { width: 92%; aspect-ratio: 1; border-radius: 50%; border: 5px double var(--c); color: var(--c); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); background: #fff8; text-align: center; line-height: 1.15; }
+  .stamp span { font-size: 34px; } .stamp b { font-size: 15px; } .stamp small { font-size: 11px; }
+  .pslot.fresh .stamp { animation: slam .6s cubic-bezier(.2, 1.6, .4, 1); }
+  @keyframes slam { 0% { transform: scale(2.4) rotate(-30deg); opacity: 0; } 60% { transform: scale(.9) rotate(-10deg); opacity: 1; } 100% { transform: rotate(-12deg); } }
+  .pclose { position: absolute; left: 10px; top: 10px; }
+  .gate { border: 3px solid #1f6b3a; border-radius: 16px; background: #f1fae9; padding: 8px 10px; margin: 8px 0; }
+  .gate .gh { display: flex; align-items: center; gap: 8px; font-size: 18px; } .gate .gh img { width: 44px; border-radius: 6px; }
+  /* wall board */
+  .wall { border: 4px solid var(--c); border-radius: 16px; background: #fff; padding: 8px; }
+  .wall .wg { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; } .wall .wg .btn { padding: 2px 10px; font-size: 15px; }
+  .wall label { font-size: 17px; } .wall select { font: inherit; border: 2px solid var(--c); border-radius: 10px; padding: 2px 6px; }
+  .wall .wimg { width: 100%; max-height: 120px; object-fit: cover; border-radius: 10px; margin: 6px 0; }
+  .wall .wf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .wall .wc { background: #fffdf2; border: 2px solid #e8dcb0; border-radius: 10px; padding: 4px; } .wall .wc b { font-size: 15px; color: var(--c); }
+  .wall textarea { width: 100%; height: 48px; font: inherit; font-size: 15px; border: 0; background: transparent; resize: vertical; }
+  a.btn.ytb { display: inline-block; text-decoration: none; background: #e5484d; color: #fff; border-color: #c62828; font-size: 16px; padding: 3px 12px; margin: 2px 4px; }
+  .autohl { position: absolute; background: rgba(255, 226, 0, .42); border: 2px solid #f5b700; border-radius: 6px; mix-blend-mode: multiply; pointer-events: none; animation: hlin .6s ease; z-index: 2; }
+  @keyframes hlin { from { transform: scaleX(0); transform-origin: right; } to { transform: scaleX(1); } }
+  body[data-env="grass"] { background: linear-gradient(180deg, #eef0b8 0%, #f6f4d6 60%, #dccd84 100%) fixed !important; }
+  body[data-env="autumn"] { background: linear-gradient(180deg, #fbd9b6 0%, #fbe9d3 60%, #e8a86c 100%) fixed !important; }
+  body[data-env="rain"] { background: linear-gradient(180deg, #bfe6cf 0%, #e3f4e8 60%, #9fd1b0 100%) fixed !important; }
+  body[data-env="ice"] { background: linear-gradient(180deg, #dcecf8 0%, #f2f8fd 60%, #d5e3ef 100%) fixed !important; }
+  .daynight { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 6px 0; }
+  .daynight > div { border-radius: 14px; padding: 8px 10px; font-size: 17px; line-height: 1.6; }
+  .daynight .d { background: #fff3c4; border: 2px solid #e0962a; } .daynight .n { background: #1f2a55; color: #fff; border: 2px solid #4b5fb0; }
+  /* الغلاف والخريطة المصوّرة التفاعلية */
+  .slide.hotslide { container-type: size; }
+  .hwrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(100cqw, calc(100cqh * 1672 / 941)); aspect-ratio: 1672 / 941; container-type: inline-size; }
+  .hwrap.inl { position: relative; left: auto; top: auto; transform: none; width: 100%; border-radius: 14px; overflow: hidden; border: 3px solid #8CC46E; }
+  .slide .hwrap > img, .hwrap > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; border-radius: 14px; }
+  .hot { position: absolute; width: 7.1%; height: 4%; font: inherit; font-weight: bold; font-size: 1.25cqw; line-height: 1; padding: 0; background: #f7c843; color: #3a2a00; border: .15cqw solid #c79a12; border-radius: 99px; cursor: pointer; box-shadow: 0 .3cqw .6cqw #0004; animation: hotp 1.6s infinite; z-index: 2; }
+  .hot.lab { width: 12.5%; padding: 0; background: #e9f3c4; border-color: #b39e1e; color: #4d4300; white-space: nowrap; }
+  .hot:hover { transform: scale(1.12); }
+  @keyframes hotp { 0%, 100% { box-shadow: 0 0 0 0 #f7c84399; } 50% { box-shadow: 0 0 0 .8cqw #f7c84300; } }
+  .hhint { position: absolute; left: 34.4%; top: 61.3%; width: 29.3%; text-align: center; font-size: 1.15cqw; background: #fffbe9; border-radius: 99px; padding: .2cqw 0; color: #5a4300; }
+  .mtabs { display: flex; gap: 6px; margin: 4px 0; flex-wrap: wrap; }
+  .bcard { width: min(880px, 100%); background: #fffdf5; border-radius: 22px; border: 5px solid var(--c); padding: 14px; box-shadow: 0 20px 50px #0006; max-height: 92vh; overflow-y: auto; }
+  .bch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; } .bch h2 { margin: 0; color: var(--c); font-size: 32px; flex: 1; } .bch small { background: #ffcf3f; border-radius: 10px; padding: 3px 10px; }
+  .bcg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; margin: 10px 0; }
+  @media (max-width: 700px) { .bcg { grid-template-columns: minmax(0, 1fr); } }
+  .bcg img { width: 100%; border-radius: 14px; border: 3px solid var(--c); object-fit: cover; max-height: 330px; }
+  .bcr { display: grid; gap: 8px; } .bcr .row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px; align-items: center; }
+  .bcr .row b { background: var(--c); color: #fff; border-radius: 12px; padding: 8px; text-align: center; font-size: 17px; } .bcr .row span { background: #fff; border: 2px solid #e8dcb0; border-radius: 12px; padding: 8px 10px; font-size: 19px; }
+  .wtgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+  .wtc { font: inherit; border: 0; border-radius: 18px; padding: 18px 8px; color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 5px 0 #0003; }
+  .wtc:nth-child(4n+1) { background: #2e86c1; } .wtc:nth-child(4n+2) { background: #2f9e57; } .wtc:nth-child(4n+3) { background: #e0962a; } .wtc:nth-child(4n+4) { background: #7d5bc9; }
+  .wtc b { font-size: 30px; } .wtc span { font-size: 18px; } .wtc.done { opacity: .75; } .wtc i { font-style: normal; background: #fff; color: #1f6b3a; border-radius: 10px; padding: 0 8px; }
+  .wtsg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px; align-items: start; }
+  @media (max-width: 700px) { .wtsg { grid-template-columns: minmax(0, 1fr); } }
+  .wtsg img { width: 100%; border-radius: 14px; border: 3px solid #8CC46E; } .wq { font-size: 24px; font-weight: bold; color: #1f3b57; margin: 4px 0 8px; }
+  .wtt { height: 14px; background: #eef3ea; border-radius: 99px; overflow: hidden; } .wtt .bar { height: 100%; width: 100%; background: #f0a23b; transition: width 30s linear; }
+  .wtst { width: 120px; margin: 8px auto 0; }
+  .bcard .pclose { position: static; }
+  .hot.lk { background: #e6e1d3; border-color: #b9ab8a; color: #6b5f45; animation: none; }
+  .hot.now { background: #ffd23f; box-shadow: 0 0 0 .4cqw #fff8; }
+  .lockn { background: #f1ecfb; border: 2px dashed #8a6ad4; color: #5b3fa8; border-radius: 12px; padding: 8px 10px; font-size: 17px; }
+  .revn { background: #eaf7e4; border: 2px solid #8CC46E; color: #1f6b3a; border-radius: 12px; padding: 6px 10px; font-size: 16px; }
+  .wall .wtip { font: inherit; font-size: 13px; border: 1.5px solid #e0a800; background: #fff7d1; border-radius: 99px; padding: 0 8px; cursor: pointer; float: left; }
+  .wall textarea.tipd { background: #fffbe6; } .wall textarea { height: 64px; }
+  .wsnap { margin: 6px 0 0; font-size: 15px; background: #fff5f9; border: 2px dashed #d9628e; border-radius: 12px; padding: 4px 8px; } .wsnap small { color: #8a6ad4; }
+  video.slvid { display: block; width: 100%; max-height: 260px; border-radius: 14px; border: 3px solid #8CC46E; background: #000; margin: 4px 0; }
+  /* ===== لمسة سينمائية ثلاثية الأبعاد ===== */
+  @font-face { font-family: 'Qahwa'; src: url(../soil/img/fonts/Qahwa-Arabic-Black.otf) format('opentype'); font-display: swap; }
+  @font-face { font-family: 'Zain'; src: url(../soil/img/fonts/ZainRounded-VF.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+  header h1, #stBody h2, .box > h2, .gcard b, .ctitle, .slide.tam .tamh, .mhead h2, .wts h2 {
+    font-family: 'Qahwa', 'Noto Color Emoji', sans-serif !important; font-weight: 400 !important; letter-spacing: 0;
+    text-shadow: 0 1px 0 #2b7a3c, 0 2px 0 #246a33, 0 3px 0 #1e5a2b, 0 4px 0 #184c24, 0 8px 14px rgba(0,0,0,.28); }
+  header h1, #stBody h2, .box > h2 { text-shadow: 0 1px 0 #a9d8b4, 0 2px 0 #8cc69a, 0 3px 0 #6fae7f, 0 6px 10px rgba(0,0,0,.18) !important; }
+  header h1 { color: #2E8B45 !important; }
+  #stBody h2, .box > h2 { color: #2E8B45 !important; font-size: 1.55em; }
+  .slide.tam .tamh { color: #fff !important; text-shadow: 0 2px 0 #0003, 0 4px 10px #0005; }
+  .tab, .btn, .strat, .tlab, .chip { font-family: 'Zain', 'Noto Naskh Arabic', 'Noto Color Emoji', sans-serif; font-weight: 800; }
+  /* بطاقات بارزة */
+  .box, .flip, .gate, .gcard, .card4, .wtc, .mcard .mc, .bcard, .srt .sbin, .bin, .lk, .wall {
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.7), inset 0 -4px 0 rgba(0,0,0,.08), 0 10px 22px rgba(30,60,30,.16), 0 2px 4px rgba(0,0,0,.08) !important;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .flip:hover, .gcard:hover, .wtc:hover, .gate:hover { transform: perspective(900px) rotateX(5deg) translateY(-4px); }
+  .btn { box-shadow: inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(0,0,0,.14), 0 4px 0 rgba(0,0,0,.12), 0 6px 12px rgba(0,0,0,.12) !important; transition: transform .15s; }
+  .btn:active { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255,255,255,.4), 0 1px 0 rgba(0,0,0,.12) !important; }
+  .tab.on, .tab[aria-selected="true"] { transform: translateY(-2px); }
+  /* دخول المحطات كأنه مشهد */
+  #stBody.cin { animation: cinIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes cinIn { from { opacity: 0; transform: perspective(1400px) rotateY(-9deg) translateZ(-60px) scale(.97); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  /* أسهم ذهبية في الترتيب */
+  #slots i { font-style: normal; font-size: 34px; color: #f5b700; text-shadow: 0 2px 0 #c98f00, 0 4px 0 #a87700, 0 6px 10px #0004; display: inline-block; animation: arrIn .6s both; }
+  @keyframes arrIn { from { opacity: 0; transform: translateX(14px) scaleX(.4); } to { opacity: 1; transform: none; } }
+  /* شريحة المقدمة السينمائية */
+  .slide.cine { background: radial-gradient(ellipse at 50% 35%, #23402a 0%, #0e1a12 70%); border-radius: 14px; overflow: hidden; }
+  .slide.cine::before, .slide.cine::after { content: ""; position: absolute; left: 0; right: 0; height: 6%; background: #000; z-index: 5; }
+  .slide.cine::before { top: 0; } .slide.cine::after { bottom: 0; }
+  .cstage { position: absolute; inset: 6% 3%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh; }
+  .ctitle { margin: 0; font-size: clamp(26px, 3.4vw, 54px); color: #FFD23F !important;
+    text-shadow: 0 1px 0 #d9a400, 0 2px 0 #c49300, 0 3px 0 #a87d00, 0 4px 0 #8c6800, 0 10px 18px rgba(0,0,0,.6) !important; }
+  .car { display: flex; align-items: center; justify-content: center; gap: 1.2vw; perspective: 1400px; width: 100%; }
+  .cp { margin: 0; width: min(24vw, 30vh); max-width: 340px; cursor: pointer; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .cp img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; border: 4px solid #fff3; display: block;
+    -webkit-box-reflect: below 8px linear-gradient(transparent 62%, rgba(255,255,255,.28)); box-shadow: 0 20px 40px #000a; }
+  .cp figcaption { margin-top: 1.4vh; text-align: center; color: #fff; font-family: 'Zain', 'Noto Color Emoji', sans-serif; font-weight: 800; font-size: clamp(15px, 1.4vw, 22px);
+    background: var(--c); border-radius: 30px; padding: 4px 12px; box-shadow: inset 0 2px 0 #fff5, 0 6px 12px #0006; position: relative; top: 6vh; }
+  .cp.r { transform: rotateY(-24deg) translateZ(-30px); } .cp.l { transform: rotateY(24deg) translateZ(-30px); } .cp.m { transform: translateZ(40px); }
+  .cp:hover { transform: rotateY(0) translateZ(90px) scale(1.04); }
+  .slide.cine.on .cp { animation: flyIn 1s cubic-bezier(.2,.8,.2,1) both; } .slide.cine.on .cp.m { animation-delay: .5s; } .slide.cine.on .cp.l { animation-delay: 1s; }
+  @keyframes flyIn { from { opacity: 0; translate: 0 60px; filter: blur(6px); } to { opacity: 1; translate: 0 0; filter: none; } }
+  .carr { width: 5vw; max-width: 80px; flex: 0 0 auto; overflow: visible; filter: drop-shadow(0 4px 4px #0008); }
+  .carr path { fill: none; stroke: #FFD23F; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 160; stroke-dashoffset: 160; }
+  .slide.cine.on .carr path { animation: draw .9s ease forwards; } .slide.cine.on .carr.a1 path { animation-delay: .9s; } .slide.cine.on .carr.a2 path { animation-delay: 1.4s; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .chint { margin: 0; margin-top: 5vh; color: #cfe8d5; font-family: 'Zain', 'Noto Color Emoji', sans-serif; font-weight: 700; font-size: clamp(14px, 1.3vw, 20px); }
+  .cfull { position: absolute; inset: 0; z-index: 6; background: #000; display: none; cursor: zoom-out; overflow: hidden; }
+  .cfull.on { display: block; animation: fadeIn .5s both; }
+  .cfull img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: kb 9s ease-out both; }
+  @keyframes kb { from { transform: scale(1.18) translate(2%, 2%); } to { transform: scale(1); } }
+  @keyframes fadeIn { from { opacity: 0; } }
+  .ccap { position: absolute; left: 6%; right: 6%; bottom: 10%; text-align: center; animation: capUp .8s .3s both; }
+  .ccap b { display: inline-block; font-family: 'Qahwa', 'Noto Color Emoji', sans-serif; font-weight: 400; font-size: clamp(28px, 4vw, 64px); color: #fff; background: var(--c); border-radius: 24px; padding: 4px 26px;
+    text-shadow: 0 2px 0 #0004, 0 4px 0 #0003, 0 8px 16px #0006; box-shadow: inset 0 3px 0 #fff4, 0 12px 26px #000a; }
+  .ccap span { display: block; margin: 1.4vh auto 0; width: fit-content; max-width: 100%; font-family: 'Zain', sans-serif; font-weight: 700; font-size: clamp(16px, 1.8vw, 28px); color: #fff; background: #000c; border-radius: 16px; padding: 6px 18px; }
+  @keyframes capUp { from { opacity: 0; transform: translateY(30px); } }
+  /* ===== مختبر التربة الرقمي: هوية ترابية فاتحة ===== */
+  :root { --green: #7a4220 !important; --leaf: #b5652b !important; --mint: #f6e9d2 !important; --cream: #fffaf0 !important; --yel: #fff4dc !important; }
+  body, .tabs { background: #fbf3e4 !important; }
+  body[data-env="lab"] { background: linear-gradient(180deg, #fbf3e4 0%, #f6e9d2 60%, #ead6b4 100%) fixed !important; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .5;
+    background: repeating-linear-gradient(90deg, transparent 0 230px, rgba(181,140,90,.14) 230px 238px), linear-gradient(transparent 0 32%, rgba(181,140,90,.22) 32% 33%, transparent 33% 62%, rgba(181,140,90,.22) 62% 63%, transparent 63%); }
+  .tab.on { box-shadow: 0 4px 0 #4a2610 !important; }
+  .box { box-shadow: 0 5px 0 #e2c9a3 !important; }
+  .labov { position: fixed; inset: 0; background: rgba(90,60,30,.55); z-index: 60; display: none; align-items: center; justify-content: center; padding: 14px; }
+  .labov.on { display: flex; animation: lzin .5s cubic-bezier(.3,.7,.2,1); } @keyframes lzin { from { transform: scale(.7); opacity: 0; } }
+  .lbox { position: relative; background: #fffaf0; border: 5px solid var(--gold); border-radius: 26px; padding: 14px 20px; max-width: 1100px; max-height: 94vh; overflow: auto; text-align: center; }
+  .lbox h2 { margin: 0 0 8px; } .lx2 { position: absolute; top: 10px; left: 12px; }
+  .srow { display: flex; gap: 14px; align-items: flex-start; text-align: right; } .samples { display: flex; flex-direction: column; gap: 6px; width: 190px; } .samples .btn { font-size: 16px; }
+  .scope { position: relative; width: 620px; height: 430px; border-radius: 18px; overflow: hidden; border: 6px solid #3b2414; cursor: none; touch-action: none; }
+  .scope canvas { display: block; }
+  .lens { position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 10px solid #222; box-shadow: 0 0 0 4px #888, 0 14px 30px rgba(0,0,0,.6), inset 0 0 30px rgba(0,0,0,.5); pointer-events: none; background-repeat: no-repeat; }
+  .zrow { display: flex; gap: 8px; align-items: center; font-weight: 800; margin-top: 6px; } .zrow input { flex: 1; }
+  .scap { width: 260px; font-size: 19px; line-height: 1.8; } .scap b { font-size: 22px; color: var(--leaf); }
+  .bdg { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin: 10px 0; }
+  .bd { width: 160px; height: 160px; border-radius: 50%; border: 6px dashed #c9a06a; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #b9a07a; background: #fffaf0; font-size: 16px; }
+  .bd i { font-style: normal; font-size: 46px; filter: grayscale(1); opacity: .5; } .bd.got { border-style: solid; border-color: var(--c); color: var(--c); transform: rotate(-8deg); } .bd.got i { filter: none; opacity: 1; }
+  .bd.fresh { animation: bstp .7s; } @keyframes bstp { from { transform: scale(2) rotate(-8deg); opacity: 0; } }
+  .lab-mid { margin: 10px 0; padding: 10px; background: #fffaf0; border: 3px solid #d9b98a; border-radius: 18px; }
+  .lab-mid h3 { margin: 0 0 6px; color: var(--leaf); font-size: 21px; }
+  .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; } .tray button { font: inherit; font-size: 16px; border: 3px solid #c9a06a; border-radius: 14px; background: #fff; padding: 0 0 4px; cursor: pointer; overflow: hidden; } .tray canvas { width: 100%; display: block; }
+  table.obs { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 17px; } .obs th { background: var(--leaf); color: #fff; border-radius: 10px; padding: 4px; } .obs td { background: #fff; border: 2px dashed #d9c3a0; border-radius: 10px; padding: 4px; text-align: center; cursor: pointer; } .obs td.sh0 { color: transparent; } .obs td.sh0::after { content: '🔍'; color: var(--leaf); }
+  .rig { display: flex; gap: 16px; justify-content: center; align-items: flex-end; }
+  .cup { width: 130px; display: flex; flex-direction: column; align-items: center; gap: 4px; } .cup .btn { font-size: 15px; padding: 2px 8px; }
+  .c1 { width: 100px; height: 90px; clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); position: relative; background: #ddd; } .c1 .s { position: absolute; left: 0; right: 0; bottom: 0; height: 60%; } .c1 .w { position: absolute; left: 0; right: 0; top: 0; height: 0; background: rgba(80,160,230,.6); transition: height .6s; }
+  .drip { width: 8px; height: 46px; position: relative; } .drip i { position: absolute; left: 0; width: 8px; height: 12px; border-radius: 50%; background: #4ea3e6; opacity: 0; } .run .drip i { animation: ldr var(--sp, 1s) linear infinite; } @keyframes ldr { 0% { top: 0; opacity: 1; } 100% { top: 38px; opacity: 0; } }
+  .cyl { width: 60px; height: 100px; border: 3px solid #8aa; border-top: none; border-radius: 0 0 12px 12px; position: relative; background: rgba(255,255,255,.6); } .cyl .lv { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: #4ea3e6; transition: height 1s; } .cyl b { position: absolute; top: -24px; left: -10px; right: -10px; text-align: center; font-size: 15px; }
+  .rrow { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; margin: 6px 0; font-size: 18px; } #clock { font-size: 22px; color: var(--leaf); } #chart { width: 100%; height: 200px; } .note { font-size: 14px; color: #8a6a48; margin: 0; text-align: center; }
+  #fsvg { width: 100%; border-radius: 14px; } #fsvg .fst { opacity: 0; transition: opacity 1s; } #fsvg .fst.on { opacity: 1; } #fcap { font-size: 18px; } #fcap span { font-weight: 700; }
+  .prof { position: relative; aspect-ratio: 1672 / 941; overflow: hidden; border-radius: 16px; border: 5px solid #3b2414; } #pimg { position: absolute !important; left: 0; top: 0; width: 1672px !important; height: 941px !important; max-width: none !important; max-height: none !important; transform-origin: 0 0; transition: transform 1.8s cubic-bezier(.4,0,.2,1); cursor: default; }
+  .plab { position: absolute; top: 10px; right: 10px; background: rgba(59,36,20,.85); color: var(--gold); font-size: 24px; border-radius: 14px; padding: 2px 14px; }
+  .lnav { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; } .lnav .btn { font-size: 16px; padding: 4px 10px; } .hcap { font-size: 19px; margin: 6px 0 0; }
+  .eimg { position: relative; border-radius: 16px; overflow: hidden; border: 3px solid #c9a06a; } .eimg img { width: 100%; display: block; cursor: default; }
+  .rainov { position: absolute; inset: 0 50% 0 0; opacity: 0; background: repeating-linear-gradient(105deg, transparent 0 18px, rgba(220,235,255,.6) 18px 20px); background-size: 60px 60px; } .raining .rainov { opacity: 1; animation: rnv .4s linear infinite; } @keyframes rnv { to { background-position: -20px 60px; } }
+  .el { position: absolute; bottom: 10px; font-size: 16px; border-radius: 12px; padding: 3px 10px; opacity: 0; transition: opacity .8s; color: #fff; } .el.l { left: 10px; background: rgba(184,64,45,.9); } .el.r { right: 10px; background: rgba(63,125,44,.9); } .shown .el { opacity: 1; }
+  .jrow { display: flex; gap: 10px; align-items: center; } .jarw { width: 200px; flex: none; } .jarw canvas { width: 100%; } .jarw.shake { animation: jsh .18s 9; } @keyframes jsh { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+  .jreal { flex: 1; display: none; position: relative; border-radius: 14px; overflow: hidden; border: 3px solid var(--gold); } .jreal.on { display: block; } .jreal img { width: 100%; } .jreal span { position: absolute; bottom: 6px; right: 6px; background: rgba(59,36,20,.85); color: var(--gold); border-radius: 10px; padding: 1px 8px; font-size: 14px; }
+  #hsvg { width: 100%; height: 220px; border-radius: 14px; background: linear-gradient(#cfe3ea, #eef3e0); } .flow { stroke-dasharray: 10 14; animation: lfl var(--fs, 1s) linear infinite; } @keyframes lfl { to { stroke-dashoffset: -48; } }
+  .cn { cursor: pointer; } .cn .a { opacity: 0; transition: opacity .6s; } .cn.on .a { opacity: 1; } .cn.on .qm { opacity: 0; }
+  .dec { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .dc { background: #fff; border: 3px solid #c9a06a; border-radius: 16px; padding: 8px; text-align: center; cursor: pointer; font-size: 18px; } .dc i { font-style: normal; font-size: 44px; display: block; } .dc p { display: none; font-size: 16px; text-align: right; margin: 6px 0 0; } .dc.ok { border-color: #3f7d2c; background: #e7f3dc; } .dc.no { border-color: #b8402d; background: #fbe1da; } .dc.ok p, .dc.no p { display: block; }
+  .gate .gh { font-size: 19px; }
+  .lslide { position: absolute; inset: 0; } .lslide img { width: 100%; height: 100%; object-fit: contain; } .lslide b { position: absolute; font-size: 2vw; color: #5a3820; white-space: nowrap; }
+  .sumx { background: #fff8e6; border-right: 6px solid #c98a2b; border-radius: 14px; padding: 6px 12px; margin: 4px 0 8px; font-size: 17px; line-height: 1.8; }
+  .sumx ul { margin: 2px 0 0; padding-right: 20px; } .sumx li { margin: 1px 0; } .sumx b { color: #8a5a1f; }
+  .bkb { font-size: 16px !important; padding: 3px 12px !important; }
+  .cmw { position: relative; padding-top: 6px; }
+  .cmh { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; font-size: 16px; }
+  .cmc { flex: none; width: 78px; height: 78px; margin: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a8743a, #6b4f2a); color: #fff; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.3; box-shadow: 0 8px 0 #4a3418, 0 0 0 8px #f1e3cc; }
+  .cmg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: relative; }
+  .cmg::before { content: ''; position: absolute; top: -14px; right: 16%; left: 16%; height: 4px; background: #d9c3a0; border-radius: 4px; }
+  .cmx { position: relative; text-align: right; font: inherit; background: #fff; border: 3px solid var(--c); border-top-width: 8px; border-radius: 16px; padding: 4px 10px; cursor: pointer; box-shadow: 0 5px 0 #e8dcc8; color: #3a2a18; }
+  .cmx:hover { transform: translateY(-3px); }
+  .cmx .cmi { font-size: 24px; float: left; }
+  .cmx b { display: block; font-size: 18px; color: var(--c); } .cmx b small { font-size: 14px; color: #8a7a66; }
+  .cmx ul { margin: 2px 0 0; padding-right: 16px; font-size: 14px; line-height: 1.45; }
+  #stBody .cmw { overflow-y: auto; } .cmx li { font-size: 14.5px !important; line-height: 1.5 !important; margin: 0 !important; } .cmh span { font-size: 15px; }
+  @media (max-width: 760px) { .cmg { grid-template-columns: 1fr 1fr; } }
+  .mwrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mcol { background: #fff; border: 3px solid #c9a46a; border-radius: 14px; padding: 6px; text-align: center; }
+  .mcol b { font-size: 15px; color: #6b4f2a; } .mcol svg { width: 100%; display: block; border-radius: 10px; margin-top: 4px; }
+  .mcol .mn { transition: transform 1s; }
+  .mmsg { font-size: 14px; line-height: 1.6; min-height: 44px; margin-top: 4px; color: #4a3418; }
+  .mleg { text-align: center; font-size: 14px; margin: 4px 0; }
+  @keyframes mdrop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(150px); opacity: 0; } }
+  .slide.exm.on { display: flex; align-items: center; justify-content: center; }
+  .exm .eb { width: min(92%, 900px); max-height: 100%; background: linear-gradient(#fff, #f3faef); border: 4px double var(--leaf, #2E8B45); border-radius: 22px; padding: 2.5vh 3vw; text-align: center; box-shadow: 0 8px 24px #0002; }
+  .exm .ei { font-size: 7vh; line-height: 1; }
+  .exm h2 { font-size: clamp(30px, 8vh, 70px); color: #1f6b35; margin: 1vh 0; line-height: 1.3; }
+  .exm .es { font-size: clamp(20px, 4vh, 34px); color: #c2366f; font-weight: 900; }
+  .exm .ed { display: inline-block; margin: 2vh 0; font-size: clamp(20px, 4vh, 34px); background: #fff; border: 2px solid #2E8B45; border-radius: 14px; padding: 1vh 2vw; line-height: 1.7; }
+  .exm .eu { font-size: clamp(18px, 3.4vh, 30px); }
+  .exm .eg { margin-top: 1.5vh; font-size: clamp(20px, 3.8vh, 32px); color: #1f6b35; font-weight: 900; }
+  .rigwrap { position: relative; } .rigwrap .rigx, .rigwrap .righ { display: none; }
+  .rigwrap.big { position: fixed; inset: 0; z-index: 9000; background: #fffaf0; padding: 14px 18px; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .rigwrap.big .rigx { display: inline-block; position: absolute; top: 12px; left: 14px; } .rigwrap.big .righ { display: block; margin: 0 60px 4px; text-align: center; font-size: 24px; }
+  .rigwrap.big #rbig { display: none; } .rigwrap.big .rig { gap: 6vw; } .rigwrap.big .cup { transform: scale(1.35); transform-origin: top center; margin-bottom: 95px; }
+  .rigwrap.big #chart { width: min(720px, 95vw); } .rigwrap.big #pred { font-size: 22px; }
+  .c1 { position: relative; } .c1 .w { position: absolute; left: 0; right: 0; top: 0; height: 0; background: #7fc2f0cc; transition: height 1s; z-index: 1; }
+  .rrow #pred { font-size: 17px; } .rrow .btn { touch-action: manipulation; }
+  #stBody .body.rvw { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) !important; }
+  .flip .tq, .flip .ta { display: block; margin: 4px 0; } .flip .tq b { color: #8a5a34; } .flip .ta b { color: #2E8B45; }
+  .pgtabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 2px 0 6px; } .pgtabs .btn { font-size: 17px; padding: 3px 14px; }
+  .pgh { background: linear-gradient(90deg, #8a5a34, #b5652b); color: #fff; border-radius: 12px; padding: 3px 14px; margin: 10px 0 4px; font-weight: 800; font-size: 17px; cursor: pointer; }
+
+  .svtabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 8px; } .svtabs .btn { font-size: 16px; padding: 3px 10px; }
+  .svv { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .svimg { position: relative; } .svimg img { width: 100%; max-height: max(260px, calc(100vh - 430px)); object-fit: contain; border-radius: 18px; border: 4px solid #8a5a34; background: #fff; cursor: zoom-in; }
+  .svimg .sbr { position: absolute; bottom: 10px; left: 10px; }
+  .svimg video.svvid { width: 100%; max-height: max(240px, calc(100vh - 430px)); border-radius: 18px; border: 4px solid #8a5a34; background: #000; display: block; }
+  .svtx { background: #fffaf0; border: 3px dashed #c99a40; border-radius: 18px; padding: 10px 14px; }
+  .svtx h3 { margin: 2px 0 6px; font-size: 26px; color: #2E8B45; } .svn { float: left; color: #8a5a34; font-size: 15px; }
+  .svtx .svg { display: inline-block; background: #e3f4d7; border: 2px solid #4f9d2f; color: #1f5e22; border-radius: 14px; padding: 2px 12px; font-size: 16px; }
+  .svtx p { font-size: 19px; line-height: 1.8; margin: 8px 0; } .svtx p b { color: #8a5a34; }
+  .svnav { display: flex; gap: 8px; justify-content: center; margin: 8px 0; } .svtip { font-size: 15px !important; color: #555; background: #fff; border-radius: 12px; padding: 4px 8px; }
+  @media (max-width: 760px) { .svv { grid-template-columns: 1fr; } }
+  #svGal { overflow-y: auto; min-height: 0; flex: 1; }
+  @media (max-width: 700px) { header { flex-wrap: wrap; justify-content: center; } header > div { flex: 1 1 70%; } header .teacher { display: none; } #stBody .lt { display: none; } }
+
+  /* ═════ حماية الموارد */
+  .gtt { position: absolute; top: 5%; right: 4%; background: #ffffffe6; border: 4px solid #f2b53c; border-radius: 18px; padding: 8px 18px; text-align: center; box-shadow: 0 6px 18px #0004; }
+  .gtt b { display: block; font-family: 'Qahwa', 'Noto Naskh Arabic', serif; font-weight: 400; font-size: 5.2vh; color: #1b6e3a; line-height: 1.3; }
+  .gtt span { font-size: 2.2vh; color: #5a3820; }
+  .gdd { position: absolute; bottom: 6%; right: 4%; background: #ffffffe6; border: 3px solid #1b6e3a; border-radius: 14px; padding: 4px 14px; text-align: center; font-size: 2.2vh; color: #1b5e20; }
+  .slide.tripx.on { display: flex; align-items: center; justify-content: center; }
+  .tripb { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .tripb h2 { margin: 0 0 1vh; color: #1b5e20; font-size: 4vh; }
+  .trc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4vw; }
+  .trc figure { margin: 0; background: #fff; border: 4px solid #2f8a3a; border-radius: 18px; overflow: hidden; cursor: zoom-in; box-shadow: 0 6px 16px #0002; }
+  .trc img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .trc figcaption { padding: .6vh .5vw; font-size: 2.3vh; color: #1b5e20; }
+  @media (max-width: 760px) { .trc { grid-template-columns: 1fr; } .trc figcaption { font-size: 15px; } .tripb h2 { font-size: 20px; } .slide.tripx { overflow-y: auto; } }
+  .rpic { margin: 8px 0; background: #fff; border: 3px solid #2f8a3a; border-radius: 16px; overflow: hidden; cursor: zoom-in; }
+  .rpic img { width: 100%; display: block; } .rpic figcaption { text-align: center; font-size: 15px; color: #1b5e20; padding: 2px; }
+  .mpv { text-align: center; } .mpv img { width: 100%; max-height: max(260px, calc(100vh - 430px)); object-fit: contain; border-radius: 18px; border: 4px solid #2f8a3a; background: #fff; cursor: zoom-in; }
+  .mptx { background: #fffaf0; border: 3px dashed #c99a40; border-radius: 16px; padding: 6px 12px; margin: 6px 0; font-size: 18px; line-height: 1.8; text-align: right; } .mptx b { color: #1b6e3a; }
+  #mpGal { overflow-y: auto; min-height: 0; flex: 1; }
+  .lamps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lp { background: #fff; border: 3px solid #c99a40; border-radius: 16px; padding: 6px; text-align: center; }
+  .lp .bulb { font-size: 44px; filter: grayscale(1) opacity(.5); transition: .4s; } .lp.on .bulb { filter: none; }
+  .lp[data-k="0"].on .bulb { text-shadow: 0 0 24px #ffb300; } .lp b { display: block; font-size: 15px; }
+  .lp .th { width: 26px; height: 120px; margin: 6px auto 2px; border: 3px solid #555; border-radius: 14px; position: relative; overflow: hidden; background: #f3f3f3; }
+  .lp .th i { position: absolute; bottom: 0; left: 0; right: 0; height: 20%; background: linear-gradient(#ff7043, #d84315); transition: height 1.2s; }
+  .lp em { font-style: normal; font-size: 20px; color: #d84315; }
+  .ordr .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; margin: 6px 0; }
+  .ordr .row .sl { min-width: 70px; min-height: 40px; border: 2.5px dashed #2f8a3a; border-radius: 12px; padding: 4px 10px; font-size: 16px; text-align: center; background: #fff; }
+  .ordr .row .sl.f { border-style: solid; background: #e3f4d7; color: #1b5e20; } .ordr .row i { font-style: normal; color: #c2366f; font-size: 22px; }
+  .bank2 { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; background: #fff8e6; border: 2px solid #f5c242; border-radius: 14px; padding: 6px; margin: 6px 0; }
+  .bank2 .chip { cursor: pointer; font-size: 16px; } .bank2 .chip.on { outline: 3px solid #c2366f; transform: scale(1.05); } .bank2 .chip.used { opacity: .3; pointer-events: none; }
+  .mtc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } @media (max-width: 760px) { .mtc { grid-template-columns: 1fr; } }
+  .mc { background: #fff; border: 3px solid #8CC46E; border-radius: 14px; padding: 6px 8px; cursor: pointer; }
+  .mc .slot { display: block; min-height: 32px; border: 2.5px dashed #b9a24a; border-radius: 10px; padding: 2px 8px; color: #999; font-size: 15px; }
+  .mc p { margin: 4px 0 0; font-size: 16px; line-height: 1.6; } .mc.ok { border-color: #2f8a3a; background: #f0fbf2; } .mc.ok .slot { border-style: solid; border-color: #2f8a3a; color: #1b5e20; }
+  .mc.no { animation: shk .4s; } @keyframes shk { 25% { transform: translateX(6px); } 75% { transform: translateX(-6px); } }
+  .pbs { display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin-top: 4px; } .pbs span { background: #fff; border: 2px solid #2f8a3a; border-radius: 10px; padding: 3px 10px; font-size: 16px; } .pbs i { font-style: normal; text-align: center; color: #c2366f; }
+  .r3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; } .r3 div { background: #fff; border: 3px solid #2f8a3a; border-radius: 14px; padding: 6px; font-size: 15px; text-align: center; line-height: 1.6; } .r3 b { display: block; font-size: 17px; color: #1b6e3a; }
+  @media (max-width: 760px) { .r3 { grid-template-columns: 1fr; } }
+  @media (max-width: 700px) { header { flex-wrap: wrap; justify-content: center; } header > div { flex: 1 1 70%; } header .teacher { display: none; } #stBody .lt { display: none; } }
+  #stBody .txt .rpic img { max-height: 32vh; width: 100%; object-fit: contain; background: #fff; }
+
+</style>
+</head>
+<body data-env="sky">
+<img class="flags" src="../soil/img/flags.jpg" alt="">
+<header>
+  <img class="girl" src="../soil/img/guard_face.png" alt="العالمة الصغيرة">
+  <div><h1>🌍 حماة الأرض – الفصل السادس: الدرس الثاني: حماية الموارد</h1><p>العلوم – الصف السادس الابتدائي • ص١٧٦–١٨٣ • أ/ شامه البقمي</p></div>
+  <button class="startot snd" id="sndBtn" title="صوت التعزيز" onclick="toggleSound()">🔔</button>
+  <button class="startot" id="starTot" title="نجوم الفصل – اضغطي مرتين للتصفير" ondblclick="resetStars()">⭐ نجوم الفصل: <b id="starN">٠</b></button>
+  <span class="teacher">💚 أ/ شامه البقمي</span>
+  <button class="fs" id="fsBtn" onclick="fullscreen()">⛶ ملء الشاشة</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-p="start">🏁 البداية</button>
+  <button class="tab" data-p="stations">📍 محطات الدرس</button>
+  <button class="tab" data-p="games">🎮 الألعاب</button>
+  <button class="tab" data-p="surprise">💌 افتحي ظرفك</button>
+  <button class="tab" data-p="draw">🎲 القرعة</button>
+</nav>
+
+<main>
+<!-- ═════ البداية -->
+<section class="panel on" id="start">
+  <div class="show">
+    <div class="slide on"><div style="position:relative;height:100%;aspect-ratio:1600/900;max-width:100%;margin:0 auto"><img src="img/c_shield.jpg" alt="حماة الأرض" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:14px"><div class="gtt"><b>🌍 حماية الموارد</b><span>الدرس الثاني • الفصل السادس: موارد الأرض والحفاظ عليها</span></div><div class="gdd"><b id="gday"></b><br><span id="gdate"></span></div></div></div>
+    <div class="slide"><img src="../soil/img/morning.jpg" alt="صباح العلم والعطاء"></div>
+    <div class="slide"><img src="../soil/img/greet.jpg" alt="صباح الخير طالباتي الجميلات"></div>
+    <div class="slide"><img src="../soil/img/rules.jpg" alt="القوانين الصفية"></div>
+    <div class="slide"><button class="btn main wtnbtn" onclick="openVid('../soil/vid/flag.mp4')">🎬 شغّلي النشيد الوطني</button><img src="../soil/img/flag.jpg" alt="رب اجعل هذا البلد آمنا"></div>
+    <div class="slide wtn"><button class="btn main wtnbtn" onclick="openVid('../soil/vid/watan.mp4')">🎬 شغّلي فيديو «وطني أحبك لا بديل»</button><div class="wbox"><img src="../soil/img/watan.jpg" alt="وطني أحبك لا بديل"><button class="wplay" onclick="openVid('../soil/vid/watan.mp4')" title="تشغيل الفيديو"></button></div></div>
+    <div class="slide tripx"><div class="tripb"><h2>🔭 ماذا سنكتشف اليوم يا حامية الأرض؟</h2><div class="trc">
+      <figure onclick="zoom('img/c_recycle.jpg')"><img src="img/c_recycle.jpg" alt=""><figcaption>♻️ القواعد الثلاث: ترشيد • إعادة استخدام • تدوير</figcaption></figure>
+      <figure onclick="zoom('img/c_water.jpg')"><img src="img/c_water.jpg" alt=""><figcaption>💧 محطة تنقية المياه</figcaption></figure>
+      <figure onclick="zoom('img/c_energy.jpg')"><img src="img/c_energy.jpg" alt=""><figcaption>☀️ المصادر البديلة للطاقة</figcaption></figure>
+    </div><p class="chint">اضغطي على الصورة لتكبّريها 🔍</p></div></div>
+    <div class="slide tam"><div class="tamh">☀️ أنظرُ وأتساءلُ: تلتقطُ الألواحُ الشمسيةُ أشعةَ الشمسِ لكي تُستخدمَ موردًا للطاقة. فكيفَ تختلفُ مواردُ الطاقةِ بعضُها عن بعض؟ وكيفَ يمكنُ استخدامُ مواردِ الأرضِ بفاعليةٍ أكبر؟</div><img class="tamimg" src="img/p176.jpg" alt="أنظر وأتساءل ص١٧٦"></div>
+    <div class="slide goals"><div class="box">
+      <span class="strat"><b>الاستراتيجية:</b> أهدافي اليوم</span>
+      <h2>🎯 في نهاية الدرس أستطيع أن:</h2>
+      <ol>
+        <li>أذكرُ طرقًا لحمايةِ اليابسةِ والماءِ والهواءِ في الأرض.</li>
+        <li>أرتّبُ مراحلَ تنقيةِ المياه.</li>
+        <li>أقارنُ بينَ الوقودِ الأحفوريِّ والمصادرِ البديلةِ للطاقة.</li>
+        <li>أطبّقُ القواعدَ الثلاث: الترشيد، وإعادة الاستخدام، والتدوير.</li>
+      </ol>
+      <button class="btn main" onclick="go('stations')">ابدئي المحطات 🚀</button>
+    </div></div>
+  </div>
+  <div class="dots">
+    <button class="btn" onclick="slide(-1)">→ السابق</button>
+    <span id="dotT">١ / ٩</span>
+    <button class="btn main" onclick="slide(1)">التالي ←</button>
+  </div>
+</section>
+
+<!-- ═════ محطات الدرس -->
+<section class="panel" id="stations">
+  <div class="stations">
+    <aside class="list">
+      <h3>📍 محطات الدرس</h3>
+      <small>اضغطي على المحطة للانتقال إليها</small>
+      <div id="stList"></div>
+    </aside>
+    <div id="stBody"></div>
+  </div>
+</section>
+
+<!-- ═════ الألعاب -->
+<section class="panel" id="games">
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> التعلّم باللعب</span>
+    <h2>🎮 اختاري لعبة</h2>
+    <div class="gamecards">
+      <button class="gcard" onclick="game('who')"><div class="ic">🕵️</div><b>من أنا؟</b>ألغاز حماة الأرض</button>
+      <button class="gcard" onclick="game('tf')"><div class="ic">⚡</div><b>صح أم خطأ؟</b>تحدّي حماية الموارد</button>
+    </div>
+    <div class="play" id="play"></div>
+  </div>
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> بطاقة الخروج</span>
+    <h2>🎫 بطاقة الخروج</h2>
+    <p>١) اذكري مصدرين بديلين للطاقة، ولماذا نفضّلهما على الوقود الأحفوري؟ ……………………</p>
+    <p>٢) اقترحي طريقةً تطبّقين بها القواعدَ الثلاث في بيتك. ……………………</p>
+    <p style="color:var(--pink)">قيّمي فهمك: ⭐⭐⭐ فهمت تمامًا • ⭐⭐ فهمت • ⭐ أحتاج مساعدة</p>
+    <p style="text-align:center"><button class="btn" style="border-color:var(--pink);background:var(--rose)" onclick="go('surprise')">💌 افتحي ظرفك</button></p>
+  </div>
+</section>
+<!-- ═════ صندوق المفاجآت -->
+<section class="panel" id="surprise">
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> التعزيز الإيجابي – رسائل تشجيعية</span>
+    <h2>💌 افتحي ظرفك… هناك رسالة تنتظرك</h2>
+    <p>اختاري ظرفًا وافتحيه… فيه رسالة من معلمتك ونقاط من ١ إلى ١٠ 💜</p>
+    <div class="gifts" id="gifts"></div>
+    <p style="text-align:center;margin-top:12px"><button class="btn" onclick="buildGifts()">🔄 ظروف جديدة</button></p>
+  </div>
+</section>
+<!-- ═════ القرعة -->
+<section class="panel" id="draw"><div class="box" id="drawBox"></div></section>
+</main>
+<div class="reveal" id="reveal" onclick="closeGift(event)"><div class="card envcard"><div class="envc" id="envc"><div class="env-back"></div><div class="letter"><span class="big" id="rvE"></span><span class="kind" id="rvK"></span><h3 id="rvT"></h3><p id="rvM"></p></div><div class="env-front"></div><div class="env-flap"><span>💜</span></div></div><div id="rvX" class="rvx"></div><button class="btn" onclick="closeGift()">💚 شكرًا معلمتي</button></div></div>
+<footer>أ/ شامه البقمي 💚</footer>
+<div class="vbox" id="vbox"><video id="vid" controls loop playsinline preload="none"></video><button class="btn" onclick="closeVid()">✕ إغلاق الفيديو</button></div>
+<div id="starCard"></div>
+<div class="zoom" id="zoom">
+  <div class="tools" id="tools">
+    <button class="tl on" data-tool="pen" title="قلم">✏️ قلم</button>
+    <button class="tl" data-tool="hl" title="تظليل">🖍️ تظليل</button>
+    <button class="tl" data-tool="er" title="ممحاة">🧽 ممحاة</button>
+    <button class="tl" data-tool="tx" title="كتابة نص">🔤 نص</button>
+    <button class="tl" data-tool="dy" title="كتابة اليوم">📅 اليوم</button>
+    <button class="tl" data-tool="dt" title="كتابة التاريخ الهجري">🗓️ التاريخ</button>
+    <span class="sep"></span>
+    <button class="cl on" data-c="#d23b3b" style="background:#d23b3b" title="أحمر"></button>
+    <button class="cl" data-c="#1e5fd8" style="background:#1e5fd8" title="أزرق"></button>
+    <button class="cl" data-c="#1b8a3a" style="background:#1b8a3a" title="أخضر"></button>
+    <button class="cl" data-c="#111111" style="background:#111" title="أسود"></button>
+    <button class="cl" data-c="#ffd400" style="background:#ffd400" title="أصفر"></button>
+    <span class="sep"></span>
+    <button class="sz" data-s="3" title="رفيع">●</button>
+    <button class="sz on" data-s="6" title="متوسط" style="font-size:22px">●</button>
+    <button class="sz" data-s="11" title="عريض" style="font-size:30px">●</button>
+    <span class="sep"></span>
+    <button class="tl" onclick="undo()">↩️ رجوع</button>
+    <button class="tl" onclick="clearInk()">🗑️ مسح الكل</button>
+    <button class="tl close" onclick="closeZoom()">✕ إغلاق</button>
+  </div>
+  <div class="stage" id="stage"><img id="zimg" alt=""><canvas id="ink"></canvas></div>
+</div>
+
+<script>
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = (s) => document.querySelector(s);
+let HAS_VID = false;
+// Higher-order questions (critical thinking, challenge, inference) earn two stars, the rest one
+const CRIT = /التفكير الناقد|أتحدّى نفسي|أستنتج/;
+const flip = (q, a, k) => `<div class="flip" data-stars="${CRIT.test((k || '') + q) ? 2 : 1}" onclick="openFlip(this)">${k ? `<span class="k">${k}</span>` : ''}${q} <span class="hint">👆</span><div class="a">✔ ${a}</div></div>`;
+const flipH = (q, a, k, hl) => flip(q, a, k).replace('class="flip"', `class="flip" data-hl="${hl}"`);
+const flipP = (q, a, k, pg, hl) => flipH(q, a, k, hl).replace('class="flip"', `class="flip" data-pg="${pg}"`);
+function rvTabs(n) { document.querySelectorAll('#pgTabs button').forEach((b) => b.classList.toggle('main', +b.dataset.pg === n)); }
+function rvPage(n) {
+  const img = document.querySelector('#stBody .pagecol img.page'); if (!img) return;
+  const src = 'img/p' + n + '.jpg'; rvTabs(n);
+  if (img.getAttribute('src') === src) return;
+  img.setAttribute('src', src);
+  if (document.querySelector('#stBody .pagecol .rd')) { RINK[cur] = null; try { readingBoard(cur); } catch (e) {} }
+}
+function hlShow(v) {
+  const pw = document.querySelector('#stBody .pw'); if (!pw) return; const [x, y, w, h] = v.split(',').map(Number);
+  const d = document.createElement('div'); d.className = 'autohl'; Object.assign(d.style, { left: x * 100 + '%', top: y * 100 + '%', width: w * 100 + '%', height: h * 100 + '%' }); pw.appendChild(d);
+  const box = pw.closest('.rbox'), im = pw.querySelector('img');
+  const go = () => { if (box) box.scrollTo({ top: Math.max(0, d.offsetTop - 60), behavior: 'smooth' }); };
+  if (im && !im.complete) im.addEventListener('load', () => setTimeout(go, 50), { once: true }); else go();
+}
+const page = (n) => `<img class="page" src="img/p${n}.jpg" alt="صفحة ${ar(n)} من الكتاب" onclick="zoom(this.src)"><div class="cap">📖 صفحة ${ar(n)} من كتابي <button class="sbr" onclick="zoom('img/p${n}.jpg')">✏️ السبورة</button></div>`;
+
+
+// Soft reward chime made in the browser: one star = gentle chime, two stars = brighter double chime
+let soundOn = true, actx = null;
+function toggleSound() { soundOn = !soundOn; document.getElementById('sndBtn').textContent = soundOn ? '🔔' : '🔕'; }
+function chime(n) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const notes = n > 1 ? [659.3, 830.6, 987.8, 1318.5] : [784, 1046.5];
+    notes.forEach((f, i) => {
+      const t = actx.currentTime + i * 0.11, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.5);
+    });
+  } catch (e) { /* no audio available */ }
+}
+let starTotal = 0;
+function award(n, el) {
+  starTotal += n;
+  chime(n);
+  const t = document.getElementById('starN'); t.textContent = ar(starTotal);
+  const b = document.getElementById('starTot'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, width: 0, top: innerHeight / 2, height: 0 };
+  const a = document.createElement('div');
+  a.className = 'award' + (n > 1 ? ' two' : '');
+  a.innerHTML = `<div class="s">${'⭐'.repeat(n)}</div><div class="t">${n > 1 ? 'تفكير ناقد رائع! نجمتان' : 'أحسنتِ! نجمة'}</div>`;
+  a.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + 'px';
+  a.style.top = Math.max(90, r.top + r.height / 2) + 'px';
+  document.body.appendChild(a); setTimeout(() => a.remove(), 1700);
+  if (n > 1) confetti();
+}
+function resetStars() { starTotal = 0; document.getElementById('starN').textContent = ar(0); }
+function openFlip(el) {
+  if (el.dataset.pg && !el.classList.contains('open')) rvPage(+el.dataset.pg);
+  el.classList.toggle('open'); if (el.classList.contains('open') && el.dataset.hl) hlShow(el.dataset.hl);
+  if (el.classList.contains('open') && !el.dataset.got) { el.dataset.got = 1; award(+el.dataset.stars || 1, el); }
+}
+function fullscreen() {
+  const d = document;
+  if (!d.fullscreenElement && !d.webkitFullscreenElement) (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen).call(d.documentElement);
+  else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+}
+document.addEventListener('fullscreenchange', () => { document.getElementById('fsBtn').textContent = document.fullscreenElement ? '✕ خروج من ملء الشاشة' : '⛶ ملء الشاشة'; });
+let si = 0;
+function slide(d) {
+  const all = document.querySelectorAll('#start .slide');
+  si = (si + d + all.length) % all.length;
+  all.forEach((x, k) => x.classList.toggle('on', k === si));
+  const wv = document.getElementById('wvid'); if (wv && !all[si].contains(wv)) wv.pause();
+  const tv = document.getElementById('tvid'); if (tv) { if (all[si].contains(tv)) tv.play().catch(() => {}); else tv.pause(); }
+  document.getElementById('dotT').textContent = ar(si + 1) + ' / ' + ar(all.length);
+}
+// ───── Enlarged page with pen, highlighter and eraser; ink is kept per picture for this visit
+const INK = {};
+let tool = 'pen', color = '#d23b3b', size = 6, drawing = false, last = null, curSrc = '';
+const cv = () => document.getElementById('ink');
+function zoom(src) {
+  curSrc = src;
+  const im = $('#zimg');
+  im.onload = fitInk;
+  im.src = src;
+  $('#zoom').classList.add('on');
+  if (im.complete) fitInk();
+}
+function closeZoom() { saveInk(); $('#zoom').classList.remove('on'); }
+function fitInk() {
+  const im = $('#zimg'), c = cv(), st = $('#stage').getBoundingClientRect(), r = im.getBoundingClientRect();
+  c.style.left = (r.left - st.left) + 'px'; c.style.top = (r.top - st.top) + 'px';
+  c.style.width = r.width + 'px'; c.style.height = r.height + 'px';
+  // drawing buffer in picture pixels, so ink stays put at any window size
+  c.width = im.naturalWidth * 2; c.height = im.naturalHeight * 2;
+  const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const st0 = INK[curSrc];
+  if (st0 && st0.length) restore(st0[st0.length - 1]);
+}
+function restore(url) { const g = cv().getContext('2d'), i = new Image(); i.onload = () => { g.clearRect(0, 0, cv().width, cv().height); g.drawImage(i, 0, 0); }; i.src = url; }
+function saveInk() { if (!curSrc) return; (INK[curSrc] = INK[curSrc] || []).push(cv().toDataURL()); if (INK[curSrc].length > 30) INK[curSrc].shift(); }
+function undo() {
+  const h = INK[curSrc] || [];
+  h.pop();
+  if (h.length) restore(h[h.length - 1]); else cv().getContext('2d').clearRect(0, 0, cv().width, cv().height);
+}
+function clearInk() { cv().getContext('2d').clearRect(0, 0, cv().width, cv().height); saveInk(); }
+function pos(e) { const c = cv(), r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }
+function stroke(a, b) {
+  const c = cv(), g = c.getContext('2d'), k = c.width / c.getBoundingClientRect().width;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  if (tool === 'er') { g.globalCompositeOperation = 'destination-out'; g.lineWidth = 28 * k; g.globalAlpha = 1; }
+  else if (tool === 'hl') { g.globalCompositeOperation = 'multiply'; g.lineWidth = 22 * k; g.globalAlpha = 0.35; g.strokeStyle = color; }
+  else { g.globalCompositeOperation = 'source-over'; g.lineWidth = size * k; g.globalAlpha = 1; g.strokeStyle = color; }
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+}
+(function initInk() {
+  const c = cv();
+  c.addEventListener('pointerdown', (e) => { if (tool === 'tx' || tool === 'dy' || tool === 'dt') { e.preventDefault(); textAt(c, e, color, 26, saveInk, tool === 'dy' ? arDay() : tool === 'dt' ? arDate() : ''); return; } drawing = true; c.setPointerCapture(e.pointerId); last = pos(e); stroke(last, last); });
+  c.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pos(e); stroke(last, p); last = p; });
+  const end = () => { if (drawing) { drawing = false; saveInk(); } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  document.querySelectorAll('#tools .tl[data-tool]').forEach((b) => b.onclick = () => { tool = b.dataset.tool; document.querySelectorAll('#tools .tl[data-tool]').forEach((x) => x.classList.toggle('on', x === b)); });
+  document.querySelectorAll('#tools .cl').forEach((b) => b.onclick = () => { color = b.dataset.c; if (tool === 'er' || tool === 'hl') document.querySelector('#tools [data-tool="pen"]').click(); document.querySelectorAll('#tools .cl').forEach((x) => x.classList.toggle('on', x === b)); });
+  document.querySelectorAll('#tools .sz').forEach((b) => b.onclick = () => { size = +b.dataset.s; document.querySelectorAll('#tools .sz').forEach((x) => x.classList.toggle('on', x === b)); });
+  window.addEventListener('resize', () => { if ($('#zoom').classList.contains('on')) { saveInk(); fitInk(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zoom').classList.contains('on')) closeZoom(); });
+})();
+function confetti() {
+  for (let k = 0; k < 14; k++) {
+    const s = document.createElement('div'); s.className = 'confetti'; s.textContent = ['⭐', '🌿', '💚', '✨'][k % 4];
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 2200);
+  }
+}
+function go(p) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.p === p));
+  document.querySelectorAll('.panel').forEach((x) => x.classList.toggle('on', x.id === p));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab').forEach((t) => t.onclick = () => go(t.dataset.p));
+var LQ = (s, r) => (r || document).querySelector(s), LQA = (s, r) => [...(r || document).querySelectorAll(s)];
+
+var LAC; function ltone(f, d, t, v) { try { LAC = LAC || new (window.AudioContext || window.webkitAudioContext)(); const o = LAC.createOscillator(), g = LAC.createGain(); o.type = t || 'sine'; o.frequency.value = f; g.gain.setValueAtTime(v || .15, LAC.currentTime); g.gain.exponentialRampToValueAtTime(.001, LAC.currentTime + (d || .12)); o.connect(g).connect(LAC.destination); o.start(); o.stop(LAC.currentTime + (d || .12)); } catch (e) {} }
+
+function lgood(el) { try { chime(1); } catch (e) { ltone(660); } try { if (el) award(1, el); } catch (e) {} }
+
+function tone(f, t, d, v, type) {
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(actx.destination); o.start(t); o.stop(t + d + 0.05);
+}
+function claps(t0, dur) {
+  const n = Math.floor(dur * 22);
+  for (let i = 0; i < n; i++) {
+    const t = t0 + Math.random() * dur, len = 0.05, b = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = b.getChannelData(0);
+    for (let k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 4);
+    const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+    src.buffer = b; f.type = 'bandpass'; f.frequency.value = 1200 + Math.random() * 1400; g.gain.value = 0.35 * (1 - (t - t0) / dur * 0.6);
+    src.connect(f).connect(g).connect(actx.destination); src.start(t);
+  }
+}
+function ctx() { if (!soundOn) return null; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; } catch (e) { return null; } }
+chime = function (n) {
+  if (!ctx()) return;
+  const t = actx.currentTime;
+  [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone(f, t + i * 0.09, 0.35, 0.1, 'triangle'));
+  tone(1568, t + 0.4, 0.6, 0.05);
+  if (n > 1) claps(t + 0.35, 1.6);
+};
+function tryAgain() {
+  if (!ctx()) return;
+  const t = actx.currentTime; tone(440, t, 0.25, 0.07, 'triangle'); tone(392, t + 0.18, 0.35, 0.07, 'triangle');
+}
+function fanfare() {
+  if (!ctx()) return;
+  const t = actx.currentTime;
+  [392, 523.3, 659.3, 784, 659.3, 784, 1046.5].forEach((f, i) => tone(f, t + i * 0.12 + (i > 3 ? 0.1 : 0), i === 6 ? 0.9 : 0.25, 0.1, 'triangle'));
+  claps(t + 0.6, 2.4);
+}
+function drumroll(sec) {
+  if (!ctx()) return;
+  const t = actx.currentTime;
+  for (let i = 0; i < sec * 18; i++) tone(110 + (i % 2) * 8, t + i / 18, 0.06, 0.08, 'square');
+}
+// a soft tone whenever a wrong answer is marked
+new MutationObserver((ms) => ms.forEach((m) => { if (m.target.classList && m.target.classList.contains('bad') && m.attributeName === 'class') tryAgain(); }))
+  .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+// a correct answer on the second try still gets the praise sound (the star stays for the first try)
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.classList.contains('ok') && !b.dataset.snd) { b.dataset.snd = 1; setTimeout(() => { if (!document.querySelector('.award')) chime(1); }, 60); } });
+
+// ───── Surprise box: each girl picks a box; no prize repeats until all are used
+const MSGS = ['💗 أنتِ نجمة تضيء سماء الإبداع!', '🦋 وجودكِ يجعل حصتنا أجمل!', '👑 يا ملكة العلوم، فخورة بكِ!', '🌷 ابتسمي، فأنتِ رائعة كما أنتِ!', '💎 أنتِ جوهرة ثمينة لا تشبه أحدًا!', '🎀 هناك نجمة مميزة اليوم… إنها أنتِ!', '🌈 أحلامكِ جميلة، وقدراتكِ أكبر!', '🧸 يا حلوة الروح، أنتِ مصدر بهجة!', '✨ اجتهادكِ اليوم يصنع نجاحكِ غدًا!', '💕 هل تعلمين؟ أنتِ سبب ابتسامتي اليوم!', '🌸 لكِ في قلبي وردة وفي السماء نجمة!', '🪄 لديكِ قوة سحرية اسمها الإصرار!', '🏆 تستحقين التصفيق يا بطلة!', '🦄 أنتِ حكاية جميلة من حكايات النجاح!', '💌 رسالة سرية: معلمتكِ تؤمن بقدراتكِ!', '🍓 يا قطعة سكر، مشاركتكِ تسعدني!', '🌟 أنتِ قادرة على صنع أشياء مذهلة!', '🎁 أجمل هدية لحصتنا هي حضوركِ!', '🩷 كل محاولة منكِ تستحق نجمة!', '👑 ارتدي تاج الثقة، فأنتِ مبدعة!'];
+const SURP = [['مفاجأة! حصلتِ على نجمتين إضافيتين! ⭐⭐', 2], ['مبروك! أنتِ أميرة الحصة اليوم! 👑', 10], ['هدية لكِ: اختاري اللعبة القادمة! 🎮', 7], ['يا محظوظة! حصلتِ على ٥ نقاط إضافية! 🎁', 5]];
+const PRIZES = MSGS.map((m, k) => ({ n: (k % 10) + 1, m })).concat(SURP.map(([m, n]) => ({ n, m, sp: 1 })));
+const arP = (n) => n === 1 ? 'نقطة واحدة' : n === 2 ? 'نقطتان' : n <= 10 ? `${ar(n)} ${n <= 10 && n >= 3 ? 'نقاط' : 'نقطة'}` : `${ar(n)} نقطة`;
+let pool = [];
+function nextPrize() { if (!pool.length) pool = PRIZES.slice().sort(() => Math.random() - 0.5); return pool.pop(); }
+function buildGifts() {
+  pool = [];
+  const em = ['✉️', '💌', '✉️', '💌'];
+  $('#gifts').innerHTML = Array.from({ length: PRIZES.length }, (_, i) => `<button class="gift" onclick="openGift(this)"><span class="e">${em[i % 4]}</span><span class="n">${ar(i + 1)}</span></button>`).join('');
+}
+function openGift(b) {
+  if (b.classList.contains('done') || b.classList.contains('shake')) return;
+  b.classList.add('shake'); drumroll(1.1);
+  setTimeout(() => {
+    b.classList.remove('shake'); b.classList.add('done');
+    const P = nextPrize();
+    b.querySelector('.e').textContent = '+' + ar(P.n);
+    $('#rvE').textContent = '';
+    $('#rvK').textContent = P.sp ? '🎉 ظرف المفاجأة!' : 'رسالة من معلمتك';
+    $('#rvT').textContent = `+${ar(P.n)} ${P.n === 1 ? 'نقطة' : P.n === 2 ? 'نقطتان' : P.n <= 10 ? 'نقاط' : 'نقطة'}`;
+    $('#rvM').textContent = P.m;
+    $('#rvX').innerHTML = '';
+    const ev = $('#envc'); ev.classList.remove('go'); $('#reveal').classList.add('on'); void ev.offsetWidth; setTimeout(() => ev.classList.add('go'), 350);
+    setTimeout(() => { fanfare(); confetti(); }, 1300); setTimeout(confetti, 1800); if (P.n >= 8) setTimeout(confetti, 2300);
+  }, 1150);
+}
+function printStar(msg) {
+  const name = ($('#stName') && $('#stName').value.trim()) || '……………………';
+  const lesson = (document.querySelector('header h1') || {}).textContent || '';
+  const d = new Date().toLocaleDateString('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
+  $('#starCard').innerHTML = `<div class="sc-in"><div class="sc-st">⭐</div><h1>أنتِ نجمة!</h1><p class="sc-to">تُهدى هذه البطاقة إلى الطالبة</p><div class="sc-name">${name}</div>
+    <p class="sc-msg">${msg} 🌟</p><p class="sc-l">${lesson} • العلوم – الصف السادس</p><div class="sc-f"><span>معلمتك: أ/ شامه البقمي 💚</span><span>${d}</span></div></div>`;
+  document.body.classList.add('printing'); setTimeout(() => { window.print(); document.body.classList.remove('printing'); }, 150);
+}
+function closeGift(e) { if (e && e.target.closest('.card') && (!e.target.closest('button') || e.target.closest('.rvx'))) return; $('#reveal').classList.remove('on'); }
+buildGifts();
+// ───── Reading stations: pen and highlighter colours right on the book page
+const RINK = {};
+let rTool = { c: '#ffd400', hl: true, er: false }, rDown = false, rLast = null;
+function readingBoard(i) {
+  const col = document.querySelector('#stBody .pagecol'); if (!col) return;
+  const img = col.querySelector('img.page'); const src = img.getAttribute('src');
+  col.innerHTML = `<div class="rd">
+    <div class="rbar">
+      <button class="hl ${rTool.hl && rTool.c === '#ffd400' ? 'sel' : ''}" data-c="#ffd400" data-h="1" style="background:#ffe766" title="تظليل أصفر"></button>
+      <button class="hl" data-c="#7ee07e" data-h="1" style="background:#a6ec9f" title="تظليل أخضر"></button>
+      <button class="hl" data-c="#ff8fc0" data-h="1" style="background:#ffb3d4" title="تظليل وردي"></button>
+      <button class="hl" data-c="#7cc8ff" data-h="1" style="background:#a9dcff" title="تظليل أزرق"></button>
+      <button class="c" data-c="#d23b3b" style="background:#d23b3b" title="قلم أحمر"></button>
+      <button class="c" data-c="#1e5fd8" style="background:#1e5fd8" title="قلم أزرق"></button>
+      <button class="c" data-c="#111111" style="background:#111" title="قلم أسود"></button>
+      <button data-e="1" title="ممحاة">🧽</button>
+      <button data-t="1" title="كتابة نص">🔤 نص</button>
+      <button onclick="rClear()" title="مسح الصفحة">🗑️</button>
+      <button onclick="zoom('${src}')" title="تكبير الصفحة">🔍 تكبير</button>
+    </div>
+    <div class="rbox"><div class="pw"><img class="page" src="${src}" alt=""><canvas id="rink"></canvas></div></div>
+    <div class="cap">✏️ السبورة: ظلّلي الإجابة في الكتاب – مرّري لأسفل لبقية الصفحة</div></div>`;
+  const im = col.querySelector('img.page'), cv = col.querySelector('#rink'), g = cv.getContext('2d');
+  cv.dataset.key = i;
+  const place = () => {
+    if (!im.naturalWidth) return;
+    Object.assign(cv.style, { width: im.clientWidth + 'px', height: im.clientHeight + 'px', left: '0px', top: '0px' });
+    if (cv.width !== im.naturalWidth) {
+      cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+      if (RINK[i]) { const o = new Image(); o.onload = () => g.drawImage(o, 0, 0); o.src = RINK[i]; }
+    }
+  };
+  im.complete ? place() : (im.onload = place);
+  new ResizeObserver(place).observe(im);
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+  cv.onpointerdown = (e) => { if (rTool.tx) { e.preventDefault(); textAt(cv, e, rTool.c, 20, () => { RINK[i] = cv.toDataURL(); }); return; } rDown = true; rLast = pos(e); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = (e) => {
+    if (!rDown) return; const p = pos(e);
+    g.globalCompositeOperation = rTool.er ? 'destination-out' : rTool.hl ? 'multiply' : 'source-over';
+    g.globalAlpha = rTool.hl && !rTool.er ? 0.35 : 1;
+    g.strokeStyle = rTool.c; g.lineCap = rTool.hl ? 'butt' : 'round'; g.lineJoin = 'round';
+    g.lineWidth = rTool.er ? 60 : rTool.hl ? 34 : 6;
+    g.beginPath(); g.moveTo(...rLast); g.lineTo(...p); g.stroke(); rLast = p;
+  };
+  cv.onpointerup = cv.onpointercancel = () => { if (rDown) { rDown = false; RINK[i] = cv.toDataURL(); } };
+  col.querySelectorAll('.rbar button[data-c], .rbar button[data-e], .rbar button[data-t]').forEach((b) => {
+    if (!rTool.er && b.dataset.c === rTool.c) b.classList.add('sel'); else if (!b.dataset.c && rTool.er) b.classList.add('sel'); else b.classList.remove('sel');
+    b.onclick = () => {
+      rTool = b.dataset.e ? { ...rTool, er: true, tx: false } : b.dataset.t ? { c: rTool.hl ? '#d23b3b' : rTool.c, hl: false, er: false, tx: true } : { c: b.dataset.c, hl: !!b.dataset.h, er: false, tx: false };
+      col.querySelectorAll('.rbar button').forEach((x) => x.classList.toggle('sel', x === b));
+    };
+  });
+}
+function rClear() { const cv = $('#rink'); if (!cv) return; cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); RINK[cv.dataset.key] = null; }
+
+// ───── Lesson video (the teacher's own clip at img/circ.mp4); its button shows only when the file is there
+(function () { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => { HAS_VID = true; document.querySelectorAll('.vidb').forEach((b) => b.hidden = false); }; })();
+function openVid(src) { const v = $('#vid'); v.src = src || ''; $('#vbox').classList.add('on'); v.play().catch(() => {}); }
+
+function closeVid() { const v = $('#vid'); v.pause(); $('#vbox').classList.remove('on'); }
+function arDay() { try { return new Intl.DateTimeFormat('ar-SA', { weekday: 'long' }).format(new Date()); } catch (e) { return ''; } }
+function arDate() {
+  try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()).replace(/\s*هـ$/, '') + ' هـ'; }
+  catch (e) { return ''; }
+}
+// ───── A whiteboard button on every opening picture (write the day and date, draw, highlight)
+document.querySelectorAll('#start .slide > img').forEach((im) => {
+  const b = document.createElement('button'); b.className = 'btn sbtn'; b.innerHTML = '✏️ السبورة واكتبي التاريخ';
+  b.onclick = () => zoom(im.getAttribute('src')); im.parentNode.appendChild(b);
+});
+function textAt(canvas, e, col, px, done, init) {
+  document.querySelectorAll('.txin').forEach((x) => x.blur());
+  const r = canvas.getBoundingClientRect(), k = canvas.width / r.width;
+  const x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k;
+  const inp = document.createElement('input');
+  inp.className = 'txin'; inp.placeholder = 'اكتبي هنا… ثم Enter'; if (init) { inp.value = init; inp.size = init.length + 2; }
+  Object.assign(inp.style, { right: (innerWidth - e.clientX) + 'px', top: (e.clientY - px * 0.9) + 'px', color: col, fontSize: px + 'px' });
+  document.body.appendChild(inp); inp.focus(); setTimeout(() => inp.focus(), 0);
+  let fin = false;
+  const commit = () => {
+    if (fin) return; fin = true;
+    const t = inp.value.trim(); inp.remove(); if (!t) return;
+    const g = canvas.getContext('2d');
+    g.save(); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.fillStyle = col; g.direction = 'rtl'; g.textAlign = 'right'; g.textBaseline = 'middle';
+    g.font = `bold ${Math.round(px * k)}px 'Noto Naskh Arabic', Tahoma, serif`;
+    g.lineWidth = Math.max(2, px * k / 6); g.strokeStyle = 'rgba(255,255,255,.85)'; g.strokeText(t, x, y); g.fillText(t, x, y); g.restore();
+    done && done();
+  };
+  inp.addEventListener('keydown', (ev) => { ev.stopPropagation(); if (ev.key === 'Enter') commit(); if (ev.key === 'Escape') { fin = true; inp.remove(); } });
+  inp.addEventListener('blur', commit);
+}
+
+
+
+var SHINT = {};
+function sorter(id, items, bins) {
+  if (!items) { setTimeout(() => station(cur), 0); return; }
+  const el = document.getElementById(id); if (!el) return; let sel = null; const tries = {};
+  const order = items.map((_, k) => k).sort(() => Math.random() - .5);
+  el.innerHTML = `<div class="srt"><div class="spool">${order.map((k) => `<button class="chip pick" data-k="${k}">${items[k][0]}</button>`).join('')}</div>
+    <div class="sbins" style="--n:${bins.length}">${bins.map((b, i) => `<div class="sbin" data-b="${i}"><div class="sbh">${b}</div><div class="sbc"></div></div>`).join('')}</div><div class="msg"></div></div>`;
+  const m = el.querySelector('.msg');
+  el.querySelectorAll('.pick').forEach((c) => c.onclick = () => { el.querySelectorAll('.pick').forEach((x) => x.classList.toggle('on', x === c)); sel = c; });
+  el.querySelectorAll('.sbin').forEach((bx) => bx.onclick = () => {
+    if (!sel) { m.className = 'msg bad'; m.textContent = 'اختاري بطاقة أولًا 👆'; return; }
+    const k = +sel.dataset.k, ok = items[k][1] === +bx.dataset.b;
+    if (ok || tries[k]) {
+      el.querySelector(`.sbin[data-b="${items[k][1]}"] .sbc`).appendChild(sel); sel.classList.remove('on'); sel.classList.add(ok ? 'ok' : 'fx'); sel.disabled = true;
+      if (ok && !tries[k]) award(1, sel);
+      m.className = ok ? 'msg good' : 'msg bad'; m.textContent = ok ? praise() : `📘 مكانها «${bins[items[k][1]]}»: ${SHINT[id][items[k][1]]}`; sel = null;
+      if (!el.querySelector('.spool .pick')) { m.className = 'msg good'; m.textContent = '🏆 أحسنتِ! اكتمل التصنيف'; confetti(); }
+    } else { tries[k] = 1; m.className = 'msg bad'; m.textContent = '💡 تلميح: ' + SHINT[id][items[k][1]] + ' حاولي مرة أخرى.'; }
+  });
+}
+
+</script>
+<script>
+// ═════ حماية الموارد – المحطات والأنشطة (المحتوى من كتابي ص١٧٦–١٨٣)
+const praise = () => ['أحسنتِ يا عالمتي! 🌟', 'رائع! إجابة صحيحة 👏', 'ممتاز! أنتِ مبدعة ✨', 'بطلة! استمري 💪'][Math.floor(Math.random() * 4)];
+const shuf = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+function msgEl(el, ok, t) { el.className = 'msg ' + (ok ? 'good' : 'bad'); el.textContent = t; }
+const pic = (src, cap) => `<figure class="rpic" onclick="zoom('${src}')"><img src="${src}" alt=""><figcaption>${cap} 🔍</figcaption></figure>`;
+
+// ───── الملخص البصري: صور الدرس في معرض واحد
+const MAPS = [
+  ['m_protect', '🌍', 'حماية موارد الأرض', 'مواردُ الأرضِ نعمةٌ سخّرها اللهُ لنا. نحميها بحمايةِ اليابسةِ والماءِ والهواء: نقلّلُ التلوّث، ونحلُّ المشكلاتِ البيئية، ونبحثُ عن طرقٍ جديدة، ونحافظُ على الموارد.'],
+  ['m_pollution', '💧', 'التلوّث والتدوير وتنقية الماء', 'التلوّثُ يجعلُ الهواءَ والماءَ والتربةَ ضارّةً بالمخلوقات. نحدُّ منه بتقليلِ النفاياتِ وإعادةِ الاستعمالِ والتدوير، وننقّي الماءَ على مراحل حتى يصبحَ صالحًا.'],
+  ['m_fossil', '⛽', 'كيف نقلّل حرق الوقود الأحفوري؟', 'الوقودُ الأحفوري (الفحم والنفط والغاز الطبيعي) غيرُ متجدّد وحرقُه يلوّثُ البيئة؛ فنقلّلُ استعمالَه ونستعملُ المصادرَ البديلةَ للطاقة.'],
+  ['m_fossil2', '🗺️', 'خريطة مفاهيم: الوقود الأحفوري والمصادر البديلة', 'المشكلة: حرقُ الوقودِ الأحفوريِّ يلوّثُ البيئة ← الحل: مصادرُ طاقةٍ أخرى متجدّدة: الخلايا الشمسية، والكهرومائية، والتكرير الحيوي، والكتلة الحيوية، والحرارية الجوفية.'],
+];
+let mpI = 0;
+function mpGal(id, k) {
+  const el = document.getElementById(id); if (!el) return; if (k !== undefined) mpI = (k + MAPS.length) % MAPS.length;
+  const [img, e, t, d] = MAPS[mpI];
+  el.innerHTML = `<div class="svtabs">${MAPS.map((x, i) => `<button class="btn ${i === mpI ? 'main' : ''}" onclick="mpGal('${id}',${i})">${x[1]} ${x[2]}</button>`).join('')}</div>
+    <div class="mpv"><img src="img/${img}.jpg" alt="${t}" onclick="zoom(this.src)"><div class="mptx"><b>${e} ${t}</b> ${d}</div>
+    <div class="svnav"><button class="btn" onclick="mpGal('${id}',${mpI - 1})">→ السابقة</button><button class="btn sbr" onclick="zoom('img/${img}.jpg')">✏️ السبورة</button><button class="btn main" onclick="mpGal('${id}',${mpI + 1})">التالية ←</button></div></div>`;
+}
+
+// ───── أستكشف: المصباح المتوهّج ومصباح الفلورسنت
+function lampDraw(id) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<div class="lamps"><div class="lp" data-k="0"><div class="bulb">💡</div><b>المصباح الأصفر (المتوهّج)</b><div class="th"><i></i></div><em>٢٥°</em></div>
+    <div class="lp" data-k="1"><div class="bulb">🔆</div><b>مصباح الفلورسنت (الموفّر)</b><div class="th"><i></i></div><em>٢٥°</em></div></div>
+    <div class="rrow"><button class="btn main" id="${id}go">🔌 شغّلي المصباحين ٥ دقائق</button><button class="btn" id="${id}x">↺ من جديد</button></div><div class="msg" id="${id}m">توقّعي أولًا: أيُّ المصباحين ترتفعُ حرارتُه أكثر؟ (محاكاة تقريبية)</div>`;
+  const T = [[25, 41], [25, 29]];
+  const run = (on) => el.querySelectorAll('.lp').forEach((lp, k) => {
+    const t = on ? T[k][1] : T[k][0]; lp.classList.toggle('on', on);
+    lp.querySelector('.th i').style.height = ((t - 20) / 25 * 100) + '%'; lp.querySelector('em').textContent = ar(t) + '°';
+  });
+  document.getElementById(id + 'go').onclick = () => { run(true); setTimeout(() => { msgEl(document.getElementById(id + 'm'), true, '🔆 مصباحُ الفلورسنت أقلُّ حرارةً؛ يهدرُ طاقةً أقلَّ في صورةِ حرارة، فيوفّرُ الكهرباء.'); try { lgood(el); } catch (e) {} }, 1300); };
+  document.getElementById(id + 'x').onclick = () => { run(false); msgEl(document.getElementById(id + 'm'), true, 'توقّعي أولًا: أيُّ المصباحين ترتفعُ حرارتُه أكثر؟ (محاكاة تقريبية)'); };
+}
+
+// ───── ترتيب مراحل تنقية المياه (ص١٧٩)
+const WSTEPS = ['🪣 فصلُ الموادِّ الصلبةِ الكبيرةِ العالقة', '⏳ تُتركُ المياهُ في أحواضٍ لترسيبِ الموادِّ العالقة', '🪨 تمرُّ المياهُ عبرَ الحصى والرملِ لترشيحِها', '🧪 يُضافُ الكلورُ لقتلِ البكتيريا'];
+function orderDraw(id, steps, done) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<div class="ordr"><div class="row">${steps.map((s, k) => `<span class="sl" data-k="${k}">${ar(k + 1)}</span>`).join('<i>←</i>')}</div>
+    <div class="bank2">${shuf(steps.map((s, k) => k)).map((k) => `<button class="chip" data-k="${k}">${steps[k]}</button>`).join('')}</div><div class="msg"></div></div>`;
+  const m = el.querySelector('.msg'); let miss = 0;
+  el.querySelectorAll('.bank2 .chip').forEach((b) => b.onclick = () => {
+    const next = el.querySelector('.sl:not(.f)'); if (!next) return;
+    if (+b.dataset.k === +next.dataset.k) { next.textContent = b.textContent; next.classList.add('f'); b.classList.add('used'); if (!miss) award(1, next); miss = 0; msgEl(m, true, praise());
+      if (!el.querySelector('.sl:not(.f)')) { msgEl(m, true, done); confetti(); } }
+    else { miss = 1; msgEl(m, false, '💡 ليست هذه المرحلةَ التالية… انظري إلى صفحةِ الكتاب وحاولي مرة أخرى'); }
+  });
+}
+
+// ───── مطابقة: المصدر البديل ووصفه (ص١٨٠–١٨١)
+const ALT = [['☀️ الخلايا الشمسية', 'تحوّلُ أشعةَ الشمسِ إلى طاقةٍ كهربائية'], ['💧 الطاقة الكهرومائية', 'طاقةُ المياهِ الجاريةِ عندَ قواعدِ السدود'], ['🌋 الطاقة الحرارية الجوفية', 'طاقةٌ حراريةٌ مصدرُها باطنُ الأرض'],
+  ['🌿 الكتلة الحيوية', 'تتكوّنُ من فضلاتِ النباتاتِ والحيواناتِ وبقاياها'], ['⛽ التكرير الحيوي', 'معالجةُ النفاياتِ الحيويةِ لإنتاجِ وقودٍ أساسُه الكحول'], ['🌬️ الرياح', 'مراوحُ الهواءِ تحوّلُ طاقةَ الهواءِ المتحرّكِ إلى كهرباء']];
+function matchDraw(id, items) {
+  const el = document.getElementById(id);
+  el.innerHTML = `<div class="bank2">${shuf(items.map((x, k) => k)).map((k) => `<button class="chip" data-k="${k}">${items[k][0]}</button>`).join('')}</div>
+    <div class="mtc">${items.map(([n, d], k) => `<div class="mc" data-k="${k}"><span class="slot">اضغطي هنا</span><p>${d}</p></div>`).join('')}</div><div class="msg"></div>`;
+  let sel = null; const m = el.querySelector('.msg'), tries = {};
+  el.querySelectorAll('.bank2 .chip').forEach((b) => b.onclick = () => { el.querySelectorAll('.bank2 .chip').forEach((x) => x.classList.toggle('on', x === b)); sel = b; msgEl(m, true, '👇 اضغطي الوصفَ المناسب'); });
+  el.querySelectorAll('.mc').forEach((c) => c.onclick = () => {
+    if (c.classList.contains('ok')) return; if (!sel) { msgEl(m, false, 'اختاري مصدرًا من البنك أولًا 👆'); return; }
+    const k = +c.dataset.k;
+    if (+sel.dataset.k === k) { c.classList.add('ok'); c.querySelector('.slot').textContent = '✔ ' + sel.textContent; sel.classList.add('used'); sel.classList.remove('on'); if (!tries[k]) award(1, c); sel = null; msgEl(m, true, praise());
+      if (!el.querySelector('.mc:not(.ok)')) { msgEl(m, true, '🏆 أحسنتِ! عرفتِ المصادرَ البديلةَ للطاقة'); confetti(); } }
+    else { tries[k] = 1; c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); msgEl(m, false, '💡 ليس هذا وصفَه… حاولي مرة أخرى'); }
+  });
+}
+SHINT.fuel = ['الوقودُ الأحفوري: الفحمُ والنفطُ والغازُ الطبيعي، وهي مصادرُ محدودةٌ غيرُ متجدّدة (ص١٨٠).', 'المصادرُ البديلة: الشمسُ والرياحُ والماءُ الجاري والحرارةُ الجوفيةُ والكتلةُ الحيوية (ص١٨٠–١٨١).'];
+SHINT.r3 = ['الترشيد: تقليلُ كمياتِ الموادِّ والطاقةِ التي نستخدمُها (ص١٨٢).', 'إعادةُ الاستخدام: نستعملُ الشيءَ مرّةً أخرى بدلَ رميِه (ص١٨٢).', 'التدوير: نصنعُ من الموادِّ المستعملةِ منتجاتٍ جديدة (ص١٧٩، ١٨٢).'];
+
+// ───── المحطات
+const STATIONS = [
+  { icon: '🗺️', name: 'الملخص البصري للدرس', page: 176, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المنظّم البصري – الخريطة قبل الرحلة</span><h2>🗺️ درسُنا في صور: حمايةُ الموارد</h2>
+    <div id="mpGal"></div>`, after: () => mpGal('mpGal', 0) },
+  { icon: '☀️', name: 'مدخل الدرس: أنظر وأتساءل', page: 176, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أنظر وأتساءل – أتوقّع وأتعرّف المفردات</span><h2>☀️ الدرس الثاني: حماية الموارد</h2>
+    <div class="grid2 body"><div class="pagecol">${page(176)}</div><div class="txt">
+      <div class="sumx"><b>❓ السؤال الأساسي:</b> كيفَ نحمي مواردَ الأرضِ ونحافظُ على البيئة؟</div>
+      ${flip('كيفَ تختلفُ مواردُ الطاقةِ بعضُها عن بعض؟', 'بعضُها متجدّدٌ لا ينفدُ ونظيفٌ مثلُ الشمسِ والرياحِ والماء، وبعضُها غيرُ متجدّدٍ ينفدُ ويلوّثُ البيئةَ مثلُ الوقودِ الأحفوري.', 'أنظر وأتساءل')}
+      ${flip('كيفَ يمكنُ استخدامُ مواردِ الأرضِ بفاعليةٍ أكبر؟', 'بالترشيد، وإعادةِ الاستخدام، والتدوير، والتوسّعِ في مصادرِ الطاقةِ المتجدّدةِ كالشمسِ والرياح.', 'أنظر وأتساءل')}
+      <div class="sumx"><b>📗 مفردات الدرس:</b><ul>
+        <li><b>الطاقة الحرارية الجوفية:</b> الطاقةُ الحراريةُ التي مصدرُها باطنُ الأرض.</li>
+        <li><b>الكتلة الحيوية:</b> فضلاتُ النباتاتِ والحيواناتِ وبقاياها.</li>
+        <li><b>التكرير الحيوي:</b> معالجةُ النفاياتِ الحيويةِ لإنتاجِ وقودٍ أساسُه الكحول.</li>
+        <li><b>الطاقة الكهرومائية:</b> الطاقةُ الناتجةُ من المياهِ الجارية.</li>
+        <li><b>الخلية الشمسية:</b> أداةٌ تحوّلُ أشعةَ الشمسِ إلى طاقةٍ كهربائية.</li></ul></div>
+    </div></div>` },
+  { icon: '🔬', name: 'أستكشف: أيّ المصابيح يهدر طاقة أقل؟', page: 177, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> الاستقصاء – أتوقّع وأختبر وأستنتج</span><h2>🔬 هل تهدرُ بعضُ المصابيحِ طاقةً أقلَّ من غيرِها؟</h2>
+    <div class="grid2 body"><div class="pagecol">${page(177)}</div><div class="txt">
+      <div class="lab-mid"><h3>💡 جرّبي: قيسي حرارةَ المصباحين</h3><div id="lampBox"></div></div>
+      ${flip('أتوقّع: إذا كانَ هناكَ نوعٌ من المصابيحِ يعطي حرارةً أقلّ…', 'يكونُ استهلاكُه للطاقةِ الكهربائيةِ أقلّ؛ لأنه يهدرُ طاقةً أقلَّ في صورةِ حرارة.', 'أتوقّع')}
+      ${flip('أستنتج: أيُّ أنواعِ المصابيحِ يهدرُ طاقةً أقلَّ في صورةِ حرارة؟', 'مصباحُ الفلورسنت؛ لأنَّ ارتفاعَ درجةِ الحرارةِ عندَه أقلُّ من المصباحِ الأصفرِ المتوهّج.', 'أستنتج')}
+      ${flip('أتواصل: أيُّ المصابيحِ أوصي به لمن يرغبُ في توفيرِ الطاقة؟', 'مصابيحُ الفلورسنت (الموفّرة للطاقة)؛ لأنها تعطي الإضاءةَ نفسَها باستهلاكٍ أقلَّ للكهرباء.', 'أتواصل')}
+      ${flip('أستكشف أكثر: أيُّ المصابيحِ يُفضَّلُ في المنازلِ التي تستخدمُ المكيّفات؟', 'الفلورسنت؛ لأنها تُصدرُ حرارةً أقلَّ فيقلُّ عبءُ التبريد.', 'التفكير الناقد')}
+    </div></div>`, after: () => lampDraw('lampBox') },
+  { icon: '🌍', name: 'كيف نحافظ على اليابسة والماء والهواء؟', page: 178, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أقرأ وأتعلّم – مشكلة وحل</span><h2>🌍 كيفَ نحافظُ على اليابسةِ والماءِ والهواءِ في الأرض؟</h2>
+    <div class="grid2 body"><div class="pagecol">${page(178)}</div><div class="txt">
+      <div class="verse">﴿وَسَخَّرَ لَكُم مَّا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ جَمِيعًا مِّنْهُ ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ﴾ <span>[الجاثية: ١٣]</span></div>
+      ${flip('لماذا يجبُ علينا حمايةُ مواردِ الأرض؟', 'لأنها نعمةٌ سخّرها اللهُ لنا لتلبيةِ متطلّباتِ حياتِنا، ومعَ زيادةِ السكانِ زادَ الطلبُ عليها فظهرتْ مشكلاتٌ مثلُ التلوّثِ والنفايات.', 'أقرأ')}
+      <div class="sumx"><b>🧩 مهارة القراءة: مشكلة وحل</b><div class="pbs"><span>⚠️ المشكلة: تلوّثُ البيئةِ وانجرافُ التربة</span><i>⬇</i><span>🪜 الخطوات: الزراعةُ في مصاطب، وصفوفُ أعشابٍ وأشجار</span><i>⬇</i><span>✅ الحل: حفظُ التربةِ وحمايةُ مواردِ الأرض</span></div></div>
+      ${flip('السؤال الأساسي: كيفَ نحمي مواردَ الأرضِ ونحافظُ على البيئة؟', 'بحمايةِ اليابسةِ والماءِ والهواءِ من التلوّثِ والنفايات، وحفظِ التربة، وترشيدِ استعمالِ المواردِ وإعادةِ تدويرِها.', 'السؤال الأساسي')}
+      ${pic('img/m_protect.jpg', 'خريطة: حماية موارد الأرض')}
+    </div></div>` },
+  { icon: '♻️', name: 'التدوير وتنقية المياه', page: 179, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أقرأ الشكل – أرتّب المراحل</span><h2>♻️ التدويرُ والمحافظةُ على الماء</h2>
+    <div class="grid2 body"><div class="pagecol">${page(179)}</div><div class="txt">
+      ${flip('لماذا نُدوِّرُ النفايات؟', 'لأنَّ التدويرَ يقلّلُ ما يُرمى منها في مكبّاتِ النفايات، ويقلّلُ من احتمالِ تلويثِها للبيئة.', 'أقرأ')}
+      <div class="lab-mid"><h3>💧 رتّبي مراحلَ تنقيةِ المياه</h3><div id="wOrd"></div></div>
+      ${pic('img/c_water.jpg', 'محطة تنقية المياه')}
+      ${flip('أقرأ الشكل: كيفَ تستخدمُ محطاتُ التنقيةِ الحصى والرمل؟', 'تمرُّ المياهُ عبرَ طبقاتٍ من الحصى والرمل، فيرشّحُ الرملُ الكتلَ الصغيرةَ العالقةَ ويزيلُها، فيصبحُ الماءُ صالحًا لريِّ بعضِ المزروعات.', 'أقرأ الشكل')}
+      ${flip('مشكلة وحل: كيفَ أقلّلُ من النفاياتِ التي تلقيها أسرتي؟', 'بترشيدِ الشراء، وإعادةِ استعمالِ الأشياء، وفرزِ الورقِ والزجاجِ والبلاستيكِ والموادِّ الفلزيةِ لإعادةِ تدويرِها.', 'أختبر نفسي')}
+      ${flip('التفكير الناقد: كيفَ يمكنُ أن يؤثّرَ إلقاءُ النفاياتِ في المحيطاتِ في الناس؟', 'تلوّثُ ماءَ المحيطِ فتموتُ الأسماك، وتنتقلُ الموادُّ السامّةُ إلى الإنسانِ معَ غذائِه فتضرُّ بصحّتِه وبالثروةِ السمكية.', 'التفكير الناقد')}
+      <div class="sumx"><b>🇸🇦 رؤية ٢٠٣٠:</b> ضمانُ استفادةٍ مستدامةٍ من المواردِ المائية.</div>
+      ${pic('img/m_pollution.jpg', 'التلوث والتدوير وتنقية الماء')}
+    </div></div>`, after: () => orderDraw('wOrd', WSTEPS, '🏆 أحسنتِ! هذه مراحلُ تنقيةِ المياهِ بالترتيب (ص١٧٩)') },
+  { icon: '⛽', name: 'كيف نقلّل حرق الوقود الأحفوري؟', page: 180, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أقارن وأصنّف – مشكلة وحل</span><h2>⛽ كيفَ نقلّلُ حرقَ الوقودِ الأحفوري؟</h2>
+    <div class="grid2 body"><div class="pagecol">${page(180)}</div><div class="txt">
+      ${flip('ما الوقودُ الأحفوري؟ ولماذا نحافظُ عليه؟', 'الفحمُ والنفطُ والغازُ الطبيعي، تكوّنتْ من بقايا المخلوقاتِ الحية. وهي مصادرُ محدودةٌ غيرُ متجدّدة، وحرقُها يزيدُ تلوّثَ البيئة؛ فنرشّدُ استهلاكَها ونبحثُ عن مصادرَ أخرى.', 'أقرأ')}
+      ${flip('أين يستخدمُ الناسُ الوقودَ الأحفوري؟', 'في السيارات، وتدفئةِ المنازل، وتشغيلِ محطاتِ توليدِ الكهرباء.', 'أقرأ')}
+      <div class="lab-mid"><h3>🔀 صنّفي: وقودٌ أحفوري أم مصدرٌ بديل؟</h3><div id="fuel"></div></div>
+      ${flip('ما المصادرُ البديلةُ للطاقة؟', 'مصادرُ طاقةٍ أخرى غيرُ الوقودِ الأحفوري، مثلُ: الحرارةِ الجوفية، والرياح، والكتلةِ الحيوية. وأنشأتِ المملكةُ مدينةَ الملكِ عبدِاللهِ للطاقةِ الذريةِ والمتجدّدة (K.A.CARE).', 'وطني')}
+      ${pic('img/m_fossil.jpg', 'كيف نقلّل حرق الوقود الأحفوري؟')}
+      ${pic('img/m_fossil2.jpg', 'خريطة مفاهيم: الوقود الأحفوري')}
+    </div></div>`, after: () => sorter('fuel', [['🪨 الفحم', 0], ['🛢️ النفط', 0], ['🔥 الغاز الطبيعي', 0], ['☀️ الشمس', 1], ['🌬️ الرياح', 1], ['💧 المياه الجارية', 1], ['🌋 الحرارة الجوفية', 1], ['🌿 الكتلة الحيوية', 1]], ['⛽ وقودٌ أحفوري (غيرُ متجدّد)', '♻️ مصدرٌ بديل للطاقة']) },
+  { icon: '☀️', name: 'المصادر البديلة للطاقة', page: 181, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التعلّم بالصور – المطابقة</span><h2>☀️ المصادرُ البديلةُ للطاقة</h2>
+    <div class="grid2 body"><div class="pagecol">${page(181)}</div><div class="txt">
+      ${pic('img/c_energy.jpg', 'الشمس والرياح والماء والحرارة الجوفية')}
+      <div class="lab-mid"><h3>🔗 طابقي المصدرَ البديلَ بوصفِه</h3><div id="altM"></div></div>
+      ${flip('مشكلة وحل: كيفَ يمكنُ للناسِ أن يقلّلوا من اعتمادِهم على الوقودِ الأحفوري؟', 'باستعمالِ المصادرِ البديلة: الشمسيةِ والرياحِ والكهرومائيةِ والحراريةِ الجوفية، وترشيدِ الكهرباء، واستخدامِ المواصلاتِ العامة.', 'أختبر نفسي')}
+      ${flip('التفكير الناقد: أيُّ المصادرِ البديلةِ يفضّلُ الناسُ استخدامَها؟ برّري.', 'الطاقةُ الشمسية؛ لأنها متجدّدةٌ نظيفةٌ متوافرةٌ طوالَ العامِ في المملكة، وتكلفةُ تشغيلِها قليلةٌ ولا تلوّثُ البيئة.', 'التفكير الناقد')}
+    </div></div>`, after: () => matchDraw('altM', ALT) },
+  { icon: '🔁', name: 'القواعد الثلاث: ترشيد • إعادة استخدام • تدوير', page: 182, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أصنّف – أطبّق في حياتي</span><h2>🔁 القواعدُ الثلاثُ في المحافظةِ على مواردِ البيئة</h2>
+    <div class="grid2 body"><div class="pagecol">${page(182)}</div><div class="txt">
+      ${pic('img/c_recycle.jpg', 'القواعد الثلاث')}
+      <div class="r3"><div><b>📉 الترشيد</b>نقلّلُ كميةَ المواردِ والطاقةِ التي نستخدمُها.</div><div><b>🔄 إعادة الاستخدام</b>نستعملُ الشيءَ مرّةً أخرى بدلَ رميِه.</div><div><b>♻️ التدوير</b>نصنعُ من الموادِّ المستعملةِ منتجاتٍ جديدة.</div></div>
+      <div class="lab-mid"><h3>🗂️ صنّفي كلَّ عملٍ في قاعدتِه</h3><div id="r3"></div></div>
+      ${flip('أقرأ الشكل: أيُّ أنواعِ النفاياتِ يتمُّ طرحُها أكثر؟', 'الورقُ والكرتون؛ فقطاعُه هو الأكبرُ مساحةً في الشكل.', 'أقرأ الشكل')}
+      ${flip('مشكلة وحل: كيفَ تساعدُ عملياتُ تدويرِ الموادِّ على حلِّ مشكلةِ تلوّثِ البيئة؟', 'تقلّلُ كميةَ النفاياتِ المطروحةِ في البيئة، وتقلّلُ الطاقةَ والموادَّ الخامَ اللازمةَ لصنعِ منتجاتٍ جديدة؛ فيقلُّ التلوّث.', 'أختبر نفسي')}
+      ${flip('التفكير الناقد: كيفَ يمكنُ استعمالُ الخلايا الشمسيةِ لتشغيلِ المكيّفاتِ في المنازل؟', 'تحوّلُ الخلايا الشمسيةُ ضوءَ الشمسِ إلى طاقةٍ كهربائيةٍ تُشغّلُ المكيّفات، فنستغني عن الوقودِ الأحفوريِّ ونقلّلُ التلوّث.', 'التفكير الناقد')}
+    </div></div>`, after: () => sorter('r3', [['ضبطُ درجةِ حرارةِ المكيّفِ والتدفئةِ في المنزل', 0], ['تصميمُ سياراتٍ أقلَّ استهلاكًا للوقود', 0], ['استعمالُ أطباقٍ تُغسَلُ بدلَ الأطباقِ الورقية', 1], ['استخدامُ المنتجاتِ أكثرَ من مرّةٍ بدلَ رميِها', 1], ['جمعُ الورقِ والزجاجِ والبلاستيكِ لصنعِ منتجاتٍ جديدة', 2], ['تدويرُ الأجهزةِ الإلكترونيةِ القديمة', 2]], ['📉 الترشيد', '🔄 إعادة الاستخدام', '♻️ التدوير']) },
+  { icon: '📝', name: 'مراجعة الدرس', page: 183, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أفكّر وأتحدّث وأكتب – مراجعة الدرس</span><h2>📝 مراجعةُ الدرس ص١٨٣</h2>
+    <div class="grid2 body"><div class="pagecol">${page(183)}</div><div class="txt">
+      <div class="sumx"><b>📸 ملخّص مصوّر:</b><ul><li>طُوِّرتْ طرقٌ مختلفةٌ لحفظِ مواردِ البيئةِ وحمايتِها.</li><li>المصادرُ البديلةُ للطاقةِ تقلّلُ استخدامَ الوقودِ الأحفوري.</li><li>القواعدُ الثلاث (الترشيد، وإعادة الاستخدام، والتدوير) تحمي البيئةَ والمواردَ الطبيعية.</li></ul></div>
+      ${flip('١) المفردات: تُستخدَمُ طاقةُ المياهِ الجاريةِ في توليد …', 'الكهرباء، وتُسمّى الطاقةَ الكهرومائية.', 'المفردات')}
+      ${flip('٢) مشكلة وحل: كيفَ يمكنني أن أمنعَ الوقودَ الأحفوريَّ من تلويثِ البيئة؟', 'المشكلة: تلوّثُ الهواءِ بالوقودِ الأحفوري ← الخطوات: ترشيدُ استهلاكِه وركوبُ المواصلاتِ العامة ← الحل: استعمالُ مصادرِ الطاقةِ البديلة.', 'مشكلة وحل')}
+      ${flip('٣) التفكير الناقد: كيفَ يمكنُ استعمالُ الخلايا الشمسيةِ في تزويدِنا بالطاقةِ ليلًا؟', 'بتخزينِ الكهرباءِ التي تنتجُها الخلايا نهارًا في بطاريات، ثمّ استعمالِ الطاقةِ المخزّنةِ ليلًا.', 'التفكير الناقد')}
+      ${flip('٤) ما نوعُ الطاقةِ التي نحصلُ عليها من ينابيعِ المياهِ الساخنة؟', '(د) الطاقةُ الحراريةُ الجوفية.', 'أختار')}
+      ${flip('٥) عمليةُ تحويلِ الكتلةِ الحيويةِ إلى طاقةٍ تنتجُ عن:', '(أ) بقايا النباتاتِ والحيوانات.', 'أختار')}
+      ${flip('٦) السؤال الأساسي: كيفَ نحمي مواردَ الأرضِ ونحافظُ على البيئة؟', 'بترشيدِ استعمالِ المواردِ وإعادةِ استخدامِها وتدويرِها، واستعمالِ المصادرِ البديلةِ للطاقة، وحمايةِ التربةِ والماءِ والهواءِ من التلوّث.', 'السؤال الأساسي')}
+      ${flip('العلوم والرياضيات: تنتجُ عائلةٌ ٦٤ كجم نفاياتٍ أسبوعيًّا، وتدوّرُ ربعَها. كم كجم تتخلّصُ منه؟', 'تُدوِّرُ ٦٤ × ¼ = ١٦ كجم، وتتخلّصُ من ٦٤ − ١٦ = ٤٨ كجم أسبوعيًّا.', 'العلوم والرياضيات')}
+    </div></div>` },
+];
+const LT_TIPS = ['هذا درسُنا كاملًا في صور… تنقّلي بينها واشرحيها لزميلتك 🗺️', 'نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ ☀️', 'جرّبي المصباحين… أيّهما يهدر طاقة أقل؟ 💡', 'اقرئي الآية… ثم حلّي «مشكلة وحل» 🌍', 'رتّبي مراحل تنقية المياه بالترتيب 💧', 'صنّفي: وقود أحفوري أم مصدر بديل؟ ⛽', 'طابقي كل مصدر بديل بوصفه ☀️', 'صنّفي كل عمل في قاعدته من القواعد الثلاث ♻️', 'مراجعة الدرس من كتابي ص١٨٣ 📝'];
+const done = new Set();
+let cur = 0;
+function teach(i) {
+  const nav = document.querySelector('#stBody .nav'); if (!nav) return;
+  nav.insertAdjacentHTML('beforeend', `<div class="lt" onclick="ltSay()" title="اضغطي لتسمعي الشرح"><div class="ltb" id="ltb">${LT_TIPS[i] || ''}</div><img src="../soil/img/guard.png" alt="المعلمة الصغيرة"></div>`);
+}
+function ltSay() {
+  const b = document.getElementById('ltb'); if (!b) return;
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.textContent.replace(/[^؀-ۿ\s،.؟!«»:0-9٠-٩]/g, '')); u.lang = 'ar-SA'; u.rate = .9;
+    const v = speechSynthesis.getVoices().find((x) => /^ar/.test(x.lang)); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+}
+function station(i) {
+  cur = i; done.add(i);
+  $('#stList').innerHTML = STATIONS.map((s, k) => `<button class="st ${k === i ? 'on' : ''} ${done.has(k) ? 'done' : ''}" onclick="station(${k})"><span class="n">ص${ar(s.page)}</span>${s.icon} ${s.name}</button>`).join('');
+  const s = STATIONS[i]; document.body.dataset.env = 'sky';
+  $('#stBody').innerHTML = `<div class="box">${s.html()}<div class="nav">
+    ${i > 0 ? `<button class="btn" onclick="station(${i - 1})">→ المحطة السابقة</button>` : ''}
+    ${i < STATIONS.length - 1 ? `<button class="btn main" onclick="station(${i + 1})">المحطة التالية ←</button>` : `<button class="btn main" onclick="go('games')">إلى الألعاب 🎮</button>`}</div></div>`;
+  if (s.after) s.after();
+  teach(i);
+  if (document.querySelector('#stBody .pagecol img.page')) { try { readingBoard(i); } catch (e) {} }
+  if (window.innerWidth < 860 && $('#stations').classList.contains('on')) $('#stBody').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ───── الألعاب
+const GAMES = {
+  who: { title: '🕵️ من أنا؟', items: [
+    { q: 'أنا أداةٌ تحوّلُ أشعةَ الشمسِ إلى طاقةٍ كهربائية.', o: ['الخلية الشمسية', 'الكتلة الحيوية', 'مروحة الهواء'], a: 0 },
+    { q: 'أنا طاقةٌ حراريةٌ مصدرُها باطنُ الأرض، أظهرُ في الينابيعِ الساخنة.', o: ['الطاقة الكهرومائية', 'الطاقة الحرارية الجوفية', 'التكرير الحيوي'], a: 1 },
+    { q: 'أنا طاقةُ المياهِ الجاريةِ عندَ قواعدِ السدود.', o: ['الطاقة الكهرومائية', 'الطاقة الشمسية', 'الوقود الأحفوري'], a: 0 },
+    { q: 'أنا فضلاتُ النباتاتِ والحيواناتِ وبقاياها، ويمكنُ تحويلي إلى وقود.', o: ['الكتلة الحيوية', 'الغاز الطبيعي', 'الكلور'], a: 0 },
+    { q: 'أنا معالجةُ النفاياتِ الحيويةِ لإنتاجِ وقودٍ أساسُه الكحول.', o: ['التدوير', 'التكرير الحيوي', 'الترشيد'], a: 1 },
+    { q: 'أنا مادّةٌ تُضافُ إلى الماءِ في آخرِ مراحلِ التنقيةِ لقتلِ البكتيريا.', o: ['الرمل', 'الحصى', 'الكلور'], a: 2 },
+    { q: 'أنا قاعدةٌ تعني تقليلَ كمياتِ الموادِّ والطاقةِ التي نستخدمُها.', o: ['الترشيد', 'التدوير', 'إعادة الاستخدام'], a: 0 },
+    { q: 'أنا الفحمُ والنفطُ والغازُ الطبيعي، تكوّنتُ من بقايا المخلوقاتِ الحية.', o: ['المصادر البديلة', 'الوقود الأحفوري', 'الكتلة الحيوية'], a: 1 },
+  ] },
+  tf: { title: '⚡ صح أم خطأ؟', items: [
+    { q: 'الوقودُ الأحفوريُّ مصدرٌ متجدّدٌ لا ينفد.', o: ['صح', 'خطأ'], a: 1 },
+    { q: 'حرقُ الوقودِ الأحفوريِّ يزيدُ تلوّثَ البيئة.', o: ['صح', 'خطأ'], a: 0 },
+    { q: 'تمرُّ المياهُ عبرَ الحصى والرملِ في مرحلةِ الترشيح.', o: ['صح', 'خطأ'], a: 0 },
+    { q: 'إعادةُ الاستخدامِ هي نفسُها التدوير.', o: ['صح', 'خطأ'], a: 1 },
+    { q: 'مصباحُ الفلورسنت يهدرُ طاقةً أقلَّ في صورةِ حرارة.', o: ['صح', 'خطأ'], a: 0 },
+    { q: 'الورقُ والكرتونُ أكثرُ أنواعِ النفاياتِ المطروحة.', o: ['صح', 'خطأ'], a: 0 },
+    { q: 'الطاقةُ الشمسيةُ تلوّثُ البيئة.', o: ['صح', 'خطأ'], a: 1 },
+    { q: 'يمكنُ تخزينُ كهرباءِ الخلايا الشمسيةِ في بطارياتٍ لاستعمالِها ليلًا.', o: ['صح', 'خطأ'], a: 0 },
+  ] },
+};
+let G, gi, gs, gtry;
+function game(k) { G = GAMES[k]; gi = 0; gs = 0; round(); $('#play').scrollIntoView({ behavior: 'smooth' }); }
+function round() {
+  if (gi >= G.items.length) { $('#play').innerHTML = `<div class="box" style="text-align:center"><h2>🏆 أنهيتِ اللعبة!</h2><div style="font-size:30px">⭐ ${ar(gs)} / ${ar(G.items.length)}</div><p>النجمة للإجابة الصحيحة من أول محاولة.</p></div>`; confetti(); return; }
+  const t = G.items[gi]; gtry = 0;
+  $('#play').innerHTML = `<div class="box"><h2>${G.title}</h2><p class="score">${ar(gi + 1)} / ${ar(G.items.length)} • ⭐ ${ar(gs)}</p><p style="text-align:center;font-size:22px">${t.q}</p>
+    <div class="opts" ${t.o.length === 2 ? 'style="grid-template-columns:1fr 1fr"' : ''}>${t.o.map((o, k) => `<button class="btn" data-k="${k}" style="text-align:center;font-size:20px">${o}</button>`).join('')}</div><div class="msg" id="gmsg"></div></div>`;
+  document.querySelectorAll('#play .opts .btn').forEach((b) => b.onclick = () => {
+    if (+b.dataset.k === t.a) { b.classList.add('ok'); if (!gtry) { gs++; award(1, b); } msgEl($('#gmsg'), true, praise()); setTimeout(() => { gi++; round(); }, 900); }
+    else { gtry++; b.classList.add('no'); b.disabled = true; msgEl($('#gmsg'), false, 'حاولي مرة أخرى 💡'); }
+  });
+}
+
+// ───── البداية
+try { $('#gday').textContent = arDay(); $('#gdate').textContent = arDate(); } catch (e) {}
+station(0);
+document.addEventListener('click', (e) => { const im = e.target.closest('main img'); if (im && !im.classList.contains('page') && !im.closest('.slide') && !im.closest('.rpic') && !im.closest('.mpv')) zoom(im.src); });
+
+</script>
+<script src="../../assets/draw.js"></script>
+</body>
+</html>
