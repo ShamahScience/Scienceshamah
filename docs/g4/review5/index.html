@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفصل الخامس – موقع تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --green: #1b5e20; --leaf: #2f8a3a; --mint: #e3f4d7; --cream: #fffbef; --ink: #23293a; --pink: #c2366f; --red: #d23b3b; --gold: #f5c242; --sky: #dff1fb; --rose: #fde4ec; --yel: #fff3c4; --lav: #eee8fb; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: 'Noto Naskh Arabic', Tahoma, serif; font-weight: 700; color: var(--ink); background: #eef5e8; }
+  img { max-width: 100%; display: block; }
+  main img { cursor: zoom-in; }
+  .flags { width: 100%; height: 70px; object-fit: cover; object-position: center top; }
+  header { max-width: 1100px; margin: 0 auto; padding: 8px 14px 0; display: flex; align-items: center; gap: 12px; }
+  header img.girl { width: 64px; height: 64px; object-fit: cover; object-position: center 20%; border-radius: 50%; border: 3px solid var(--leaf); background: #fff; }
+  header h1 { margin: 0; font-size: 26px; color: var(--green); line-height: 1.4; }
+  header p { margin: 0; font-size: 16px; color: #4a5468; }
+  .tabs { max-width: 1100px; margin: 10px auto 0; padding: 0 14px; display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: #eef5e8; padding-bottom: 8px; }
+  .tab { flex: 1; min-width: 120px; border: 3px solid var(--green); background: #fff; color: var(--green); border-radius: 16px; padding: 10px 8px; font: inherit; font-size: 19px; cursor: pointer; }
+  .tab.on { background: var(--green); color: #fff; box-shadow: 0 4px 0 #0f3a13; }
+  main { max-width: 1100px; margin: 0 auto; padding: 6px 14px 30px; }
+  .panel { display: none; } .panel.on { display: block; }
+  .box { background: #fff; border: 3px solid var(--green); border-radius: 22px; padding: 16px; box-shadow: 0 5px 0 #c8dfc0; margin-bottom: 14px; }
+  .strat { display: inline-block; background: var(--cream); border: 2px dashed var(--gold); border-radius: 30px; padding: 2px 14px; font-size: 16px; margin-bottom: 8px; }
+  .strat b { color: var(--pink); }
+  h2 { margin: 2px 0 8px; color: var(--green); font-size: 24px; }
+  p, li { font-size: 19px; line-height: 1.9; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .page { border: 3px solid var(--leaf); border-radius: 14px; cursor: zoom-in; }
+  .cap { text-align: center; font-size: 14px; color: #5a6785; margin-top: 4px; }
+  .flip { border: 3px solid var(--ink); border-radius: 16px; background: var(--yel); padding: 10px 12px; margin: 10px 0; cursor: pointer; font-size: 19px; line-height: 1.8; }
+  .flip .a { display: none; margin-top: 6px; padding-top: 6px; border-top: 2px dashed #b9a24a; color: var(--leaf); }
+  .flip.open { background: #f3fbe9; border-color: var(--leaf); }
+  .flip.open .a { display: block; }
+  .flip .k { font-size: 14px; color: #6b4fc0; display: block; }
+  .flip .hint { font-size: 13px; color: #7a869e; }
+  /* stations layout like a video chapter list */
+  .stations { display: grid; grid-template-columns: 290px 1fr; gap: 14px; align-items: start; }
+  @media (max-width: 860px) { .stations { grid-template-columns: 1fr; } }
+  .list { background: linear-gradient(180deg, #1b5e20, #2f8a3a); border-radius: 22px; padding: 12px; color: #fff; position: sticky; top: 70px; }
+  @media (max-width: 860px) { .list { position: static; } }
+  .list h3 { margin: 4px 6px 8px; font-size: 20px; }
+  .list small { display: block; margin: -6px 6px 8px; font-size: 13px; opacity: .85; }
+  .st { display: flex; align-items: center; gap: 8px; width: 100%; background: rgba(255,255,255,.12); border: 2px solid transparent; color: #fff; border-radius: 14px; padding: 8px 10px; margin: 6px 0; font: inherit; font-size: 17px; cursor: pointer; text-align: right; }
+  .st .n { background: #fff; color: var(--green); border-radius: 8px; padding: 0 8px; font-size: 14px; }
+  .st.on { background: #fff; color: var(--green); border-color: var(--gold); }
+  .st.done::after { content: '✔'; margin-inline-start: auto; color: #c9f0c0; }
+  .st.on.done::after { color: var(--leaf); }
+  .nav { display: flex; gap: 10px; margin-top: 10px; }
+  .btn { border: 3px solid var(--ink); border-radius: 14px; background: var(--cream); color: var(--ink); font: inherit; font-size: 18px; padding: 9px 14px; cursor: pointer; }
+  .btn.main { background: var(--leaf); border-color: var(--green); color: #fff; }
+  .btn.ok { background: #c9f0c0; border-color: var(--leaf); }
+  .btn.no { background: #fde2e2; border-color: var(--red); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .ce { display: grid; grid-template-columns: 1fr 34px 1fr; gap: 6px; align-items: center; margin: 6px 0; }
+  .ce .c { background: var(--rose); border-radius: 12px; padding: 6px 10px; font-size: 18px; }
+  .ce .e { background: var(--sky); border-radius: 12px; padding: 6px 10px; font-size: 18px; }
+  .ce .e.hide { color: transparent; background: repeating-linear-gradient(45deg, #eef2f7, #eef2f7 8px, #e2e8f0 8px, #e2e8f0 16px); cursor: pointer; }
+  .ce .ar { text-align: center; font-size: 22px; color: #e67e22; }
+  .verse { text-align: center; font-size: 24px; color: var(--green); background: var(--mint); border-radius: 14px; padding: 8px; margin: 8px 0; }
+  .vocab { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (max-width: 600px) { .vocab { grid-template-columns: repeat(2, 1fr); } }
+  .vocab .flip { text-align: center; margin: 0; }
+  /* virtual experiment */
+  .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+  .pot { background: #fbfdf9; border: 3px dashed var(--leaf); border-radius: 18px; padding: 8px; }
+  .pot svg { width: 100%; max-width: 220px; height: auto; }
+  .day { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 10px 0; flex-wrap: wrap; }
+  .day input { width: 220px; accent-color: var(--leaf); }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 16px; }
+  th, td { border: 2px solid #9cc79a; padding: 5px; text-align: center; }
+  th { background: var(--green); color: #fff; }
+  /* games */
+  .gamecards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 760px) { .gamecards { grid-template-columns: 1fr; } }
+  .gcard { border: 3px solid var(--green); border-radius: 20px; background: var(--cream); padding: 12px; text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
+  .gcard .ic { font-size: 46px; }
+  .gcard b { display: block; font-size: 20px; color: var(--green); }
+  .play { margin-top: 12px; }
+  .opts { display: grid; gap: 8px; }
+  .opts .btn { text-align: right; }
+  .pic { width: 220px; max-width: 70%; margin: 6px auto; border-radius: 16px; border: 3px solid var(--leaf); }
+  .msg { min-height: 30px; text-align: center; font-size: 19px; margin-top: 6px; }
+  .msg.good { color: var(--leaf); } .msg.bad { color: var(--red); }
+  .score { text-align: center; font-size: 18px; }
+  .level { display: inline-block; border-radius: 10px; padding: 0 10px; font-size: 15px; margin-bottom: 4px; }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; z-index: 20; padding: 12px; }
+  .zoom.on { display: flex; }
+  footer { text-align: center; color: #6b4fc0; font-size: 18px; padding: 10px; }
+  .confetti { position: fixed; top: -20px; font-size: 26px; animation: fall 1.6s linear forwards; pointer-events: none; z-index: 30; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(360deg); opacity: .2; } }
+
+  /* ── Computer screen: everything fits in one landscape screen, no page scrolling ── */
+  .teacher { margin-inline-start: auto; background: var(--rose); border: 2px solid #e7a9c1; color: #6b4fc0; border-radius: 30px; padding: 4px 16px; font-size: 19px; white-space: nowrap; }
+  .fs { border: 3px solid var(--green); background: #fff; color: var(--green); border-radius: 14px; padding: 6px 14px; font: inherit; font-size: 17px; cursor: pointer; white-space: nowrap; }
+  @media (min-width: 900px) and (orientation: landscape) and (max-height: 720px) {
+    header p { display: none; } header img.girl { width: 40px; height: 40px; } header h1 { font-size: 21px; }
+    .tab { padding: 4px 8px; font-size: 17px; } .box { padding: 10px 14px; }
+  }
+  @media (min-width: 900px) and (orientation: landscape) {
+    html, body { height: 100%; }
+    body { display: flex; flex-direction: column; overflow: hidden; }
+    .flags { height: 6vh; min-height: 34px; }
+    header, .tabs, main { max-width: none; width: 100%; }
+    header { padding: 4px 18px 0; }
+    header img.girl { width: 52px; height: 52px; }
+    header h1 { font-size: 24px; }
+    .tabs { margin-top: 6px; padding: 0 18px 6px; position: static; }
+    .tab { padding: 6px 8px; font-size: 19px; }
+    main { flex: 1; min-height: 0; padding: 4px 18px 4px; }
+    footer { padding: 0 0 4px; font-size: 15px; }
+    .panel.on { height: 100%; }
+    .box { margin-bottom: 0; }
+    .scroll { overflow-y: auto; min-height: 0; }
+    /* start: rules | flag | goals */
+    #start.on { display: flex; flex-direction: column; }
+    #start .show { flex: 1; height: auto; min-height: 0; }
+    /* stations: list | content (book page | explanation) */
+    .stations { height: 100%; grid-template-columns: 260px 1fr; }
+    .list { position: static; height: 100%; overflow-y: auto; }
+    #stBody, #stBody > .box { height: 100%; min-height: 0; }
+    #stBody > .box { display: flex; flex-direction: column; }
+    #stBody .body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 16px; }
+    #stBody .body > .pagecol { min-height: 0; position: relative; }
+    #stBody .body > .pagecol img.page { position: absolute; top: 0; right: 0; left: 0; bottom: 24px; width: 100%; height: calc(100% - 24px); object-fit: contain; border: 0; }
+    #stBody .body > .pagecol .cap { position: absolute; bottom: 0; right: 0; left: 0; }
+    #stBody .body > .txt { overflow-y: auto; min-height: 0; padding-inline-end: 4px; }
+    #stBody .extra { display: none; }
+    #stBody > .box { overflow: hidden; }
+    #stBody .nav { flex: none; }
+    #stBody .txt img { max-height: 24vh; width: auto; margin: 0 auto; }
+    #stBody .txt .flip { margin: 6px 0; padding: 6px 10px; font-size: 17px; line-height: 1.6; }
+    #stBody .txt p { font-size: 17px; line-height: 1.7; margin: 4px 0; }
+    #stBody .txt h2 { font-size: 18px !important; margin: 4px 0; }
+    #stBody .txt .verse { font-size: 18px !important; padding: 4px; margin: 4px 0; }
+    #stBody .txt .ce { margin: 3px 0; } #stBody .txt .ce .c, #stBody .txt .ce .e { font-size: 16px; padding: 3px 8px; }
+    #stBody .txt .grid2 { gap: 8px; }
+    #stBody .txt .cap { font-size: 12px; margin: 0; }
+    #stBody .txt .lab svg { max-height: 16vh; }
+    #stBody .txt .vocab .flip { font-size: 15px; padding: 4px; }
+    #stBody > .box h2 { font-size: 21px; margin: 0 0 4px; }
+    .nav { margin-top: 6px; }
+    /* questions: three columns */
+    #questions.on { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    #questions .box { overflow-y: auto; min-height: 0; }
+    /* games: games | exit ticket */
+    #games.on { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    #games .box { overflow-y: auto; min-height: 0; }
+    #games .gamecards { grid-template-columns: repeat(3, 1fr); }
+    .gcard .ic { font-size: 36px; }
+    .pic { width: auto; max-height: 22vh; }
+    #play .opts { grid-template-columns: repeat(3, 1fr); }
+    #play .opts .btn { text-align: center; }
+  }
+
+  /* start slideshow: one picture at a time, always shown whole */
+  .show { position: relative; height: 62vh; min-height: 260px; }
+  .slide { display: none; position: absolute; inset: 0; }
+  .slide.on { display: block; }
+  .slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+  .slide.goals { overflow-y: auto; }
+  .slide.goals .box { max-width: 760px; margin: 0 auto; }
+  .dots { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 8px; font-size: 18px; }
+
+  .zoom { flex-direction: column; gap: 8px; padding: 8px; background: rgba(24, 36, 26, .92); }
+  .zoom .tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; background: #fff; border-radius: 16px; padding: 6px 10px; border: 3px solid var(--green); }
+  .zoom .tools button { font: inherit; font-size: 16px; border: 2px solid #c9d3c2; background: #fff; border-radius: 12px; padding: 4px 10px; cursor: pointer; color: var(--ink); }
+  .zoom .tools .tl.on, .zoom .tools .sz.on { background: var(--mint); border-color: var(--leaf); }
+  .zoom .tools .cl { width: 32px; height: 32px; border-radius: 50%; padding: 0; }
+  .zoom .tools .cl.on { outline: 4px solid var(--green); outline-offset: 2px; }
+  .zoom .tools .sz { width: 40px; height: 36px; padding: 0; line-height: 1; color: var(--ink); }
+  .zoom .tools .close { background: var(--red); color: #fff; border-color: var(--red); }
+  .zoom .tools .sep { width: 2px; height: 26px; background: #dde5d7; }
+  .stage { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+  .stage img { max-width: 100%; max-height: 100%; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
+  .stage canvas { position: absolute; touch-action: none; cursor: crosshair; }
+
+  .startot { border: 3px solid var(--gold); background: #fff8dc; color: #8a6400; border-radius: 30px; padding: 4px 14px; font: inherit; font-size: 18px; cursor: pointer; white-space: nowrap; margin-inline-start: auto; }
+  .startot.snd { margin-inline-start: auto; padding: 4px 10px; }
+  .startot.snd + .startot { margin-inline-start: 0; }
+  .startot.bump { animation: bump .5s; } @keyframes bump { 40% { transform: scale(1.25); } }
+  .teacher { margin-inline-start: 0 !important; }
+  .award { position: fixed; z-index: 40; pointer-events: none; text-align: center; transform: translate(-50%, -50%); animation: rise 1.6s ease-out forwards; }
+  .award .s { font-size: 54px; line-height: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+  .award .t { display: inline-block; margin-top: 4px; background: #fff; border: 3px solid var(--gold); color: var(--pink); border-radius: 20px; padding: 2px 14px; font-size: 20px; white-space: nowrap; }
+  .award.two .t { background: #6b4fc0; color: #fff; border-color: #fff3c4; }
+  @keyframes rise { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.4); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); } 70% { opacity: 1; transform: translate(-50%, -80%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -140%) scale(.9); } }
+  .flip[data-stars="2"] .k::after { content: ' ⭐⭐'; }
+  .sim { border: 3px dashed var(--leaf); border-radius: 16px; background: #fbfdf9; padding: 8px 10px; margin: 6px 0; text-align: center; }
+  .simtop { display: flex; justify-content: space-between; font-size: 17px; }
+  .pandas { font-size: 34px; letter-spacing: 2px; min-height: 48px; margin: 4px 0; }
+  .simbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .simbtns .btn { font-size: 16px; padding: 5px 8px; }
+  .btn.no2 { background: #fde2e2; border-color: var(--red); }
+  .mq { border: 3px solid var(--ink); border-radius: 16px; background: var(--sky); padding: 8px 10px; margin: 8px 0; }
+  .mq .k { font-size: 14px; color: #6b4fc0; display: block; }
+  .mq .mqq { font-size: 18px; line-height: 1.7; margin-bottom: 6px; }
+  .mqo { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .mqo .btn { font-size: 16px; padding: 5px 8px; text-align: right; }
+  .mqo.tf .btn { text-align: center; font-size: 18px; }
+  .bank { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; background: var(--yel); border: 3px dashed var(--gold); border-radius: 14px; padding: 8px; margin-bottom: 6px; }
+  .chip { font: inherit; font-size: 17px; border: 2px solid var(--green); background: #fff; color: var(--green); border-radius: 20px; padding: 2px 12px; cursor: pointer; }
+  .chip.used { opacity: .35; text-decoration: line-through; } .chip.no { animation: shake .35s; border-color: var(--red); }
+  .vrow { border: 2px solid #c9d3c2; border-radius: 12px; padding: 4px 8px; margin: 4px 0; font-size: 16px; line-height: 1.7; cursor: pointer; background: #fff; }
+  .vrow .n { background: var(--green); color: #fff; border-radius: 8px; padding: 0 7px; font-size: 13px; }
+  .vrow.act { border-color: var(--pink); background: var(--rose); } .vrow.ok { border-color: var(--leaf); background: #f3fbe9; } .vrow.ok b { color: var(--leaf); }
+  .pyr { text-align: center; background: var(--cream); border: 2px dashed var(--gold); border-radius: 14px; padding: 4px; font-size: 16px; line-height: 1.7; }
+  .pbuild { display: flex; flex-direction: column; align-items: center; gap: 3px; margin: 6px 0 10px; }
+  .pbuild .lvl { background: #eef2f7; border: 2px dashed #b0b8c8; border-radius: 8px; text-align: center; font-size: 17px; padding: 2px; }
+  .pbuild .lvl.on { background: var(--mint); border: 2px solid var(--leaf); }
+  @media (max-width: 600px) { .mqo { grid-template-columns: 1fr; } }
+  .note2 { background: var(--cream); border: 2px dashed var(--gold); border-radius: 12px; padding: 6px 10px; font-size: 16px; margin: 6px 0; line-height: 1.7; }
+
+  .cm { margin-top: 6px; }
+  .cm-root { margin: 0 auto; width: max-content; max-width: 90%; text-align: center; background: var(--green); color: #fff; border-radius: 22px; padding: 10px 26px; font-size: 20px; box-shadow: 0 5px 0 #0f3a13; }
+  .cm-root b { font-size: 26px; }
+  .cm-stem { width: 4px; height: 18px; background: var(--green); margin: 0 auto; }
+  .cm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; border-top: 4px solid var(--green); padding-top: 14px; }
+  @media (max-width: 760px) { .cm-two { grid-template-columns: 1fr; } }
+  .cm-les { border: 3px solid; border-radius: 20px; padding: 10px; }
+  .cm-les.l1 { border-color: #2f8a3a; background: #eef8e8; } .cm-les.l2 { border-color: var(--pink); background: #fdf0f5; }
+  .cm-lh { text-align: center; font-size: 21px; color: #fff; border-radius: 14px; padding: 6px 10px; margin-bottom: 8px; }
+  .cm-lh small { display: block; font-size: 14px; opacity: .9; }
+  .l1 .cm-lh { background: #2f8a3a; } .l2 .cm-lh { background: var(--pink); }
+  .cm-br { display: grid; grid-template-columns: 34% 1fr; gap: 8px; align-items: center; margin: 8px 0; position: relative; }
+  .cm-bt { background: #fff; border: 3px solid currentColor; border-radius: 14px; padding: 6px 8px; font-size: 17px; text-align: center; }
+  .l1 .cm-bt { color: #1b5e20; } .l2 .cm-bt { color: #9c2357; }
+  .cm-lv { display: flex; flex-direction: column; gap: 5px; border-right: 3px dotted #b9a; padding-right: 8px; }
+  .cm-leaf { font: inherit; text-align: right; font-size: 16px; line-height: 1.6; border: 2px dashed #b7b7c7; background: #fff; border-radius: 12px; padding: 5px 9px; cursor: pointer; color: var(--ink); }
+  .cm-leaf .a { display: none; } .cm-leaf .q { color: #8a8fa3; }
+  .cm-leaf.open { border-style: solid; border-color: var(--gold); background: var(--yel); }
+  .cm-leaf.open .a { display: inline; } .cm-leaf.open .q { display: none; }
+  .cm-bar { text-align: center; margin-top: 12px; font-size: 18px; }
+  .cm-bar span { display: inline-block; background: var(--mint); border-radius: 20px; padding: 4px 14px; margin-left: 6px; }
+  @media (max-width: 760px) { header { flex-wrap: wrap; } header h1 { font-size: 21px; } header > div { flex: 1 1 60%; } }
+  .gtab .flip { margin: 6px 0; padding: 6px 10px; }
+</style>
+</head>
+<body>
+<img class="flags" src="../review3/img/flags.jpg" alt="">
+<header>
+  <img class="girl" src="../review3/img/girl.jpg" alt="العالمة الصغيرة">
+  <div><h1>مراجعة الفصل الخامس: التغذية والصحة</h1><p>العلوم – الصف الرابع الابتدائي • الخريطة المفاهيمية ومراجعة الفصل ونماذج الاختبار • ص١٨١–١٨٨</p></div>
+  <button class="startot snd" id="sndBtn" title="صوت التعزيز" onclick="toggleSound()">🔔</button>
+  <button class="startot" id="starTot" title="نجوم الفصل – اضغطي مرتين للتصفير" ondblclick="resetStars()">⭐ نجوم الفصل: <b id="starN">٠</b></button>
+  <span class="teacher">💚 أ/ شامه البقمي</span>
+  <button class="fs" id="fsBtn" onclick="fullscreen()">⛶ ملء الشاشة</button>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-p="start">🏁 البداية</button>
+  <button class="tab" data-p="stations">📍 محطات المراجعة</button>
+  <button class="tab" data-p="questions">❓ الأسئلة</button>
+  <button class="tab" data-p="games">🎮 الألعاب</button>
+</nav>
+
+<main>
+<!-- ═════ البداية -->
+<section class="panel on" id="start">
+  <div class="show">
+    <div class="slide on"><img src="../review3/img/rules.jpg" alt="القوانين الصفية"></div>
+    <div class="slide"><img src="../review3/img/flag.jpg" alt="رب اجعل هذا البلد آمنا"></div>
+    <div class="slide goals"><div class="box">
+      <span class="strat"><b>الاستراتيجية:</b> أهدافي اليوم</span>
+      <h2>🎯 في نهاية الدرس أستطيع أن:</h2>
+      <ol>
+        <li>أنظّم أفكار الدرسين في خريطة مفاهيمية.</li>
+        <li>أراجع مفردات الفصل الخامس.</li>
+        <li>أطبّق مهارات التفكير على أسئلة المراجعة.</li>
+        <li>أحلّ نموذجي الاختبار (١) و(٢).</li>
+        <li>أحدّد الدرس الذي أحتاج إلى مراجعته.</li>
+      </ol>
+      <button class="btn main" onclick="go('stations')">ابدئي المراجعة 🚀</button>
+    </div></div>
+  </div>
+  <div class="dots">
+    <button class="btn" onclick="slide(-1)">→ السابق</button>
+    <span id="dotT">١ / ٣</span>
+    <button class="btn main" onclick="slide(1)">التالي ←</button>
+  </div>
+</section>
+
+<!-- ═════ محطات الدرس -->
+<section class="panel" id="stations">
+  <div class="stations">
+    <aside class="list">
+      <h3>📍 محطات المراجعة</h3>
+      <small>اضغطي على المحطة للانتقال إليها</small>
+      <div id="stList"></div>
+    </aside>
+    <div id="stBody"></div>
+  </div>
+</section>
+
+<!-- ═════ الأسئلة -->
+<section class="panel" id="questions">
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> مستويات التفكير الثلاثة</span>
+    <h2>❓ التقويم التكويني</h2>
+    <p style="margin:0">فكّري أولًا… ثم اضغطي على السؤال لتظهر الإجابة.</p>
+    <div id="formative"></div>
+  </div>
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> التقويم الذاتي</span>
+    <h2>🔍 أتحقّق من فهمي</h2>
+    <div id="book"></div>
+  </div>
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> التقويم الختامي</span>
+    <h2>🏆 اختبري نفسك</h2>
+    <div id="quiz"></div>
+  </div>
+</section>
+
+<!-- ═════ الألعاب -->
+<section class="panel" id="games">
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> التعلّم باللعب</span>
+    <h2>🎮 اختاري لعبة</h2>
+    <div class="gamecards">
+      <button class="gcard" onclick="game('sort')"><div class="ic">🍽️</div><b>طاقة أم نمو؟</b>صنّفي الطعام</button>
+      <button class="gcard" onclick="game('tf')"><div class="ic">✅</div><b>صواب أم خطأ؟</b>احكمي على العبارة</button>
+      <button class="gcard" onclick="game('who')"><div class="ic">🕵️</div><b>من أنا؟</b>اعرفي الكلمة من وصفها</button>
+    </div>
+    <div class="play" id="play"></div>
+  </div>
+  <div class="box">
+    <span class="strat"><b>الاستراتيجية:</b> بطاقة الخروج</span>
+    <h2>🎫 بطاقة الخروج</h2>
+    <p>١) مفردة تعلّمتها في هذا الفصل ومعناها: ……………………</p>
+    <p>٢) سؤال أخطأتُ فيه وصحّحته: ……………………………</p>
+    <p>٣) أحتاج إلى مراجعة درس: ……………………………</p>
+    <p style="color:var(--pink)">قيّمي فهمك: ⭐⭐⭐ فهمت تمامًا • ⭐⭐ فهمت • ⭐ أحتاج مساعدة</p>
+  </div>
+</section>
+</main>
+<footer>أ/ شامه البقمي 💚</footer>
+<div class="zoom" id="zoom">
+  <div class="tools" id="tools">
+    <button class="tl on" data-tool="pen" title="قلم">✏️ قلم</button>
+    <button class="tl" data-tool="hl" title="تظليل">🖍️ تظليل</button>
+    <button class="tl" data-tool="er" title="ممحاة">🧽 ممحاة</button>
+    <span class="sep"></span>
+    <button class="cl on" data-c="#d23b3b" style="background:#d23b3b" title="أحمر"></button>
+    <button class="cl" data-c="#1e5fd8" style="background:#1e5fd8" title="أزرق"></button>
+    <button class="cl" data-c="#1b8a3a" style="background:#1b8a3a" title="أخضر"></button>
+    <button class="cl" data-c="#111111" style="background:#111" title="أسود"></button>
+    <button class="cl" data-c="#ffd400" style="background:#ffd400" title="أصفر"></button>
+    <span class="sep"></span>
+    <button class="sz" data-s="3" title="رفيع">●</button>
+    <button class="sz on" data-s="6" title="متوسط" style="font-size:22px">●</button>
+    <button class="sz" data-s="11" title="عريض" style="font-size:30px">●</button>
+    <span class="sep"></span>
+    <button class="tl" onclick="undo()">↩️ رجوع</button>
+    <button class="tl" onclick="clearInk()">🗑️ مسح الكل</button>
+    <button class="tl close" onclick="closeZoom()">✕ إغلاق</button>
+  </div>
+  <div class="stage" id="stage"><img id="zimg" alt=""><canvas id="ink"></canvas></div>
+</div>
+
+<script>
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = (s) => document.querySelector(s);
+// Higher-order questions (critical thinking, challenge, inference) earn two stars, the rest one
+const CRIT = /التفكير الناقد|أتحدّى نفسي|أستنتج|الفكرة العامة/;
+const flip = (q, a, k) => `<div class="flip" data-stars="${CRIT.test((k || '') + q) ? 2 : 1}" onclick="openFlip(this)">${k ? `<span class="k">${k}</span>` : ''}${q} <span class="hint">👆</span><div class="a">✔ ${a}</div></div>`;
+const page = (n) => `<img class="page" src="img/p${n}.jpg" alt="صفحة ${ar(n)} من الكتاب" onclick="zoom(this.src)"><div class="cap">📖 صفحة ${ar(n)} من كتابي – اضغطي للتكبير</div>`;
+
+
+// Soft reward chime made in the browser: one star = gentle chime, two stars = brighter double chime
+let soundOn = true, actx = null;
+function toggleSound() { soundOn = !soundOn; document.getElementById('sndBtn').textContent = soundOn ? '🔔' : '🔕'; }
+function chime(n) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const notes = n > 1 ? [659.3, 830.6, 987.8, 1318.5] : [784, 1046.5];
+    notes.forEach((f, i) => {
+      const t = actx.currentTime + i * 0.11, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.5);
+    });
+  } catch (e) { /* no audio available */ }
+}
+let starTotal = 0;
+function award(n, el) {
+  starTotal += n;
+  chime(n);
+  const t = document.getElementById('starN'); t.textContent = ar(starTotal);
+  const b = document.getElementById('starTot'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, width: 0, top: innerHeight / 2, height: 0 };
+  const a = document.createElement('div');
+  a.className = 'award' + (n > 1 ? ' two' : '');
+  a.innerHTML = `<div class="s">${'⭐'.repeat(n)}</div><div class="t">${n > 1 ? 'تفكير ناقد رائع! نجمتان' : 'أحسنتِ! نجمة'}</div>`;
+  a.style.left = Math.min(innerWidth - 120, Math.max(120, r.left + r.width / 2)) + 'px';
+  a.style.top = Math.max(90, r.top + r.height / 2) + 'px';
+  document.body.appendChild(a); setTimeout(() => a.remove(), 1700);
+  if (n > 1) confetti();
+}
+function resetStars() { starTotal = 0; document.getElementById('starN').textContent = ar(0); }
+function openFlip(el) {
+  el.classList.toggle('open');
+  if (el.classList.contains('open') && !el.dataset.got) { el.dataset.got = 1; award(+el.dataset.stars || 1, el); }
+}
+function fullscreen() {
+  const d = document;
+  if (!d.fullscreenElement && !d.webkitFullscreenElement) (d.documentElement.requestFullscreen || d.documentElement.webkitRequestFullscreen).call(d.documentElement);
+  else (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+}
+document.addEventListener('fullscreenchange', () => { document.getElementById('fsBtn').textContent = document.fullscreenElement ? '✕ خروج من ملء الشاشة' : '⛶ ملء الشاشة'; });
+let si = 0;
+function slide(d) {
+  const all = document.querySelectorAll('#start .slide');
+  si = (si + d + all.length) % all.length;
+  all.forEach((x, k) => x.classList.toggle('on', k === si));
+  document.getElementById('dotT').textContent = ar(si + 1) + ' / ' + ar(all.length);
+}
+// ───── Enlarged page with pen, highlighter and eraser; ink is kept per picture for this visit
+const INK = {};
+let tool = 'pen', color = '#d23b3b', size = 6, drawing = false, last = null, curSrc = '';
+const cv = () => document.getElementById('ink');
+function zoom(src) {
+  curSrc = src;
+  const im = $('#zimg');
+  im.onload = fitInk;
+  im.src = src;
+  $('#zoom').classList.add('on');
+  if (im.complete) fitInk();
+}
+function closeZoom() { saveInk(); $('#zoom').classList.remove('on'); }
+function fitInk() {
+  const im = $('#zimg'), c = cv(), st = $('#stage').getBoundingClientRect(), r = im.getBoundingClientRect();
+  c.style.left = (r.left - st.left) + 'px'; c.style.top = (r.top - st.top) + 'px';
+  c.style.width = r.width + 'px'; c.style.height = r.height + 'px';
+  // drawing buffer in picture pixels, so ink stays put at any window size
+  c.width = im.naturalWidth * 2; c.height = im.naturalHeight * 2;
+  const g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
+  const st0 = INK[curSrc];
+  if (st0 && st0.length) restore(st0[st0.length - 1]);
+}
+function restore(url) { const g = cv().getContext('2d'), i = new Image(); i.onload = () => { g.clearRect(0, 0, cv().width, cv().height); g.drawImage(i, 0, 0); }; i.src = url; }
+function saveInk() { if (!curSrc) return; (INK[curSrc] = INK[curSrc] || []).push(cv().toDataURL()); if (INK[curSrc].length > 30) INK[curSrc].shift(); }
+function undo() {
+  const h = INK[curSrc] || [];
+  h.pop();
+  if (h.length) restore(h[h.length - 1]); else cv().getContext('2d').clearRect(0, 0, cv().width, cv().height);
+}
+function clearInk() { cv().getContext('2d').clearRect(0, 0, cv().width, cv().height); saveInk(); }
+function pos(e) { const c = cv(), r = c.getBoundingClientRect(); return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height]; }
+function stroke(a, b) {
+  const c = cv(), g = c.getContext('2d'), k = c.width / c.getBoundingClientRect().width;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  if (tool === 'er') { g.globalCompositeOperation = 'destination-out'; g.lineWidth = 28 * k; g.globalAlpha = 1; }
+  else if (tool === 'hl') { g.globalCompositeOperation = 'multiply'; g.lineWidth = 22 * k; g.globalAlpha = 0.35; g.strokeStyle = color; }
+  else { g.globalCompositeOperation = 'source-over'; g.lineWidth = size * k; g.globalAlpha = 1; g.strokeStyle = color; }
+  g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+}
+(function initInk() {
+  const c = cv();
+  c.addEventListener('pointerdown', (e) => { drawing = true; c.setPointerCapture(e.pointerId); last = pos(e); stroke(last, last); });
+  c.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pos(e); stroke(last, p); last = p; });
+  const end = () => { if (drawing) { drawing = false; saveInk(); } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+  document.querySelectorAll('#tools .tl[data-tool]').forEach((b) => b.onclick = () => { tool = b.dataset.tool; document.querySelectorAll('#tools .tl[data-tool]').forEach((x) => x.classList.toggle('on', x === b)); });
+  document.querySelectorAll('#tools .cl').forEach((b) => b.onclick = () => { color = b.dataset.c; if (tool === 'er') document.querySelector('#tools [data-tool="pen"]').click(); document.querySelectorAll('#tools .cl').forEach((x) => x.classList.toggle('on', x === b)); });
+  document.querySelectorAll('#tools .sz').forEach((b) => b.onclick = () => { size = +b.dataset.s; document.querySelectorAll('#tools .sz').forEach((x) => x.classList.toggle('on', x === b)); });
+  window.addEventListener('resize', () => { if ($('#zoom').classList.contains('on')) { saveInk(); fitInk(); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#zoom').classList.contains('on')) closeZoom(); });
+})();
+function confetti() {
+  for (let k = 0; k < 14; k++) {
+    const s = document.createElement('div'); s.className = 'confetti'; s.textContent = ['⭐', '🌿', '💚', '✨'][k % 4];
+    s.style.left = Math.random() * 100 + 'vw'; s.style.animationDelay = Math.random() * .4 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 2200);
+  }
+}
+function go(p) {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', t.dataset.p === p));
+  document.querySelectorAll('.panel').forEach((x) => x.classList.toggle('on', x.id === p));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.tab').forEach((t) => t.onclick = () => go(t.dataset.p));
+
+// ───── Stations
+let MQN = 0; const MQ = {};
+const ABJ = ['أ', 'ب', 'ج', 'د'];
+function mcq(q, o, a, k, tf) {
+  const id = 'm' + (MQN++); MQ[id] = { a, tried: 0, stars: CRIT.test((k || '') + q) ? 2 : 1 };
+  return `<div class="mq" id="${id}">${k ? `<span class="k">${k}</span>` : ''}<div class="mqq">${q}</div><div class="mqo${tf ? ' tf' : ''}">${o.map((x, i) => `<button class="btn" onclick="pick('${id}',${i},this)">${tf ? '' : ABJ[i] + ') '}${x}</button>`).join('')}</div></div>`;
+}
+function pick(id, i, b) {
+  const s = MQ[id]; if (s.done) return;
+  if (i === s.a) { b.classList.add('ok'); s.done = 1; if (!s.tried) award(s.stars, b); }
+  else { s.tried++; b.classList.add('no'); b.disabled = true; }
+}
+// ───── Concept map: tap each hidden leaf to reveal it (a star the first time)
+const CMAP = [
+  { k: 'l1', t: '🏃‍♀️ الدرس الأول: المحافظة على الصحة', p: '١٦٥–١٧١', br: [
+    { t: '💚 الصحة', l: ['حالة اكتمال السلامة الجسدية والعقلية والنفسية، وليست مجرد انعدام المرض أو العجز.'] },
+    { t: '🧼 الاهتمام بالنظافة', l: ['تقليم الأظافر وغسل الشعر', 'نظافة الأسنان بالفرشاة والمعجون، وزيارة طبيب الأسنان', 'الاستحمام للتخلّص من الأوساخ', 'عدم استخدام أدوات الآخرين الشخصية', 'ارتداء الملابس المناسبة لدرجة حرارة الجو'] },
+    { t: '🥗 الغذاء الصحي المتوازن', l: ['تجنّب الإكثار من الدهون والسكريات', 'شرب كميات كافية من الماء', 'تجنّب المشروبات الغازية'] },
+    { t: '⚽ الرياضة', l: ['تقوية عضلات الجسم', 'زيادة كفاءة الجهاز التنفسي', 'السيطرة على وزن الجسم', 'المشاركة وتكوين صداقات'] },
+    { t: '😴 النوم الكافي', l: ['يحتاج الجسم إلى ٨ ساعات تقريبًا ليلًا', 'النوم المبكر يريح الجسم ويحافظ على حيويته'] },
+    { t: '🩺 زيارة الطبيب', l: ['عند الشعور بالمرض', 'اتّباع تعليماته عند تناول الأدوية', 'أخذ التطعيمات اللازمة في وقتها'] },
+  ] },
+  { k: 'l2', t: '🍎 الدرس الثاني: الغذاء والتغذية', p: '١٧٢–١٧٩', br: [
+    { t: '⚖️ الغذاء المتوازن', l: ['يحتوي على جميع أنواع الغذاء التي يحتاج إليها الجسم وبكميات مناسبة.'] },
+    { t: '🍞 الكربوهيدرات', l: ['المصدر الرئيس للطاقة', 'الخبز • الأرز • التمر • البطاطس'] },
+    { t: '🥚 البروتينات', l: ['النمو وتعويض الخلايا التالفة', 'اللحوم • الأسماك • البيض • البقوليات'] },
+    { t: '🫒 الدهون', l: ['الطاقة والدفء وتخزين الفيتامينات', 'الإكثار منها يسبّب السمنة وأمراض القلب'] },
+    { t: '🍊 الفيتامينات', l: ['المحافظة على صحة الجسم والوقاية من الأمراض', 'الفواكه • الخضروات • الحليب'] },
+    { t: '🥛 الأملاح المعدنية', l: ['تكوين العظام وخلايا الدم', 'مثل: الكالسيوم والحديد'] },
+    { t: '💧 الماء', l: ['يشكّل ثلثي جسم الإنسان', 'الهضم • التخلّص من الفضلات • ثبات درجة الحرارة'] },
+    { t: '🔺 الهرم الغذائي', l: ['دليل يحدّد حاجات الفرد الغذائية التي يجب تناولها', 'نأكل أكثر من قاعدته وأقل من قمّته'] },
+  ] },
+];
+let cmOpen = 0, cmAll = 0;
+function cmap() {
+  cmAll = 0;
+  const lesson = (L) => `<div class="cm-les ${L.k}"><div class="cm-lh">${L.t}<small>ص${L.p}</small></div>${L.br.map((b) => `<div class="cm-br"><div class="cm-bt">${b.t}</div><div class="cm-lv">${b.l.map((x) => { cmAll++; return `<button class="cm-leaf" onclick="cmTap(this)"><span class="q">❓ فكّري… ثم اضغطي</span><span class="a">${x}</span></button>`; }).join('')}</div></div>`).join('')}</div>`;
+  return `<div class="cm"><div class="cm-root">📚 الفصل الخامس<br><b>التغذية والصحة</b></div><div class="cm-stem"></div><div class="cm-two">${CMAP.map(lesson).join('')}</div>
+    <div class="cm-bar"><span id="cmN">${ar(0)} / ${ar(cmAll)}</span> <button class="btn" onclick="cmShow(1)">👁️ اكشفي الكل</button> <button class="btn" onclick="cmShow(0)">🙈 أخفي الكل</button></div></div>`;
+}
+function cmTap(b) {
+  b.classList.toggle('open');
+  if (b.classList.contains('open') && !b.dataset.got) { b.dataset.got = 1; award(1, b); }
+  cmCount();
+}
+function cmShow(on) { document.querySelectorAll('.cm-leaf').forEach((b) => b.classList.toggle('open', !!on)); cmCount(); }
+function cmCount() {
+  const n = document.querySelectorAll('.cm-leaf.open').length, t = document.querySelectorAll('.cm-leaf').length;
+  const el = document.getElementById('cmN'); if (el) el.textContent = `${ar(n)} / ${ar(t)}`;
+  if (n === t && !cmOpen) { cmOpen = 1; confetti(); }
+}
+// ───── Vocabulary word bank (p181)
+const VOC = [
+  ['دليل يحدّد حاجات الفرد الغذائية التي يجب تناولها هو…', 'الهرم الغذائي'],
+  ['مصدر الطاقة الرئيس في الجسم هي…', 'الكربوهيدرات'],
+  ['ينبغي ممارسة … بشكل يومي.', 'الرياضة'],
+  ['المواد التي تدخل في تكوين العظام والأسنان هي…', 'الأملاح المعدنية'],
+  ['… تساعد الجسم على النمو وتعويض الخلايا التالفة.', 'البروتينات'],
+  ['يشكّل … ثلثي جسم الإنسان.', 'الماء'],
+];
+let vAct = 0; const vDone = new Set(); const vWords = VOC.map((v) => v[1]).sort(() => Math.random() - .5);
+function vRender() {
+  const el = document.getElementById('voc'); if (!el) return;
+  el.innerHTML = `<div class="bank">${vWords.map((w) => `<button class="chip ${VOC.some((v, k) => v[1] === w && vDone.has(k)) ? 'used' : ''}" onclick="vPick('${w}',this)">${w}</button>`).join('')}</div>
+    ${VOC.map((v, k) => `<div class="vrow ${k === vAct ? 'act' : ''} ${vDone.has(k) ? 'ok' : ''}" onclick="vAct=${k};vRender()"><span class="n">${ar(k + 1)}</span> ${v[0]} <b>${vDone.has(k) ? v[1] : '……'}</b></div>`).join('')}
+    <div class="msg" id="vmsg">${vDone.size === VOC.length ? '🏆 أكملتِ المفردات كلها!' : '👆 اختاري الجملة، ثم اضغطي الكلمة المناسبة'}</div>`;
+}
+function vPick(w, b) {
+  if (vDone.has(vAct)) return;
+  if (VOC[vAct][1] === w) {
+    vDone.add(vAct); award(1, b);
+    const nx = VOC.findIndex((_, k) => !vDone.has(k)); vAct = nx < 0 ? vAct : nx; vRender();
+    if (vDone.size === VOC.length) confetti();
+  } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); const m = document.getElementById('vmsg'); m.className = 'msg bad'; m.textContent = 'حاولي مرة أخرى 💡'; }
+}
+const TF = ['✔ صواب', '✘ خطأ'];
+const STATIONS = [
+  { icon: '🗺️', name: 'الخريطة المفاهيمية للفصل', page: 0, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> الخريطة المفاهيمية – أنظّم أفكاري</span><h2>🗺️ خريطة الفصل الخامس: التغذية والصحة</h2>
+    <p style="margin:0 0 6px">تذكّري الدرسين معًا: فكّري في كل بطاقة ❓ أولًا… ثم اضغطيها لتتأكدي 🌟</p>${cmap()}`, after: () => { cmOpen = 0; cmCount(); } },
+  { icon: '📸', name: 'الملخص المصوّر والمطويات', page: 181, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> الملخص المصوّر – استرجاع المعلومات</span><h2>📸 ملخص الفصل الخامس</h2>
+    <div class="grid2 body"><div class="pagecol">${page(181)}</div><div class="txt">
+      <p>تذكّري… ثم اضغطي لتتأكدي:</p>
+      ${flip('الدرس الأول: لصحة الجسم لا بدّ من…', 'الاهتمام بالنظافة والتغذية الجيدة، والقيام بالتمارين الرياضية والنوم الكافي.', '🏃‍♀️ الدرس الأول')}
+      ${flip('الدرس الثاني: يزوّد الغذاء الصحي المتوازن أجسامنا…', 'بالطاقة اللازمة للقيام بالأنشطة الحياتية اليومية.', '🍎 الدرس الثاني')}
+      <div class="note2">🗂️ <b>المطويات:</b> «طرق المحافظة على الصحة» و«المواد الغذائية» – ألصقيهما على ورقة كبيرة، واستعيني بهما في المراجعة.</div>
+    </div></div>` },
+  { icon: '🔤', name: 'المفردات', page: 181, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> بنك الكلمات – أكمل الفراغ</span><h2>🔤 المفردات: أكملي كل جملة بالكلمة المناسبة</h2>
+    <div class="grid2 body"><div class="pagecol">${page(181)}</div><div class="txt"><div id="voc"></div></div></div>`, after: vRender },
+  { icon: '🧠', name: 'المهارات والأفكار العلمية (٧–٩)', page: 182, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> مهارات التفكير – فكّري، زاوجي، شاركي</span><h2>🧠 المهارات والأفكار العلمية (٧–٩)</h2>
+    <div class="grid2 body"><div class="pagecol">${page(182)}</div><div class="txt">
+      ${flip('٧) كيف أحافظ على جسمي بصحة جيدة؟', 'بالأكل المتوازن والصحي، وممارسة النشاط البدني بانتظام، وشرب الماء، والنوم بشكل كافٍ.', 'ألخّص')}
+      ${flip('٨) ما الوجبة الغذائية المفضّلة لديّ؟ وما مكوّناتها وعناصرها؟', 'مثال: وجبة الفطور: حليب وفطيرة وتفاحة؛ فيها البروتينات والكربوهيدرات والفيتامينات. (كل طالبة تكتب وجبتها) ✍️', 'الكتابة التوضيحية')}
+      ${flip('٩) أيّهما أكثر فائدة: النوم ليلًا أم النوم نهارًا؟', 'النوم ليلًا؛ لأنه يعزّز نشاط الجهاز المناعي، ويزيد تركيز الإنسان ونشاطه في اليوم التالي.', 'التفكير الناقد')}
+    </div></div>` },
+  { icon: '✅', name: 'صواب أم خطأ؟ والفكرة العامة (١٠–١٥)', page: 182, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> صواب أم خطأ – أفسّر إجابتي</span><h2>✅ صواب أم خطأ؟ (١٠–١٥)</h2>
+    <div class="grid2 body"><div class="pagecol">${page(182)}</div><div class="txt">
+      ${mcq('١٠) المصدر الغذائي الوحيد المناسب للإنسان هو النبات.', TF, 1, 'صواب أم خطأ؟', 1)}
+      ${flip('أفسّر إجابتي', 'خطأ؛ لأن الغذاء المتوازن يجب أن يحتوي على جميع أنواع الغذاء التي يحتاجها الجسم.')}
+      ${mcq('١١) يمكن تناول الأطعمة الغنية بالدهون بكميات كبيرة.', TF, 1, 'صواب أم خطأ؟', 1)}
+      ${flip('أفسّر إجابتي', 'خطأ؛ لأن الإكثار منها يسبّب السمنة وأمراض القلب.')}
+      ${mcq('١٢) المشروبات الغازية مشروبات صحية يمكن شربها يوميًا.', TF, 1, 'صواب أم خطأ؟', 1)}
+      ${flip('أفسّر إجابتي', 'خطأ؛ لأنها تسبّب السمنة والسكري.')}
+      ${flip('١٣) لماذا يستخدم الأشخاص كميات مختلفة من المواد الغذائية في الهرم الغذائي؟', 'لأن المواد الغذائية لا توجد في نوع واحد من الأطعمة، ويجب أن تكون بكميات مناسبة للحصول على غذاء صحي متوازن.', 'التفكير الناقد')}
+      ${flip('١٤) كيف تكون بصحة جيدة؟', 'بالالتزام بالعادات الصحية: النوم مبكرًا، والعناية بالنظافة، وممارسة الرياضة، وزيارة الطبيب عند المرض، والغذاء الصحي المتوازن.', 'الفكرة العامة')}
+      <div class="note2">🔺 <b>١٥) التقويم الأدائي:</b> أصمّم نموذجًا للهرم الغذائي، أكتب في كل قطاع مجموعته وأمثلة من أطعمتها، وأوضّح أننا نأكل أكثر من القاعدة وأقل من القمة.</div>
+    </div></div>` },
+  { icon: '📝', name: 'نموذج اختبار ١ (١–٧)', page: 183, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التقويم الختامي – أختار الإجابة الصحيحة</span><h2>📝 نموذج اختبار (١)</h2>
+    <div class="grid2 body"><div class="pagecol">${page(183)}</div><div class="txt">
+      ${mcq('١) موادّ غذائية يؤدي الإكثار من تناولها إلى الإصابة بالسمنة:', ['الفيتامينات والبروتينات', 'الدهون والكربوهيدرات', 'الأملاح المعدنية والفيتامينات', 'البروتينات والأملاح المعدنية'], 1)}
+      ${mcq('٢) المصدر الرئيس للطاقة في أجسامنا:', ['الأملاح المعدنية', 'الفيتامينات', 'البروتينات', 'الكربوهيدرات'], 3)}
+      ${mcq('٣) أيّ مما يلي لا يُستخدم في تنظيف الأسنان؟', ['الصابون', 'المسواك', 'الفرشاة والمعجون', 'خيط الأسنان'], 0)}
+      ${mcq('٤) أيّ الكلمات التالية تصف الشكل (الهرم)؟', ['الغذاء', 'الهرم الغذائي', 'الطاقة', 'مثلث الطاقة'], 1)}
+      ${mcq('٥) عند تناول كمية متنوعة ومناسبة من الأطعمة يوميًا، فإن الغذاء يصبح:', ['محدّدًا', 'متوازنًا', 'ناقصًا', 'ملوّثًا'], 1)}
+      ${mcq('٦) يُعدّ الحديد من المعادن التي تدخل في تركيب الدم، وهو ينتمي إلى مجموعة:', ['الفيتامينات', 'الأملاح المعدنية', 'الألياف', 'الدهون'], 1)}
+      ${mcq('٧) الصورة التي تمثّل الغذاء الصحي:', ['(١) البرجر', '(٢) البطاطس المقلية', '(٣) علبة السلطة والبيض والتفاح', '(٤) البيتزا'], 2)}
+    </div></div>` },
+  { icon: '📝', name: 'نموذج اختبار ١ (٨–١٠)', page: 184, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التقويم الختامي – أربط بحياتي</span><h2>📝 نموذج اختبار (١) – تابع</h2>
+    <div class="grid2 body"><div class="pagecol">${page(184)}</div><div class="txt">
+      ${mcq('٨) من المجموعات الغذائية التي تساعد على المحافظة على صحة الجسم والوقاية من الأمراض:', ['الأملاح المعدنية', 'الكربوهيدرات', 'البروتينات', 'الفيتامينات'], 3)}
+      ${mcq('٩) تعرّض أحمد لكسر في القدم. ما المشروب الذي تنصحه به ليمدّ جسمه بالكالسيوم؟', ['القهوة', 'مشروب غازي', 'الحليب', 'الشاي'], 2)}
+      ${mcq('١٠) أيّ مما يلي من فوائد شرب الماء؟', ['المحافظة على ثبات درجة حرارة الجسم', 'مصدر هام للطاقة', 'إمداد الجسم بالدهون', 'تخزين البروتينات'], 0)}
+      <div class="note2">🔍 <b>أتحقّق من فهمي:</b> أخطأتِ في سؤال؟ ارجعي إلى صفحته في تبويب «الأسئلة».</div>
+    </div></div>` },
+  { icon: '✍️', name: 'نموذج اختبار ٢ (١–٥)', page: 185, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> الأسئلة المقالية – أفكّر وأكتب</span><h2>✍️ نموذج اختبار (٢)</h2>
+    <div class="grid2 body"><div class="pagecol">${page(185)}</div><div class="txt">
+      <p style="color:var(--pink);margin:0">✏️ اكتبي إجابتك على الصفحة بالقلم أولًا، ثم افتحي البطاقة.</p>
+      ${flip('١) لماذا يجب علينا شرب كميات كافية من الماء يوميًا؟', 'لأنه يساعد الجسم على الهضم والتخلّص من الفضلات، ويحافظ على درجة حرارة الجسم ثابتة.', 'أفسّر')}
+      <p style="margin:6px 0 0">٢) أكملي الجدول بأهمية كل مجموعة:</p>
+      <div class="gtab">${[['🥚 البروتينات', 'نمو الجسم وتعويض الخلايا التالفة.'], ['🫒 الدهون', 'تزوّد الجسم بالطاقة والدفء، وتخزّن الفيتامينات.'], ['🍞 الكربوهيدرات', 'المصدر الرئيس للطاقة.'], ['🍊 الفيتامينات', 'الوقاية من الأمراض وبناء خلايا جديدة.'], ['🥛 الأملاح المعدنية', 'تكوين العظام وخلايا الدم.'], ['💧 الماء', 'الهضم، والتخلّص من الفضلات، والمحافظة على ثبات درجة حرارة الجسم.']].map(([g, a]) => flip(g, a)).join('')}</div>
+      ${flip('٣) ماذا يحدث لجسمك لو تناولتِ طعامًا مكشوفًا؟', 'التسمّم الغذائي (إسهال – قيء – آلام في المعدة).', 'أتوقّع')}
+      ${flip('٤) أحمد مصاب بالحصبة، وخالد مصاب بداء السكّر الوراثي. أيّهما مرضه مُعدٍ؟', 'الحصبة مرض مُعدٍ؛ ينتقل من المصاب إلى السليم بالرذاذ أو اللمس. داء السكّر الوراثي غير مُعدٍ؛ لأنه ينتقل بالوراثة.', 'التفكير الناقد')}
+      ${flip('٥) أُصيب محمد بالزكام. ماذا يفعل أخوه فيصل ليتجنّب العدوى؟', 'لا يصافحه ولا يجالسه عن قرب، ويغسل يديه باستمرار، ويتناول الفواكه والخضار.')}
+    </div></div>` },
+  { icon: '📝', name: 'نموذج اختبار ٢ (٦–١١)', page: 186, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التوصيل والاختيار – أربط السبب بالنتيجة</span><h2>📝 نموذج اختبار (٢) – تابع</h2>
+    <div class="grid2 body"><div class="pagecol">${page(186)}</div><div class="txt">
+      ${flip('٦) أُصيبت أمل بالجدري المائي، وبعد أسبوع أُصيب عدد من زميلاتها. ما طرق انتقال العدوى؟', 'المصافحة، وملامسة الأسطح التي لمستها أمل، والرذاذ عند العطس.', 'أتوقّع')}
+      <p style="margin:8px 0 0">٧) صِلي كل مسبّب بالمرض المناسب:</p>
+      ${mcq('١. الفيروسات ←', ['التسمّم الغذائي', 'التهاب الجلد', 'الزكام', 'الملاريا'], 2)}
+      ${mcq('٢. البكتيريا ←', ['التسمّم الغذائي', 'التهاب الجلد', 'الزكام', 'الملاريا'], 0)}
+      ${mcq('٣. الفطريات ←', ['التسمّم الغذائي', 'التهاب الجلد', 'الزكام', 'الملاريا'], 1)}
+      ${mcq('٤. الطفيليات ←', ['التسمّم الغذائي', 'التهاب الجلد', 'الزكام', 'الملاريا'], 3)}
+      ${mcq('٨) من مخاطر نقص الكالسيوم الإصابة:', ['بالسكّري', 'بهشاشة العظام', 'بالجدري', 'بالحصبة'], 1)}
+      ${mcq('٩) أيّ الأغذية التالية يحتوي على أعلى نسبة من البروتينات؟', ['الأرز', 'التمر', 'الجزر', 'البيض'], 3)}
+      ${mcq('١٠) تسلك سلوك المخلوقات الحية أحيانًا وسلوك الأشياء غير الحية أحيانًا أخرى:', ['الفيروسات', 'البكتيريا', 'الفطريات', 'الطفيليات'], 0)}
+      ${mcq('١١) للمحافظة على صحة الجسم لا بدّ من تجنّب الإكثار من شرب … والقيام بـ …', ['المنبّهات – التمارين الرياضية', 'التمارين الرياضية – التغذية الجيدة', 'الماء – التمارين الرياضية', 'الماء – التغذية الجيدة'], 0)}
+    </div></div>` },
+  { icon: '📝', name: 'نموذج اختبار ٢ (١٢–١٦)', page: 187, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التقويم الختامي – أقرأ الصورة</span><h2>📝 نموذج اختبار (٢) – تابع</h2>
+    <div class="grid2 body"><div class="pagecol">${page(187)}</div><div class="txt">
+      ${mcq('١٢) ما الوظيفة الرئيسة لخلايا الدم البيضاء في الجسم؟', ['استهداف مسبّبات الأمراض ومكافحة العدوى', 'نقل ثاني أكسيد الكربون إلى الرئتين لإخراجه', 'الارتباط بالأكسجين للقيام بعملية التنفّس', 'مساعدة الدم على التخثّر'], 0)}
+      ${mcq('١٣) أيّ من الطرق التالية لا تنتقل عن طريقها مسبّبات الأمراض؟', ['تجنّب استخدام أدوات الآخرين', 'شرب المياه الملوّثة', 'لمس الأسطح المتّسخة', 'مخالطة أشخاص مصابين بالمرض'], 0)}
+      ${mcq('١٤) أيّ مما يلي لا يُعدّ من الأعراض المصاحبة للأمراض المعدية؟', ['ارتفاع في درجة الحرارة', 'زيادة في النشاط البدني', 'الشعور بالصداع', 'احتقان في الحلق'], 1)}
+      ${mcq('١٥) أيّ مما يلي من المخلوقات المجهرية الضارّة بجميع أنواعها؟', ['الطحالب', 'الفيروسات', 'البكتيريا', 'الفطريات'], 1)}
+      ${mcq('١٦) في الهرم الغذائي: أيّ الأرقام يمثّل مجموعة الأطعمة التي يجب تناولها بكميات قليلة؟', ['(١)', '(٣)', '(٤)', '(٥)'], 0)}
+    </div></div>` },
+  { icon: '🍽️', name: 'نموذج اختبار ٢ (١٧)', page: 188, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> أطبّق – أختار وجبتي المتوازنة</span><h2>🍽️ نموذج اختبار (٢) – السؤال الأخير</h2>
+    <div class="grid2 body"><div class="pagecol">${page(188)}</div><div class="txt">
+      ${mcq('١٧) أيّ المواد الغذائية التالية تُعدّ غذاءً متوازنًا؟', ['حليب – شوكولاتة – أرز – خبز – كعك', 'سمك – خبز – جزر – زبدة – عنب', 'لحم – دجاج – بيض – خبز – بطاطس', 'تفاح – برتقال – طماطم – أرز – خبز'], 1)}
+      ${flip('لماذا هي متوازنة؟', 'فيها بروتينات (السمك)، وكربوهيدرات (الخبز)، وفيتامينات (الجزر والعنب)، ودهون (الزبدة).', 'أفسّر إجابتي')}
+      <div class="note2">🏆 أنهيتِ نموذجي الاختبار! انتقلي إلى «الأسئلة» لتختبري نفسك، ثم إلى «الألعاب» 🎮</div>
+    </div></div>` },
+];
+const done = new Set();
+let cur = 0;
+function station(i) {
+  cur = i; done.add(i);
+  $('#stList').innerHTML = STATIONS.map((s, k) => `<button class="st ${k === i ? 'on' : ''} ${done.has(k) ? 'done' : ''}" onclick="station(${k})"><span class="n">${s.page ? 'ص' + ar(s.page) : '⭐'}</span>${s.icon} ${s.name}</button>`).join('');
+  const s = STATIONS[i];
+  $('#stBody').innerHTML = `<div class="box">${s.html()}<div class="nav">
+    ${i > 0 ? `<button class="btn" onclick="station(${i - 1})">→ المحطة السابقة</button>` : ''}
+    ${i < STATIONS.length - 1 ? `<button class="btn main" onclick="station(${i + 1})">المحطة التالية ←</button>` : `<button class="btn main" onclick="go('questions')">إلى الأسئلة ❓</button>`}</div></div>`;
+  if (s.after) s.after();
+  if (window.innerWidth < 860 && $('#stations').classList.contains('on')) $('#stBody').scrollIntoView({ behavior: 'smooth' });
+}
+// ───── Questions
+$('#formative').innerHTML = [
+  ['🟢 أتذكّر', 'ما الغذاء المتوازن؟', 'الغذاء الذي يحتوي على جميع أنواع الغذاء التي يحتاج إليها الجسم وبكميات مناسبة.'],
+  ['🟡 أفكّر', 'لماذا يجب أن يحتوي غذاؤنا على المجموعات الغذائية الست؟', 'لأن المواد الغذائية لا توجد كلها في نوع واحد من الأطعمة.'],
+  ['🔴 أتحدّى نفسي', 'لماذا يجب علينا تجنّب الإكثار من شرب المشروبات الغازية؟', 'لما يترتّب عليه من أضرار كثيرة، مثل: السمنة وأمراض القلب وتسوّس الأسنان والسكري.'],
+].map(([l, q, a]) => flip(q, a, l)).join('');
+$('#book').innerHTML = `<p style="margin:0 0 6px">إذا أخطأتِ في سؤال من نموذج اختبار (١)، ارجعي إلى الصفحة:</p>
+  <table><tr><th>السؤال</th><th>المرجع</th><th>السؤال</th><th>المرجع</th></tr>
+  <tr><td>١</td><td>ص١٧٥</td><td>٦</td><td>ص١٧٦</td></tr><tr><td>٢</td><td>ص١٧٥</td><td>٧</td><td>ص١٧٤</td></tr>
+  <tr><td>٣</td><td>ص١٦٧</td><td>٨</td><td>ص١٧٦</td></tr><tr><td>٤</td><td>ص١٧٨</td><td>٩</td><td>ص١٧٦</td></tr>
+  <tr><td>٥</td><td>ص١٧٤</td><td>١٠</td><td>ص١٧٧</td></tr></table>
+  ${flip('كم سؤالًا أجبتِ عنه صحيحًا من أول محاولة؟', 'اكتبي العدد في دفترك، وحدّدي الدرس الذي تحتاجين مراجعته. 💪', 'أقيّم نفسي')}`;
+const QUIZ = [
+  { q: 'المصدر الرئيس للطاقة في الجسم هي…', o: ['البروتينات', 'الكربوهيدرات', 'الفيتامينات'], a: 1 },
+  { q: 'تساعد الجسم على النمو وتعويض الخلايا التالفة…', o: ['البروتينات', 'الدهون', 'الماء'], a: 0 },
+  { q: 'يشكّل ثلثي جسم الإنسان…', o: ['الدهون', 'الأملاح المعدنية', 'الماء'], a: 2 },
+  { q: 'من العادات غير الصحية…', o: ['ممارسة الرياضة', 'النوم مبكرًا', 'الإكثار من تناول السكريات'], a: 2 },
+  { q: 'يحتاج الجسم إلى النوم ليلًا تقريبًا…', o: ['٤ ساعات', '٨ ساعات', '١٢ ساعة'], a: 1 },
+  { q: 'الكالسيوم والحديد من…', o: ['الأملاح المعدنية', 'الفيتامينات', 'الكربوهيدرات'], a: 0 },
+];
+let qi = 0, qs = 0, qtry = 0;
+function quiz() {
+  if (qi >= QUIZ.length) {
+    $('#quiz').innerHTML = `<div class="score" style="font-size:26px;color:var(--green)">🏆 ${ar(qs)} / ${ar(QUIZ.length)}</div><p class="score">${qs >= 5 ? 'أبدعتِ يا عالمتي! 🌟' : 'أحسنتِ! راجعي المحطات وحاولي مرة أخرى 💪'}</p><button class="btn main" onclick="qi=0;qs=0;quiz()">أعيدي الاختبار 🔄</button>`;
+    if (qs >= 4) confetti(); return;
+  }
+  const t = QUIZ[qi]; qtry = 0;
+  $('#quiz').innerHTML = `<p class="score">السؤال ${ar(qi + 1)} من ${ar(QUIZ.length)} • ⭐ ${ar(qs)}</p><p>${t.q}</p><div class="opts">${t.o.map((o, k) => `<button class="btn" data-k="${k}">${o}</button>`).join('')}</div><div class="msg" id="qmsg"></div>`;
+  document.querySelectorAll('#quiz .opts .btn').forEach((b) => b.onclick = () => {
+    if (+b.dataset.k === t.a) { b.classList.add('ok'); if (!qtry) { qs++; award(1, b); } $('#qmsg').className = 'msg good'; $('#qmsg').textContent = 'أحسنتِ! 🌟'; setTimeout(() => { qi++; quiz(); }, 900); }
+    else { qtry++; b.classList.add('no'); b.disabled = true; $('#qmsg').className = 'msg bad'; $('#qmsg').textContent = 'حاولي مرة أخرى 💡'; }
+  });
+}
+quiz();
+
+// ───── Games
+const GAMES = {
+  sort: { title: '🍽️ طاقة أم نمو؟', two: true, labels: ['⚡ كربوهيدرات (طاقة)', '💪 بروتينات (نمو)'], items: [
+    { q: '🍞 الخبز', a: 0 }, { q: '🥚 البيض', a: 1 }, { q: '🍚 الأرز', a: 0 }, { q: '🐟 السمك', a: 1 },
+    { q: '🌴 التمر', a: 0 }, { q: '🫘 البقوليات', a: 1 }, { q: '🥔 البطاطس', a: 0 }, { q: '🍗 الدجاج', a: 1 },
+  ] },
+  tf: { title: '✅ صواب أم خطأ؟', two: true, labels: ['✔ صواب', '✘ خطأ'], items: [
+    { q: 'الكربوهيدرات هي المصدر الرئيس للطاقة في الجسم.', a: 0 }, { q: 'المشروبات الغازية مشروبات صحية يمكن شربها يوميًا.', a: 1 },
+    { q: 'يشكّل الماء ثلثي جسم الإنسان.', a: 0 }, { q: 'يمكن تناول الأطعمة الغنية بالدهون بكميات كبيرة.', a: 1 },
+    { q: 'يحتاج الجسم إلى ٨ ساعات نوم تقريبًا ليلًا.', a: 0 }, { q: 'المصدر الغذائي الوحيد المناسب للإنسان هو النبات.', a: 1 },
+  ] },
+  who: { title: '🕵️ من أنا؟', items: [
+    { q: 'أنا دليل يحدّد حاجات الفرد الغذائية التي يجب تناولها.', o: ['الهرم الغذائي', 'الغذاء المتوازن', 'الرياضة'], a: 0 },
+    { q: 'أنا حالة اكتمال السلامة الجسدية والعقلية والنفسية، ولست مجرد انعدام المرض.', o: ['الرياضة', 'الصحة', 'النظافة'], a: 1 },
+    { q: 'أنا مجهود جسدي عادي أو مهارة تُمارَس بموجب قواعد متفق عليها.', o: ['النوم', 'الغذاء', 'الرياضة'], a: 2 },
+    { q: 'أساعد على تكوين العظام وخلايا الدم، ومنّي الكالسيوم والحديد.', o: ['الأملاح المعدنية', 'الدهون', 'الكربوهيدرات'], a: 0 },
+    { q: 'أساعد على المحافظة على صحة الجسم والوقاية من الأمراض.', o: ['الدهون', 'الفيتامينات', 'الماء'], a: 1 },
+  ] },
+};
+let G, gi, gs, gtry;
+function game(k) { G = GAMES[k]; gi = 0; gs = 0; round(); $('#play').scrollIntoView({ behavior: 'smooth' }); }
+function round() {
+  if (gi >= G.items.length) {
+    $('#play').innerHTML = `<div class="box" style="text-align:center"><h2>🏆 أنهيتِ اللعبة!</h2><div style="font-size:30px">⭐ ${ar(gs)} / ${ar(G.items.length)}</div><p>النجمة للإجابة الصحيحة من أول محاولة.</p></div>`;
+    confetti(); return;
+  }
+  const t = G.items[gi]; gtry = 0;
+  const opts = G.two ? G.labels : t.o;
+  $('#play').innerHTML = `<div class="box"><h2>${G.title}</h2><p class="score">${ar(gi + 1)} / ${ar(G.items.length)} • ⭐ ${ar(gs)}</p>
+    ${t.img ? `<img class="pic" src="img/${t.img}.jpg" alt="">` : ''}<p style="text-align:center;font-size:22px">${t.q}</p>
+    <div class="opts" ${G.two ? 'style="grid-template-columns:1fr 1fr"' : ''}>${opts.map((o, k) => `<button class="btn" data-k="${k}" ${G.two ? 'style="text-align:center;font-size:22px"' : ''}>${o}</button>`).join('')}</div><div class="msg" id="gmsg"></div></div>`;
+  document.querySelectorAll('#play .opts .btn').forEach((b) => b.onclick = () => {
+    if (+b.dataset.k === t.a) { b.classList.add('ok'); if (!gtry) { gs++; award(1, b); } $('#gmsg').className = 'msg good'; $('#gmsg').textContent = 'أحسنتِ! 🌟'; setTimeout(() => { gi++; round(); }, 900); }
+    else { gtry++; b.classList.add('no'); b.disabled = true; $('#gmsg').className = 'msg bad'; $('#gmsg').textContent = 'حاولي مرة أخرى 💡'; }
+  });
+}
+station(0);
+// every content picture opens full size when tapped
+document.addEventListener('click', (e) => {
+  const im = e.target.closest('main img');
+  if (im && !im.classList.contains('page')) zoom(im.src);
+});
+</script>
+</body>
+</html>
