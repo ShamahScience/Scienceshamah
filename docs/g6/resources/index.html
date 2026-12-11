@@ -802,6 +802,14 @@
   @media (max-width: 700px) { header { flex-wrap: wrap; justify-content: center; } header > div { flex: 1 1 70%; } header .teacher { display: none; } #stBody .lt { display: none; } }
   #stBody .txt .rpic img { max-height: 32vh; width: 100%; object-fit: contain; background: #fff; }
 
+  .ensv { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 12px; align-items: start; } @media (max-width: 760px) { .ensv { grid-template-columns: 1fr; } }
+  .ensc { background: #fff; border: 4px solid #2f8a3a; border-radius: 18px; overflow: hidden; } .ensc svg { width: 100%; display: block; max-height: max(220px, calc(100vh - 470px)); }
+  .enc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 6px; background: #f6fbf2; font-size: 16px; } .enc input[type=range] { width: 160px; vertical-align: middle; accent-color: #2f8a3a; }
+  .enm { display: flex; align-items: center; gap: 6px; font-size: 15px; } .enm i { display: inline-block; width: 130px; height: 14px; background: #eee; border-radius: 8px; overflow: hidden; border: 1px solid #ccc; } .enm b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd54f, #ff9800); transition: width .2s; }
+  .ench { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 6px 0; } .ench span { background: #fff; border: 2px solid var(--c, #2f8a3a); border-radius: 12px; padding: 2px 8px; font-size: 15px; } .ench i { font-style: normal; color: #c2366f; }
+  .entry { font-size: 16px !important; background: #fff8e6; border-radius: 12px; padding: 4px 8px; }
+  #enGal { overflow-y: auto; min-height: 0; flex: 1; }
+
 </style>
 </head>
 <body data-env="sky">
@@ -1284,6 +1292,106 @@ function sorter(id, items, bins) {
 
 </script>
 <script>
+// ═════ محاكاة المصادر البديلة للطاقة: كل مصدر ← ماذا يعمل؟ ← كهرباء للمنزل (محاكاة تقريبية للتوضيح)
+const ENS = [
+  { k: 'sun', ic: '☀️', n: 'الخلايا الشمسية', c: '#f2a900', ch: ['☀️ أشعة الشمس', '🔲 الخلايا الشمسية', '⚡ كهرباء', '🔋 بطارية للّيل', '🏠 المنزل'],
+    what: 'أدواتٌ تحوّلُ أشعةَ الشمسِ إلى طاقةٍ كهربائية مباشرة (ص١٨١).', try: 'حرّكي شدّةَ الشمس، ثمّ اضغطي «🌙 الليل»: من أين يأتي الضوءُ ليلًا؟', ctl: 'شدّة ضوء الشمس' },
+  { k: 'wind', ic: '🌬️', n: 'طاقة الرياح', c: '#1f78bd', ch: ['🌬️ الهواء المتحرّك', '🌀 مروحة الهواء تدور', '⚙️ مولّد', '⚡ كهرباء', '🏠 المنزل'],
+    what: 'تستخدمُ مراوحُ الهواءِ طاقةَ الهواءِ المتحرّكِ في إنتاجِ الكهرباء للمنازلِ والمصانع (ص١٨٠).', try: 'زيدي سرعةَ الرياحِ وراقبي المروحةَ والمصباح. ماذا يحدثُ إذا توقّفتِ الرياح؟', ctl: 'سرعة الرياح' },
+  { k: 'hydro', ic: '💧', n: 'الطاقة الكهرومائية', c: '#0f8b8d', ch: ['🏞️ ماء السدّ', '💧 الماء يندفع', '⚙️ عجلة تدور (توربين)', '⚡ كهرباء', '🏠 المنزل'],
+    what: 'طاقةُ المياهِ الجاريةِ عندَ قواعدِ السدود، تُديرُ العجلاتِ فتولّدُ الكهرباء (ص١٨١).', try: 'افتحي بوّابةَ السدّ أكثر: كلّما زادَ تدفّقُ الماءِ دارتِ العجلةُ أسرع.', ctl: 'فتحة بوّابة السدّ' },
+  { k: 'geo', ic: '🌋', n: 'الطاقة الحرارية الجوفية', c: '#c0392b', ch: ['🔥 حرارة باطن الأرض', '♨️ بخار وماء ساخن', '⚙️ عجلة تدور', '⚡ كهرباء', '🏠 المنزل'],
+    what: 'طاقةٌ حراريةٌ مصدرُها باطنُ الأرض؛ يصعدُ البخارُ والماءُ الساخنُ فيُديرانِ العجلاتِ لإنتاجِ الكهرباءِ وتدفئةِ المنازل (ص١٨٠).', try: 'زيدي حرارةَ باطنِ الأرضِ وراقبي البخارَ يصعدُ ويديرُ العجلة.', ctl: 'حرارة باطن الأرض' },
+  { k: 'bio', ic: '🌿', n: 'الكتلة الحيوية', c: '#2e8b45', ch: ['🍂 فضلات النباتات والحيوانات', '🔥 تُحرَق في محطة', '♨️ بخار', '⚡ كهرباء', '🏠 المنزل'],
+    what: 'فضلاتُ النباتاتِ والحيواناتِ وبقاياها، بدلَ أن نتخلّصَ منها نحوّلُها إلى وقودٍ يُنتجُ الحرارةَ والكهرباء (ص١٨٠).', try: 'أضيفي فضلاتٍ إلى المحطة، وراقبي النار والمصباح… ثمّ انتظري: ماذا يحدثُ عندما تنفد الفضلات؟', ctl: '' },
+  { k: 'ref', ic: '🌽', n: 'التكرير الحيوي', c: '#a0620e', ch: ['🌽 الذرة وقصب السكّر', '🏭 محطة التكرير الحيوي', '🧪 وقود أساسُه الكحول', '🚗 السيارة تتحرّك'],
+    what: 'معالجةُ النفاياتِ الحيويةِ والذرةِ وقصبِ السكّرِ في محطاتٍ خاصّةٍ لإنتاجِ وقودٍ أساسُه الكحول (ص١٨٠).', try: 'حوّلي الذرةَ إلى وقود، ثمّ شغّلي السيارة: إلى أين تصلُ بخزّانٍ ممتلئ؟', ctl: '' },
+];
+let enI = 0, enRAF = null, enS = {};
+const EH = `<g id="enHouse"><polygon points="470,190 525,150 580,190" fill="#c0392b"/><rect x="478" y="190" width="94" height="80" fill="#fdf3dc" stroke="#7a4b23" stroke-width="3"/><rect x="510" y="232" width="26" height="38" fill="#7a4b23"/>
+  <circle id="enGlow" cx="525" cy="208" r="30" fill="#ffe066" opacity="0"/><circle cx="525" cy="208" r="10" fill="#fff6c2" stroke="#b58900" stroke-width="2" id="enBulb"/></g>
+  <path id="enWire" d="" fill="none" stroke="#ffb300" stroke-width="5" stroke-dasharray="10 10"/>`;
+const ESKY = `<rect width="600" height="340" fill="url(#enSky)"/><defs><linearGradient id="enSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#eef9ff"/></linearGradient></defs><rect y="270" width="600" height="70" fill="#7cbf5a"/>`;
+function enScene(k) {
+  if (k === 'sun') return ESKY + `<rect id="enDark" width="600" height="340" fill="#0b1640" opacity="0"/><text id="enMoon" x="520" y="70" font-size="40" opacity="0">🌙</text><g id="enSun"><circle cx="80" cy="60" r="34" fill="#ffcc00"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<line x1="80" y1="60" x2="${80 + 52 * Math.cos(a * Math.PI / 180)}" y2="${60 + 52 * Math.sin(a * Math.PI / 180)}" stroke="#ffcc00" stroke-width="5"/>`).join('')}</g>
+    <g id="enRays">${[0, 1, 2].map((i) => `<line class="ray" x1="${110 + i * 12}" y1="${80 + i * 8}" x2="${200 + i * 30}" y2="${200 + i * 4}" stroke="#ffb300" stroke-width="4" stroke-dasharray="8 10"/>`).join('')}</g>
+    <g transform="translate(170,205) skewX(-20)"><rect width="150" height="60" fill="#1f3c88" stroke="#c0c0c0" stroke-width="4"/>${[1, 2, 3].map((i) => `<line x1="${i * 37.5}" y1="0" x2="${i * 37.5}" y2="60" stroke="#8fb3ff" stroke-width="2"/>`).join('')}<line x1="0" y1="30" x2="150" y2="30" stroke="#8fb3ff" stroke-width="2"/></g>
+    <rect x="230" y="265" width="8" height="12" fill="#888"/><g id="enBat"><rect x="370" y="236" width="56" height="30" rx="5" fill="#fff" stroke="#333" stroke-width="3"/><rect x="426" y="245" width="6" height="12" fill="#333"/><rect id="enBatL" x="373" y="239" width="0" height="24" fill="#2ecc71"/><text x="398" y="290" text-anchor="middle" font-size="15" fill="#333">🔋 بطارية</text></g>` + EH;
+  if (k === 'wind') return ESKY + `<g id="enStreaks">${[0, 1, 2, 3].map((i) => `<path class="st" d="M${20 + i * 15},${70 + i * 40} q40,-12 80,0 t80,0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>`).join('')}</g>
+    <polygon points="292,270 308,270 303,120 297,120" fill="#e8e8e8" stroke="#999" stroke-width="2"/><rect x="288" y="108" width="28" height="18" rx="6" fill="#ddd" stroke="#999"/>
+    <g id="enRot" transform="rotate(0 300 117)">${[0, 120, 240].map((a) => `<path d="M300,117 L296,40 Q300,30 304,40 Z" fill="#fafafa" stroke="#888" stroke-width="2" transform="rotate(${a} 300 117)"/>`).join('')}<circle cx="300" cy="117" r="7" fill="#999"/></g>` + EH;
+  if (k === 'hydro') return ESKY + `<path d="M0,150 L200,150 L200,270 L0,270 Z" fill="#3a8fd8"/><path d="M200,90 L250,90 L270,270 L200,270 Z" fill="#9e9e9e" stroke="#6d6d6d" stroke-width="3"/>
+    <rect id="enGate" x="200" y="235" width="10" height="30" fill="#455a64"/><path id="enFlow" d="M210,252 C260,250 280,262 330,262 L460,262" fill="none" stroke="#3a8fd8" stroke-width="16" stroke-dasharray="20 12" opacity="0"/>
+    <g transform="translate(330,240)"><circle r="26" fill="#eceff1" stroke="#455a64" stroke-width="4"/><g id="enRot" transform="rotate(0)">${[0, 60, 120, 180, 240, 300].map((a) => `<rect x="-3" y="-24" width="6" height="20" fill="#455a64" transform="rotate(${a})"/>`).join('')}</g></g><text x="330" y="300" text-anchor="middle" font-size="14" fill="#263238">⚙️ عجلة (توربين)</text>` + EH;
+  if (k === 'geo') return ESKY + `<rect y="270" width="600" height="70" fill="#8d6e63"/><rect y="315" width="600" height="25" id="enMag" fill="#e53935"/>
+    <rect x="148" y="190" width="14" height="128" fill="#90a4ae" stroke="#546e7a" stroke-width="2"/><rect x="120" y="150" width="90" height="45" fill="#cfd8dc" stroke="#546e7a" stroke-width="3"/><rect x="180" y="110" width="16" height="42" fill="#b0bec5" stroke="#546e7a" stroke-width="2"/>
+    <g id="enSteam">${[0, 1, 2, 3].map((i) => `<circle class="pf" cx="188" cy="${100 - i * 18}" r="${10 + i * 3}" fill="#fff" opacity="0"/>`).join('')}</g>
+    <g transform="translate(300,200)"><circle r="26" fill="#eceff1" stroke="#455a64" stroke-width="4"/><g id="enRot" transform="rotate(0)">${[0, 60, 120, 180, 240, 300].map((a) => `<rect x="-3" y="-24" width="6" height="20" fill="#455a64" transform="rotate(${a})"/>`).join('')}</g></g><path d="M210,172 L274,190" stroke="#90a4ae" stroke-width="8"/>
+    <text x="300" y="250" text-anchor="middle" font-size="14" fill="#263238">⚙️ عجلة</text><text x="300" y="333" text-anchor="middle" font-size="14" fill="#fff">🔥 حرارة باطن الأرض</text>` + EH;
+  if (k === 'bio') return ESKY + `<g id="enPile"></g><rect x="200" y="170" width="110" height="100" fill="#8d6e63" stroke="#4e342e" stroke-width="3"/><rect x="215" y="215" width="80" height="45" rx="6" fill="#3e2723"/>
+    <path id="enFire" d="M235,258 Q245,225 255,245 Q262,215 272,250 Q282,232 285,258 Z" fill="#ff7043" opacity="0"/><rect x="285" y="110" width="16" height="62" fill="#a1887f"/>
+    <g id="enSteam">${[0, 1, 2].map((i) => `<circle class="pf" cx="293" cy="${100 - i * 18}" r="${9 + i * 3}" fill="#fff" opacity="0"/>`).join('')}</g><text x="255" y="160" text-anchor="middle" font-size="14" fill="#263238">🏭 محطة الكتلة الحيوية</text>` + EH;
+  if (k === 'ref') return ESKY + `<g id="enCorn">${[0, 1, 2, 3, 4].map((i) => `<text x="${20 + i * 30}" y="262" font-size="30">🌽</text>`).join('')}</g><rect x="190" y="160" width="120" height="110" fill="#b0bec5" stroke="#455a64" stroke-width="3"/><rect x="270" y="120" width="18" height="42" fill="#78909c"/>
+    <text x="250" y="215" text-anchor="middle" font-size="15" fill="#263238">🏭 تكرير حيوي</text><g id="enCan"><rect x="330" y="225" width="36" height="44" rx="5" fill="#ff8f00" stroke="#6d4c41" stroke-width="2"/><rect id="enCanL" x="333" y="266" width="30" height="0" fill="#ffe082"/><text x="348" y="292" text-anchor="middle" font-size="13">وقود</text></g>
+    <rect y="300" width="600" height="18" fill="#546e7a"/><text id="enCar" x="380" y="300" font-size="44">🚗</text>`;
+}
+function enGal(id, k) {
+  const el = document.getElementById(id); if (!el) return; if (k !== undefined) enI = (k + ENS.length) % ENS.length;
+  cancelAnimationFrame(enRAF); const E = ENS[enI];
+  el.innerHTML = `<div class="svtabs">${ENS.map((x, i) => `<button class="btn ${i === enI ? 'main' : ''}" onclick="enGal('${id}',${i})">${x.ic} ${x.n}</button>`).join('')}</div>
+    <div class="ensv"><div class="ensc"><svg viewBox="0 0 600 340" id="enSvg">${enScene(E.k)}</svg>
+      <div class="enc">${E.ctl ? `<label>${E.ctl}: <input type="range" id="enR" min="0" max="100" value="${E.k === 'sun' ? 80 : 40}"></label>` : ''}
+      ${E.k === 'sun' ? '<button class="btn" id="enN">🌙 الليل</button>' : ''}${E.k === 'bio' ? '<button class="btn main" id="enAdd">🍂 أضيفي فضلات</button>' : ''}
+      ${E.k === 'ref' ? '<button class="btn main" id="enMake">🌽 حوّلي الذرة إلى وقود</button><button class="btn" id="enGo">🚗 شغّلي السيارة</button><button class="btn" id="enRs">↺</button>' : ''}
+      <div class="enm"><span>${E.k === 'ref' ? '⛽ الوقود في الخزّان' : '⚡ الكهرباء الناتجة'}</span><i><b id="enP"></b></i></div></div></div>
+    <div class="svtx" style="--c:${E.c}"><h3 style="color:${E.c}">${E.ic} ${E.n}</h3><p><b>ماذا تعمل؟</b> ${E.what}</p>
+      <div class="ench">${E.ch.map((x) => `<span>${x}</span>`).join('<i>⬅</i>')}</div>
+      <p class="entry">🧪 <b>جرّبي:</b> ${E.try}</p><div class="msg" id="enMsg"></div>
+      <div class="svnav"><button class="btn" onclick="enGal('${id}',${enI - 1})">→ السابق</button><button class="btn main" onclick="enGal('${id}',${enI + 1})">التالي ←</button></div></div></div>`;
+  enS = { t: 0, ang: 0, bat: 40, night: false, waste: 0, fuel: 0, car: 380, drive: false, msgDone: {} };
+  const $e = (x) => document.getElementById(x), R = $e('enR');
+  const wire = $e('enWire'); if (wire) wire.setAttribute('d', { sun: 'M245,265 L370,252', wind: 'M300,268 L300,285 L478,285 L478,262', hydro: 'M356,240 L478,240', geo: 'M326,200 L478,205', bio: 'M310,200 L478,205' }[E.k] || '');
+  if ($e('enN')) $e('enN').onclick = () => { enS.night = !enS.night; $e('enN').textContent = enS.night ? '☀️ النهار' : '🌙 الليل'; };
+  if ($e('enAdd')) $e('enAdd').onclick = () => { enS.waste = Math.min(100, enS.waste + 35); };
+  if ($e('enMake')) $e('enMake').onclick = () => { enS.fuel = 100; const c = $e('enCorn'); if (c) c.style.opacity = .25; say('🧪 تحوّلتِ الذرةُ في محطةِ التكريرِ الحيويِّ إلى وقودٍ أساسُه الكحول!', true); };
+  if ($e('enGo')) $e('enGo').onclick = () => { if (enS.fuel <= 0) say('⛽ الخزّانُ فارغ… حوّلي الذرةَ إلى وقودٍ أولًا', false); else enS.drive = true; };
+  if ($e('enRs')) $e('enRs').onclick = () => { enS.fuel = 0; enS.car = 380; enS.drive = false; const c = $e('enCorn'); if (c) c.style.opacity = 1; };
+  function say(t, ok) { const m = $e('enMsg'); if (m) { m.className = 'msg ' + (ok ? 'good' : 'bad'); m.textContent = t; } }
+  function once(key, t) { if (!enS.msgDone[key]) { enS.msgDone[key] = 1; say(t, true); try { lgood(el.querySelector('.ensc')); } catch (e) {} } }
+  function frame() {
+    enS.t++; const v = R ? +R.value / 100 : 0; let p = 0;
+    if (E.k === 'sun') {
+      const sun = enS.night ? 0 : v; $e('enSun').style.opacity = enS.night ? .08 : .35 + .65 * v; $e('enDark').setAttribute('opacity', enS.night ? .6 : 0); $e('enMoon').setAttribute('opacity', enS.night ? 1 : 0);
+      $e('enRays').style.opacity = sun; document.querySelectorAll('#enRays .ray').forEach((r) => r.style.strokeDashoffset = -enS.t * 2 * sun);
+      if (sun > 0) { p = sun; enS.bat = Math.min(100, enS.bat + sun * .25); } else if (enS.bat > 0) { p = .6; enS.bat = Math.max(0, enS.bat - .25); }
+      $e('enBatL').setAttribute('width', 50 * enS.bat / 100);
+      if (enS.night && enS.bat > 0) once('n', '🔋 في الليلِ تُضيءُ البطاريةُ المنزلَ بالكهرباءِ التي خزّنتْها الخلايا الشمسيةُ نهارًا!');
+      if (enS.night && enS.bat <= 0) say('🌑 نفدتِ البطارية… نحتاجُ نهارًا مشمسًا لشحنِها من جديد.', false);
+      if (!enS.night && v > .7) once('d', '☀️ كلّما زادَ ضوءُ الشمسِ زادتِ الكهرباءُ الناتجة، والزائدُ يُشحَنُ في البطارية.');
+    }
+    if (E.k === 'wind') { p = v; enS.ang += v * 12; $e('enRot').setAttribute('transform', `rotate(${enS.ang} 300 117)`); document.querySelectorAll('#enStreaks .st').forEach((s, i) => { s.style.opacity = v; s.setAttribute('transform', `translate(${((enS.t * (2 + v * 6) + i * 50) % 260) - 40},0)`); });
+      if (v === 0) say('🌬️ لا رياح… فلا تدورُ المروحةُ ولا تُنتَجُ كهرباء.', false); else if (v > .7) once('w', '🌀 الرياحُ القويةُ تديرُ المروحةَ بسرعة، فتُنتجُ كهرباءَ أكثر!'); }
+    if (E.k === 'hydro') { p = v; enS.ang += v * 14; $e('enRot').setAttribute('transform', `rotate(${enS.ang})`); $e('enGate').setAttribute('y', 235 - v * 30); const f = $e('enFlow'); f.style.opacity = v > 0 ? .9 : 0; f.setAttribute('stroke-width', 4 + v * 16); f.style.strokeDashoffset = -enS.t * (2 + v * 8);
+      if (v > .7) once('h', '💧 الماءُ المندفعُ من السدّ يديرُ العجلةَ بسرعة، فتولّدُ الكهرباء.'); }
+    if (E.k === 'geo') { p = v; enS.ang += v * 12; $e('enRot').setAttribute('transform', `rotate(${enS.ang})`); $e('enMag').setAttribute('fill', `rgb(${180 + 75 * v},${60 - 40 * v},40)`);
+      document.querySelectorAll('#enSteam .pf').forEach((c, i) => { const ph = ((enS.t * (1 + v * 2)) / 30 + i / 4) % 1; c.setAttribute('cy', 105 - ph * 80); c.style.opacity = v * (1 - ph) * .95; });
+      if (v > .7) once('g', '♨️ حرارةُ باطنِ الأرضِ تحوّلُ الماءَ إلى بخارٍ يندفعُ للأعلى ويديرُ العجلة!'); }
+    if (E.k === 'bio') { if (enS.waste > 0) enS.waste = Math.max(0, enS.waste - .12); p = enS.waste / 100; enS.ang += p * 12;
+      $e('enFire').style.opacity = p > 0 ? .75 + .25 * Math.sin(enS.t / 4) : 0; $e('enFire').setAttribute('transform', `translate(0,${(1 - p) * 10}) scale(1,${.6 + p * .6})`);
+      $e('enPile').innerHTML = Array.from({ length: Math.ceil(enS.waste / 20) }, (_, i) => `<text x="${40 + (i % 3) * 40}" y="${262 - Math.floor(i / 3) * 30}" font-size="30">${['🍂', '🌾', '🪵'][i % 3]}</text>`).join('');
+      document.querySelectorAll('#enSteam .pf').forEach((c, i) => { const ph = (enS.t / 40 + i / 3) % 1; c.setAttribute('cy', 105 - ph * 70); c.style.opacity = p * (1 - ph); });
+      if (p > .5) once('b', '🔥 تحترقُ الفضلاتُ فتُنتجُ حرارةً وبخارًا يولّدُ الكهرباء… فنستفيدُ منها بدلَ رميِها!');
+      if (enS.waste === 0 && enS.msgDone.b) say('🍂 نفدتِ الفضلات… أضيفي المزيدَ لتستمرَّ الكهرباء.', false); }
+    if (E.k === 'ref') { if (enS.drive && enS.fuel > 0) { enS.car = Math.max(-60, enS.car - 2.2); enS.fuel = Math.max(0, enS.fuel - .35); } if (enS.fuel <= 0 && enS.drive) { enS.drive = false; once('r', '🚗 تحرّكتِ السيارةُ بوقودٍ حيويٍّ صُنعَ من الذرة… مصدرٌ متجدّدٌ نزرعُه من جديد!'); }
+      $e('enCar').setAttribute('x', enS.car); $e('enCanL').setAttribute('height', 38 * enS.fuel / 100); $e('enCanL').setAttribute('y', 266 - 38 * enS.fuel / 100); p = enS.fuel / 100; }
+    const g = $e('enGlow'), b = $e('enBulb'), w = $e('enWire'); if (g) g.setAttribute('opacity', p * .9); if (b) b.setAttribute('fill', p > .05 ? '#fff176' : '#eeeeee');
+    if (w) { w.style.opacity = p > .02 ? 1 : .25; w.style.strokeDashoffset = -enS.t * (1 + p * 6); }
+    const pb = $e('enP'); if (pb) pb.style.width = Math.round(p * 100) + '%';
+    if (document.getElementById('enSvg')) enRAF = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
 // ═════ حماية الموارد – المحطات والأنشطة (المحتوى من كتابي ص١٧٦–١٨٣)
 const praise = () => ['أحسنتِ يا عالمتي! 🌟', 'رائع! إجابة صحيحة 👏', 'ممتاز! أنتِ مبدعة ✨', 'بطلة! استمري 💪'][Math.floor(Math.random() * 4)];
 const shuf = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
@@ -1422,6 +1530,9 @@ const STATIONS = [
       ${flip('مشكلة وحل: كيفَ يمكنُ للناسِ أن يقلّلوا من اعتمادِهم على الوقودِ الأحفوري؟', 'باستعمالِ المصادرِ البديلة: الشمسيةِ والرياحِ والكهرومائيةِ والحراريةِ الجوفية، وترشيدِ الكهرباء، واستخدامِ المواصلاتِ العامة.', 'أختبر نفسي')}
       ${flip('التفكير الناقد: أيُّ المصادرِ البديلةِ يفضّلُ الناسُ استخدامَها؟ برّري.', 'الطاقةُ الشمسية؛ لأنها متجدّدةٌ نظيفةٌ متوافرةٌ طوالَ العامِ في المملكة، وتكلفةُ تشغيلِها قليلةٌ ولا تلوّثُ البيئة.', 'التفكير الناقد')}
     </div></div>`, after: () => matchDraw('altM', ALT) },
+  { icon: '⚡', name: 'محاكاة: كيف تعمل المصادر البديلة؟', page: 181, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> المحاكاة – أجرّب وألاحظ وأستنتج</span><h2>⚡ محاكاة: ماذا تعملُ كلُّ طاقةٍ بديلة؟</h2>
+    <div id="enGal"></div>`, after: () => enGal('enGal', 0) },
   { icon: '🔁', name: 'القواعد الثلاث: ترشيد • إعادة استخدام • تدوير', page: 182, html: () => `
     <span class="strat"><b>الاستراتيجية:</b> أصنّف – أطبّق في حياتي</span><h2>🔁 القواعدُ الثلاثُ في المحافظةِ على مواردِ البيئة</h2>
     <div class="grid2 body"><div class="pagecol">${page(182)}</div><div class="txt">
@@ -1445,7 +1556,7 @@ const STATIONS = [
       ${flip('العلوم والرياضيات: تنتجُ عائلةٌ ٦٤ كجم نفاياتٍ أسبوعيًّا، وتدوّرُ ربعَها. كم كجم تتخلّصُ منه؟', 'تُدوِّرُ ٦٤ × ¼ = ١٦ كجم، وتتخلّصُ من ٦٤ − ١٦ = ٤٨ كجم أسبوعيًّا.', 'العلوم والرياضيات')}
     </div></div>` },
 ];
-const LT_TIPS = ['هذا درسُنا كاملًا في صور… تنقّلي بينها واشرحيها لزميلتك 🗺️', 'نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ ☀️', 'جرّبي المصباحين… أيّهما يهدر طاقة أقل؟ 💡', 'اقرئي الآية… ثم حلّي «مشكلة وحل» 🌍', 'رتّبي مراحل تنقية المياه بالترتيب 💧', 'صنّفي: وقود أحفوري أم مصدر بديل؟ ⛽', 'طابقي كل مصدر بديل بوصفه ☀️', 'صنّفي كل عمل في قاعدته من القواعد الثلاث ♻️', 'مراجعة الدرس من كتابي ص١٨٣ 📝'];
+const LT_TIPS = ['هذا درسُنا كاملًا في صور… تنقّلي بينها واشرحيها لزميلتك 🗺️', 'نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ ☀️', 'جرّبي المصباحين… أيّهما يهدر طاقة أقل؟ 💡', 'اقرئي الآية… ثم حلّي «مشكلة وحل» 🌍', 'رتّبي مراحل تنقية المياه بالترتيب 💧', 'صنّفي: وقود أحفوري أم مصدر بديل؟ ⛽', 'طابقي كل مصدر بديل بوصفه ☀️', 'جرّبي كل طاقة: حرّكي المؤشر وراقبي المصباح ⚡', 'صنّفي كل عمل في قاعدته من القواعد الثلاث ♻️', 'مراجعة الدرس من كتابي ص١٨٣ 📝'];
 const done = new Set();
 let cur = 0;
 function teach(i) {
