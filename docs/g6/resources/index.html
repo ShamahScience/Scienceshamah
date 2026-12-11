@@ -813,6 +813,9 @@
   .slide.vslide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 14px; background: #0b2e1a; }
   .slide.vslide .wtnbtn { top: 10px; }
 
+  .slide.izz.on { display: flex; align-items: center; justify-content: center; background: #0f4a3c; border-radius: 14px; }
+  .slide.izz > img { position: static; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+
 </style>
 </head>
 <body data-env="sky">
@@ -842,6 +845,7 @@
     <div class="slide"><img src="../soil/img/morning.jpg" alt="صباح العلم والعطاء"></div>
     <div class="slide"><img src="../soil/img/greet.jpg" alt="صباح الخير طالباتي الجميلات"></div>
     <div class="slide"><img src="../soil/img/rules.jpg" alt="القوانين الصفية"></div>
+    <div class="slide izz"><img src="img/izz.jpg" alt="يا مال العز… شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد"></div>
     <div class="slide"><button class="btn main wtnbtn" onclick="openVid('../soil/vid/flag.mp4')">🎬 شغّلي النشيد الوطني</button><img src="../soil/img/flag.jpg" alt="رب اجعل هذا البلد آمنا"></div>
     <div class="slide wtn"><button class="btn main wtnbtn" onclick="openVid('../soil/vid/watan.mp4')">🎬 شغّلي فيديو «وطني أحبك لا بديل»</button><div class="wbox"><img src="../soil/img/watan.jpg" alt="وطني أحبك لا بديل"><button class="wplay" onclick="openVid('../soil/vid/watan.mp4')" title="تشغيل الفيديو"></button></div></div>
     <div class="slide vslide"><video id="tvid" src="vid/intro.mp4" poster="img/intro_poster.jpg" controls playsinline preload="metadata"></video><button class="btn main wtnbtn" onclick="const v=document.getElementById('tvid');v.currentTime=0;v.muted=false;v.play()">🎬 التمهيد: شغّلي الفيديو</button></div>
@@ -865,7 +869,7 @@
   </div>
   <div class="dots">
     <button class="btn" onclick="slide(-1)">→ السابق</button>
-    <span id="dotT">١ / ١٠</span>
+    <span id="dotT">١ / ١١</span>
     <button class="btn main" onclick="slide(1)">التالي ←</button>
   </div>
 </section>
