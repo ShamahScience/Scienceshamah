@@ -19,6 +19,14 @@ const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const T = o => Object.assign({ fontFace: FONT, rtlMode: true, lang: 'ar-SA', align: 'right', color: K.ink, margin: 6 }, o);
 const IMG = n => __dirname + '/clip/' + n;
 
+pres.defineSlideMaster({
+  title: 'MAIN', background: { color: K.cream },
+  objects: [
+    { rect: { x: 0, y: 0, w: W, h: 0.95, fill: { color: K.paper }, line: { color: K.paper, width: 0.5 } } },
+    { image: { x: 0.12, y: 0.03, w: 0.73, h: 0.9, path: IMG('researcher.png'), altText: 'الباحثة' } },
+    { text: { text: 'إعداد: أ/ شامه البقمي', options: { x: 4.4, y: 6.93, w: 4.5, h: 0.46, fontFace: FONT, fontSize: 16, bold: true, color: K.purple, align: 'center', valign: 'middle', rtlMode: true, lang: 'ar-SA' } } }
+  ]
+});
 const SL = [];
 const add = (id, fn, opt = {}) => SL.push({ id, fn, opt });
 const IDX = {};
@@ -26,14 +34,11 @@ const go = id => ({ slide: IDX[id] });
 
 /* ---------- helpers ---------- */
 function frame(s, ctx, title, color, o = {}) {
-  s.background = { color: K.cream };
-  s.addShape('rect', { x: 0, y: 0, w: W, h: 0.95, fill: { color: K.paper }, line: { color: K.paper, width: 0.5 } });
   s.addShape('rect', { x: 0, y: 0.95, w: W, h: 0.07, fill: { color }, line: { color, width: 0.5 } });
-  s.addText(title, T({ x: 3.3, y: 0.1, w: 9.68, h: 0.76, fontSize: o.titleSize || 28, bold: true, valign: 'middle', color: K.ink }));
-  if (ctx.page) s.addText('الكتاب المدرسي ص ' + ctx.page, T({ shape: 'roundRect', rectRadius: 0.2, x: 0.35, y: 0.24, w: 2.75, h: 0.48, fill: { color: K.goldSoft }, line: { color: K.gold, width: 1 }, fontSize: 14, bold: true, align: 'center', valign: 'middle', color: '7A5600' }));
+  s.addText(title, T({ x: 3.75, y: 0.1, w: 9.23, h: 0.76, fontSize: o.titleSize || 28, bold: true, valign: 'middle', color: K.ink }));
+  if (ctx.page) s.addText('الكتاب المدرسي ص ' + ctx.page, T({ shape: 'roundRect', rectRadius: 0.2, x: 1.0, y: 0.24, w: 2.6, h: 0.48, fill: { color: K.goldSoft }, line: { color: K.gold, width: 1 }, fontSize: 14, bold: true, align: 'center', valign: 'middle', color: '7A5600' }));
   // footer
   s.addText([{ text: 'القائمة', options: { hyperlink: go('menu') } }], T({ shape: 'roundRect', rectRadius: 0.2, x: 0.35, y: 6.95, w: 1.35, h: 0.42, fill: { color: K.purple }, line: { color: K.purple, width: 1 }, color: K.paper, fontSize: 13, bold: true, align: 'center', valign: 'middle', objectName: 'lnk' }));
-  s.addText('إعداد: أ/ شامه البقمي', T({ x: 4.9, y: 6.95, w: 3.5, h: 0.42, fontSize: 13, bold: true, color: K.purple, align: 'center', valign: 'middle' }));
   s.addText(AR(ctx.n), T({ x: 12.3, y: 6.95, w: 0.7, h: 0.42, fontSize: 12, color: K.muted, align: 'center', valign: 'middle' }));
 }
 function strat(s, name) {
@@ -80,6 +85,7 @@ const notes = (s, t) => s.addNotes(t);
 add('cover', (s, ctx) => {
   s.background = { color: '1E2A4A' };
   s.addImage({ path: IMG('pcover.jpg'), x: 0, y: 0, w: W, h: H, altText: 'مدينة الطاقة الذكية', objectName: 'img' });
+  s.addText('إعداد: أ/ شامه البقمي', T({ shape: 'roundRect', rectRadius: 0.3, x: 0.35, y: 6.92, w: 3.2, h: 0.45, fill: { color: K.purple }, line: { color: 'FFFFFF', width: 1.5 }, color: K.paper, fontSize: 15, bold: true, align: 'center', valign: 'middle' }));
   s.addText([{ text: 'ابدئي الرحلة', options: { hyperlink: go('journey') } }], T({ shape: 'roundRect', rectRadius: 0.3, x: 5.37, y: 6.62, w: 2.6, h: 0.6, fill: { color: 'F2B705' }, line: { color: 'FFFFFF', width: 2 }, color: '2A2440', fontSize: 20, bold: true, align: 'center', valign: 'middle', objectName: 'lnk' }));
 }, { notes: 'الغلاف: مدينة الطاقة الذكية – مصادر الطاقة. الزمن: دقيقة.\nراجعي القوانين الصفية مع الطالبات، ثم اسألي: «كيف ننقذ مدينتنا من التلوث؟»' });
 
@@ -571,14 +577,15 @@ add('home', (s, ctx) => {
   frame(s, ctx, 'الواجب المنزلي', K.teal);
   box(s, 'حلّ الواجب في منصة مدرستي.', 0.35, 1.7, 12.63, 0.9, { fill: K.tealSoft, line: K.teal, size: 22, bold: true, align: 'center' });
   box(s, [{ text: 'مهمة منزلية: ', options: { bold: true, color: K.teal } }, { text: 'أبحث مع أسرتي عن طريقة نستعمل بها الوقود الأحفوري في المنزل، وأقترح طريقة من الكتاب للحدّ من هدر الطاقة.' }], 0.35, 2.85, 12.63, 1.1, { fill: K.paper, line: K.teal, size: 18 });
-  s.addText('شكرًا لكنّ يا مستكشفات مدينة الطاقة', T({ x: 0.35, y: 4.35, w: 12.63, h: 0.9, fontSize: 30, bold: true, color: K.purple, align: 'center', valign: 'middle' }));
-  s.addText('أ/ شامه البقمي', T({ x: 0.35, y: 5.3, w: 12.63, h: 0.7, fontSize: 26, bold: true, color: K.gold, align: 'center', valign: 'middle' }));
+  s.addImage(Object.assign({ path: IMG('researcher.png'), altText: 'الباحثة', objectName: 'img' }, fit('researcher.png', 0.5, 4.05, 2.4, 2.75)));
+  s.addText('شكرًا لكنّ يا مستكشفات مدينة الطاقة', T({ x: 3.1, y: 4.1, w: 9.88, h: 0.8, fontSize: 30, bold: true, color: K.purple, align: 'center', valign: 'middle' }));
+  s.addText([{ text: 'إعداد المعلمة', options: { fontSize: 18, color: K.paper, breakLine: true } }, { text: 'أ/ شامه البقمي', options: { fontSize: 34, color: 'FFE08A' } }], T({ shape: 'roundRect', rectRadius: 0.25, x: 4.6, y: 5.0, w: 6.9, h: 1.55, fill: { color: K.purple }, line: { color: K.gold, width: 3 }, bold: true, align: 'center', valign: 'middle' }));
 }, { notes: 'الواجب المنزلي في منصة مدرستي، والختام.' });
 
 /* ======================= build ======================= */
 SL.forEach((d, i) => { IDX[d.id] = i + 1; });
 SL.forEach((d, i) => {
-  const s = pres.addSlide();
+  const s = pres.addSlide({ masterName: 'MAIN' });
   const ctx = { n: i + 1, page: d.opt.page };
   d.fn(s, ctx);
   if (d.opt.notes) notes(s, d.opt.notes);
