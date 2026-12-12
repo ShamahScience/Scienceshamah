@@ -119,7 +119,17 @@ function tone(fs, d = .14, type = 'triangle') {
       g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + d); t += d * .8; });
   } catch (e) {}
 }
-const yay = () => tone([523, 659, 784, 1047]), oops = () => tone([330, 262], .2), tick = () => tone([880], .05, 'square');
+// sound effects without music: claps, pops, whooshes and soft clicks made from noise
+let MUTE = false;
+function noiseFx(len, shape, type, freq, vol, at = 0) {
+  if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol;
+    s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {}
+}
+const claps = (n, spread, vol = .3) => { for (let k = 0; k < n; k++) noiseFx(.03, x => Math.pow(1 - x, 4), 'bandpass', 1400 + Math.random() * 1600, vol * (.7 + Math.random() * .5), Math.random() * spread); };
+const yay = () => claps(16, .8), oops = () => noiseFx(.18, x => Math.pow(1 - x, 2), 'lowpass', 260, .5), tick = () => noiseFx(.025, x => Math.pow(1 - x, 6), 'highpass', 2500, .3);
 function leaves(c) {
   const box = $('leafs'); box.innerHTML = Array.from({length: 30}, (_, i) => `<span style="left:${Math.random() * 100}%;background:${i % 3 ? '#56B33D' : c};animation-delay:${Math.random() * .6}s"></span>`).join('');
   setTimeout(() => box.innerHTML = '', 2600);

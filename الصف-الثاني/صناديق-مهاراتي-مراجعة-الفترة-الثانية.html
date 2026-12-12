@@ -134,7 +134,7 @@ main{position:relative;z-index:1;padding-block:clamp(16px,3vh,32px) 32px}
 <header class="pad">
   <div><h1>صَنَادِيقُ مَهَارَاتِي</h1><p class="sub">مراجعة تفاعلية · العلوم · الصف الثاني · مهارات الفترة الثانية</p></div>
   <div class="shelf" id="shelf" aria-label="جوائزنا"></div>
-  <button class="hbtn" id="toVideo">الْفِيدْيُو</button><button class="hbtn" id="toStage">الْمَسْرَحُ</button><span class="sig">أ/ شامه البقمي</span>
+  <button class="hbtn" id="mute" aria-pressed="false">الْأَصْوَاتُ: تَعْمَلُ</button><button class="hbtn" id="toVideo">الْفِيدْيُو</button><button class="hbtn" id="toStage">الْمَسْرَحُ</button><span class="sig">أ/ شامه البقمي</span>
 </header>
 <main class="pad">
   <p class="hello">تِسْعَةُ صَنَادِيقِ مُفَاجَآتٍ… فِي كُلِّ صُنْدُوقٍ مَهَارَةٌ وَلُعْبَةٌ وَجَائِزَةٌ! اخْتَرْنَ صُنْدُوقًا.</p>
@@ -232,15 +232,24 @@ function notes(seq, type = 'sine', vol = .16) {
       g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + d * 1.6); o.connect(g); o2.connect(g); g.connect(ac.destination); o.start(t); o2.start(t); o.stop(t + d * 1.7); o2.stop(t + d * 1.7); } t += d; });
   } catch (e) {}
 }
+// sound effects without music: claps, pops, whooshes and soft clicks made from noise
+let MUTE = false;
+function noiseFx(len, shape, type, freq, vol, at = 0) {
+  if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol;
+    s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {}
+}
+const claps = (n, spread, vol = .3) => { for (let k = 0; k < n; k++) noiseFx(.03, x => Math.pow(1 - x, 4), 'bandpass', 1400 + Math.random() * 1600, vol * (.7 + Math.random() * .5), Math.random() * spread); };
 const S = {
-  open: () => notes([[523, .09], [659, .09], [784, .09], [1047, .2]], 'triangle'),
-  good: () => notes([[784, .1], [988, .1], [1175, .22]], 'sine', .2),
-  oops: () => notes([[392, .14], [330, .22]], 'triangle', .12),
-  pop: () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const b = ac.createBuffer(1, 4000, ac.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < 4000; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 4000, 3); const s = ac.createBufferSource(), g = ac.createGain(); g.gain.value = .5; s.buffer = b; s.connect(g).connect(ac.destination); s.start(); } catch (e) {} },
-  tap: () => notes([[880, .06]], 'sine', .1),
-  prize: () => notes([[659, .12], [784, .12], [880, .12], [1047, .12], [880, .12], [1047, .12], [1319, .36]], 'triangle', .18),
-  finale: () => notes([[523, .15], [523, .15], [587, .3], [523, .3], [698, .3], [659, .5], [523, .15], [523, .15], [587, .3], [523, .3], [784, .3], [698, .6]], 'triangle', .18)
+  open: () => noiseFx(.45, x => Math.sin(Math.PI * x), 'bandpass', 900, .35),
+  good: () => claps(14, .7),
+  oops: () => noiseFx(.18, x => Math.pow(1 - x, 2), 'lowpass', 260, .5),
+  pop: () => noiseFx(.09, x => Math.pow(1 - x, 3), 'highpass', 600, .55),
+  tap: () => noiseFx(.025, x => Math.pow(1 - x, 6), 'highpass', 2500, .3),
+  prize: () => claps(40, 1.8),
+  finale: () => claps(80, 3.2)
 };
 
 // ---------- state
@@ -365,14 +374,7 @@ function stage() {
   $('bunting').innerHTML = '<path d="M0 4q500 30 1000 0" stroke="#fff" stroke-width="2" fill="none"/>' + Array.from({length: 20}, (_, i) => { const x = i * 50 + 6, y = 4 + Math.sin(i / 19 * Math.PI) * 14; return `<path d="M${x} ${y}h36l-18 26z" fill="${C[i % 5]}"/>`; }).join('');
   $('notes').innerHTML = MSG.map((_, i) => `<button class="note" data-m="${i}" aria-label="رسالة ${AR(i + 1)}"><span class="k">${AR(i + 1)}</span>${ENV(['#FFE08A', '#FFC1D9', '#C9E6FF', '#C8F2E2', '#E3D4FF'][i % 5])}</button>`).join('');
 }
-function applause() {
-  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-    for (let k = 0; k < 46; k++) { const b = ac.createBuffer(1, 1400, ac.sampleRate), d = b.getChannelData(0);
-      for (let i = 0; i < 1400; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 1400, 4);
-      const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1400 + Math.random() * 1600;
-      g.gain.value = .25 + Math.random() * .2; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + Math.random() * 2.4); }
-  } catch (e) {}
-}
+function applause() { claps(60, 2.6); }
 $('raise').addEventListener('click', () => { $('stage').classList.add('up'); S.finale(); applause(); confetti(140); setTimeout(() => confetti(100), 1400); });
 $('notes').addEventListener('click', e => { const n = e.target.closest('.note'); if (!n || n.classList.contains('open')) return;
   n.classList.add('open'); n.innerHTML = `<p>${MSG[+n.dataset.m]}</p>`; S.prize(); confetti(40); });
@@ -384,6 +386,7 @@ vid.addEventListener('play', () => $('vplay').hidden = true);
 $('vagain').addEventListener('click', () => { vid.currentTime = 0; $('vplay').hidden = true; vid.play().catch(() => {}); });
 $('vnext').addEventListener('click', () => { vid.pause(); $('vstation').hidden = true; });
 $('toVideo').addEventListener('click', () => { $('vstation').hidden = false; vid.currentTime = 0; $('vplay').hidden = false; });
+$('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? 'الْأَصْوَاتُ: مُتَوَقِّفَةٌ' : 'الْأَصْوَاتُ: تَعْمَلُ'; e.target.setAttribute('aria-pressed', MUTE); });
 stage();
 function start(d) { mast(); st = d && Array.isArray(d.done) ? d : fresh(); sky(); wall(); }
 window.claude?.hot?.snapshot?.(() => st);
