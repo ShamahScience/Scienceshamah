@@ -1636,10 +1636,7 @@ function izzDraw() {
   izzWall();
 }
 function izzOpen(b) {
-  if (b.classList.contains('open')) return; b.classList.add('open');
-  try { chime(1); } catch (e) {} confetti();
-  const t = b.querySelector('.it').textContent;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/[^؀-ۿ\s،.…]/g, '')); u.lang = 'ar-SA'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+  if (b.classList.contains('open')) return; b.classList.add('open'); confetti();
 }
 function izzGet() { try { return JSON.parse(localStorage.getItem('izz:msgs') || '[]'); } catch (e) { return []; } }
 function izzWall() {
