@@ -236,6 +236,7 @@
   .cm-bar span { display: inline-block; background: var(--mint); border-radius: 20px; padding: 4px 14px; margin-left: 6px; }
   @media (max-width: 760px) { header { flex-wrap: wrap; } header h1 { font-size: 21px; } header > div { flex: 1 1 60%; } }
   .izz { width: 100%; height: auto; display: block; }
+  .izzv { width: 100%; border-radius: 16px; border: 3px solid var(--green); background: #000; display: block; }
   .izzb { width: 100%; border-radius: 16px; border: 3px solid var(--green); }
   .izzg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
   @media (max-width: 760px) { .izzg { grid-template-columns: 1fr 1fr; } }
@@ -591,7 +592,8 @@ const TF = ['✔ صواب', '✘ خطأ'];
 const STATIONS = [
   { icon: '🇸🇦', name: 'يامال العز: كلمة لجنودنا البواسل', page: 0, html: () => `
     <span class="strat"><b>الاستراتيجية:</b> القيم الوطنية – كلمة من القلب</span><h2>🇸🇦 يامال العز… كلمة لجنودنا البواسل</h2>
-    <img class="izzb" src="img/izz.jpg" alt="يامال العز نردّدها.. وجنودنا تجسّدها">
+    <video class="izzv" src="img/izz.mp4" poster="img/izz-poster.jpg" controls playsinline preload="metadata"></video>
+    <div class="cap">🎬 شكرًا لجنودنا البواسل – اضغطي ▶ للتشغيل</div>
     <p style="margin:8px 0 4px">اضغطي كل كلمة… واقرئي رسالتنا لأبطالنا على الحدود 💚</p>
     <div class="izzg">${IZZ.map(([i, w, t]) => `<button class="izzw" onclick="izzTap(this)"><span class="w">${i} ${w}</span><span class="t">${t}</span></button>`).join('')}</div>
     <div class="note2" id="izzMsg" style="display:none;text-align:center">🇸🇦 <b>حفظ الله بلادنا وجنودنا… ودام عزّك يا وطن</b> 💚</div>` },
