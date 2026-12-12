@@ -837,6 +837,9 @@
 
   .izzv { flex: none; text-align: center; margin: 8px 0; } .izzv video { width: min(100%, 720px); max-height: 46vh; border-radius: 16px; border: 4px solid #1b6e3a; background: #000; }
 
+  .izzv2 { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; } @media (max-width: 760px) { .izzv2 { grid-template-columns: 1fr; } }
+  .izzv2 .izzv { margin: 0; } .izzv h4 { margin: 0 0 4px; color: #1b6e3a; font-size: 18px; } .izzv2 .izzv video { width: 100%; max-height: 40vh; }
+
 </style>
 </head>
 <body data-env="sky">
@@ -1500,7 +1503,8 @@ const STATIONS = [
   { icon: '🇸🇦', name: 'محطة وطنية: يا مال العز', page: 0, html: () => `
     <span class="strat"><b>الاستراتيجية:</b> القيم الوطنية – أعبّرُ عن مشاعري</span><h2>🇸🇦 يا مال العز… ماذا نقولُ لجنودِنا البواسل؟</h2>
     <div class="izzs"><img src="img/izz.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها" onclick="zoom(this.src)"></div>
-    <div class="izzv"><video src="vid/izz.mp4" poster="img/izz_poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="izzv2"><div class="izzv"><h4>🎬 شكرًا لجنودِنا البواسل</h4><video src="vid/izz.mp4" poster="img/izz_poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="izzv"><h4>🖼️ معرضُ يا مالَ العزّ</h4><video src="vid/izz_gallery.mp4" poster="img/izz_gallery.jpg" controls playsinline preload="metadata"></video></div></div>
     <p class="izzp">💌 اختاري رسالةً وافتحيها… ثمّ اكتبي رسالتَكِ أنتِ لجنودِنا البواسل</p>
     <div class="izzm" id="izzM"></div>
     <div class="izzw"><h3>✍️ رسالتي لجنودِنا البواسل</h3><textarea id="izzT" maxlength="160" placeholder="اكتبي هنا… مثلًا: شكرًا لكم يا أبطال، أنتم فخرُنا ودرعُ وطنِنا 💚"></textarea>
