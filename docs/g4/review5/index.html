@@ -236,6 +236,14 @@
   .cm-bar span { display: inline-block; background: var(--mint); border-radius: 20px; padding: 4px 14px; margin-left: 6px; }
   @media (max-width: 760px) { header { flex-wrap: wrap; } header h1 { font-size: 21px; } header > div { flex: 1 1 60%; } }
   .izz { width: 100%; height: auto; display: block; }
+  .izzb { width: 100%; border-radius: 16px; border: 3px solid var(--green); }
+  .izzg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+  @media (max-width: 760px) { .izzg { grid-template-columns: 1fr 1fr; } }
+  .izzw { font: inherit; cursor: pointer; border: 3px solid var(--green); background: linear-gradient(#2f8a3a, #1b5e20); color: #fff; border-radius: 18px; padding: 12px 8px; min-height: 96px; box-shadow: 0 5px 0 #0f3a13; transition: transform .2s; }
+  .izzw .w { font-size: 22px; display: block; } .izzw .t { display: none; font-size: 16px; line-height: 1.7; }
+  .izzw:active { transform: translateY(3px); }
+  .izzw.open { background: #fff; color: var(--green); border-color: var(--gold); box-shadow: 0 5px 0 #e2b733; }
+  .izzw.open .w { font-size: 17px; color: var(--pink); } .izzw.open .t { display: block; }
   .gtab .flip { margin: 6px 0; padding: 6px 10px; }
 </style>
 </head>
@@ -267,6 +275,7 @@
       <span class="strat"><b>الاستراتيجية:</b> أهدافي اليوم</span>
       <h2>🎯 في نهاية الدرس أستطيع أن:</h2>
       <ol>
+        <li>أعبّر عن شكري واعتزازي بجنودنا البواسل.</li>
         <li>أنظّم أفكار الدرسين في خريطة مفاهيمية.</li>
         <li>أراجع مفردات الفصل الخامس.</li>
         <li>أطبّق مهارات التفكير على أسئلة المراجعة.</li>
@@ -562,8 +571,30 @@ function vPick(w, b) {
     if (vDone.size === VOC.length) confetti();
   } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); const m = document.getElementById('vmsg'); m.className = 'msg bad'; m.textContent = 'حاولي مرة أخرى 💡'; }
 }
+// ───── Yamal Al-Izz: tap a word to reveal a message for our soldiers
+const IZZ = [
+  ['💚', 'شكرًا', 'شكرًا لأبطالنا على الحدود… تسهرون لننام آمنين.'],
+  ['🇸🇦', 'عزّ', 'يامال العزّ نردّدها… وجنودنا تجسّدها.'],
+  ['🦅', 'شموخ', 'شامخون كجبال وطننا، ثابتون كرايته الخضراء.'],
+  ['🛡️', 'حماة الوطن', 'أنتم الدرع الحصين لبلاد الحرمين الشريفين.'],
+  ['⭐', 'فخر', 'نفخر بكم يا أبطال الوطن، ونرفع رؤوسنا بكم عاليًا.'],
+  ['🤲', 'دعاء', 'اللهم احفظ جنودنا وانصرهم، وردّهم إلى أهلهم سالمين غانمين.'],
+  ['🌙', 'وفاء', 'لن ننسى تضحياتكم، وسنحفظ الوطن بعلمنا وأخلاقنا.'],
+  ['💪', 'همّة', 'أنتم تحمون الحدود… ونحن نبني المستقبل بالعلم.'],
+];
+function izzTap(b) {
+  b.classList.add('open');
+  if (!b.dataset.got) { b.dataset.got = 1; award(1, b); }
+  if (document.querySelectorAll('.izzw.open').length === IZZ.length) { confetti(); const m = document.getElementById('izzMsg'); if (m) m.style.display = 'block'; }
+}
 const TF = ['✔ صواب', '✘ خطأ'];
 const STATIONS = [
+  { icon: '🇸🇦', name: 'يامال العز: كلمة لجنودنا البواسل', page: 0, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> القيم الوطنية – كلمة من القلب</span><h2>🇸🇦 يامال العز… كلمة لجنودنا البواسل</h2>
+    <img class="izzb" src="img/izz.jpg" alt="يامال العز نردّدها.. وجنودنا تجسّدها">
+    <p style="margin:8px 0 4px">اضغطي كل كلمة… واقرئي رسالتنا لأبطالنا على الحدود 💚</p>
+    <div class="izzg">${IZZ.map(([i, w, t]) => `<button class="izzw" onclick="izzTap(this)"><span class="w">${i} ${w}</span><span class="t">${t}</span></button>`).join('')}</div>
+    <div class="note2" id="izzMsg" style="display:none;text-align:center">🇸🇦 <b>حفظ الله بلادنا وجنودنا… ودام عزّك يا وطن</b> 💚</div>` },
   { icon: '🗺️', name: 'الخريطة المفاهيمية للفصل', page: 0, html: () => `
     <span class="strat"><b>الاستراتيجية:</b> الخريطة المفاهيمية – أنظّم أفكاري</span><h2>🗺️ خريطة الفصل الخامس: التغذية والصحة</h2>
     <p style="margin:0 0 6px">تذكّري الدرسين معًا: فكّري في كل بطاقة ❓ أولًا… ثم اضغطيها لتتأكدي 🌟</p>${cmap()}`, after: () => { cmOpen = 0; cmCount(); } },
