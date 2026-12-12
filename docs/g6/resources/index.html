@@ -820,6 +820,21 @@
   .izzb img { height: 15vh; max-height: 130px; min-height: 56px; max-width: 100%; width: auto; object-fit: contain; display: inline-block; }
   @media (min-width: 900px) and (orientation: landscape) { .izzb img { height: 13vh; } }
 
+  .izzs { background: #2f6e60; border-radius: 16px; text-align: center; line-height: 0; overflow: hidden; } .izzs img { width: 100%; max-height: 22vh; object-fit: contain; cursor: zoom-in; }
+  .izzp { text-align: center; font-size: 18px; color: #1b5e20; margin: 6px 0; }
+  .izzm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } @media (max-width: 760px) { .izzm { grid-template-columns: 1fr 1fr; } }
+  .izzc { position: relative; min-height: 96px; border: 3px solid #1b6e3a; border-radius: 16px; background: linear-gradient(160deg, #fffaf0, #e7f5ea); cursor: pointer; font: inherit; padding: 8px; transition: transform .2s; }
+  .izzc:hover { transform: translateY(-3px); } .izzc .ie { font-size: 40px; display: block; } .izzc .in { position: absolute; top: 4px; right: 8px; color: #1b6e3a; font-size: 15px; }
+  .izzc .it { display: none; font-size: 16.5px; line-height: 1.7; color: #1a3d2a; }
+  .izzc.open { background: #fff; border-color: #c9a227; box-shadow: 0 0 0 3px #f5c24255; } .izzc.open .ie, .izzc.open .in { display: none; } .izzc.open .it { display: block; animation: pop .4s; }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+  .izzw { margin-top: 10px; background: #fff; border: 3px dashed #1b6e3a; border-radius: 16px; padding: 8px 12px; } .izzw h3 { margin: 0 0 6px; color: #1b6e3a; }
+  .izzw textarea { width: 100%; min-height: 70px; font: inherit; font-size: 18px; border: 2px solid #8CC46E; border-radius: 12px; padding: 6px 10px; resize: vertical; box-sizing: border-box; }
+  .izzwall { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 8px; }
+  .izzn { background: #e7f5ea; border-right: 6px solid #1b6e3a; border-radius: 12px; padding: 6px 10px; font-size: 17px; line-height: 1.7; } .izzn small { display: block; color: #6b7a6f; font-size: 13px; } .izze { color: #888; text-align: center; }
+  #stBody > .box { overflow-y: auto; }
+  .izzs, .izzp, .izzm, .izzw { flex: none; }
+
 </style>
 </head>
 <body data-env="sky">
@@ -1478,6 +1493,13 @@ SHINT.r3 = ['الترشيد: تقليلُ كمياتِ الموادِّ والط
 
 // ───── المحطات
 const STATIONS = [
+  { icon: '🇸🇦', name: 'محطة وطنية: يا مال العز', page: 0, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> القيم الوطنية – أعبّرُ عن مشاعري</span><h2>🇸🇦 يا مال العز… ماذا نقولُ لجنودِنا البواسل؟</h2>
+    <div class="izzs"><img src="img/izz.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها" onclick="zoom(this.src)"></div>
+    <p class="izzp">💌 اختاري رسالةً وافتحيها… ثمّ اكتبي رسالتَكِ أنتِ لجنودِنا البواسل</p>
+    <div class="izzm" id="izzM"></div>
+    <div class="izzw"><h3>✍️ رسالتي لجنودِنا البواسل</h3><textarea id="izzT" maxlength="160" placeholder="اكتبي هنا… مثلًا: شكرًا لكم يا أبطال، أنتم فخرُنا ودرعُ وطنِنا 💚"></textarea>
+      <div class="rrow"><button class="btn main" onclick="izzAdd()">💌 أرسلي رسالتي</button><button class="btn" onclick="izzClear()">🧹 مسح الرسائل</button></div><div class="izzwall" id="izzW"></div></div>`, after: () => izzDraw() },
   { icon: '🗺️', name: 'الملخص البصري للدرس', page: 176, html: () => `
     <span class="strat"><b>الاستراتيجية:</b> المنظّم البصري – الخريطة قبل الرحلة</span><h2>🗺️ درسُنا في صور: حمايةُ الموارد</h2>
     <div id="mpGal"></div>`, after: () => mpGal('mpGal', 0) },
@@ -1568,7 +1590,7 @@ const STATIONS = [
       ${flip('العلوم والرياضيات: تنتجُ عائلةٌ ٦٤ كجم نفاياتٍ أسبوعيًّا، وتدوّرُ ربعَها. كم كجم تتخلّصُ منه؟', 'تُدوِّرُ ٦٤ × ¼ = ١٦ كجم، وتتخلّصُ من ٦٤ − ١٦ = ٤٨ كجم أسبوعيًّا.', 'العلوم والرياضيات')}
     </div></div>` },
 ];
-const LT_TIPS = ['هذا درسُنا كاملًا في صور… تنقّلي بينها واشرحيها لزميلتك 🗺️', 'نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ ☀️', 'جرّبي المصباحين… أيّهما يهدر طاقة أقل؟ 💡', 'اقرئي الآية… ثم حلّي «مشكلة وحل» 🌍', 'رتّبي مراحل تنقية المياه بالترتيب 💧', 'صنّفي: وقود أحفوري أم مصدر بديل؟ ⛽', 'طابقي كل مصدر بديل بوصفه ☀️', 'جرّبي كل طاقة: حرّكي المؤشر وراقبي المصباح ⚡', 'صنّفي كل عمل في قاعدته من القواعد الثلاث ♻️', 'مراجعة الدرس من كتابي ص١٨٣ 📝'];
+const LT_TIPS = ['يا مال العز… افتحي رسالة، ثم اكتبي رسالتك لجنودنا البواسل 🇸🇦', 'هذا درسُنا كاملًا في صور… تنقّلي بينها واشرحيها لزميلتك 🗺️', 'نبدأ بسؤال «أنظر وأتساءل»… وما مفردات درسنا؟ ☀️', 'جرّبي المصباحين… أيّهما يهدر طاقة أقل؟ 💡', 'اقرئي الآية… ثم حلّي «مشكلة وحل» 🌍', 'رتّبي مراحل تنقية المياه بالترتيب 💧', 'صنّفي: وقود أحفوري أم مصدر بديل؟ ⛽', 'طابقي كل مصدر بديل بوصفه ☀️', 'جرّبي كل طاقة: حرّكي المؤشر وراقبي المصباح ⚡', 'صنّفي كل عمل في قاعدته من القواعد الثلاث ♻️', 'مراجعة الدرس من كتابي ص١٨٣ 📝'];
 const done = new Set();
 let cur = 0;
 function teach(i) {
@@ -1583,7 +1605,7 @@ function ltSay() {
 }
 function station(i) {
   cur = i; done.add(i);
-  $('#stList').innerHTML = STATIONS.map((s, k) => `<button class="st ${k === i ? 'on' : ''} ${done.has(k) ? 'done' : ''}" onclick="station(${k})"><span class="n">ص${ar(s.page)}</span>${s.icon} ${s.name}</button>`).join('');
+  $('#stList').innerHTML = STATIONS.map((s, k) => `<button class="st ${k === i ? 'on' : ''} ${done.has(k) ? 'done' : ''}" onclick="station(${k})"><span class="n">${s.page ? 'ص' + ar(s.page) : '🇸🇦'}</span>${s.icon} ${s.name}</button>`).join('');
   const s = STATIONS[i]; document.body.dataset.env = 'sky';
   $('#stBody').innerHTML = `<div class="box">${s.html()}<div class="nav">
     ${i > 0 ? `<button class="btn" onclick="station(${i - 1})">→ المحطة السابقة</button>` : ''}
@@ -1593,6 +1615,42 @@ function station(i) {
   if (document.querySelector('#stBody .pagecol img.page')) { try { readingBoard(i); } catch (e) {} }
   if (window.innerWidth < 860 && $('#stations').classList.contains('on')) $('#stBody').scrollIntoView({ behavior: 'smooth' });
 }
+
+
+// ───── المحطة الوطنية: رسائل إلى جنودنا البواسل
+const IZZ = [
+  ['🛡️', 'يا أبطالَنا على الحدود… أنتم الدرعُ الذي ننامُ في أمانِه، شكرًا لكم من القلب.'],
+  ['🇸🇦', 'يا مالَ العزّ… أنتم عزُّ الوطنِ وفخرُه، حفظكم اللهُ وسدّدَ رميَكم.'],
+  ['🤲', 'ندعو لكم في صلاتِنا: اللهمّ احفظْ جنودَنا البواسل، وانصرْهم، وردَّهم إلى أهلِهم سالمين.'],
+  ['💚', 'كلُّ صباحٍ نذهبُ فيه إلى المدرسةِ آمنين… هو بفضلِ اللهِ ثمّ بفضلِكم.'],
+  ['🌟', 'أنتم القدوةُ في الشجاعةِ والإخلاص، وسنكونُ مثلَكم في حبِّ الوطنِ والتفاني له.'],
+  ['📚', 'سنحفظُ الوطنَ بالعلمِ والاجتهاد… كما تحفظونَه أنتم بالثباتِ على الجبهات.'],
+  ['🏅', 'شكرًا لكلِّ جنديٍّ سهرَ لننام، وتعبَ لنرتاح… أنتم أبطالُنا الحقيقيون.'],
+  ['🌴', 'وطنٌ فيه رجالٌ مثلُكم لا يُخاف عليه… دمتم عزًّا ودامتِ السعوديةُ شامخة.'],
+];
+function izzDraw() {
+  const m = document.getElementById('izzM'); if (!m) return;
+  m.innerHTML = IZZ.map(([e, t], k) => `<button class="izzc" onclick="izzOpen(this)"><span class="ie">💌</span><span class="in">${ar(k + 1)}</span><span class="it">${e} ${t}</span></button>`).join('');
+  izzWall();
+}
+function izzOpen(b) {
+  if (b.classList.contains('open')) return; b.classList.add('open');
+  try { chime(1); } catch (e) {} confetti();
+  const t = b.querySelector('.it').textContent;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/[^؀-ۿ\s،.…]/g, '')); u.lang = 'ar-SA'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+}
+function izzGet() { try { return JSON.parse(localStorage.getItem('izz:msgs') || '[]'); } catch (e) { return []; } }
+function izzWall() {
+  const w = document.getElementById('izzW'); if (!w) return; const L = izzGet();
+  w.innerHTML = L.length ? L.map((t) => `<div class="izzn">💌 ${t.replace(/[<>&]/g, '')}<small>– من طالبات الصف السادس 🇸🇦</small></div>`).join('') : '<p class="izze">لم تُكتبْ رسائلُ بعد… كوني الأولى! ✨</p>';
+}
+function izzAdd() {
+  const ta = document.getElementById('izzT'); const t = (ta.value || '').trim();
+  if (t.length < 3) { ta.focus(); ta.placeholder = 'اكتبي رسالتك أولًا 💚'; return; }
+  const L = izzGet(); L.unshift(t.slice(0, 160)); try { localStorage.setItem('izz:msgs', JSON.stringify(L.slice(0, 40))); } catch (e) {}
+  ta.value = ''; izzWall(); try { award(2, document.getElementById('izzW')); } catch (e) {} confetti();
+}
+function izzClear() { if (confirm('مسح كل الرسائل المكتوبة على هذا الجهاز؟')) { try { localStorage.removeItem('izz:msgs'); } catch (e) {} izzWall(); } }
 
 // ───── الألعاب
 const GAMES = {
