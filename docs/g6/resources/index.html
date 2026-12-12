@@ -1385,7 +1385,9 @@ function enGal(id, k) {
   if ($e('enRs')) $e('enRs').onclick = () => { enS.fuel = 0; enS.car = 380; enS.drive = false; const c = $e('enCorn'); if (c) c.style.opacity = 1; };
   function say(t, ok) { const m = $e('enMsg'); if (m) { m.className = 'msg ' + (ok ? 'good' : 'bad'); m.textContent = t; } }
   function once(key, t) { if (!enS.msgDone[key]) { enS.msgDone[key] = 1; say(t, true); try { lgood(el.querySelector('.ensc')); } catch (e) {} } }
+  const svg0 = document.getElementById('enSvg');
   function frame() {
+    if (!svg0.isConnected) return;
     enS.t++; const v = R ? +R.value / 100 : 0; let p = 0;
     if (E.k === 'sun') {
       const sun = enS.night ? 0 : v; $e('enSun').style.opacity = enS.night ? .08 : .35 + .65 * v; $e('enDark').setAttribute('opacity', enS.night ? .6 : 0); $e('enMoon').setAttribute('opacity', enS.night ? 1 : 0);
