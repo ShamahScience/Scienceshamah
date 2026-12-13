@@ -857,6 +857,15 @@
   #stBody .lt img { width: 64px !important; height: auto !important; }
   #stBody .ltb { animation: ltFade 7s forwards; } #stBody .ltb.pop { animation: ltFade 7s forwards; }
   @keyframes ltFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  /* شاشات الحاسب القصيرة (لابتوب مع شريط المتصفح) */
+  @media (min-width: 900px) and (orientation: landscape) and (max-height: 820px) {
+    .izzb img { height: 7vh; min-height: 40px; }
+    footer { display: none; }
+    #stBody .strat { display: none; } #stBody > .box > h2 { font-size: 19px !important; padding: 2px 10px; }
+    #stBody > .box { padding-top: 6px; padding-bottom: 6px; } #stBody .nav { margin-top: 4px; } #stBody .nav .btn { padding: 2px 14px; }
+    #stBody .pagecol .cap { font-size: 12px; }
+    .list h3 { margin: 2px 0; } .list small { display: none; }
+  }
 
 </style>
 </head>
