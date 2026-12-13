@@ -572,6 +572,12 @@ function vPick(w, b) {
     if (vDone.size === VOC.length) confetti();
   } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); const m = document.getElementById('vmsg'); m.className = 'msg bad'; m.textContent = 'حاولي مرة أخرى 💡'; }
 }
+function vidFull(b) {
+  let v = b.parentElement.previousElementSibling; while (v && v.tagName !== 'VIDEO') v = v.previousElementSibling;
+  if (!v) return;
+  if (v.requestFullscreen) v.requestFullscreen().then(() => v.play()).catch(() => {});
+  else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); v.play(); }
+}
 // ───── Yamal Al-Izz: tap a word to reveal a message for our soldiers
 const IZZ = [
   ['💚', 'شكرًا', 'شكرًا لأبطالنا على الحدود… تسهرون لننام آمنين.'],
@@ -593,9 +599,9 @@ const STATIONS = [
   { icon: '🇸🇦', name: 'يامال العز: كلمة لجنودنا البواسل', page: 0, html: () => `
     <span class="strat"><b>الاستراتيجية:</b> القيم الوطنية – كلمة من القلب</span><h2>🇸🇦 يامال العز… كلمة لجنودنا البواسل</h2>
     <video class="izzv" src="img/izz-named.mp4" poster="img/izz-named.jpg" controls playsinline preload="metadata"></video>
-    <div class="cap">🎬 شكرًا لجنودنا البواسل – اضغطي ▶ للتشغيل</div>
-    <video class="izzv" style="margin-top:12px" src="img/izz-gallery.mp4" poster="img/izz-gallery.jpg" controls playsinline preload="metadata"></video>
-    <div class="cap">🖼️ جولة في معرض «يامال العز» – الابتدائية العشرون</div>
+    <div class="cap">🎬 شكرًا لجنودنا البواسل – اضغطي ▶ للتشغيل</div><div style="text-align:center;margin-top:6px"><button class="btn main" onclick="vidFull(this)">⛶ تكبير الفيديو لملء الشاشة</button></div>
+    <video class="izzv" style="margin-top:12px" src="img/izz-gallery-hd.mp4" poster="img/izz-gallery-hd.jpg" controls playsinline preload="metadata"></video>
+    <div class="cap">🖼️ جولة في معرض «يامال العز» – الابتدائية العشرون</div><div style="text-align:center;margin-top:6px"><button class="btn main" onclick="vidFull(this)">⛶ تكبير الفيديو لملء الشاشة</button></div>
     <p style="margin:8px 0 4px">اضغطي كل كلمة… واقرئي رسالتنا لأبطالنا على الحدود 💚</p>
     <div class="izzg">${IZZ.map(([i, w, t]) => `<button class="izzw" onclick="izzTap(this)"><span class="w">${i} ${w}</span><span class="t">${t}</span></button>`).join('')}</div>
     <div class="note2" id="izzMsg" style="display:none;text-align:center">🇸🇦 <b>حفظ الله بلادنا وجنودنا… ودام عزّك يا وطن</b> 💚</div>` },
