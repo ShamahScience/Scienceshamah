@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض التوعية بالاختبار المعياري – علوم رابع ١٤٤٨هـ</title>
+<link rel="stylesheet" href="std.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1d2a1f; font-family: 'Naskh', Tahoma, serif; font-weight: 700; color: #34405E; overflow: hidden; }
+  .stage { position: absolute; inset: 0; display: grid; place-items: center; }
+  .deck { position: relative; width: min(100vw, 177.78vh); aspect-ratio: 16 / 9; container-type: inline-size; }
+  .slide { position: absolute; inset: 0; display: none; }
+  .slide.on { display: block; animation: fade .45s; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .clip { position: absolute; left: 16.8%; top: 40.0%; width: 14.499999999999998%; height: 29.700000000000003%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: .6cqw; }
+  .clip b { color: #1B5E20; font-size: 1.55cqw; line-height: 1.5; padding: 0 1cqw; }
+  .clip span { color: #6B4FC0; font-size: 1.3cqw; }
+  .content { position: absolute; left: 33.5%; top: 21.5%; width: 62.0%; height: 55.00000000000001%; display: flex; flex-direction: column; gap: 1cqw; }
+  h2 { margin: 0; text-align: center; color: #1B5E20; font-size: 2.9cqw; line-height: 1.5; }
+  .big { text-align: center; color: #C2366F; font-size: 3.6cqw; margin-top: 2cqw; }
+  .big2 { align-self: center; background: #FFF3C4; border: .2cqw solid #B48A14; border-radius: 1.2cqw; padding: .6cqw 2cqw; font-size: 2.3cqw; }
+  .txt { text-align: center; font-size: 1.9cqw; line-height: 1.7; }
+  .txt b, .sol b, .steps b { color: #C2366F; }
+  .cards { display: grid; gap: 1.1cqw; flex: 1; }
+  .cards.c3 { grid-template-columns: repeat(3, 1fr); } .cards.c2 { grid-template-columns: repeat(2, 1fr); }
+  .cards div { border: .2cqw solid; border-radius: 1.3cqw; padding: .8cqw; display: flex; flex-direction: column; justify-content: center; text-align: center; gap: .3cqw; }
+  .cards b { color: #1B5E20; font-size: 2cqw; } .cards span { font-size: 1.55cqw; line-height: 1.6; }
+  .tl { display: flex; align-items: center; gap: .4cqw; margin-top: 1cqw; }
+  .tl > div { flex: 1; background: #F1F4F8; border: .2cqw solid #34405E; border-radius: 1.2cqw; padding: .8cqw .3cqw; text-align: center; display: flex; flex-direction: column; gap: .2cqw; }
+  .tl > div.ok { background: #E3F4D7; border-color: #2F8A3A; } .tl > div.hot { background: #FFF3C4; border-color: #C2366F; transform: scale(1.08); box-shadow: 0 .4cqw 0 #e7a9c1; }
+  .tl em { font-style: normal; font-size: 2cqw; } .tl b { font-size: 1.6cqw; } .tl span { font-size: 1.3cqw; color: #6B4FC0; }
+  .tl i { font-style: normal; color: #e67e22; font-size: 2cqw; }
+  .steps { display: flex; flex-direction: column; gap: .8cqw; }
+  .steps div { display: flex; align-items: center; gap: 1cqw; border-radius: 1.2cqw; padding: .5cqw 1cqw; font-size: 1.9cqw; }
+  .steps em { font-style: normal; color: #fff; width: 3.4cqw; height: 3.4cqw; border-radius: 1cqw; display: grid; place-items: center; flex: none; }
+  .checks { display: flex; flex-direction: column; gap: .45cqw; padding: 0 2cqw; }
+  .checks label { border-radius: 1.2cqw; padding: .3cqw 1.2cqw; font-size: 1.75cqw; cursor: pointer; }
+  .checks input { width: 1.8cqw; height: 1.8cqw; accent-color: #2F8A3A; vertical-align: middle; }
+  .qq { background: #fff; border: .2cqw solid #34405E; border-radius: 1.2cqw; padding: .8cqw 1.2cqw; font-size: 1.9cqw; line-height: 1.7; }
+  .qrow { display: flex; gap: 1.2cqw; align-items: stretch; }
+  .qrow table { border-collapse: collapse; font-size: 1.6cqw; background: #fff; align-self: start; min-width: 34%; }
+  .qrow th, .qrow td { border: .15cqw solid #9cc79a; padding: .4cqw 1cqw; text-align: center; } .qrow th { background: #1B5E20; color: #fff; }
+  .sol { flex: 1; position: relative; background: #FFF3C4; border: .2cqw solid #B48A14; border-radius: 1.2cqw; padding: .6cqw 1.2cqw; font-size: 1.75cqw; line-height: 1.7; cursor: pointer; min-height: 12cqw; }
+  .sol p { margin: .2cqw 0; visibility: hidden; } .sol.open p { visibility: visible; }
+  .sol .cover { position: absolute; inset: 0; display: grid; place-items: center; color: #6B4FC0; font-size: 1.9cqw; } .sol.open .cover { display: none; }
+  .qrbox { display: flex; gap: 2cqw; align-items: center; background: #E3F4D7; border: .2cqw solid #2F8A3A; border-radius: 1.4cqw; padding: 1.2cqw; font-size: 2cqw; line-height: 1.7; }
+  .qrbox img { width: 13cqw; height: 13cqw; border-radius: 1cqw; background: #fff; }
+  .qrbox a { color: #1E7FB8; }
+  .bar { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: #0009; color: #fff; border-radius: 30px; padding: 4px 10px; font-size: 15px; z-index: 5; }
+  .bar button { font: inherit; border: 0; border-radius: 20px; padding: 4px 14px; cursor: pointer; background: #fff; color: #1B5E20; }
+  @media print {
+    @page { size: 13.333in 7.5in; margin: 0; }
+    html, body { overflow: visible; height: auto; background: #fff; }
+    .stage { position: static; display: block; } .deck { width: 13.333in; }
+    .slide { position: relative; display: block !important; width: 13.333in; height: 7.5in; break-after: page; animation: none; }
+    .bar { display: none; } .sol p { visibility: visible; } .sol .cover { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>الترحيب والتهيئة</b><span>نبدأ بحماس!</span></div>
+<div class="content"><h2>استعدّي للاختبار المعياري! 🔬</h2><div class="big">قياس التقدم في العلوم</div><div class="big2">الثلاثاء ٦ رجب ١٤٤٨هـ • ١٥ ديسمبر ٢٠٢٦م</div><div class="txt">العلوم • الصف الرابع الابتدائي • معلمة العلوم: أ/ شامه البقمي</div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>الحوار والمناقشة</b><span>ماذا تعرفين عنه؟</span></div>
+<div class="content"><h2>ما الاختبار المعياري؟</h2><div class="txt">اختبار يقيس قدرتك على <b>توظيف ما تعلّمتِه</b> في مواقف من حياتنا، وليس حفظ الكلمات فقط.</div><div class="cards c3"><div style="background:#E3F4D7;border-color:#2F8A3A"><b>🔎 أفهم الظواهر</b><span>أفهم ما يحدث حولي في الطبيعة وأفسّره علميًّا</span></div><div style="background:#DFF1FB;border-color:#1E7FB8"><b>🧪 أستقصي</b><span>أخطّط تجربة، وألاحظ، وأقيس، وأقرأ النتائج</span></div><div style="background:#FDE4EC;border-color:#C2366F"><b>💡 أستنتج بالدليل</b><span>أبني إجابتي على الأدلة من الجدول والرسم</span></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>خط الزمن</b><span>أين نحن الآن؟</span></div>
+<div class="content"><h2>رحلتنا في الحلقة الأولى 🚂</h2><div class="tl"><div class="ok"><em>✔</em><b>قياس تشخيصي</b><span>١ ديسمبر</span></div><i>←</i><div class="ok"><em>✔</em><b>المعالجة الموجّهة</b><span>٢–١٤ ديسمبر</span></div><i>←</i><div class="hot"><em>📍</em><b>قياس التقدم</b><span>١٥ ديسمبر</span></div><i>←</i><div class=""><em>🛠️</em><b>المعالجة المعمّقة</b><span>١٦–٢٨ ديسمبر</span></div><i>←</i><div class=""><em>🏁</em><b>قياس الأثر</b><span>٢٩ ديسمبر</span></div></div><div class="txt">بعد كل قياس نعرف نقاط قوّتنا، ونتدرّب على المهارات التي نحتاجها 💪</div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>البطاقات المعلوماتية</b><span>أقرأ وأتذكّر</span></div>
+<div class="content"><h2>مواصفات الاختبار 📋</h2><div class="cards c3"><div style="background:#E3F4D7;border-color:#2F8A3A"><b>📝 ٢٥ سؤالًا</b><span>في العلوم، و٢٥ في الرياضيات</span></div><div style="background:#DFF1FB;border-color:#1E7FB8"><b>🔘 اختيار من متعدد</b><span>أختار إجابة واحدة من أربع</span></div><div style="background:#FDE4EC;border-color:#C2366F"><b>⏱️ ٨٠ دقيقة</b><span>للمادتين معًا في جلسة واحدة</span></div><div style="background:#FFF3C4;border-color:#B48A14"><b>💻 إلكتروني</b><span>من أي جهاز متصل بالإنترنت</span></div><div style="background:#EEE8FB;border-color:#6B4FC0"><b>🕐 ٢٤ ساعة</b><span>يبقى الاختبار متاحًا يومًا كاملًا</span></div><div style="background:#FFE9D6;border-color:#E67E22"><b>⚡ تصحيح فوري</b><span>تظهر النتيجة تلقائيًّا</span></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>التصنيف</b><span>ثلاثة مجالات</span></div>
+<div class="content"><h2>ماذا يقيس الاختبار؟ 🧭</h2><div class="cards c3"><div style="background:#E3F4D7;border-color:#2F8A3A"><b>🌿 علم الأحياء</b><span>الأنظمة البيئية والسلاسل الغذائية، الأمراض والعدوى، التغذية والصحة، النباتات والحيوانات</span></div><div style="background:#DFF1FB;border-color:#1E7FB8"><b>⚡ العلوم الفيزيائية</b><span>حالات المادة، القوى والحركة، المغناطيس، الكهرباء، الضوء والصوت، الحرارة</span></div><div style="background:#FDE4EC;border-color:#C2366F"><b>🌍 علوم الأرض</b><span>دورة الماء، الطقس، الصخور والتربة، الأرض والشمس والقمر</span></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>أقرئي الصور</b><span>أنماط الأسئلة</span></div>
+<div class="content"><h2>كيف تبدو الأسئلة؟ 👀</h2><div class="cards c2"><div style="background:#E3F4D7;border-color:#2F8A3A"><b>🏡 موقف من الحياة</b><span>«أخرجت أمّ ليان علبة عصير باردة فتكوّنت قطرات ماء عليها…»</span></div><div style="background:#DFF1FB;border-color:#1E7FB8"><b>📊 جدول أو رسم بياني</b><span>أقرأ العنوان والأرقام، ثم أقارن</span></div><div style="background:#FDE4EC;border-color:#C2366F"><b>🧪 تجربة علمية</b><span>«ما الشيء الذي غيّرته الطالبة في تجربتها؟»</span></div><div style="background:#FFF3C4;border-color:#B48A14"><b>🖼️ شكل أو صورة</b><span>سلسلة غذائية، دائرة كهربائية، هرم طاقة</span></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>النمذجة – فكّري بصوت عالٍ</b><span>نحلّ معًا</span></div>
+<div class="content"><h2>نحلّ معًا: سؤال جدول 📊</h2><div class="qq">أذابت ملاك ملعقة سكّر في ماء بارد وماء ساخن، وقاست الزمن. ماذا تستنتج؟</div><div class="qrow"><table><tr><th>الماء</th><th>زمن الذوبان (ثانية)</th></tr><tr><td>بارد</td><td>٩٠</td></tr><tr><td>ساخن</td><td>٢٥</td></tr></table><div class="sol" onclick="this.classList.add('open')"><span class="cover">👆 اضغطي لكشف الحل</span><p>① أقرأ عنوان الجدول: زمن الذوبان.</p><p>② أقارن: ٢٥ أقل من ٩٠.</p><p>③ أستنتج: <b>يذوب السكّر أسرع في الماء الساخن</b> ✔</p></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>النمذجة – فكّري بصوت عالٍ</b><span>نحلّ معًا</span></div>
+<div class="content"><h2>نحلّ معًا: سؤال تجربة 🧪</h2><div class="qq">دحرجت الطالبات كرة على البلاط والخشب والسجّاد بالقوة نفسها. على أيّ سطح يكون الاحتكاك <u>أكبر</u>؟</div><div class="qrow"><table><tr><th>السطح</th><th>المسافة (سم)</th></tr><tr><td>بلاط</td><td>٢٤٠</td></tr><tr><td>خشب</td><td>١٧٠</td></tr><tr><td>سجّاد</td><td>٦٠</td></tr></table><div class="sol" onclick="this.classList.add('open')"><span class="cover">👆 اضغطي لكشف الحل</span><p>① الكلمة المهمة: <u>أكبر</u> احتكاك.</p><p>② الاحتكاك الكبير يوقف الكرة بسرعة، فتقطع مسافة قصيرة.</p><p>③ أقصر مسافة على <b>السجّاد</b> ✔</p></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>خطوات حل المشكلات</b><span>خمس خطوات</span></div>
+<div class="content"><h2>خطواتي لحلّ أيّ سؤال ✋</h2><div class="steps"><div style="background:#E3F4D7"><em style="background:#2F8A3A">١</em>أقرأ السؤال كاملًا بهدوء</div><div style="background:#DFF1FB"><em style="background:#1E7FB8">٢</em>أحدّد الكلمة المهمة: <u>غير</u>، <u>أكبر</u>، <u>أقل</u></div><div style="background:#FDE4EC"><em style="background:#C2366F">٣</em>أنظر إلى الشكل أو الجدول وعنوانه</div><div style="background:#FFF3C4"><em style="background:#B48A14">٤</em>أحذف الخيارات الخاطئة</div><div style="background:#EEE8FB"><em style="background:#6B4FC0">٥</em>أختار الأفضل وأتأكّد</div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>إدارة الوقت</b><span>الوقت كنز</span></div>
+<div class="content"><h2>أُدير وقتي بذكاء ⏱️</h2><div class="cards c2"><div style="background:#E3F4D7;border-color:#2F8A3A"><b>⌛ حوالي ٤٠ دقيقة للعلوم</b><span>أي دقيقة ونصف تقريبًا لكل سؤال</span></div><div style="background:#DFF1FB;border-color:#1E7FB8"><b>🚩 سؤال صعب؟</b><span>أتركه وأنتقل للتالي، ثم أرجع إليه</span></div><div style="background:#FDE4EC;border-color:#C2366F"><b>✅ لا أترك سؤالًا</b><span>أجيب عن كل الأسئلة قبل الإرسال</span></div><div style="background:#FFF3C4;border-color:#B48A14"><b>👀 أراجع قبل الإرسال</b><span>أتأكّد أنني اخترت ما أريد</span></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>قائمة التحقق</b><span>جاهزة؟</span></div>
+<div class="content"><h2>قبل الاختبار وفي يومه ✅</h2><div class="checks"><label style="background:#E3F4D7"><input type="checkbox"> أنام مبكرًا وأتناول فطورًا صحيًّا 🍎</label><label style="background:#DFF1FB"><input type="checkbox"> جهازي مشحون والإنترنت يعمل 🔋</label><label style="background:#FDE4EC"><input type="checkbox"> أعرف طريقة الدخول إلى حسابي في منصة الاختبار 🔐</label><label style="background:#FFF3C4"><input type="checkbox"> أختار مكانًا هادئًا 🤫</label><label style="background:#EEE8FB"><input type="checkbox"> أخبر أهلي بموعد الاختبار 👨‍👩‍👧</label><label style="background:#FFE9D6"><input type="checkbox"> أجيب بنفسي وبأمانة 🌟</label></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>التعلّم باللعب – التحدي</b><span>من تجيب أولًا؟</span></div>
+<div class="content"><h2>تحدّي سريع ⚡</h2><div class="qq">أخرجت أمّ ليان علبة عصير باردة، فتكوّنت قطرات ماء على سطحها الخارجي. من أين جاءت القطرات؟</div><div class="qrow"><div class="sol" onclick="this.classList.add('open')"><span class="cover">👆 اضغطي لكشف الحل</span><p>أ) تسرّب العصير  ب) <b>تكثّف بخار الماء في الهواء</b> ✔</p><p>ج) ذوبان العلبة  د) انصهار الثلج داخلها</p><p>لأن بخار الماء في الهواء يبرد عند العلبة الباردة فيتكثّف.</p></div></div></div></section>
+<section class="slide"><img class="bg" src="img/board.jpg" alt="">
+<div class="clip"><b>التعزيز الإيجابي</b><span>أنتِ قادرة!</span></div>
+<div class="content"><h2>أنتِ قادرة يا عالمتي الصغيرة! 🌟</h2><div class="qrbox"><img src="img/qr-std.png" alt="رمز QR"><div>امسحي الرمز وتدرّبي على ثلاثة نماذج فيها ٧٥ سؤالًا، مع النتيجة فورًا.<br><a href="index.html">افتحي التدريب الآن ←</a></div></div><div class="txt">بالعلم نرتقي، وبالإبداع نتميّز ✨</div></div></section>
+</div></div>
+<div class="bar"><button onclick="go(-1)">→</button><span id="num"></span><button onclick="go(1)">←</button><button onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">⛶</button><a href="index.html" style="color:#fff">التدريب</a></div>
+<script>
+const S = [...document.querySelectorAll('.slide')]; let i = 0;
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+function show() { S.forEach((s, k) => s.classList.toggle('on', k === i)); document.getElementById('num').textContent = ar(i + 1) + ' / ' + ar(S.length); }
+function go(d) { i = Math.max(0, Math.min(S.length - 1, i + d)); show(); }
+addEventListener('keydown', e => { if (['ArrowLeft', 'PageDown', ' ', 'Enter'].includes(e.key)) go(1); if (['ArrowRight', 'PageUp', 'Backspace'].includes(e.key)) go(-1); });
+let x0 = null; addEventListener('touchstart', e => x0 = e.touches[0].clientX); addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) go(dx > 0 ? 1 : -1); x0 = null; });
+show();
+</script>
+</body>
+</html>

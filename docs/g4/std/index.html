@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أتدرّب على الاختبار المعياري – علوم رابع ١٤٤٨هـ</title>
+<link rel="stylesheet" href="std.css">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: 'Naskh', Tahoma, serif; font-weight: 700; color: var(--ink); background: #eef5e8; }
+  .flags { width: 100%; height: 64px; object-fit: cover; object-position: center top; display: block; }
+  header { max-width: 980px; margin: 0 auto; padding: 8px 14px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header img.girl { width: 60px; height: 60px; object-fit: cover; object-position: center 20%; border-radius: 50%; border: 3px solid var(--leaf); background: #fff; }
+  header h1 { margin: 0; font-size: 24px; color: var(--green); line-height: 1.4; }
+  header p { margin: 0; font-size: 15px; color: #4a5468; }
+  .teacher { margin-inline-start: auto; background: var(--rose); border: 2px solid #e7a9c1; color: var(--violet); border-radius: 30px; padding: 4px 16px; font-size: 17px; white-space: nowrap; }
+  main { max-width: 980px; margin: 0 auto; padding: 10px 14px 40px; }
+  .box { background: #fff; border: 3px solid var(--green); border-radius: 22px; padding: 16px 18px; box-shadow: 0 5px 0 #c8dfc0; margin-bottom: 14px; }
+  h2 { margin: 2px 0 8px; color: var(--green); font-size: 23px; }
+  p, li { font-size: 18px; line-height: 1.9; }
+  .btn { border: 3px solid var(--navy); border-radius: 14px; background: var(--cream); color: var(--ink); font: inherit; font-size: 18px; padding: 9px 16px; cursor: pointer; }
+  .btn.main { background: var(--leaf); border-color: var(--green); color: #fff; box-shadow: 0 4px 0 #0f3a13; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 10px; }
+  .fcard { border: 3px solid; border-radius: 18px; padding: 14px; background: #fff; text-align: center; cursor: pointer; font: inherit; color: var(--ink); }
+  .fcard .ic { font-size: 40px; display: block; }
+  .fcard b { font-size: 21px; display: block; }
+  .fcard small { font-size: 14px; color: #5a6785; }
+  .opts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; font-size: 17px; }
+  .opts label { background: var(--cream); border: 2px solid #e5d69c; border-radius: 30px; padding: 4px 14px; cursor: pointer; }
+  .opts input { accent-color: var(--leaf); }
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0; }
+  .specs div { background: var(--mint); border-radius: 14px; padding: 8px; text-align: center; font-size: 15px; }
+  .specs div b { display: block; font-size: 22px; color: var(--green); }
+
+  /* شريط الاختبار */
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--green); color: #fff; border-radius: 0 0 18px 18px; padding: 8px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .bar .timer { background: #fff; color: var(--green); border-radius: 12px; padding: 2px 12px; font-size: 20px; min-width: 92px; text-align: center; }
+  .bar .timer.low { background: #ffe0e0; color: var(--red); }
+  .bar .prog { flex: 1; min-width: 120px; height: 12px; background: rgba(255,255,255,.25); border-radius: 8px; overflow: hidden; }
+  .bar .prog i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .3s; }
+  .grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .grid button { width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--navy); background: #fff; font: inherit; font-size: 16px; cursor: pointer; position: relative; }
+  .grid button.ans { background: var(--mint); border-color: var(--leaf); }
+  .grid button.cur { outline: 3px solid var(--gold); outline-offset: 1px; }
+  .grid button.flag::after { content: '🚩'; position: absolute; top: -10px; left: -6px; font-size: 13px; }
+  .grid button.ok { background: #c9f0c0; border-color: var(--leaf); }
+  .grid button.no { background: #fde2e2; border-color: var(--red); }
+  .qhead { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  .tag { font-size: 13px; border-radius: 20px; padding: 2px 10px; background: var(--lav); color: var(--violet); }
+  .tag.d { background: var(--sky); color: var(--blue); }
+  .qn { background: var(--green); color: #fff; border-radius: 10px; padding: 0 10px; font-size: 18px; }
+  .qtext { font-size: 21px; line-height: 1.9; margin: 6px 0; }
+  .choices { display: grid; gap: 8px; margin-top: 8px; }
+  .ch { display: flex; align-items: center; gap: 10px; text-align: right; border: 3px solid #cfd8e6; background: #fff; border-radius: 14px; padding: 9px 12px; font: inherit; font-size: 19px; cursor: pointer; color: var(--ink); }
+  .ch .L { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--navy); display: grid; place-items: center; font-size: 17px; }
+  .ch.sel { border-color: var(--leaf); background: #f3fbe9; }
+  .ch.sel .L { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+  .ch.right { border-color: var(--leaf); background: #e1f6d9; }
+  .ch.right .L { background: var(--leaf); color: #fff; }
+  .ch.wrong { border-color: var(--red); background: #fdeaea; }
+  .ch.wrong .L { background: var(--red); color: #fff; border-color: var(--red); }
+  .ex { margin-top: 10px; background: var(--yel); border: 2px dashed #c9a43a; border-radius: 14px; padding: 8px 12px; font-size: 17px; line-height: 1.8; }
+  .ex b { color: var(--pink); }
+  .nav { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .nav .sp { flex: 1; }
+  .flagbtn.on { background: #ffe9c7; border-color: #e67e22; }
+
+  /* النتيجة */
+  .score { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .ring { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; }
+  .ring span { background: #fff; width: 118px; height: 118px; border-radius: 50%; display: grid; place-items: center; text-align: center; line-height: 1.3; }
+  .ring small { display: block; font-size: 15px; color: #5a6785; }
+  .lvl { font-size: 22px; border-radius: 14px; padding: 6px 14px; display: inline-block; }
+  .lvl.g { background: #c9f0c0; color: var(--green); }
+  .lvl.y { background: #fff1c2; color: #8a6400; }
+  .lvl.r { background: #fde2e2; color: var(--red); }
+  table.res { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 8px; }
+  table.res th, table.res td { border: 2px solid #9cc79a; padding: 6px; text-align: center; }
+  table.res th { background: var(--green); color: #fff; }
+  .meter { height: 12px; background: #e8eef5; border-radius: 8px; overflow: hidden; min-width: 80px; }
+  .meter i { display: block; height: 100%; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .links a { display: block; text-decoration: none; color: var(--ink); background: var(--cream); border: 3px solid var(--gold); border-radius: 16px; padding: 10px; text-align: center; font-size: 17px; }
+  .links a span { font-size: 30px; display: block; }
+  footer { text-align: center; color: var(--violet); padding: 10px; font-size: 16px; }
+  .hide { display: none !important; }
+  .note { font-size: 14px; color: #5a6785; }
+  @media (max-width: 560px) { .qtext { font-size: 19px; } .ch { font-size: 17px; } header h1 { font-size: 20px; } .teacher { margin-inline-start: 0; } }
+</style>
+</head>
+<body>
+<img class="flags" src="../review3/img/flags.jpg" alt="">
+<header>
+  <img class="girl" src="../review3/img/girl.jpg" alt="">
+  <div>
+    <h1>أتدرّب على الاختبار المعياري 🔬</h1>
+    <p>العلوم • الصف الرابع الابتدائي • قياس التقدم ١٤٤٨هـ</p>
+  </div>
+  <span class="teacher">💚 أ/ شامه البقمي</span>
+</header>
+<main id="app"></main>
+<footer>أ/ شامه البقمي 💚 • لا تُحفظ أي بيانات عن الطالبات</footer>
+
+<script src="bank.js"></script>
+<script>
+const S = window.STD, ar = S.ar, L = ['أ', 'ب', 'ج', 'د'];
+const app = document.getElementById('app');
+let st = null, tick = null;
+
+function home() {
+  clearInterval(tick); st = null;
+  app.innerHTML = `
+  <div class="box">
+    <h2>أهلًا يا عالمتي الصغيرة! 🌟</h2>
+    <p>هذا تدريب يشبه <b>الاختبار المعياري</b> في العلوم: أسئلة <b>اختيار من متعدد</b> فيها مواقف من حياتنا، وجداول، ورسوم بيانية. اقرئي كل سؤال بهدوء، وانظري إلى الشكل جيدًا، ثم اختاري إجابة واحدة.</p>
+    <div class="specs">
+      <div><b>${ar(25)}</b>سؤالًا في كل نموذج</div>
+      <div><b>أ ب ج د</b>اختيار من متعدد</div>
+      <div><b>${ar(3)}</b>مجالات: أحياء • فيزيائية • أرض</div>
+      <div><b>${ar(80)}</b>دقيقة للعلوم والرياضيات معًا</div>
+    </div>
+    <div class="opts">
+      <span>⏱️ وقت التدريب:</span>
+      <label><input type="radio" name="tm" value="40" checked> ${ar(40)} دقيقة (نصيب العلوم)</label>
+      <label><input type="radio" name="tm" value="80"> ${ar(80)} دقيقة</label>
+      <label><input type="radio" name="tm" value="0"> بلا وقت</label>
+    </div>
+    <div class="opts">
+      <span>🧭 طريقة التدريب:</span>
+      <label><input type="radio" name="md" value="test" checked> اختبار (النتيجة في النهاية)</label>
+      <label><input type="radio" name="md" value="learn"> تعلّم (أعرف الإجابة بعد كل سؤال)</label>
+    </div>
+    <div class="forms">
+      ${[1, 2, 3].map(n => `<button class="fcard" style="border-color:${S.FORMS[n].color}" onclick="start(${n})"><span class="ic">${['', '🌱', '⚡', '🌍'][n]}</span><b style="color:${S.FORMS[n].color}">${S.FORMS[n].name}</b><small>${ar(25)} سؤالًا</small></button>`).join('')}
+      <button class="fcard" style="border-color:#e67e22" onclick="start(0)"><span class="ic">🎲</span><b style="color:#e67e22">نموذج عشوائي</b><small>${ar(25)} سؤالًا من البنك كله (${ar(S.Q.length)})</small></button>
+    </div>
+  </div>
+  <div class="box">
+    <h2>نصائح قبل الاختبار 💡</h2>
+    <ul>
+      <li>اقرئي السؤال كاملًا، وانتبهي للكلمات التي تحتها خط مثل <u>غير</u> و<u>أكبر</u> و<u>أقل</u>.</li>
+      <li>في الجداول والرسوم: اقرئي العنوان أولًا، ثم الأرقام.</li>
+      <li>احذفي الخيارات الخاطئة واحدًا واحدًا، ثم اختاري الأفضل.</li>
+      <li>إذا صعب عليك سؤال، علّميه بـ🚩 وانتقلي للتالي، ثم ارجعي إليه.</li>
+      <li>لا تتركي سؤالًا بلا إجابة.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h2>ملفات أخرى 📂</h2>
+    <div class="links">
+      <a href="test.html"><span>📝</span>الاختبار المطبوع وورقة الإجابة</a>
+      <a href="slides.html"><span>🎬</span>عرض التوعية بالاختبار</a>
+      <a href="plan.html"><span>📋</span>خطة المعلمة للحلقة الأولى</a>
+    </div>
+  </div>`;
+}
+
+function pickRandom() {
+  const by = d => S.Q.filter(x => x.d === d).sort(() => Math.random() - .5);
+  return [...by(S.LIFE).slice(0, 12), ...by(S.PHYS).slice(0, 8), ...by(S.EARTH).slice(0, 5)];
+}
+
+function start(n) {
+  const tm = +document.querySelector('[name=tm]:checked').value;
+  const md = document.querySelector('[name=md]:checked').value;
+  const qs = n ? S.form(n) : pickRandom();
+  st = { n, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), i: 0, mode: md, end: tm ? Date.now() + tm * 60000 : 0, done: false, shown: Array(qs.length).fill(false) };
+  clearInterval(tick);
+  if (st.end) tick = setInterval(timer, 1000);
+  draw();
+}
+
+function timer() {
+  const el = document.getElementById('tm');
+  if (!st || st.done) return clearInterval(tick);
+  const left = Math.max(0, st.end - Date.now());
+  if (el) {
+    const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
+    el.textContent = '⏱️ ' + ar(m) + ':' + ar(String(s).padStart(2, '0'));
+    el.classList.toggle('low', left < 5 * 60000);
+  }
+  if (!left) { alert('انتهى الوقت! سنعرض نتيجتك الآن.'); finish(); }
+}
+
+function draw() {
+  const q = st.qs[st.i], a = st.ans[st.i], answered = st.ans.filter(x => x !== null).length;
+  const reveal = st.done || (st.mode === 'learn' && st.shown[st.i]);
+  app.innerHTML = `
+  <div class="bar">
+    <b>${st.n ? S.FORMS[st.n].name : 'نموذج عشوائي'}</b>
+    <div class="prog"><i style="width:${answered / st.qs.length * 100}%"></i></div>
+    <span>${ar(answered)} / ${ar(st.qs.length)}</span>
+    ${st.end && !st.done ? `<span class="timer" id="tm">⏱️</span>` : ''}
+  </div>
+  <div class="grid">${st.qs.map((x, i) => {
+    let c = '';
+    if (st.done) c = st.ans[i] === x.a ? 'ok' : 'no';
+    else if (st.ans[i] !== null) c = 'ans';
+    return `<button class="${c} ${i === st.i ? 'cur' : ''} ${st.flag[i] && !st.done ? 'flag' : ''}" onclick="go(${i})">${ar(i + 1)}</button>`;
+  }).join('')}</div>
+  <div class="box">
+    <div class="qhead"><span class="qn">السؤال ${ar(st.i + 1)}</span><span class="tag d">${q.d}</span><span class="tag">${q.sk}</span>${st.done || reveal ? `<span class="tag">${q.lv}</span>` : ''}</div>
+    <div class="qtext">${q.q}</div>
+    ${q.fig || ''}
+    <div class="choices">${q.o.map((o, k) => {
+      let c = '';
+      if (reveal) { if (k === q.a) c = 'right'; else if (k === a) c = 'wrong'; }
+      else if (k === a) c = 'sel';
+      return `<button class="ch ${c}" onclick="choose(${k})" ${reveal ? 'disabled' : ''}><span class="L">${L[k]}</span><span>${o}</span></button>`;
+    }).join('')}</div>
+    ${reveal ? `<div class="ex">${a === q.a ? '<b>أحسنتِ! 🌟</b> ' : a === null ? '<b>لم تجيبي.</b> ' : '<b>الإجابة الصحيحة: (' + L[q.a] + ')</b> '}${q.ex}<br><span class="note">📖 ${q.src}</span></div>` : ''}
+    ${st.mode === 'learn' && !st.done && a !== null && !st.shown[st.i] ? `<div class="nav"><button class="btn main" onclick="show()">✔ تأكّدي من إجابتك</button></div>` : ''}
+    <div class="nav">
+      <button class="btn" onclick="go(${st.i - 1})" ${st.i ? '' : 'disabled'}>→ السابق</button>
+      ${!st.done ? `<button class="btn flagbtn ${st.flag[st.i] ? 'on' : ''}" onclick="flag()">🚩 ${st.flag[st.i] ? 'إلغاء العلامة' : 'أراجعه لاحقًا'}</button>` : ''}
+      <span class="sp"></span>
+      ${st.i < st.qs.length - 1 ? `<button class="btn main" onclick="go(${st.i + 1})">التالي ←</button>` : ''}
+      ${!st.done ? `<button class="btn" style="border-color:var(--pink)" onclick="confirmEnd()">📨 إنهاء الاختبار</button>` : `<button class="btn" onclick="result()">📊 النتيجة</button>`}
+    </div>
+  </div>`;
+  if (st.end && !st.done) timer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function choose(k) { if (st.done || (st.mode === 'learn' && st.shown[st.i])) return; st.ans[st.i] = k; draw(); }
+function show() { st.shown[st.i] = true; draw(); }
+function go(i) { if (i < 0 || i >= st.qs.length) return; st.i = i; draw(); }
+function flag() { st.flag[st.i] = !st.flag[st.i]; draw(); }
+function confirmEnd() {
+  const empty = st.ans.filter(x => x === null).length, fl = st.flag.filter(Boolean).length;
+  let msg = 'هل تريدين إنهاء الاختبار؟';
+  if (empty) msg += `\nلم تجيبي عن ${ar(empty)} سؤال.`;
+  if (fl) msg += `\nعلّمتِ ${ar(fl)} سؤال للمراجعة.`;
+  if (confirm(msg)) finish();
+}
+
+function level(p) { return p >= 80 ? ['متمكّنة', 'g', '🌟'] : p >= 50 ? ['قريبة من التمكّن', 'y', '💪'] : ['تحتاج دعمًا', 'r', '🤝']; }
+
+function finish() { st.done = true; clearInterval(tick); result(); }
+
+function result() {
+  const right = st.qs.filter((q, i) => st.ans[i] === q.a).length, p = Math.round(right / st.qs.length * 100), lv = level(p);
+  const group = key => {
+    const m = {};
+    st.qs.forEach((q, i) => { const k = q[key]; m[k] = m[k] || [0, 0]; m[k][1]++; if (st.ans[i] === q.a) m[k][0]++; });
+    return Object.entries(m).map(([k, [r, t]]) => { const pp = Math.round(r / t * 100), l = level(pp); return `<tr><td>${k}</td><td>${ar(r)} / ${ar(t)}</td><td><div class="meter"><i style="width:${pp}%;background:${l[1] === 'g' ? '#2f8a3a' : l[1] === 'y' ? '#f5c242' : '#d23b3b'}"></i></div></td><td>${l[2]} ${l[0]}</td></tr>`; }).join('');
+  };
+  const weak = st.qs.filter((q, i) => st.ans[i] !== q.a).map(q => q.sk);
+  app.innerHTML = `
+  <div class="box">
+    <h2>نتيجتك ${lv[2]}</h2>
+    <div class="score">
+      <div class="ring" style="background:conic-gradient(${lv[1] === 'g' ? '#2f8a3a' : lv[1] === 'y' ? '#f5c242' : '#d23b3b'} ${p * 3.6}deg,#e8eef5 0)"><span>${ar(right)} / ${ar(st.qs.length)}<small>${ar(p)}٪</small></span></div>
+      <div>
+        <div class="lvl ${lv[1]}">${lv[0]}</div>
+        <p>${lv[1] === 'g' ? 'رائع! أنتِ عالمة تفكّر بعمق 🌟 استمري.' : lv[1] === 'y' ? 'أحسنتِ! أنتِ قريبة جدًّا، راجعي المهارات أدناه وحاولي مرة أخرى.' : 'لا بأس، كل عالمة تتعلّم من أخطائها 💚 راجعي الإجابات مع معلمتك ثم أعيدي المحاولة.'}</p>
+        <p class="note">التصنيف: متمكّنة (٨٠٪ فأكثر) • قريبة من التمكّن (٥٠–٧٩٪) • تحتاج دعمًا (أقل من ٥٠٪).</p>
+      </div>
+    </div>
+  </div>
+  <div class="box"><h2>حسب المجال 🧪</h2><table class="res"><tr><th>المجال</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group('d')}</table></div>
+  <div class="box"><h2>حسب مستوى التفكير 🧠</h2><table class="res"><tr><th>المستوى</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group('lv')}</table></div>
+  ${weak.length ? `<div class="box"><h2>مهارات أحتاج أن أراجعها 📌</h2><p>${[...new Set(weak)].map(w => `<span class="tag" style="font-size:15px;margin:3px;display:inline-block">${w}</span>`).join(' ')}</p></div>` : ''}
+  <div class="box"><div class="nav"><button class="btn main" onclick="st.i=0;draw()">🔍 راجعي إجاباتك</button><button class="btn" onclick="home()">🔁 نموذج آخر</button></div>
+  <p class="note">اكتبي في دفترك: النموذج، وعدد إجاباتك الصحيحة، والمهارات التي تحتاجين مراجعتها، ثم أخبري معلمتك.</p></div>`;
+  window.scrollTo({ top: 0 });
+}
+
+home();
+</script>
+</body>
+</html>

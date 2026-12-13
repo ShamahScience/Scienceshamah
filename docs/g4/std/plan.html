@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة تنفيذ الاختبارات المعيارية – علوم رابع ١٤٤٨هـ</title>
+<link rel="stylesheet" href="std.css">
+<style>
+  @page { size: A4; margin: 16mm 13mm 15mm;
+    @top-right { content: "المملكة العربية السعودية • وزارة التعليم • الابتدائية العشرون لتحفيظ القرآن الكريم"; font-family: 'Naskh', serif; font-weight: 700; font-size: 9.5pt; color: #5a4a2a; vertical-align: bottom; padding-bottom: 3mm; }
+    @top-left { content: "العلوم • الصف الرابع • ١٤٤٨هـ"; font-family: 'Naskh', serif; font-weight: 700; font-size: 9.5pt; color: #5a4a2a; vertical-align: bottom; padding-bottom: 3mm; }
+    @bottom-right { content: "خطة تنفيذ الاختبارات المعيارية – الحلقة الأولى"; font-family: 'Naskh', serif; font-weight: 700; font-size: 9.5pt; color: #5a4a2a; vertical-align: top; padding-top: 3mm; }
+    @bottom-center { content: counter(page, arabic-indic); font-family: 'Naskh', serif; font-weight: 700; font-size: 9.5pt; color: #5a4a2a; vertical-align: top; padding-top: 3mm; }
+    @bottom-left { content: "معلمة العلوم: أ/ شامه البقمي"; font-family: 'Naskh', serif; font-weight: 700; font-size: 9.5pt; color: #6b4fc0; vertical-align: top; padding-top: 3mm; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font-family: 'Naskh', serif; font-weight: 700; color: #111; background: #e9eef3; font-size: 15px; }
+  .tools { position: sticky; top: 0; z-index: 9; background: #1b5e20; color: #fff; padding: 8px 12px; display: flex; gap: 10px; align-items: center; font-size: 16px; }
+  .tools button { font: inherit; border-radius: 10px; border: 2px solid #fff; padding: 3px 12px; }
+  .tools a { color: #fff; }
+  .doc { width: 210mm; margin: 12px auto; background: #fffdf6; padding: 16mm 13mm 15mm; box-shadow: 0 2px 10px #0002; }
+  @media print { body { background: #fff; } .tools { display: none; } .doc { width: auto; margin: 0; padding: 0; box-shadow: none; background: transparent; } a { color: inherit; text-decoration: none; } }
+  .pb { break-before: page; }
+  h1 { text-align: center; color: #1b5e20; font-size: 26px; margin: 0 0 2px; line-height: 1.5; }
+  .sub { text-align: center; color: #444; font-size: 16px; margin: 0 0 10px; }
+  h2 { color: #fff; background: #1b5e20; display: inline-block; border-radius: 30px; padding: 2px 16px; font-size: 17px; margin: 14px 0 6px; }
+  h2.b { background: #1e7fb8; } h2.p { background: #c2366f; } h2.g { background: #b48a14; } h2.v { background: #6b4fc0; }
+  p { margin: 4px 0; line-height: 1.85; }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .meta div { background: #fff; border: 2px solid #c8a45a; border-radius: 12px; padding: 5px 8px; text-align: center; font-size: 13px; color: #555; }
+  .meta b { display: block; font-size: 15px; color: #1b5e20; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 13.5px; break-inside: auto; }
+  th, td { border: 1.5px solid #9cc79a; padding: 4px 6px; text-align: center; vertical-align: middle; line-height: 1.6; }
+  th { background: #1b5e20; color: #fff; }
+  td.r { text-align: right; }
+  tr { break-inside: avoid; }
+  tr.now td { background: #fff3c4; }
+  tr.done td:first-child::before { content: '✔ '; color: #2f8a3a; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: #fff; border: 2px solid #d6cfae; border-radius: 14px; padding: 6px 12px; break-inside: avoid; }
+  .card ul { margin: 2px 0; padding-inline-start: 18px; }
+  .card li { line-height: 1.75; font-size: 14px; }
+  .chk li { list-style: none; } .chk li::before { content: '☑ '; color: #2f8a3a; } .chk li.todo::before { content: '☐ '; color: #888; }
+  .tag { display: inline-block; border-radius: 20px; padding: 0 8px; font-size: 12px; }
+  .g { background: #c9f0c0; color: #1b5e20; } .y { background: #fff1c2; color: #8a6400; } .rr { background: #fde2e2; color: #b52a2a; }
+  .sig { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; text-align: center; break-inside: avoid; }
+  .sig div { border-top: 2px dashed #999; padding-top: 6px; line-height: 2; }
+  .note { font-size: 12.5px; color: #555; }
+  #rec td { height: 5.8mm; padding: 0 4px; }
+  .bar { height: 10px; border-radius: 6px; background: #e8eef5; overflow: hidden; } .bar i { display: block; height: 100%; }
+</style>
+</head>
+<body>
+<div class="tools"><b>📋 خطة المعلمة</b><button onclick="print()">طباعة / حفظ PDF</button><a href="index.html">← الاختبار التفاعلي</a><a href="test.html">الاختبار المطبوع</a><a href="slides.html">عرض التوعية</a></div>
+<div class="doc">
+  <h1>✅ خطة تنفيذ الاختبارات المعيارية في العلوم – الحلقة الأولى</h1>
+  <p class="sub">الصف الرابع الابتدائي • الفصل الدراسي الأول ١٤٤٨هـ (٢٠٢٦/٢٠٢٧م)</p>
+  <div class="meta">
+    <div>المدرسة<b>الابتدائية العشرون لتحفيظ القرآن الكريم</b></div>
+    <div>المادة<b>العلوم</b></div>
+    <div>الصف<b>الرابع الابتدائي</b></div>
+    <div>المعلمة<b>أ/ شامه البقمي</b></div>
+  </div>
+
+  <h2>🎯 الهدف</h2>
+  <p>رفع مستوى جاهزية طالبات الصف الرابع في العلوم، وتنمية قدرتهن على <b>فهم الظواهر الطبيعية وتفسيرها علميًّا، وتوظيف ممارسات الاستقصاء العلمي، وبناء الاستنتاجات على الأدلة</b>، مع التعامل مع الاختبارات الرقمية وأدواتها وإدارة الوقت بكفاءة؛ ثم رصد التقدم بالمقارنة بين نتائج القياس التشخيصي وقياس التقدم وقياس الأثر.</p>
+
+  <h2 class="b">🗓️ الجدول الزمني للحلقة الأولى ومهام المعلمة</h2>
+  <table>
+    <tr><th>المرحلة</th><th>التاريخ</th><th>مهام المعلمة</th><th>الأداة / الشاهد</th></tr>
+    <tr class="done"><td>مرحلة الاستعداد</td><td>٥–٢٠ جمادى الآخرة<br>١٥–٣٠ نوفمبر</td><td class="r">تفعيل حسابات الطالبات، توعية الطالبات وأولياء الأمور بالمواعيد وآلية الدخول، تعريفهن بالبيئة الرقمية وأنماط الفقرات.</td><td class="r">عرض التوعية • رسالة أولياء الأمور</td></tr>
+    <tr class="done"><td>قياس تشخيصي (منصة مدرستي)</td><td>٢١ جمادى الآخرة<br>١ ديسمبر</td><td class="r">متابعة دخول الطالبات، استلام النتائج من بريد المدرسة، تصنيف الطالبات في كل مهارة.</td><td class="r">نموذج الرصد (ص٣)</td></tr>
+    <tr><td>المعالجة الموجّهة (جارية)</td><td>٢٢ جمادى الآخرة – ٥ رجب<br>٢–١٤ ديسمبر</td><td class="r">بناء خطة معالجة وفق نتائج التشخيص، تدريب الطالبات على نماذج مماثلة (حصتان على الأقل).</td><td class="r">الاختبار التدريبي (٣ نماذج) • مراجعات الفصول التفاعلية</td></tr>
+    <tr class="now"><td>📍 قياس التقدم (منصة مدرستي)</td><td>٦ رجب<br>الثلاثاء ١٥ ديسمبر</td><td class="r">التأكّد من جاهزية الحسابات، تذكير الطالبات وأولياء الأمور، متابعة إنجاز جميع الطالبات خلال ٢٤ ساعة.</td><td class="r">قائمة التحقق في العرض • متابعة نسبة الإنجاز</td></tr>
+    <tr><td>المعالجة المعمّقة</td><td>٧–١٩ رجب<br>١٦–٢٨ ديسمبر</td><td class="r">معالجة المهارات التي لم يتحقّق فيها تقدّم كافٍ، بأنشطة استقصاء ومشكلات حياتية وأنشطة رقمية.</td><td class="r">بنك الأسئلة حسب المهارة • الأنشطة التفاعلية</td></tr>
+    <tr><td>قياس الأثر (منصة مدرستي)</td><td>٢٠ رجب<br>٢٩ ديسمبر</td><td class="r">متابعة أداء جميع الطالبات للقياس.</td><td class="r">—</td></tr>
+    <tr><td>التحليل والتحسين</td><td>٢١–٢٢ رجب<br>٣٠–٣١ ديسمبر</td><td class="r">مقارنة نتائج القياسات الثلاثة، رصد المتقدّمات وتكريمهن، ورفع تقرير لإدارة المدرسة.</td><td class="r">نموذج الرصد • تقرير الحلقة</td></tr>
+  </table>
+  <p class="note">المواعيد من النشرة التعريفية بالاختبارات المعيارية ١٤٤٨هـ. الحلقة الثانية: قياس تشخيصي ١٩ يناير، قياس التقدم ٢ فبراير، قياس الأثر ١٦ فبراير ٢٠٢٧م، ثم المرحلة التراكمية (٨ اختبارات تجميعية أسبوعية يوم الثلاثاء من ١٦ مارس إلى ٤ مايو ٢٠٢٧م).</p>
+
+  <div class="pb"></div>
+  <h2 class="p">📝 مواصفات الاختبار</h2>
+  <div class="meta">
+    <div>عدد الفقرات<b>٢٥ لكل مادة</b></div>
+    <div>نوع الفقرات<b>اختيار من متعدد</b></div>
+    <div>الزمن<b>٨٠ دقيقة للمادتين</b></div>
+    <div>التطبيق<b>إلكتروني • متاح ٢٤ ساعة</b></div>
+  </div>
+  <p>المجالات في الصف الرابع: <b>علم الأحياء • العلوم الفيزيائية • علوم الأرض</b>، في سياقات حياتية وجداول ورسوم بيانية، وبتصحيح آلي فوري.</p>
+
+  <h2 class="g">🧰 ما أعددته للطالبات (شواهد التنفيذ)</h2>
+  <div class="grid2">
+    <div class="card"><b>١) الاختبار التدريبي التفاعلي</b><ul>
+      <li>٣ نماذج × ٢٥ سؤالًا (٧٥ سؤالًا) بنمط الاختبار المعياري.</li>
+      <li>مؤقّت (٤٠ أو ٨٠ دقيقة)، تنقّل بين الأسئلة، وعلامة 🚩 للمراجعة.</li>
+      <li>نتيجة فورية بالتصنيف (متمكّنة / قريبة / تحتاج دعمًا) حسب المجال ومستوى التفكير.</li>
+      <li>وضع «تعلّم» يشرح الإجابة بعد كل سؤال. ولا تُحفظ أي بيانات.</li></ul></div>
+    <div class="card"><b>٢) الاختبار المطبوع</b><ul>
+      <li>النماذج الثلاثة بخط النسخ العريض، مع الجداول والرسوم.</li>
+      <li>ورقة إجابة بالتظليل، وجدول درجات حسب المجال، وتقييم ذاتي.</li>
+      <li>مفتاح الإجابة، وتحليل كل فقرة: المجال والمهارة والمستوى والمصدر.</li></ul></div>
+    <div class="card"><b>٣) عرض التوعية للطالبات (١٣ شريحة)</b><ul>
+      <li>ما الاختبار المعياري، رحلة الحلقة، المواصفات، المجالات، أنماط الأسئلة.</li>
+      <li>سؤالان محلولان بالنمذجة، خطوات الحل، إدارة الوقت، قائمة التحقق، تحدٍّ سريع.</li>
+      <li>نسخة PowerPoint على قالب السبورة، ونسخة ويب برمز QR.</li></ul></div>
+    <div class="card"><b>٤) هذه الخطة</b><ul>
+      <li>الجدول الزمني والمهام، ومصفوفة المهارات وبنك الأسئلة.</li>
+      <li>خطة المعالجة حسب التصنيف، ونموذج رصد النتائج للقياسات الثلاثة.</li></ul></div>
+  </div>
+
+  <h2 class="v">🧭 توزيع الأسئلة على المجالات ومستويات التفكير</h2>
+  <div id="dist"></div>
+
+  <div class="pb"></div>
+  <h2>🛠️ خطة المعالجة حسب التصنيف</h2>
+  <table>
+    <tr><th style="width:18%">التصنيف</th><th>الإجراء</th><th style="width:30%">الأدوات</th></tr>
+    <tr><td><span class="tag g">متمكّنة</span><br>٨٠٪ فأكثر</td><td class="r">إثراء: أسئلة «أتحدّى نفسي» ومستوى الاستدلال، والمشاركة بدور «المعلمة الصغيرة» لدعم زميلاتها.</td><td class="r">النموذج العشوائي • أسئلة الاستدلال في البنك</td></tr>
+    <tr><td><span class="tag y">قريبة من التمكّن</span><br>٥٠–٧٩٪</td><td class="r">معالجة موجّهة في المهارات التي أخطأت فيها: مراجعة سريعة ثم نموذج تدريبي بوضع «تعلّم»، وتعلّم تعاوني في مجموعات.</td><td class="r">نتيجة الطالبة حسب المجال • المراجعات التفاعلية</td></tr>
+    <tr><td><span class="tag rr">تحتاج دعمًا</span><br>أقل من ٥٠٪</td><td class="r">معالجة معمّقة: إعادة شرح المفهوم بنشاط عملي أو محاكاة، ثم أسئلة مستوى المعرفة فالتطبيق، ومتابعة فردية وتواصل مع ولي الأمر.</td><td class="r">الدروس التفاعلية • أوراق العمل • الاختبار التدريبي</td></tr>
+  </table>
+
+  <h2 class="b">🔗 مصادر المعالجة حسب الفصل</h2>
+  <table>
+    <tr><th>الفصل / المجال</th><th>المصادر التفاعلية على موقع الفصل</th></tr>
+    <tr><td>الفصل الثالث: استكشاف الأنظمة البيئية</td><td class="r"><a href="../review3/">مراجعة الفصل الثالث</a> • <a href="../lesson3/">التغيّرات في الأنظمة البيئية</a> • <a href="../lesson3b/">ماذا يحدث عندما يتغيّر النظام البيئي؟</a> • <a href="../energy-journey.html">رحلة الطاقة</a> • <a href="../competition.html">تحدّي التنافس وهرم الطاقة</a></td></tr>
+    <tr><td>الفصل الرابع: الأمراض والعدوى</td><td class="r"><a href="../diseases/">درس الأمراض التفاعلي</a> • <a href="../review-p2.html">مراجعة مهارات الفترة الثانية</a></td></tr>
+    <tr><td>الفصل الخامس: التغذية والصحة</td><td class="r"><a href="../review5/">مراجعة الفصل الخامس</a> • <a href="../smart-shop.html">تسوّقي بذكاء</a></td></tr>
+    <tr><td>العلوم الفيزيائية وعلوم الأرض</td><td class="r"><a href="index.html">أسئلة المجالين في الاختبار التدريبي</a> (بوضع «تعلّم» مع التفسير)</td></tr>
+  </table>
+
+  <div class="pb"></div>
+  <h2 class="p">📊 مصفوفة المهارات وبنك الأسئلة</h2>
+  <p class="note">رقم السؤال في كل نموذج. «كتابي ص…» من كتاب الطالبة، و«إثرائي» من إعداد المعلمة لتغطية مجالات الاختبار المعياري.</p>
+  <div id="matrix"></div>
+
+  <div class="pb"></div>
+  <h2>📈 نموذج رصد نتائج القياسات (الحلقة الأولى)</h2>
+  <p class="note">يُعبّأ يدويًّا من النتائج الواردة على بريد المدرسة. اكتبي الدرجة من ٢٥ والتصنيف: م (متمكّنة) • ق (قريبة) • د (تحتاج دعمًا).</p>
+  <table id="rec"></table>
+  <h2 class="g">📌 ملخص الفصل</h2>
+  <table>
+    <tr><th>القياس</th><th>عدد المتمكّنات</th><th>القريبات من التمكّن</th><th>يحتجن دعمًا</th><th>متوسط الدرجة</th><th>نسبة الإنجاز</th></tr>
+    <tr><td>التشخيصي</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>التقدم</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>الأثر</td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="sig">
+    <div>معلمة العلوم<br>أ/ شامه البقمي<br>التوقيع: ....................</div>
+    <div>وكيلة الشؤون التعليمية<br>....................<br>التوقيع: ....................</div>
+    <div>مديرة المدرسة<br>دلال الرسيني<br>التوقيع: ....................</div>
+  </div>
+</div>
+
+<script src="bank.js"></script>
+<script>
+const S = STD, ar = S.ar;
+// توزيع الأسئلة
+(() => {
+  const doms = [S.LIFE, S.PHYS, S.EARTH], lvs = [S.K, S.A, S.R], col = { [S.LIFE]: '#2f8a3a', [S.PHYS]: '#1e7fb8', [S.EARTH]: '#b0601e' };
+  let h = '<table><tr><th>المجال</th><th>في كل نموذج</th><th>في البنك</th>' + lvs.map(l => `<th>${l}</th>`).join('') + '<th>النسبة</th></tr>';
+  doms.forEach(d => {
+    const q = S.Q.filter(x => x.d === d), p = Math.round(q.length / S.Q.length * 100);
+    h += `<tr><td>${d}</td><td>${ar(q.length / 3)}</td><td>${ar(q.length)}</td>${lvs.map(l => `<td>${ar(q.filter(x => x.lv === l).length)}</td>`).join('')}<td><div class="bar"><i style="width:${p}%;background:${col[d]}"></i></div>${ar(p)}٪</td></tr>`;
+  });
+  h += `<tr><th>المجموع</th><th>${ar(25)}</th><th>${ar(S.Q.length)}</th>${lvs.map(l => `<th>${ar(S.Q.filter(x => x.lv === l).length)}</th>`).join('')}<th>١٠٠٪</th></tr></table>`;
+  document.getElementById('dist').innerHTML = h;
+})();
+// مصفوفة المهارات
+(() => {
+  const num = q => S.form(q.f).indexOf(q) + 1;
+  let h = '<table><tr><th>المجال</th><th>المهارة</th><th>المستوى</th><th>ن١</th><th>ن٢</th><th>ن٣</th><th>المصدر</th></tr>';
+  S.Q.forEach(q => { h += `<tr><td>${q.d}</td><td class="r">${q.sk}</td><td>${q.lv}</td>${[1, 2, 3].map(f => `<td>${q.f === f ? ar(num(q)) : ''}</td>`).join('')}<td class="r">${q.src}</td></tr>`; });
+  document.getElementById('matrix').innerHTML = h + '</table>';
+})();
+// نموذج الرصد (بلا أسماء)
+(() => {
+  let h = '<tr><th style="width:5%">م</th><th style="width:31%">اسم الطالبة</th><th>التشخيصي ١٢/١</th><th>التصنيف</th><th>التقدم ١٢/١٥</th><th>التصنيف</th><th>الأثر ١٢/٢٩</th><th>التصنيف</th><th>مقدار التقدم</th></tr>';
+  for (let i = 1; i <= 25; i++) h += `<tr><td>${ar(i)}</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`;
+  document.getElementById('rec').innerHTML = h;
+})();
+</script>
+</body>
+</html>
