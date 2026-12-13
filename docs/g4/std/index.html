@@ -115,9 +115,9 @@ function home() {
     <h2>أهلًا يا عالمتي الصغيرة! 🌟</h2>
     <p>هذا تدريب يشبه <b>الاختبار المعياري</b> في العلوم: أسئلة <b>اختيار من متعدد</b> فيها مواقف من حياتنا، وجداول، ورسوم بيانية. اقرئي كل سؤال بهدوء، وانظري إلى الشكل جيدًا، ثم اختاري إجابة واحدة.</p>
     <div class="specs">
-      <div><b>${ar(25)}</b>سؤالًا في كل نموذج</div>
+      <div><b>${ar(25)}</b>سؤالًا في النماذج ١–٣</div>
       <div><b>أ ب ج د</b>اختيار من متعدد</div>
-      <div><b>${ar(3)}</b>مجالات: أحياء • فيزيائية • أرض</div>
+      <div><b>${ar(4)}</b>نماذج + نموذج عشوائي</div>
       <div><b>${ar(80)}</b>دقيقة للعلوم والرياضيات معًا</div>
     </div>
     <div class="opts">
@@ -133,7 +133,8 @@ function home() {
     </div>
     <div class="forms">
       ${[1, 2, 3].map(n => `<button class="fcard" style="border-color:${S.FORMS[n].color}" onclick="start(${n})"><span class="ic">${['', '🌱', '⚡', '🌍'][n]}</span><b style="color:${S.FORMS[n].color}">${S.FORMS[n].name}</b><small>${ar(25)} سؤالًا</small></button>`).join('')}
-      <button class="fcard" style="border-color:#e67e22" onclick="start(0)"><span class="ic">🎲</span><b style="color:#e67e22">نموذج عشوائي</b><small>${ar(25)} سؤالًا من البنك كله (${ar(S.Q.length)})</small></button>
+      <button class="fcard" style="border-color:${S.FORMS[4].color}" onclick="start(4)"><span class="ic">📚</span><b style="color:${S.FORMS[4].color}">${S.FORMS[4].short}</b><small>${ar(S.form(4).length)} سؤالًا من دروسنا: الأنظمة البيئية والأمراض والتغذية</small></button>
+      <button class="fcard" style="border-color:#e67e22" onclick="start(0)"><span class="ic">🎲</span><b style="color:#e67e22">نموذج عشوائي</b><small>${ar(25)} سؤالًا من النماذج الثلاثة</small></button>
     </div>
   </div>
   <div class="box">
@@ -157,7 +158,7 @@ function home() {
 }
 
 function pickRandom() {
-  const by = d => S.Q.filter(x => x.d === d).sort(() => Math.random() - .5);
+  const by = d => S.Q.filter(x => x.d === d && x.f < 4).sort(() => Math.random() - .5);
   return [...by(S.LIFE).slice(0, 12), ...by(S.PHYS).slice(0, 8), ...by(S.EARTH).slice(0, 5)];
 }
 
@@ -188,7 +189,7 @@ function draw() {
   const reveal = st.done || (st.mode === 'learn' && st.shown[st.i]);
   app.innerHTML = `
   <div class="bar">
-    <b>${st.n ? S.FORMS[st.n].name : 'نموذج عشوائي'}</b>
+    <b>${st.n ? (S.FORMS[st.n].short || S.FORMS[st.n].name) : 'نموذج عشوائي'}</b>
     <div class="prog"><i style="width:${answered / st.qs.length * 100}%"></i></div>
     <span>${ar(answered)} / ${ar(st.qs.length)}</span>
     ${st.end && !st.done ? `<span class="timer" id="tm">⏱️</span>` : ''}
@@ -200,7 +201,7 @@ function draw() {
     return `<button class="${c} ${i === st.i ? 'cur' : ''} ${st.flag[i] && !st.done ? 'flag' : ''}" onclick="go(${i})">${ar(i + 1)}</button>`;
   }).join('')}</div>
   <div class="box">
-    <div class="qhead"><span class="qn">السؤال ${ar(st.i + 1)}</span><span class="tag d">${q.d}</span><span class="tag">${q.sk}</span>${st.done || reveal ? `<span class="tag">${q.lv}</span>` : ''}</div>
+    <div class="qhead"><span class="qn">السؤال ${ar(st.i + 1)}</span><span class="tag d">${q.u || q.d}</span>${q.own && (st.done || reveal) ? `<span class="own ${q.own === 'من تصميمنا' ? 'ours' : ''}">${q.own}</span>` : ''}<span class="tag">${q.sk}</span>${st.done || reveal ? `<span class="tag">${q.lv}</span>` : ''}</div>
     <div class="qtext">${q.q}</div>
     ${q.fig || ''}
     <div class="choices">${q.o.map((o, k) => {
@@ -259,7 +260,7 @@ function result() {
       </div>
     </div>
   </div>
-  <div class="box"><h2>حسب المجال 🧪</h2><table class="res"><tr><th>المجال</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group('d')}</table></div>
+  <div class="box"><h2>${st.n === 4 ? 'حسب الفصل 📚' : 'حسب المجال 🧪'}</h2><table class="res"><tr><th>${st.n === 4 ? 'الفصل' : 'المجال'}</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group(st.n === 4 ? 'u' : 'd')}</table></div>
   <div class="box"><h2>حسب مستوى التفكير 🧠</h2><table class="res"><tr><th>المستوى</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group('lv')}</table></div>
   ${weak.length ? `<div class="box"><h2>مهارات أحتاج أن أراجعها 📌</h2><p>${[...new Set(weak)].map(w => `<span class="tag" style="font-size:15px;margin:3px;display:inline-block">${w}</span>`).join(' ')}</p></div>` : ''}
   <div class="box"><div class="nav"><button class="btn main" onclick="st.i=0;draw()">🔍 راجعي إجاباتك</button><button class="btn" onclick="home()">🔁 نموذج آخر</button></div>
