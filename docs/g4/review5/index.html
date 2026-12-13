@@ -104,6 +104,7 @@
     html, body { height: 100%; }
     body { display: flex; flex-direction: column; overflow: hidden; }
     .flags { height: 6vh; min-height: 34px; }
+    .izz { height: 9vh !important; min-height: 48px; width: 100%; object-fit: contain; background: linear-gradient(90deg, #2b6a5d, #3f7d70 50%, #2b6a5d); }
     header, .tabs, main { max-width: none; width: 100%; }
     header { padding: 4px 18px 0; }
     header img.girl { width: 52px; height: 52px; }
@@ -129,7 +130,8 @@
     #stBody .body > .pagecol .cap { position: absolute; bottom: 0; right: 0; left: 0; }
     #stBody .body > .txt { overflow-y: auto; min-height: 0; padding-inline-end: 4px; }
     #stBody .extra { display: none; }
-    #stBody > .box { overflow: hidden; }
+    #stBody > .box { overflow: hidden auto; }
+    #stBody > .box > .izzv { max-height: 62vh; width: auto; max-width: 100%; margin: 0 auto; }
     #stBody .nav { flex: none; }
     #stBody .txt img { max-height: 24vh; width: auto; margin: 0 auto; }
     #stBody .txt .flip { margin: 6px 0; padding: 6px 10px; font-size: 17px; line-height: 1.6; }
