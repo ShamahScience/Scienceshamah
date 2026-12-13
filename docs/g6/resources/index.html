@@ -818,7 +818,7 @@
 
   .izzb { background: #2f6e60; text-align: center; line-height: 0; }
   .izzb img { height: 15vh; max-height: 130px; min-height: 56px; max-width: 100%; width: auto; object-fit: contain; display: inline-block; }
-  @media (min-width: 900px) and (orientation: landscape) { .izzb img { height: 13vh; } }
+  @media (min-width: 900px) and (orientation: landscape) { .izzb img { height: 9vh; } }
 
   .izzs { background: #2f6e60; border-radius: 16px; text-align: center; line-height: 0; overflow: hidden; } .izzs img { width: 100%; max-height: 22vh; object-fit: contain; cursor: zoom-in; }
   .izzp { text-align: center; font-size: 18px; color: #1b5e20; margin: 6px 0; }
@@ -839,6 +839,24 @@
 
   .izzv2 { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; } @media (max-width: 760px) { .izzv2 { grid-template-columns: 1fr; } }
   .izzv2 .izzv { margin: 0; } .izzv h4 { margin: 0 0 4px; color: #1b6e3a; font-size: 18px; } .izzv2 .izzv video { width: 100%; max-height: 40vh; }
+
+  /* شريط تمرير واضح + سهم «مرّري لأسفل» */
+  #stBody .txt, #stBody .rbox, #mpGal, #enGal, #stBody > .box, .list { scrollbar-width: auto; scrollbar-color: #2f8a3a #e3f4d7; }
+  #stBody .txt::-webkit-scrollbar, #stBody .rbox::-webkit-scrollbar, #mpGal::-webkit-scrollbar, #enGal::-webkit-scrollbar, #stBody > .box::-webkit-scrollbar, .list::-webkit-scrollbar { width: 14px; }
+  #stBody .txt::-webkit-scrollbar-track, #stBody .rbox::-webkit-scrollbar-track, #mpGal::-webkit-scrollbar-track, #enGal::-webkit-scrollbar-track, #stBody > .box::-webkit-scrollbar-track, .list::-webkit-scrollbar-track { background: #e3f4d7; border-radius: 8px; }
+  #stBody .txt::-webkit-scrollbar-thumb, #stBody .rbox::-webkit-scrollbar-thumb, #mpGal::-webkit-scrollbar-thumb, #enGal::-webkit-scrollbar-thumb, #stBody > .box::-webkit-scrollbar-thumb, .list::-webkit-scrollbar-thumb { background: #2f8a3a; border-radius: 8px; border: 2px solid #e3f4d7; }
+  .mh { position: fixed; z-index: 40; transform: translateX(-50%); background: #2f8a3a; color: #fff; border: 2px solid #fff; border-radius: 20px; padding: 2px 14px; font: inherit; font-size: 15px; cursor: pointer; box-shadow: 0 3px 10px #0004; animation: mhb 1.4s infinite; white-space: nowrap; }
+  @keyframes mhb { 0%, 100% { margin-top: 0; } 50% { margin-top: 5px; } }
+  @media (min-width: 900px) and (orientation: landscape) {
+    header p { display: none; } header h1 { font-size: 20px !important; } header img.girl { width: 40px; height: 40px; }
+    header .startot, header .teacher, header .fs { padding: 2px 10px; font-size: 15px; }
+    .tabs .tab { padding: 3px 8px; font-size: 17px; }
+    #stBody .rbar { flex-wrap: nowrap; gap: 3px; } #stBody .rbar button { min-width: 26px; min-height: 26px; padding: 0 5px; font-size: 13px; white-space: nowrap; } #stBody .rbar .c, #stBody .rbar .hl { height: 26px; }
+    #stBody h2 { margin: 2px 0 !important; } #stBody .strat { margin-bottom: 2px; }
+  }
+  #stBody .lt img { width: 64px !important; height: auto !important; }
+  #stBody .ltb { animation: ltFade 7s forwards; } #stBody .ltb.pop { animation: ltFade 7s forwards; }
+  @keyframes ltFade { 0%, 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 
 </style>
 </head>
@@ -1698,6 +1716,21 @@ function round() {
 try { $('#gday').textContent = arDay(); $('#gdate').textContent = arDate(); } catch (e) {}
 station(0);
 document.addEventListener('click', (e) => { const im = e.target.closest('main img'); if (im && !im.classList.contains('page') && !im.closest('.slide') && !im.closest('.rpic') && !im.closest('.mpv')) zoom(im.src); });
+
+// ───── سهم «مرّري لأسفل» يظهر على كل جزء فيه محتوى مخفي تحت
+function moreHints() {
+  document.querySelectorAll('.mh').forEach((x) => x.remove());
+  if (!document.getElementById('stations').classList.contains('on')) return;
+  document.querySelectorAll('#stBody .txt, #stBody .rbox, #mpGal, #enGal, #stBody > .box').forEach((el) => {
+    const left = el.scrollHeight - el.scrollTop - el.clientHeight; if (left < 24 || el.clientHeight < 80) return;
+    const r = el.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) return;
+    const b = document.createElement('button'); b.className = 'mh'; b.textContent = '⬇ مرّري لأسفل';
+    b.style.left = (r.left + r.width / 2) + 'px'; b.style.top = (r.bottom - 40) + 'px';
+    b.onclick = () => el.scrollBy({ top: el.clientHeight * .8, behavior: 'smooth' }); document.body.appendChild(b);
+  });
+}
+document.addEventListener('scroll', () => requestAnimationFrame(moreHints), true);
+addEventListener('resize', moreHints); setInterval(moreHints, 900);
 
 </script>
 <script src="../../assets/draw.js"></script>
