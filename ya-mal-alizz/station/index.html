@@ -1,5 +1,5 @@
 <title>محطة يامال العز</title>
-<meta name="claude:search" content="محطة وطنية تفاعلية جاهزة للمعلمات لتفعيل مبادرة يامال العز داخل الحصة أو عبر الفصول الافتراضية. خمس محطات متتالية: افتتاح بفيديو فتاة تؤدي التحية العسكرية، فيديو شكر لجنودنا البواسل، ثماني كلمات تكشفها الطالبات، لوحة تكتب فيها كل طالبة رسالتها، ودعاء ختامي. تصميم أخضر وذهبي بخط رقعة، مناسب للعرض على السبورة الذكية.">
+<meta name="claude:search" content="محطة وطنية تفاعلية جاهزة للمعلمات لتفعيل مبادرة يامال العز داخل الحصة أو عبر الفصول الافتراضية. خمس محطات متتالية: افتتاح، فيديو فتاة تؤدي التحية العسكرية شكرًا لجنودنا البواسل، ثماني كلمات تكشفها الطالبات، لوحة تكتب فيها كل طالبة رسالتها، ودعاء ختامي. تصميم أخضر وذهبي بخط رقعة، مناسب للعرض على السبورة الذكية.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +32,7 @@ h2{font-size:clamp(38px,6vw,64px)}
 .slogan{font-family:"Aref Ruqaa",serif;font-size:clamp(28px,4.4vw,46px);color:#fff;margin:0}
 .big{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:12px 40px;font-weight:800;font-size:22px;box-shadow:0 6px 0 #9c7c2c;min-height:56px}
 .big:active{transform:translateY(4px);box-shadow:0 2px 0 #9c7c2c}
-.frame{border:8px solid var(--gold);border-radius:26px;overflow:hidden;background:#000;width:min(900px,100%);box-shadow:0 0 0 3px var(--g2),0 0 0 6px color-mix(in srgb,var(--gold) 50%,transparent)}
+.frame{border:8px solid var(--gold);border-radius:26px;overflow:hidden;background:#000;width:min(900px,100%,max(320px,calc((100svh - 420px)*1.78)));box-shadow:0 0 0 3px var(--g2),0 0 0 6px color-mix(in srgb,var(--gold) 50%,transparent)}
 .frame video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:100%}
 .w{position:relative;border:0;padding:0;background:none;min-height:150px;perspective:900px}
@@ -84,8 +84,7 @@ textarea{width:100%;min-height:130px;border:2px solid #cbb57a;border-radius:14px
   <nav class="tabs" id="tabs" aria-label="المحطات"></nav>
 
   <main class="stage">
-    <section class="st open" id="s0">
-      <div class="salute"><video id="sal" src="salute.mp4" poster="salute.jpg" autoplay muted loop playsinline preload="auto" aria-label="فتاة بالزي العسكري تؤدي التحية أمام العلم السعودي"></video><button class="snd" id="snd" type="button">🔊 تحية لجنودنا</button></div>
+    <section class="st" id="s0">
       <div class="otext">
       <p class="lead">محطة وطنية</p>
       <h1>يامال العز</h1>
@@ -97,7 +96,7 @@ textarea{width:100%;min-height:130px;border:2px solid #cbb57a;border-radius:14px
 
     <section class="st" id="s1" hidden>
       <h2>شكرًا لجنودنا البواسل</h2>
-      <div class="frame"><video id="vid" src="v.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video></div>
+      <div class="frame"><video id="vid" src="salute.mp4" poster="salute.jpg" controls playsinline preload="metadata" aria-label="فتاة بالزي العسكري تؤدي التحية أمام العلم السعودي"></video></div>
       <p class="lead" style="font-weight:500">شاهدي الفيديو… ثم قولي: شكرًا لجنودنا البواسل 💚</p>
     </section>
 
@@ -159,7 +158,6 @@ function show(i){cur=Math.max(0,Math.min(NAMES.length-1,i));
   $('prev').disabled=cur===0;$('next').disabled=cur===NAMES.length-1;
   $('pos').textContent=ar(cur+1)+' / '+ar(NAMES.length);
   if(cur!==1){const v=$('vid');try{v.pause()}catch(e){}}
-  {const s=$('sal');try{if(cur===0){s.muted=true;s.loop=true;s.play().catch(()=>{})}else s.pause()}catch(e){}}
   try{history.replaceState(null,'','#s'+cur)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(+b.dataset.go)});
 $('next').onclick=()=>show(cur+1);$('prev').onclick=()=>show(cur-1);
@@ -180,7 +178,6 @@ $('undo').onclick=()=>{notes.pop();save();drawBoard()};
 $('clear').onclick=()=>{$('confirm').hidden=false};
 $('no').onclick=()=>{$('confirm').hidden=true};
 $('yes').onclick=()=>{notes=[];save();drawBoard();$('confirm').hidden=true};
-$('snd').onclick=()=>{const v=$('sal');try{v.muted=false;v.loop=false;v.currentTime=0;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});v.onended=()=>{v.muted=true;v.loop=true;v.play().catch(()=>{})}}catch(e){}};
 $('amen').onclick=()=>{chime([392,523,659,784]);burst(['🤲','💚','🇸🇦'],26)};
 
 drawBoard();
