@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنجزتُ الاختبار؟ – علوم رابع</title>
+<link rel="stylesheet" href="std.css">
+<style>
+  :root { --green:#1b5e20; --leaf:#2f8a3a; --ink:#1f2937; --rose:#fde7ef; --violet:#6b2c91; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Naskh', Tahoma, serif; font-weight: 700; color: var(--ink); background: #eef5e8; }
+  .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
+  .box { background: #fff; border: 3px solid var(--green); border-radius: 22px; padding: 18px; box-shadow: 0 5px 0 #c8dfc0; }
+  h1 { margin: 0 0 4px; color: var(--green); font-size: 25px; text-align: center; }
+  .sub { text-align: center; color: #555; margin: 0 0 14px; font-size: 16px; }
+  label { display: block; font-size: 18px; margin: 14px 0 6px; }
+  input, select { width: 100%; font: inherit; font-size: 19px; padding: 10px 12px; border: 2px solid #9cc79a; border-radius: 12px; background: #fbfff8; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt { font: inherit; font-size: 20px; padding: 14px 8px; border-radius: 16px; border: 3px solid #ccc; background: #fff; cursor: pointer; }
+  .opt.yes.on { border-color: var(--leaf); background: #e3f5e1; }
+  .opt.no.on { border-color: #c0392b; background: #fdeaea; }
+  .send { width: 100%; margin-top: 18px; font: inherit; font-size: 21px; padding: 13px; border-radius: 16px; border: 0; background: #229ed9; color: #fff; box-shadow: 0 4px 0 #17739f; cursor: pointer; }
+  .copy { width: 100%; margin-top: 10px; font: inherit; font-size: 17px; padding: 9px; border-radius: 14px; border: 2px solid #229ed9; background: #fff; color: #17739f; cursor: pointer; }
+  .msg { margin-top: 14px; background: #f4f8ff; border: 2px dashed #9bbbe0; border-radius: 12px; padding: 10px; font-size: 16px; white-space: pre-line; display: none; }
+  .err { color: #c0392b; font-size: 16px; min-height: 1.2em; margin-top: 8px; text-align: center; }
+  .how { font-size: 15px; color: #555; line-height: 1.9; margin-top: 14px; }
+  .sig { text-align: center; color: var(--violet); margin-top: 12px; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="box">
+    <h1>📋 هل أنجزتِ الاختبار؟</h1>
+    <p class="sub">الاختبارات المعيارية – علوم الصف الرابع</p>
+
+    <label for="nm">✍️ اسم الطالبة</label>
+    <input id="nm" autocomplete="name" placeholder="اكتبي اسمك الثلاثي">
+
+    <label for="ts">📝 الاختبار</label>
+    <select id="ts"></select>
+
+    <label>الحالة</label>
+    <div class="opts">
+      <button class="opt yes" data-v="yes">✅ تم</button>
+      <button class="opt no" data-v="no">❌ لم يتم</button>
+    </div>
+
+    <div class="err" id="err"></div>
+    <button class="send" id="send">✈️ أرسلي للمعلمة في تليجرام</button>
+    <button class="copy" id="copy">📄 نسخ الرسالة</button>
+    <div class="msg" id="msg"></div>
+
+    <p class="how">بعد الضغط على «أرسلي» ينفتح تليجرام، اختاري <b>شات الصف</b> واضغطي إرسال.<br>
+    إذا لم ينفتح، اضغطي «نسخ الرسالة» والصقيها في الشات.<br>
+    🔒 الصفحة لا ترسل اسمك لأي مكان؛ الرسالة تُرسل منكِ أنتِ في الشات فقط.</p>
+    <p class="sig">معلمة العلوم أ/ شامه البقمي 🌸</p>
+  </div>
+</div>
+<script>
+const TESTS = [
+  ['القياس التشخيصي – الحلقة الأولى', '2026-12-01'],
+  ['قياس التقدم – الحلقة الأولى', '2026-12-15'],
+  ['قياس الأثر – الحلقة الأولى', '2026-12-29'],
+  ['القياس التشخيصي – الحلقة الثانية', '2027-01-19'],
+  ['قياس التقدم – الحلقة الثانية', '2027-02-02'],
+  ['قياس الأثر – الحلقة الثانية', '2027-02-16'],
+  ...['١','٢','٣','٤','٥','٦','٧','٨'].map((n, i) => ['الاختبار التجميعي ' + n,
+     new Date(Date.UTC(2027, 2, 16 + 7 * i)).toISOString().slice(0, 10)])
+];
+const ts = document.getElementById('ts');
+const today = new Date(Date.now() + 864e5).toISOString().slice(0, 10); // يظهر اختبار الغد مسبقًا
+let pick = 0;
+TESTS.forEach(([t, d], i) => { ts.add(new Option(t, t)); if (d <= today) pick = i; });
+ts.selectedIndex = pick;
+
+let state = '';
+document.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+  state = b.dataset.v;
+  document.querySelectorAll('.opt').forEach(x => x.classList.toggle('on', x === b));
+});
+const nm = document.getElementById('nm');
+nm.value = localStorage.getItem('std-name') || '';
+
+function build() {
+  const err = document.getElementById('err');
+  const name = nm.value.trim();
+  if (!name) { err.textContent = 'اكتبي اسمك أولًا ✍️'; nm.focus(); return null; }
+  if (!state) { err.textContent = 'اختاري: تم أو لم يتم'; return null; }
+  err.textContent = '';
+  localStorage.setItem('std-name', name);
+  const txt = (state === 'yes' ? '✅ تم' : '❌ لم يتم') + ' – ' + ts.value + ' (علوم)\n👧 الطالبة: ' + name;
+  const m = document.getElementById('msg'); m.textContent = txt; m.style.display = 'block';
+  return txt;
+}
+document.getElementById('send').onclick = () => {
+  const t = build(); if (!t) return;
+  location.href = 'https://t.me/share/url?url=' + encodeURIComponent(' ') + '&text=' + encodeURIComponent(t);
+};
+document.getElementById('copy').onclick = async () => {
+  const t = build(); if (!t) return;
+  try { await navigator.clipboard.writeText(t); document.getElementById('err').textContent = 'تم النسخ ✔ الصقيها في شات الصف'; }
+  catch (e) { document.getElementById('err').textContent = 'انسخي الرسالة الظاهرة بالأسفل يدويًّا'; }
+};
+</script>
+</body>
+</html>
