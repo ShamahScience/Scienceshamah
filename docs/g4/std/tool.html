@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>معياري – أداة المعلمة (علوم رابع)</title>
+<link rel="stylesheet" href="std.css">
+<style>
+  :root { --g:#1b5e20; --leaf:#2f8a3a; --teal:#2a5d6e; --ink:#1f2937; --mut:#5b6472; --line:#dfe7dc;
+          --ok:#2f8a3a; --mid:#d28a0b; --low:#c0392b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Naskh', Tahoma, serif; font-weight: 700; color: var(--ink); background: #eef3f1; padding-bottom: 90px; }
+  header.top { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+  header.top .logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg,#2a5d6e,#4aa39b); color: #fff; display: grid; place-items: center; font-size: 22px; }
+  header.top h1 { margin: 0; font-size: 22px; color: var(--teal); }
+  header.top small { display: block; color: var(--mut); font-size: 13px; }
+  header.top .pr { margin-inline-start: auto; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 14px; }
+  .hero { background: linear-gradient(135deg,#24485a,#2f6f78 70%,#4aa39b); color: #fff; border-radius: 22px; padding: 18px; margin-bottom: 14px; }
+  .hero h2 { margin: 0 0 6px; font-size: 22px; line-height: 1.5; }
+  .hero p { margin: 0; opacity: .92; line-height: 1.9; font-size: 15px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 6px #0000000a; }
+  .card h3 { margin: 0 0 10px; font-size: 19px; color: var(--teal); display: flex; align-items: center; gap: 8px; }
+  .card h3 .n { background: #e3f1ef; color: var(--teal); border-radius: 10px; padding: 0 10px; font-size: 15px; }
+  label { display: block; font-size: 15px; color: var(--mut); margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; padding: 9px 11px; border: 1.5px solid #c9d6d2; border-radius: 12px; background: #fbfdfc; color: var(--ink); }
+  textarea { min-height: 120px; line-height: 1.8; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 0 12px; }
+  @media (max-width: 560px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .btn { font: inherit; font-size: 16px; border-radius: 12px; padding: 9px 16px; border: 1.5px solid var(--teal); background: #fff; color: var(--teal); cursor: pointer; }
+  .btn.main { background: var(--teal); color: #fff; }
+  .btn.red { border-color: var(--low); color: var(--low); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .hint { font-size: 14px; color: var(--mut); line-height: 1.9; margin: 6px 0 0; }
+  .msg { margin-top: 10px; font-size: 15px; padding: 8px 12px; border-radius: 10px; display: none; }
+  .msg.ok { display: block; background: #e6f4ea; color: var(--g); }
+  .msg.err { display: block; background: #fdecea; color: var(--low); }
+  table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+  table.t th { background: #2a5d6e; color: #fff; padding: 7px 6px; font-weight: 700; }
+  table.t td { border-bottom: 1px solid var(--line); padding: 6px; text-align: center; }
+  table.t td.r { text-align: right; }
+  .scroll { overflow-x: auto; }
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+  @media (max-width: 560px) { .kpis { grid-template-columns: 1fr 1fr; } }
+  .kpi { border-radius: 14px; padding: 10px; text-align: center; background: #f3f7f6; }
+  .kpi b { display: block; font-size: 26px; color: var(--teal); }
+  .kpi span { font-size: 13px; color: var(--mut); }
+  .tag { display: inline-block; border-radius: 20px; padding: 1px 10px; font-size: 13px; white-space: nowrap; }
+  .c3 { background: #e3f5e1; color: var(--ok); } .c2 { background: #fff1d6; color: #9a6206; } .c1 { background: #fdeaea; color: var(--low); }
+  .bar { display: flex; align-items: center; gap: 8px; margin: 7px 0; font-size: 15px; }
+  .bar .lb { width: 130px; flex: none; }
+  .bar .tr { flex: 1; background: #eef2f1; border-radius: 8px; height: 22px; overflow: hidden; }
+  .bar .fl { height: 100%; border-radius: 8px; }
+  .bar .vl { width: 70px; flex: none; text-align: left; }
+  .read li { line-height: 2; font-size: 15.5px; }
+  .plan { border-inline-start: 6px solid; border-radius: 14px; background: #fff; padding: 12px 14px; margin-bottom: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-inline-end: 1px solid var(--line); break-inside: avoid; }
+  .plan h4 { margin: 0 0 6px; font-size: 18px; }
+  .plan dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 4px 10px; font-size: 15px; line-height: 1.9; }
+  .plan dt { color: var(--mut); }
+  .plan dd { margin: 0; }
+  .ws .q { break-inside: avoid; border-bottom: 1px dashed #cfd8d4; padding: 10px 0; }
+  .ws .q p { margin: 0 0 6px; line-height: 1.9; font-size: 17px; }
+  .ws .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 16px; }
+  .ws .opts span::before { content: attr(data-l) ') '; color: var(--teal); }
+  .ws .meta { font-size: 12px; color: var(--mut); }
+  .ws .key { font-size: 14px; color: var(--g); margin-top: 4px; }
+  .wshead { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; border: 2px solid #c8a45a; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; font-size: 15px; }
+  .empty { text-align: center; color: var(--mut); padding: 26px 10px; line-height: 2; }
+  nav.tabs { position: fixed; bottom: 0; inset-inline: 0; z-index: 6; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5,1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+  nav.tabs button { font: inherit; border: 0; background: none; color: #8a949e; font-size: 12.5px; padding: 6px 2px; border-radius: 12px; cursor: pointer; }
+  nav.tabs button i { display: block; font-style: normal; font-size: 21px; }
+  nav.tabs button.on { background: #e3f1ef; color: var(--teal); }
+  section.tab { display: none; } section.tab.on { display: block; }
+  .phead { display: none; }
+  @page { size: A4; margin: 12mm 11mm; }
+  @media print {
+    body { background: #fff; padding: 0; font-size: 13px; }
+    header.top, nav.tabs, .noprint, .hero { display: none !important; }
+    .wrap { max-width: none; padding: 0; }
+    .card { box-shadow: none; border: 1px solid #ccc; padding: 10px; }
+    .phead { display: flex; justify-content: space-between; border-bottom: 2px solid #1b5e20; padding-bottom: 6px; margin-bottom: 10px; font-size: 13px; }
+    .phead b { color: #1b5e20; font-size: 16px; }
+    table.t th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .tag, .bar .fl, .kpi, .plan { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sig { display: grid !important; }
+  }
+  .sig { display: none; grid-template-columns: repeat(3,1fr); gap: 10px; text-align: center; margin-top: 26px; font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">📊</div>
+  <div><h1>معياري</h1><small>أداة المعلمة – علوم الصف الرابع</small></div>
+  <button class="btn pr noprint" onclick="print()">🖨️ طباعة / PDF</button>
+</header>
+
+<div class="wrap">
+  <div class="phead"><div><b id="phT">—</b><br><span id="phS"></span></div><div style="text-align:left" id="phM"></div></div>
+
+  <!-- ===== ١ البيانات ===== -->
+  <section class="tab on" id="t-data">
+    <div class="hero">
+      <h2>حلّلي نتائج طالباتك وجهّزي تقاريرك وخططك العلاجية في دقائق</h2>
+      <p>ارفعي ملف النتائج كما هو (Excel أو CSV) أو الصقي الأسماء والنِّسب، فتطلع لك: تقرير التحليل، وتقرير الطالبات، والخطط العلاجية والإثرائية، وأوراق عمل من بنك أسئلة دروسنا. 🔒 كل البيانات تبقى في جهازك ولا تُرفع لأي مكان.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">١</span>بيانات المدرسة والقياس</h3>
+      <div class="g2">
+        <div><label>اسم المدرسة</label><input id="school"></div>
+        <div><label>المعلمة</label><input id="teacher"></div>
+        <div><label>الفصل / الشعبة</label><input id="klass" placeholder="مثال: ٤/١"></div>
+        <div><label>القياس</label><select id="meas"></select></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">٢</span>ملف النتائج</h3>
+      <input type="file" id="file" accept=".xlsx,.xls,.csv">
+      <p class="hint">يقبل ملف Excel أو CSV. بعد الرفع اختاري عمود الاسم وعمود درجة العلوم، وإن وُجدت أعمدة للمجالات (أحياء / فيزيائية / أرض) اختاريها.</p>
+      <div id="map" style="display:none">
+        <div class="g2">
+          <div><label>الورقة</label><select id="sheet"></select></div>
+          <div><label>صف العناوين</label><select id="hrow"></select></div>
+          <div><label>عمود اسم الطالبة</label><select id="cName"></select></div>
+          <div><label>عمود درجة العلوم (الكلية)</label><select id="cTot"></select></div>
+        </div>
+        <div class="g3">
+          <div><label>علم الأحياء (اختياري)</label><select id="cL"></select></div>
+          <div><label>العلوم الفيزيائية (اختياري)</label><select id="cP"></select></div>
+          <div><label>علوم الأرض (اختياري)</label><select id="cE"></select></div>
+        </div>
+        <div class="g2">
+          <div><label>الدرجة العظمى للعمود الكلي (اتركيها فارغة إذا كانت نسبة مئوية)</label><input id="maxT" inputmode="decimal"></div>
+          <div><label>الدرجة العظمى لكل مجال (اختياري)</label><input id="maxD" inputmode="decimal"></div>
+        </div>
+        <div class="scroll" style="margin-top:10px"><table class="t" id="prev"></table></div>
+        <div class="row"><button class="btn main" id="useFile">✔ اعتماد البيانات</button></div>
+      </div>
+      <div class="msg" id="fmsg"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">أو</span>إدخال يدوي</h3>
+      <textarea id="manual" placeholder="كل طالبة في سطر: الاسم ثم النسبة&#10;مثال:&#10;نورة محمد، ٨٥&#10;سارة علي، ٦٢"></textarea>
+      <p class="hint">يمكن إضافة نسب المجالات بعد النسبة الكلية بالترتيب: أحياء، فيزيائية، أرض. مثال: <b>نورة، ٨٥، ٩٠، ٨٠، ٧٥</b></p>
+      <div class="row"><button class="btn main" id="useManual">✔ اعتماد</button></div>
+      <div class="msg" id="mmsg"></div>
+    </div>
+
+    <div class="card noprint">
+      <h3>💾 البيانات المحفوظة</h3>
+      <div id="saved"></div>
+      <div class="row">
+        <button class="btn" id="exp">⬇️ نسخة احتياطية</button>
+        <label class="btn" style="margin:0;color:var(--teal)">⬆️ استرجاع نسخة<input type="file" id="imp" accept=".json" style="display:none"></label>
+        <button class="btn red" id="clr">🗑️ حذف بيانات هذا القياس</button>
+      </div>
+      <p class="hint">البيانات محفوظة في هذا المتصفح على هذا الجهاز فقط. احفظي «نسخة احتياطية» إذا أردتِ نقلها لجهاز آخر.</p>
+    </div>
+  </section>
+
+  <!-- ===== ٢ تقرير التحليل ===== -->
+  <section class="tab" id="t-ana"></section>
+  <!-- ===== ٣ تقرير الطالبات ===== -->
+  <section class="tab" id="t-stu"></section>
+  <!-- ===== ٤ الخطط ===== -->
+  <section class="tab" id="t-plan"></section>
+  <!-- ===== ٥ أوراق العمل ===== -->
+  <section class="tab" id="t-ws">
+    <div class="card noprint">
+      <h3>📝 ورقة عمل من بنك أسئلة دروسنا</h3>
+      <div class="g3">
+        <div><label>الفئة</label><select id="wsG">
+          <option value="1">تحتاج دعمًا (معرفة وتطبيق)</option>
+          <option value="2" selected>قريبة من التمكّن (تطبيق واستدلال)</option>
+          <option value="3">متمكّنة – إثرائية (استدلال وتحليل)</option></select></div>
+        <div><label>المجال</label><select id="wsD"></select></div>
+        <div><label>عدد الأسئلة</label><select id="wsN"><option>٥</option><option selected>٨</option><option>١٠</option><option>١٥</option></select></div>
+      </div>
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--ink)"><input type="checkbox" id="wsK" style="width:auto"> إظهار الإجابات (نسخة المعلمة)</label>
+        <button class="btn" id="wsR">🔀 أسئلة أخرى</button>
+        <button class="btn main" onclick="print()">🖨️ طباعة الورقة</button>
+      </div>
+    </div>
+    <div id="wsOut"></div>
+  </section>
+
+  <div class="sig"><div>معلمة العلوم<br><br><span id="sigT"></span></div><div>وكيلة الشؤون التعليمية<br><br>....................</div><div>مديرة المدرسة<br><br>....................</div></div>
+</div>
+
+<nav class="tabs noprint">
+  <button data-t="t-data" class="on"><i>📄</i>البيانات</button>
+  <button data-t="t-ana"><i>📊</i>التحليل</button>
+  <button data-t="t-stu"><i>👧</i>الطالبات</button>
+  <button data-t="t-plan"><i>📋</i>الخطط</button>
+  <button data-t="t-ws"><i>📝</i>أوراق العمل</button>
+</nav>
+
+<script src="lib/xlsx.full.min.js"></script>
+<script src="bank.js"></script>
+<script>
+const S = window.STD, ar = S.ar;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pct = v => ar((Math.round(v * 10) / 10).toString()).replace('.', '٫');
+const DOMS = [['L', S.LIFE], ['P', S.PHYS], ['E', S.EARTH]];
+const MEAS = [
+  ['d1', 'القياس التشخيصي – الحلقة الأولى', '٢١ جمادى الآخرة (١ ديسمبر)', 'المعالجة الموجّهة: ٢–١٤ ديسمبر (الأسابيع ١٤–١٦)'],
+  ['p1', 'قياس التقدم – الحلقة الأولى', '٦ رجب (١٥ ديسمبر)', 'المعالجة المعمّقة: ١٦–٢٨ ديسمبر (الأسابيع ١٦–١٨ – المراجعة الشاملة)'],
+  ['i1', 'قياس الأثر – الحلقة الأولى', '٢٠ رجب (٢٩ ديسمبر)', 'التحليل والتحسين: ٣٠–٣١ ديسمبر، ثم متابعة في الحلقة الثانية'],
+  ['d2', 'القياس التشخيصي – الحلقة الثانية', '١١ شعبان (١٩ يناير)', 'المعالجة الموجّهة: ٢٠ يناير – ١ فبراير'],
+  ['p2', 'قياس التقدم – الحلقة الثانية', '٢٥ شعبان (٢ فبراير)', 'المعالجة المعمّقة: ٣–١٥ فبراير'],
+  ['i2', 'قياس الأثر – الحلقة الثانية', '٩ رمضان (١٦ فبراير)', 'التحليل والتحسين: ١٧–١٨ فبراير، ثم التدريب للمرحلة التراكمية'],
+];
+const CL = [null,
+  { k: 1, name: 'تحتاج دعمًا', cls: 'c1', col: '#c0392b', rng: 'أقل من ٥٠٪' },
+  { k: 2, name: 'قريبة من التمكّن', cls: 'c2', col: '#d28a0b', rng: '٥٠–٧٩٪' },
+  { k: 3, name: 'متمكّنة', cls: 'c3', col: '#2f8a3a', rng: '٨٠٪ فأكثر' }];
+const klass = p => p >= 80 ? 3 : p >= 50 ? 2 : 1;
+
+/* ---------- التخزين (في الجهاز فقط) ---------- */
+const KEY = 'g4-std-tool-v1';
+const db = Object.assign({ school: 'الابتدائية العشرون لتحفيظ القرآن الكريم', teacher: S.info.teacher, klass: '', cur: 'p1', m: {} },
+  JSON.parse(localStorage.getItem(KEY) || '{}'));
+const save = () => localStorage.setItem(KEY, JSON.stringify(db));
+
+MEAS.forEach(([k, n]) => $('meas').add(new Option(n, k)));
+['school', 'teacher', 'klass'].forEach(k => { $(k).value = db[k] || ''; $(k).oninput = () => { db[k] = $(k).value; save(); head(); }; });
+$('meas').value = db.cur; $('meas').onchange = () => { db.cur = $('meas').value; save(); refresh(); };
+const M = () => MEAS.find(x => x[0] === db.cur);
+const data = () => db.m[db.cur];
+const prevKey = () => { const i = MEAS.findIndex(x => x[0] === db.cur); for (let j = i - 1; j >= 0; j--) if (db.m[MEAS[j][0]]) return MEAS[j][0]; return null; };
+const norm = s => String(s).replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim();
+
+/* ---------- الأرقام ---------- */
+const num = v => {
+  if (v == null || v === '') return NaN;
+  if (typeof v === 'number') return v;
+  const s = String(v).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g, '.').replace(/[%٪\s]/g, '');
+  return parseFloat(s);
+};
+
+/* ---------- قراءة الملف ---------- */
+let WB = null, ROWS = [];
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    WB = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+    $('sheet').innerHTML = ''; WB.SheetNames.forEach(n => $('sheet').add(new Option(n, n)));
+    loadSheet(); $('map').style.display = 'block'; msg('fmsg', '', '');
+  } catch (err) { msg('fmsg', 'err', 'تعذّرت قراءة الملف. جرّبي حفظه بصيغة xlsx أو csv.'); }
+};
+$('sheet').onchange = loadSheet;
+function loadSheet() {
+  ROWS = XLSX.utils.sheet_to_json(WB.Sheets[$('sheet').value], { header: 1, defval: '', raw: true });
+  let h = ROWS.findIndex(r => r.some(c => /اسم/.test(String(c))));
+  if (h < 0) h = ROWS.findIndex(r => r.filter(c => String(c).trim()).length >= 2);
+  $('hrow').innerHTML = '';
+  ROWS.slice(0, 15).forEach((r, i) => $('hrow').add(new Option(ar(i + 1) + ': ' + r.filter(String).slice(0, 4).join(' | ').slice(0, 60), i)));
+  $('hrow').value = Math.max(0, h); cols();
+}
+$('hrow').onchange = cols;
+function cols() {
+  const hr = ROWS[+$('hrow').value] || [];
+  const opts = hr.map((c, i) => [i, (String(c).trim() || 'عمود ' + ar(i + 1))]);
+  const fill = (id, guess, opt) => {
+    const el = $(id); el.innerHTML = ''; if (opt) el.add(new Option('— لا يوجد —', ''));
+    opts.forEach(([i, t]) => el.add(new Option(t, i)));
+    const g = opts.find(([, t]) => guess.test(t)); el.value = g ? g[0] : (opt ? '' : (opts[0] || [0])[0]);
+  };
+  fill('cName', /اسم/);
+  fill('cTot', /علوم|science/i);
+  fill('cL', /أحياء|احياء|حياة|حيوي/, 1); fill('cP', /فيزي/, 1); fill('cE', /أرض|ارض/, 1);
+  ['cName', 'cTot', 'cL', 'cP', 'cE'].forEach(id => $(id).onchange = preview);
+  preview();
+}
+function parseFile() {
+  const h = +$('hrow').value, out = [];
+  const ci = id => $(id).value === '' ? null : +$(id).value;
+  const n = ci('cName'), t = ci('cTot'), d = { L: ci('cL'), P: ci('cP'), E: ci('cE') };
+  const body = ROWS.slice(h + 1).filter(r => String(r[n] ?? '').trim() && !isNaN(num(r[t])));
+  const mT = num($('maxT').value), mD = num($('maxD').value);
+  const autoT = isNaN(mT) ? (Math.max(...body.map(r => num(r[t]))) <= 1 ? 1 : 100) : mT;
+  body.forEach(r => {
+    const s = { name: String(r[n]).trim(), p: num(r[t]) / autoT * 100, d: {} };
+    for (const k in d) if (d[k] != null && !isNaN(num(r[d[k]]))) {
+      const v = num(r[d[k]]); s.d[k] = isNaN(mD) ? (v <= 1 && autoT === 1 ? v * 100 : v) : v / mD * 100;
+    }
+    out.push(s);
+  });
+  return out;
+}
+function preview() {
+  const rows = parseFile().slice(0, 5);
+  $('prev').innerHTML = '<tr><th>الاسم</th><th>النسبة</th>' + DOMS.map(([, n]) => `<th>${n}</th>`).join('') + '</tr>' +
+    rows.map(s => `<tr><td class="r">${esc(s.name)}</td><td>${pct(s.p)}٪</td>${DOMS.map(([k]) => `<td>${s.d[k] != null ? pct(s.d[k]) + '٪' : '—'}</td>`).join('')}</tr>`).join('') +
+    (rows.length ? '' : '<tr><td colspan="5">لم تُقرأ صفوف. غيّري «صف العناوين» أو الأعمدة.</td></tr>');
+}
+$('useFile').onclick = () => {
+  const r = parseFile();
+  if (!r.length) return msg('fmsg', 'err', 'لم أجد درجات. تأكّدي من اختيار عمود الاسم وعمود الدرجة.');
+  if (r.some(s => s.p > 100.5)) return msg('fmsg', 'err', 'بعض النسب أكبر من ١٠٠٪. اكتبي «الدرجة العظمى» للعمود الكلي.');
+  store(r); msg('fmsg', 'ok', `✔ تم اعتماد ${ar(r.length)} طالبة في «${M()[1]}». انتقلي إلى تبويب التحليل.`);
+};
+$('useManual').onclick = () => {
+  const r = [];
+  $('manual').value.split('\n').forEach(line => {
+    const p = line.split(/[،,\t;؛]+/).map(x => x.trim()).filter(Boolean);
+    if (p.length < 2 || isNaN(num(p[1]))) return;
+    const s = { name: p[0], p: num(p[1]), d: {} };
+    DOMS.forEach(([k], i) => { if (p[2 + i] != null && !isNaN(num(p[2 + i]))) s.d[k] = num(p[2 + i]); });
+    r.push(s);
+  });
+  if (!r.length) return msg('mmsg', 'err', 'اكتبي كل طالبة في سطر: الاسم، النسبة');
+  store(r); msg('mmsg', 'ok', `✔ تم اعتماد ${ar(r.length)} طالبة في «${M()[1]}».`);
+};
+function store(r) { db.m[db.cur] = { at: new Date().toISOString().slice(0, 10), s: r }; save(); refresh(); }
+function msg(id, k, t) { const e = $(id); e.className = 'msg ' + k; e.textContent = t; }
+
+$('exp').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], { type: 'application/json' }));
+  a.download = 'معياري-نسخة-احتياطية.json'; a.click();
+};
+$('imp').onchange = async e => {
+  try { Object.assign(db, JSON.parse(await e.target.files[0].text())); save(); location.reload(); }
+  catch (_) { alert('الملف غير صالح'); }
+};
+$('clr').onclick = () => { if (data() && confirm('حذف بيانات «' + M()[1] + '»؟')) { delete db.m[db.cur]; save(); refresh(); } };
+
+/* ---------- الحسابات ---------- */
+function stats(d) {
+  const s = d.s, n = s.length, avg = s.reduce((a, x) => a + x.p, 0) / n;
+  const c = [0, 0, 0, 0]; s.forEach(x => c[klass(x.p)]++);
+  const dom = {}; DOMS.forEach(([k]) => { const v = s.filter(x => x.d[k] != null); if (v.length) dom[k] = v.reduce((a, x) => a + x.d[k], 0) / v.length; });
+  return { n, avg, c, dom, max: Math.max(...s.map(x => x.p)), min: Math.min(...s.map(x => x.p)) };
+}
+const weakDom = x => { const k = Object.keys(x.d); if (!k.length) return null; return k.sort((a, b) => x.d[a] - x.d[b])[0]; };
+const domName = k => (DOMS.find(d => d[0] === k) || [])[1];
+function prevMap() { const k = prevKey(); if (!k) return null; const m = {}; db.m[k].s.forEach(x => m[norm(x.name)] = x.p); return { k, m }; }
+
+/* ---------- العرض ---------- */
+function head() {
+  $('phT').textContent = M()[1] + ' – العلوم';
+  $('phS').textContent = (db.school || '') + (db.klass ? ' • الفصل ' + db.klass : '');
+  $('phM').innerHTML = 'الصف الرابع الابتدائي • ١٤٤٨هـ<br>' + esc(db.teacher || '');
+  $('sigT').textContent = db.teacher || '';
+}
+const none = () => `<div class="card empty">لا توجد بيانات لـ«${M()[1]}» بعد.<br>ارفعي ملف النتائج من تبويب <b>البيانات</b>.</div>`;
+
+function ana() {
+  const d = data(); if (!d) return $('t-ana').innerHTML = none();
+  const st = stats(d), pm = prevMap();
+  let h = `<div class="card"><h3>📊 ملخص ${esc(M()[1])}</h3>
+    <div class="kpis"><div class="kpi"><b>${ar(st.n)}</b><span>عدد الطالبات</span></div>
+    <div class="kpi"><b>${pct(st.avg)}٪</b><span>متوسط الفصل</span></div>
+    <div class="kpi"><b>${pct(st.c[3] / st.n * 100)}٪</b><span>نسبة المتمكّنات</span></div>
+    <div class="kpi"><b>${pct(st.max)}٪ / ${pct(st.min)}٪</b><span>أعلى / أدنى</span></div></div></div>`;
+  h += `<div class="card"><h3>👥 توزيع الطالبات حسب التصنيف</h3>` + [3, 2, 1].map(k =>
+    `<div class="bar"><span class="lb"><span class="tag ${CL[k].cls}">${CL[k].name}</span></span><div class="tr"><div class="fl" style="width:${st.c[k] / st.n * 100}%;background:${CL[k].col}"></div></div><span class="vl">${ar(st.c[k])} (${pct(st.c[k] / st.n * 100)}٪)</span></div>`).join('') + `</div>`;
+  if (Object.keys(st.dom).length) {
+    h += `<div class="card"><h3>🔬 متوسط الأداء في المجالات</h3>` + DOMS.filter(([k]) => st.dom[k] != null).map(([k, n]) =>
+      `<div class="bar"><span class="lb">${n}</span><div class="tr"><div class="fl" style="width:${st.dom[k]}%;background:${CL[klass(st.dom[k])].col}"></div></div><span class="vl">${pct(st.dom[k])}٪</span></div>`).join('') + `</div>`;
+  }
+  // المقارنة بين القياسات
+  const done = MEAS.filter(x => db.m[x[0]]);
+  if (done.length > 1) {
+    h += `<div class="card"><h3>📈 المقارنة بين القياسات</h3><div class="scroll"><table class="t"><tr><th>القياس</th><th>العدد</th><th>المتوسط</th><th>متمكّنة</th><th>قريبة</th><th>تحتاج دعمًا</th></tr>` +
+      done.map(x => { const s = stats(db.m[x[0]]); return `<tr${x[0] === db.cur ? ' style="background:#fff8e1"' : ''}><td class="r">${x[1]}</td><td>${ar(s.n)}</td><td>${pct(s.avg)}٪</td><td>${ar(s.c[3])}</td><td>${ar(s.c[2])}</td><td>${ar(s.c[1])}</td></tr>`; }).join('') + `</table></div></div>`;
+  }
+  // قراءة النتائج
+  const li = [];
+  li.push(`متوسط الفصل ${pct(st.avg)}٪، وتصنيفه العام «${CL[klass(st.avg)].name}».`);
+  li.push(`${ar(st.c[3])} طالبة متمكّنة، و${ar(st.c[2])} قريبة من التمكّن، و${ar(st.c[1])} تحتاج دعمًا.`);
+  const dk = Object.keys(st.dom).sort((a, b) => st.dom[a] - st.dom[b]);
+  if (dk.length > 1) li.push(`أضعف المجالات: <b>${domName(dk[0])}</b> (${pct(st.dom[dk[0]])}٪)، وأقواها: ${domName(dk[dk.length - 1])} (${pct(st.dom[dk[dk.length - 1]])}٪). يُقدَّم المجال الأضعف في المعالجة.`);
+  if (pm) {
+    const ps = stats(db.m[pm.k]); const diff = st.avg - ps.avg;
+    let up = 0, dn = 0; d.s.forEach(x => { const o = pm.m[norm(x.name)]; if (o != null) { if (x.p > o + .5) up++; else if (x.p < o - .5) dn++; } });
+    li.push(`مقارنة بـ«${MEAS.find(x => x[0] === pm.k)[1]}»: تغيّر المتوسط ${diff >= 0 ? 'بزيادة' : 'بنقص'} ${pct(Math.abs(diff))} نقطة؛ تحسّنت ${ar(up)} طالبة، وتراجعت ${ar(dn)}.`);
+  }
+  li.push(`الإجراء القادم: ${M()[3]}.`);
+  h += `<div class="card"><h3>📝 قراءة النتائج</h3><ul class="read">${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+  $('t-ana').innerHTML = h;
+}
+
+function stu() {
+  const d = data(); if (!d) return $('t-stu').innerHTML = none();
+  const pm = prevMap(), hasD = d.s.some(x => Object.keys(x.d).length);
+  const act = { 1: 'معالجة فردية بأسئلة المعرفة والتطبيق + متابعة أسبوعية', 2: 'تدريب على أسئلة الاستدلال في المجال الأضعف', 3: 'أنشطة إثرائية ومهام تحليل' };
+  const rows = [...d.s].sort((a, b) => b.p - a.p);
+  let h = `<div class="card"><h3>👧 تقرير الطالبات – ${esc(M()[1])}</h3><div class="scroll"><table class="t"><tr><th>م</th><th>اسم الطالبة</th><th>النسبة</th><th>التصنيف</th>${hasD ? '<th>أضعف مجال</th>' : ''}${pm ? '<th>القياس السابق</th><th>التغيّر</th>' : ''}<th>الإجراء</th></tr>` +
+    rows.map((x, i) => {
+      const k = klass(x.p), o = pm ? pm.m[norm(x.name)] : null, w = weakDom(x);
+      const ch = o == null ? '—' : (x.p - o >= 0 ? '▲ ' : '▼ ') + pct(Math.abs(x.p - o));
+      return `<tr><td>${ar(i + 1)}</td><td class="r">${esc(x.name)}</td><td>${pct(x.p)}٪</td><td><span class="tag ${CL[k].cls}">${CL[k].name}</span></td>${hasD ? `<td>${w ? domName(w) : '—'}</td>` : ''}${pm ? `<td>${o == null ? '—' : pct(o) + '٪'}</td><td style="color:${o == null ? '#888' : x.p >= o ? '#2f8a3a' : '#c0392b'}">${ch}</td>` : ''}<td class="r" style="font-size:13px">${act[k]}</td></tr>`;
+    }).join('') + `</table></div></div>`;
+  $('t-stu').innerHTML = h;
+}
+
+const LINKS = {
+  [S.LIFE]: [['مراجعة الفصل الثالث', '../review3/'], ['مراجعة الفصل الخامس', '../review5/'], ['رحلة الطاقة', '../energy-journey.html'], ['الأمراض', '../diseases/'], ['تسوّقي بذكاء', '../smart-shop.html']],
+  [S.PHYS]: [['الاختبار التدريبي – النماذج ١–٣', './']],
+  [S.EARTH]: [['الاختبار التدريبي – النماذج ١–٣', './']],
+};
+function skillsOf(dn, lvls) {
+  const m = new Map();
+  S.Q.filter(q => q.d === dn && (!lvls || lvls.includes(q.lv))).forEach(q => m.set(q.sk, (m.get(q.sk) || 0) + 1));
+  return [...m.keys()].slice(0, 6);
+}
+function plan() {
+  const d = data(); if (!d) return $('t-plan').innerHTML = none();
+  const st = stats(d);
+  const dk = Object.keys(st.dom).sort((a, b) => st.dom[a] - st.dom[b]);
+  const targetDoms = dk.length ? dk.map(domName) : [S.LIFE, S.PHYS, S.EARTH];
+  const G = {
+    1: { title: 'خطة علاجية – الطالبات اللاتي يحتجن دعمًا', goal: 'رفع الأداء إلى ٥٠٪ فأكثر في القياس القادم بإتقان المفاهيم الأساسية.',
+      how: 'تعليم مباشر قصير للمفهوم ← نموذج محلول ← تدريب موجّه في مجموعة صغيرة ← سؤال تحقّق؛ ربط المفهوم بصور الكتاب ومواقف من حياة الطالبة؛ تعزيز فوري.',
+      lv: [S.K, S.A], time: 'حصتان أسبوعيًّا + ١٠ دقائق بداية كل حصة', eval: 'ورقة عمل (معرفة وتطبيق) + سؤال خروج، وتسجيل التقدم أسبوعيًّا' },
+    2: { title: 'خطة علاجية – الطالبات القريبات من التمكّن', goal: 'الوصول إلى ٨٠٪ فأكثر بإتقان أسئلة الاستدلال وقراءة الأشكال والجداول.',
+      how: 'تدريب على قراءة الرسوم البيانية والجداول؛ استراتيجية «أقرأ – أحدّد الكلمة المهمة – أستبعد – أختار»؛ أسئلة محاكية للاختبار مع مناقشة سبب الخطأ؛ تعلّم بالأقران.',
+      lv: [S.A, S.R], time: 'حصة أسبوعيًّا + واجب تفاعلي', eval: 'نموذج تدريبي محاكٍ (٨–١٠ أسئلة) ومقارنة النتيجة بالقياس السابق' },
+    3: { title: 'خطة إثرائية – الطالبات المتمكّنات', goal: 'المحافظة على التمكّن وتنمية مهارات التحليل وحل المشكلات.',
+      how: 'مهام تحليل واستقصاء ومشكلات حياتية؛ تحدّيات تفاعلية؛ إشراكهن قائدات مجموعات في تعلّم الأقران.',
+      lv: [S.R, S.N], time: 'نشاط إثرائي أسبوعي', eval: 'مهمة أدائية + تحدٍّ تفاعلي' },
+  };
+  let h = `<div class="card"><h3>📋 الخطط العلاجية والإثرائية – بعد ${esc(M()[1])}</h3><p class="hint" style="margin:0">فترة التنفيذ: ${M()[3]}. ${dk.length ? 'ترتيب المجالات حسب الأولوية (الأضعف أولًا): ' + targetDoms.join(' ← ') + '.' : ''}</p></div>`;
+  [1, 2, 3].forEach(k => {
+    const g = G[k], who = d.s.filter(x => klass(x.p) === k);
+    if (!who.length) return;
+    const sk = targetDoms.slice(0, 2).map(dn => `<b>${dn}:</b> ${skillsOf(dn, g.lv).join('، ') || '—'}`).join('<br>');
+    const res = [...new Set(targetDoms.slice(0, 2).flatMap(dn => LINKS[dn] || []).map(JSON.stringify))].map(JSON.parse)
+      .map(([n, u]) => `<a href="${u}">${n}</a>`).join(' • ') + ` • ورقة عمل من تبويب «أوراق العمل» • نموذج الشواهد`;
+    h += `<div class="plan" style="border-inline-start-color:${CL[k].col}"><h4 style="color:${CL[k].col}">${g.title} (${ar(who.length)})</h4><dl>
+      <dt>الطالبات</dt><dd>${who.map(x => esc(x.name)).join('، ')}</dd>
+      <dt>الهدف</dt><dd>${g.goal}</dd>
+      <dt>المهارات المستهدفة</dt><dd>${sk}</dd>
+      <dt>الإجراءات</dt><dd>${g.how}</dd>
+      <dt>المصادر</dt><dd>${res}</dd>
+      <dt>الزمن</dt><dd>${g.time}</dd>
+      <dt>التقويم</dt><dd>${g.eval}</dd></dl></div>`;
+  });
+  $('t-plan').innerHTML = h;
+}
+
+/* ---------- أوراق العمل ---------- */
+DOMS.forEach(([, n]) => $('wsD').add(new Option(n, n)));
+let seed = 1;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function ws() {
+  const g = +$('wsG').value, dn = $('wsD').value, N = '٠١٢٣٤٥٦٧٨٩'.split('').reduce((a, c, i) => a.replace(new RegExp(c, 'g'), i), $('wsN').value) * 1;
+  const lv = { 1: [S.K, S.A], 2: [S.A, S.R, S.N], 3: [S.R, S.N] }[g];
+  let pool = S.Q.filter(q => q.d === dn && lv.includes(q.lv));
+  if (pool.length < N) pool = pool.concat(S.Q.filter(q => q.d === dn && !lv.includes(q.lv)));
+  seed = seed || 1; const s0 = seed;
+  pool = pool.map(q => [rnd(), q]).sort((a, b) => a[0] - b[0]).map(x => x[1]).slice(0, N);
+  seed = s0;
+  const key = $('wsK').checked, L = 'أبجد';
+  let h = `<div class="card ws"><div class="wshead"><span>📝 ورقة عمل – ${dn}</span><span>${CL[g].name}</span><span>الاسم: ......................................</span></div>`;
+  h += pool.map((q, i) => `<div class="q"><p>${ar(i + 1)}) ${q.q}</p>${q.fig || ''}<div class="opts">${q.o.map((o, j) => `<span data-l="${L[j]}">${o}</span>`).join('')}</div>
+    ${key ? `<div class="key">✔ الإجابة: (${L[q.a]}) ${q.o[q.a]} — ${q.ex || ''}</div>` : ''}<div class="meta">${q.sk} • ${q.lv}${q.src ? ' • ' + q.src : ''}</div></div>`).join('');
+  h += `</div>`;
+  $('wsOut').innerHTML = pool.length ? h : '<div class="card empty">لا توجد أسئلة كافية لهذا الاختيار.</div>';
+}
+['wsG', 'wsD', 'wsN', 'wsK'].forEach(id => $(id).onchange = ws);
+$('wsR').onclick = () => { seed = Math.floor(Math.random() * 1e6) + 1; ws(); };
+
+/* ---------- التبويبات ---------- */
+function savedList() {
+  const done = MEAS.filter(x => db.m[x[0]]);
+  $('saved').innerHTML = done.length ? '<ul style="margin:0;line-height:2">' + done.map(x => `<li>${x[1]}: ${ar(db.m[x[0]].s.length)} طالبة</li>`).join('') + '</ul>' : '<p class="hint">لا توجد بيانات محفوظة بعد.</p>';
+}
+function refresh() { head(); savedList(); ana(); stu(); plan(); ws(); }
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === b.dataset.t));
+  scrollTo(0, 0);
+});
+refresh();
+</script>
+</body>
+</html>
