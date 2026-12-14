@@ -33,7 +33,8 @@ EDGES = [LEAF, BLUE, PINK, GOLD, VIOLET, 'E67E22']
 # ———————————————— محتوى العرض ————————————————
 SLIDES = [
     dict(strat='الترحيب والتهيئة', tip='نبدأ بحماس!', title='استعدّي للاختبار المعياري! 🔬',
-         body=[('big', 'قياس التقدم في العلوم'),
+         body=[('date', 'اليوم: الاثنين ٥ رجب ١٤٤٨هـ • ١٤ ديسمبر ٢٠٢٦م'),
+               ('big', 'قياس التقدم في العلوم'),
                ('big2', 'الثلاثاء ٦ رجب ١٤٤٨هـ • ١٥ ديسمبر ٢٠٢٦م'),
                ('text', 'العلوم • الصف الرابع الابتدائي • معلمة العلوم: أ/ شامه البقمي')]),
     dict(strat='الحوار والمناقشة', tip='ماذا تعرفين عنه؟', title='ما الاختبار المعياري؟',
@@ -194,6 +195,8 @@ def pptx_block(s, blk, x0, y, w0, hleft):
         add_text(s, x0, y + .3, w0, .9, blk[1], size=44, color=PINK, align='c', anchor='m'); return y + 1.3
     if kind == 'big2':
         add_text(s, x0 + .6, y, w0 - 1.2, .8, blk[1], size=26, color=NAVY, align='c', anchor='m', fill='FFF3C4', edge=GOLD, radius=True); return y + 1.0
+    if kind == 'date':
+        add_text(s, x0, y, w0, .45, blk[1], size=15, color=GREEN, align='c', anchor='m'); return y + .4
     if kind == 'text':
         add_text(s, x0, y, w0, .9, blk[1], size=21, align='c', anchor='m'); return y + .8
     if kind == 'cards':
@@ -284,6 +287,7 @@ def html_block(blk):
     k = blk[0]
     if k == 'big': return f'<div class="big">{h(blk[1])}</div>'
     if k == 'big2': return f'<div class="big2">{h(blk[1])}</div>'
+    if k == 'date': return f'<div class="txt" style="font-size:1.5cqw;color:#{GREEN}">{h(blk[1])}</div>'
     if k == 'text': return f'<div class="txt">{h(blk[1])}</div>'
     if k == 'cards':
         return f'<div class="cards c{blk[1]}">' + ''.join(
