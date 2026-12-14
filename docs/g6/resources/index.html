@@ -872,6 +872,12 @@
   .rvids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; } @media (max-width: 900px) { .rvids { grid-template-columns: 1fr; } }
   .rvids .envid { margin: 0; }
 
+  .rvbig { margin: 8px 0; text-align: center; background: #eef8ff; border: 3px solid #1f78bd; border-radius: 16px; padding: 8px; }
+  .rvbig h3 { margin: 0 0 6px; } .rvtabs { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; } .rvtabs .btn { font-size: 17px; padding: 6px 12px; }
+  .rvbig video { width: 100%; max-height: 52vh; border-radius: 12px; background: #000; display: block; margin: 0 auto; }
+  .rvfs { margin: 6px auto 0; font-size: 16px; padding: 6px 14px; display: inline-block; }
+  .envid video { max-height: 44vh; }
+
 </style>
 </head>
 <body data-env="sky">
@@ -1415,7 +1421,7 @@ function enGal(id, k) {
       <div class="enm"><span>${E.k === 'ref' ? '⛽ الوقود في الخزّان' : '⚡ الكهرباء الناتجة'}</span><i><b id="enP"></b></i></div></div></div>
     <div class="svtx" style="--c:${E.c}"><h3 style="color:${E.c}">${E.ic} ${E.n}</h3><p><b>ماذا تعمل؟</b> ${E.what}</p>
       <div class="ench">${E.ch.map((x) => `<span>${x}</span>`).join('<i>⬅</i>')}</div>
-      ${ENV[E.k] ? `<div class="envid"><h4>🎥 فيديو حقيقي: ${E.n}</h4><video src="vid/${ENV[E.k][0]}.mp4" poster="img/${ENV[E.k][0]}_poster.jpg" controls muted playsinline preload="none"></video><small>${ENV[E.k][1]}</small></div>` : ''}
+      ${ENV[E.k] ? `<div class="envid"><h4>🎥 فيديو حقيقي: ${E.n}</h4><video id="enV" src="vid/${ENV[E.k][0]}.mp4" poster="img/${ENV[E.k][0]}_poster.jpg" controls muted playsinline preload="none"></video><button class="btn main rvfs" onclick="rvFull('enV')">⛶ تكبير الفيديو</button><small>${ENV[E.k][1]}</small></div>` : ''}
       <p class="entry">🧪 <b>جرّبي:</b> ${E.try}</p><div class="msg" id="enMsg"></div>
       <div class="svnav"><button class="btn" onclick="enGal('${id}',${enI - 1})">→ السابق</button><button class="btn main" onclick="enGal('${id}',${enI + 1})">التالي ←</button></div></div></div>`;
   enS = { t: 0, ang: 0, bat: 40, night: false, waste: 0, fuel: 0, car: 380, drive: false, msgDone: {} };
@@ -1607,8 +1613,10 @@ const STATIONS = [
     <span class="strat"><b>الاستراتيجية:</b> التعلّم بالصور – المطابقة</span><h2>☀️ المصادرُ البديلةُ للطاقة</h2>
     <div class="grid2 body"><div class="pagecol">${page(181)}</div><div class="txt">
       ${pic('img/c_energy.jpg', 'الشمس والرياح والماء والحرارة الجوفية')}
-      <h3>🎥 شاهدي الطاقةَ في الواقع (بدون صوت)</h3><div class="rvids">${[['r_solar', '☀️ الألواح الشمسية', '#f2a900'], ['r_wind', '🌬️ طاقة الرياح', '#1f78bd'], ['r_hydro3', '💧 الطاقة الكهرومائية', '#0f8b8d']].map(([f, n, c]) => `<div class="envid" style="--c:${c}"><h4>${n}</h4><video src="vid/${f}.mp4" poster="img/${f}_poster.jpg" controls muted playsinline preload="none"></video></div>`).join('')}</div>
-      <p style="font-size:12px;color:#667;margin:0">مصدر فيديو الرياح والألواح: ويكيميديا كومنز (رخص حرّة) – التفاصيل في محطة المحاكاة.</p>
+      <div class="rvbig"><h3>🎥 شاهدي الطاقةَ في الواقع (بدون صوت)</h3>
+      <div class="rvtabs">${[['r_solar', '☀️ الألواح الشمسية', '#f2a900'], ['r_wind', '🌬️ الرياح', '#1f78bd'], ['r_hydro3', '💧 الكهرومائية', '#0f8b8d']].map(([f, n, c], k) => `<button class="btn ${k ? '' : 'main'}" style="--c:${c}" onclick="rvPick(this,'${f}')">${n}</button>`).join('')}</div>
+      <video id="rvV" src="vid/r_solar.mp4" poster="img/r_solar_poster.jpg" controls muted playsinline preload="metadata"></video>
+      <button class="btn main rvfs" onclick="rvFull()">⛶ تكبير الفيديو لملء الشاشة</button></div>
       <div class="lab-mid"><h3>🔗 طابقي المصدرَ البديلَ بوصفِه</h3><div id="altM"></div></div>
       ${flip('مشكلة وحل: كيفَ يمكنُ للناسِ أن يقلّلوا من اعتمادِهم على الوقودِ الأحفوري؟', 'باستعمالِ المصادرِ البديلة: الشمسيةِ والرياحِ والكهرومائيةِ والحراريةِ الجوفية، وترشيدِ الكهرباء، واستخدامِ المواصلاتِ العامة.', 'أختبر نفسي')}
       ${flip('التفكير الناقد: أيُّ المصادرِ البديلةِ يفضّلُ الناسُ استخدامَها؟ برّري.', 'الطاقةُ الشمسية؛ لأنها متجدّدةٌ نظيفةٌ متوافرةٌ طوالَ العامِ في المملكة، وتكلفةُ تشغيلِها قليلةٌ ولا تلوّثُ البيئة.', 'التفكير الناقد')}
@@ -1753,6 +1761,9 @@ function moreHints() {
 }
 document.addEventListener('scroll', () => requestAnimationFrame(moreHints), true);
 addEventListener('resize', moreHints); setInterval(moreHints, 900);
+
+function rvPick(b, f) { const v = document.getElementById('rvV'); if (!v) return; b.parentNode.querySelectorAll('button').forEach((x) => x.classList.remove('main')); b.classList.add('main'); v.poster = 'img/' + f + '_poster.jpg'; v.src = 'vid/' + f + '.mp4'; v.muted = true; v.play().catch(() => {}); }
+function rvFull(id) { const v = document.getElementById(id || 'rvV'); if (!v) return; v.muted = true; v.play().catch(() => {}); (v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen).call(v); }
 
 </script>
 <script src="../../assets/draw.js"></script>
