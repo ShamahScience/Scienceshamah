@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة الفصل الرابع – علوم رابع</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --c: #7a4fc0; --soft: #efe9fb; --pink: #c2366f; --ink: #2b2433; --gold: #f2b632; --ok: #1f8a3c; --bad: #d23b3b; --cream: #fffaf0; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: clamp(15px, 1.05vw + 9px, 22px); }
+  body { margin: 0; font-family: 'Noto Naskh Arabic', Tahoma, serif; font-weight: 700; color: var(--ink); background: linear-gradient(180deg, var(--soft), #fff 40%); min-height: 100vh; }
+  img { max-width: 100%; display: block; }
+  header { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; padding: .6rem 1rem; background: #fff; border-bottom: 4px solid var(--c); position: sticky; top: 0; z-index: 20; }
+  header .ic { font-size: 2.2rem; }
+  header h1 { margin: 0; font-size: 1.35rem; color: var(--c); line-height: 1.4; }
+  header p { margin: 0; font-size: .85rem; color: #6b6478; }
+  header .sp { flex: 1; }
+  .pill { border-radius: 30px; padding: .25rem .9rem; font-size: .9rem; white-space: nowrap; border: 2px solid; }
+  .stars { background: #fff7dc; border-color: var(--gold); color: #8a6100; }
+  .teacher { background: #fde4ef; border-color: #eaa5c3; color: var(--pink); }
+  .tbtn { border: 2px solid var(--c); background: #fff; color: var(--c); border-radius: 12px; padding: .25rem .7rem; font: inherit; font-size: .85rem; cursor: pointer; }
+  nav { display: flex; gap: .45rem; flex-wrap: wrap; padding: .6rem 1rem; max-width: 1250px; margin: 0 auto; }
+  nav button { flex: 1 1 8.5rem; border: 3px solid var(--c); background: #fff; color: var(--c); border-radius: 16px; padding: .5rem .4rem; font: inherit; font-size: 1rem; cursor: pointer; }
+  nav button.on { background: var(--c); color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  main { max-width: 1250px; margin: 0 auto; padding: 0 1rem 2.5rem; }
+  section { display: none; } section.on { display: block; }
+  .box { background: #fff; border: 3px solid var(--c); border-radius: 22px; padding: 1rem 1.1rem; margin: .4rem 0 1rem; box-shadow: 0 5px 0 rgba(0,0,0,.08); }
+  h2 { margin: 0 0 .5rem; color: var(--c); font-size: 1.35rem; }
+  .strat { display: inline-block; background: var(--cream); border: 2px dashed var(--gold); border-radius: 30px; padding: .1rem .9rem; font-size: .85rem; margin-bottom: .5rem; }
+  .strat b { color: var(--pink); }
+  .pg { display: inline-block; background: #fff3c4; border: 1.5px solid #e6c55a; border-radius: 10px; padding: 0 .45rem; font-size: .78rem; color: #7a5b00; margin-inline-start: .3rem; white-space: nowrap; }
+  p { line-height: 1.9; }
+  .btn { border: 3px solid var(--ink); background: var(--cream); border-radius: 14px; padding: .45rem .8rem; font: inherit; font-size: 1rem; cursor: pointer; color: var(--ink); text-align: right; }
+  .btn.main { background: var(--c); color: #fff; border-color: var(--c); }
+  .btn.ok { background: #e3f6e6; border-color: var(--ok); color: var(--ok); }
+  .btn.no { background: #fde2e2; border-color: var(--bad); color: var(--bad); animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  /* start */
+  .hero { text-align: center; padding: 1.2rem; }
+  .hero .big { font-size: 4rem; }
+  .hero h2 { font-family: 'Aref Ruqaa', serif; font-size: 2.4rem; }
+  .goals { text-align: right; max-width: 760px; margin: .6rem auto; background: var(--soft); border-radius: 18px; padding: .6rem 1.4rem; }
+  .goals li { margin: .3rem 0; line-height: 1.8; }
+  .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .7rem; margin-top: .6rem; }
+  .sum div { background: #fff; border: 2px solid var(--c); border-radius: 16px; padding: .6rem .8rem; line-height: 1.8; text-align: right; }
+  .sum b { color: var(--c); display: block; }
+  /* concept map */
+  .cm-root { margin: 0 auto; width: max-content; max-width: 92%; text-align: center; background: var(--c); color: #fff; border-radius: 22px; padding: .6rem 1.6rem; font-size: 1.05rem; box-shadow: 0 5px 0 rgba(0,0,0,.2); }
+  .cm-root b { font-size: 1.5rem; }
+  .cm-stem { width: 4px; height: 1rem; background: var(--c); margin: 0 auto; }
+  .cm-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .8rem; border-top: 4px solid var(--c); padding-top: .8rem; }
+  .cm-les { border: 3px solid var(--c); border-radius: 20px; padding: .6rem; background: var(--soft); }
+  .cm-lh { text-align: center; color: #fff; background: var(--c); border-radius: 14px; padding: .35rem .6rem; margin-bottom: .5rem; font-size: 1.05rem; }
+  .cm-br { display: grid; grid-template-columns: 36% 1fr; gap: .5rem; align-items: center; margin: .45rem 0; }
+  .cm-bt { background: #fff; border: 3px solid var(--c); color: var(--c); border-radius: 14px; padding: .3rem .4rem; font-size: .95rem; text-align: center; }
+  .cm-lv { display: flex; flex-direction: column; gap: .3rem; border-right: 3px dotted #b9a; padding-right: .45rem; }
+  .cm-leaf { font: inherit; text-align: right; font-size: .9rem; line-height: 1.6; border: 2px dashed #b7b7c7; background: #fff; border-radius: 12px; padding: .25rem .55rem; cursor: pointer; color: var(--ink); }
+  .cm-leaf .a { display: none; } .cm-leaf .q { color: #8a8fa3; }
+  .cm-leaf.open { border-style: solid; border-color: var(--gold); background: #fff5d1; }
+  .cm-leaf.open .a { display: inline; } .cm-leaf.open .q { display: none; }
+  .bar { text-align: center; margin-top: .8rem; display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; align-items: center; }
+  .count { background: var(--soft); border-radius: 20px; padding: .2rem .9rem; }
+  /* gift boxes */
+  .gifts { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1rem; padding: .6rem 0; }
+  .gift { position: relative; height: 8.5rem; cursor: pointer; border: 0; background: none; font: inherit; }
+  .gift .bx { position: absolute; left: 8%; right: 8%; bottom: 0; height: 62%; border-radius: 10px; background: var(--g, #e4577f); box-shadow: inset 0 -8px 0 rgba(0,0,0,.12); }
+  .gift .lid { position: absolute; left: 3%; right: 3%; bottom: 58%; height: 22%; border-radius: 8px; background: var(--g, #e4577f); filter: brightness(1.12); transition: transform .5s cubic-bezier(.3,1.6,.6,1); z-index: 2; }
+  .gift .rv, .gift .rh { position: absolute; background: #fff3c4; z-index: 3; }
+  .gift .rv { left: 46%; width: 8%; bottom: 0; height: 80%; }
+  .gift .rh { left: 3%; right: 3%; bottom: 66%; height: 6%; }
+  .gift .bow { position: absolute; left: 50%; bottom: 79%; transform: translateX(-50%); font-size: 1.7rem; z-index: 4; transition: transform .5s; }
+  .gift .num { position: absolute; bottom: 18%; left: 0; right: 0; text-align: center; color: #fff; font-size: 1.6rem; z-index: 4; text-shadow: 0 2px 3px rgba(0,0,0,.3); }
+  .gift.open .lid { transform: translateY(-1.4rem) rotate(-24deg); }
+  .gift.open .bow { transform: translate(-50%, -1.8rem) rotate(-20deg); }
+  .gift.done .num { font-size: .95rem; line-height: 1.3; padding: 0 .3rem; bottom: 14%; }
+  .gift.done .bx::after { content: '✔'; position: absolute; top: -.6rem; left: -.5rem; background: var(--ok); color: #fff; border-radius: 50%; width: 1.6rem; height: 1.6rem; display: flex; align-items: center; justify-content: center; font-size: .9rem; z-index: 5; }
+  /* balloons */
+  .sky { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .6rem 1rem; padding: 1rem .4rem 1.5rem; background: linear-gradient(#dff1ff, #fff); border-radius: 18px; }
+  .bal { position: relative; height: 10rem; border: 0; background: none; cursor: pointer; font: inherit; animation: bob 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.37s); }
+  .bal .b { position: absolute; left: 50%; top: 0; width: 6rem; height: 7.2rem; margin-left: -3rem; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 10%, transparent 11%), var(--bc); box-shadow: inset -8px -10px 0 rgba(0,0,0,.12); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 2rem; text-shadow: 0 2px 3px rgba(0,0,0,.25); }
+  .bal .b::after { content: ''; position: absolute; bottom: -.45rem; left: 50%; margin-left: -.4rem; border: .4rem solid transparent; border-bottom-color: var(--bc); transform: rotate(180deg); }
+  .bal .s { position: absolute; left: 50%; top: 7.5rem; width: 2px; height: 2.4rem; background: #8a8a9a; }
+  .bal .t { position: absolute; left: 0; right: 0; bottom: -.2rem; font-size: .72rem; color: #5c6680; }
+  .bal.pop .b { animation: pop .35s forwards; }
+  .bal.pop .s { opacity: 0; transition: opacity .2s; }
+  .bal.done { animation: none; }
+  .bal.done .b { background: none; box-shadow: none; color: var(--ok); font-size: 2.4rem; text-shadow: none; animation: none; transform: none; opacity: 1; }
+  .bal.done .b::after { display: none; }
+  @keyframes bob { 50% { transform: translateY(-.7rem) rotate(2deg); } }
+  @keyframes pop { 60% { transform: scale(1.35); opacity: .7; } 100% { transform: scale(.2); opacity: 0; } }
+  .boom { position: fixed; z-index: 60; font-size: 3rem; pointer-events: none; animation: boom .6s forwards; }
+  @keyframes boom { to { transform: scale(2.2); opacity: 0; } }
+  /* modal */
+  .modal { position: fixed; inset: 0; background: rgba(30,20,40,.55); display: none; align-items: center; justify-content: center; z-index: 50; padding: 1rem; }
+  .modal.on { display: flex; }
+  .card { background: #fff; border: 4px solid var(--c); border-radius: 24px; padding: 1.1rem 1.2rem; width: min(760px, 100%); max-height: 92vh; overflow: auto; position: relative; animation: zin .3s; }
+  @keyframes zin { from { transform: scale(.7); opacity: 0; } }
+  .card .x { position: absolute; top: .5rem; left: .6rem; border: 0; background: #eee; border-radius: 50%; width: 2.2rem; height: 2.2rem; font-size: 1.1rem; cursor: pointer; }
+  .tag { display: inline-block; background: var(--c); color: #fff; border-radius: 20px; padding: 0 .7rem; font-size: .85rem; margin-bottom: .3rem; }
+  .qq { font-size: 1.2rem; line-height: 1.8; margin: .3rem 0 .6rem; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .opts.one { grid-template-columns: 1fr; }
+  .ans { display: none; background: #eaf7ea; border: 2px solid var(--ok); border-radius: 14px; padding: .5rem .8rem; margin-top: .6rem; line-height: 1.9; }
+  .ans.on { display: block; animation: zin .3s; }
+  .why { margin-top: .5rem; }
+  .fig { max-height: 15rem; width: auto; margin: .3rem auto .6rem; border-radius: 10px; border: 2px solid #eee; cursor: zoom-in; }
+  .bank { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+  .chip { border: 2px solid var(--c); background: var(--soft); color: var(--ink); border-radius: 30px; padding: .3rem .9rem; font: inherit; font-size: 1rem; cursor: pointer; }
+  .chip.used { opacity: .35; pointer-events: none; }
+  .chip.no { background: #fde2e2; border-color: var(--bad); animation: shake .35s; }
+  /* tests */
+  .tgrid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1rem; align-items: start; }
+  @media (max-width: 820px) { .tgrid { grid-template-columns: 1fr; } .opts { grid-template-columns: 1fr; } }
+  .pagecol { position: sticky; top: 5.5rem; }
+  .pagecol img { border: 3px solid var(--c); border-radius: 14px; cursor: zoom-in; }
+  .cap { text-align: center; font-size: .8rem; color: #6b6478; margin-top: .2rem; }
+  .ti { border: 2px solid #e4dde9; border-radius: 16px; padding: .6rem .8rem; margin: 0 0 .7rem; background: #fff; }
+  .ti .qq { font-size: 1.05rem; margin: 0 0 .5rem; }
+  .tabs2 { display: flex; gap: .4rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .tabs2 button { border: 2px solid var(--c); background: #fff; color: var(--c); border-radius: 12px; padding: .25rem .7rem; font: inherit; font-size: .9rem; cursor: pointer; }
+  .tabs2 button.on { background: var(--c); color: #fff; }
+  /* game */
+  .slots { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; justify-content: center; margin: .6rem 0; min-height: 4.6rem; }
+  .slot { width: 5.2rem; height: 4.4rem; border: 3px dashed #c9c1d4; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .78rem; background: #fff; }
+  .slot.f { border-style: solid; border-color: var(--ok); background: #eaf7ea; }
+  .slot em { font-style: normal; font-size: 1.7rem; line-height: 1.1; }
+  .arrow { color: var(--c); font-size: 1.4rem; }
+  .pool { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .pc { border: 3px solid var(--c); background: #fff; border-radius: 16px; padding: .3rem .7rem; font: inherit; font-size: 1rem; cursor: pointer; min-width: 6rem; }
+  .pc em { font-style: normal; font-size: 1.8rem; display: block; }
+  .pc.sel { background: #fff5d1; border-color: var(--gold); transform: scale(1.06); }
+  .pc.gone { visibility: hidden; }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .6rem; margin: .8rem 0; }
+  .bin { border: 3px solid var(--c); background: var(--soft); border-radius: 18px; padding: .5rem; min-height: 6.5rem; cursor: pointer; font: inherit; text-align: center; }
+  .bin b { display: block; font-size: 1.05rem; color: var(--c); }
+  .bin .in { display: flex; flex-wrap: wrap; gap: .2rem; justify-content: center; font-size: 1.5rem; margin-top: .3rem; }
+  .msg { text-align: center; min-height: 1.8rem; margin-top: .4rem; font-size: 1.05rem; }
+  .msg.good { color: var(--ok); } .msg.bad { color: var(--bad); }
+  .award { position: fixed; z-index: 70; transform: translate(-50%, -50%); pointer-events: none; text-align: center; animation: up 1.4s forwards; }
+  .award .s { font-size: 2.6rem; } .award .t { background: #fff; border: 2px solid var(--gold); border-radius: 20px; padding: 0 .8rem; color: var(--pink); font-size: .95rem; }
+  @keyframes up { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); } 20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -140%); } }
+  .confetti { position: fixed; top: -2rem; z-index: 65; font-size: 1.6rem; pointer-events: none; animation: fall 2s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+  .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.82); z-index: 80; display: none; align-items: center; justify-content: center; padding: .6rem; cursor: zoom-out; }
+  .zoom.on { display: flex; } .zoom img { max-height: 96vh; width: auto; border-radius: 10px; background: #fff; }
+  footer { text-align: center; color: var(--pink); padding: 1rem; font-size: .95rem; }
+  .next { text-align: center; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <span class="ic">🦠</span>
+  <div><h1>مراجعة الفصل الرابع: الأمراض والعدوى</h1><p>العلوم – الصف الرابع الابتدائي • أسئلة الكتاب ونماذج الاختبار • ص١٥٩–١٦١</p></div>
+  <span class="sp"></span>
+  <button class="tbtn" id="snd" onclick="toggleSnd()">🔔</button>
+  <span class="pill stars">⭐ نجومي: <b id="starN">٠</b></span>
+  <span class="pill teacher">💚 أ/ شامه البقمي</span>
+  <button class="tbtn" onclick="fullscreen()">⛶ ملء الشاشة</button>
+</header>
+<nav id="nav"></nav>
+<main>
+  <section id="start"></section>
+  <section id="map"></section>
+  <section id="voc"></section>
+  <section id="bal"></section>
+  <section id="tests"></section>
+  <section id="game"></section>
+</main>
+<footer>إعداد: أ/ شامه البقمي 💚 • المدرسة الابتدائية العشرون لتحفيظ القرآن الكريم</footer>
+<div class="modal" id="modal"><div class="card" id="card"></div></div>
+<div class="zoom" id="zoom" onclick="this.classList.remove('on')"><img id="zimg" alt=""></div>
+<script>
+const D = {"no": "الرابع", "title": "الأمراض والعدوى", "icon": "🦠", "summary": [["🤒 الدرس الأول", "المرض حالة غير طبيعية تحدث للجسم قد تسبّبها الفيروسات أو البكتيريا أو الفطريات."], ["😷 الدرس الثاني", "يمكن لشخص سليم أن يُصاب بالمرض إذا لم يتجنّب مسبّبات الأمراض ولم يتّبع طرق الوقاية من الأمراض."]], "map": {"root": "الفصل الرابع<br><b>الأمراض والعدوى</b>", "lessons": [{"t": "🤒 الدرس الأول: المرض", "br": [["🩺 المرض", ["حالة غير طبيعية تؤثّر على جسم المخلوق الحي، وترتبط غالبًا بأعراض وعلامات"]], ["🦠 مسبّبات الأمراض", ["الفيروسات: أجسام غير حية، مثل: الزكام والحصبة وكورونا", "البكتيريا: مخلوقات وحيدة الخلية، مثل: الكوليرا والسل", "الفطريات: مثل: القدم الرياضي"]], ["🔁 أمراض معدية", ["تنتقل من المصاب إلى السليم", "الزكام • الإنفلونزا • الحصبة • جدري الماء"]], ["🚫 أمراض غير معدية", ["لا تنتقل من مخلوق لآخر", "السكري • مرض القلب • السمنة • فقر الدم"]]]}, {"t": "😷 الدرس الثاني: العدوى", "br": [["➡️ العدوى", ["انتقال المرض من المخلوق الحي المصاب إلى السليم"]], ["🛣️ طرق انتقالها", ["الاتصال المباشر بالمصابين", "النواقل الحيوية: الكلاب والفئران والطيور والبعوض", "الأدوات الملوّثة والأطعمة المكشوفة والمياه الملوّثة"]], ["🛡️ المناعة", ["قدرة الجسم على التصدّي لمسبّبات الأمراض", "الجلد خطّ الدفاع الأول"]], ["💉 الوقاية", ["التطعيم • غسل اليدين • تغطية الأنف والفم عند العطس • الفحص الطبي الدوري"]]]}]}, "vocab": [["…… حالة غير طبيعية تؤثّر على جسم المخلوق الحي، ترتبط غالبًا بأعراض وعلامات.", "المرض"], ["…… تهاجم جسم المخلوق الحي وتسبّب له المرض.", "الفيروسات"], ["تجنّب السباحة في ……", "المياه الملوثة"], ["ينبغي تغطية …… بمناديل ورقية عند العطس.", "الأنف والفم"], ["…… جرعات يوصى بها للتقليل من فرصة الإصابة بالمرض.", "التطعيم"], ["قدرة الجسم على التصدّي لمسبّبات الأمراض تسمّى ……", "المناعة"]], "vocab_p": "١٥٩", "balloons": [{"t": "open", "tag": "ألخّص", "q": "ما أعراض مرض الإنفلونزا؟", "ans": "الحمّى • آلام العضلات • القشعريرة والتعرّق • الصداع • السعال الجاف المستمر • ضيق التنفّس • التعب والضعف • انسداد الأنف أو سيلانه.", "p": "١٦٠"}, {"t": "open", "tag": "الكتابة التوضيحية", "q": "أكتب فقرة أوضّح فيها طرق انتقال الأمراض.", "ans": "تنتقل الأمراض عن طريق الاتصال المباشر بالمصابين، أو بالمخلوقات الحية المصابة (النواقل)، أو بلمس واستخدام الأدوات والأغراض الملوّثة.", "p": "١٦٠"}, {"t": "open", "tag": "التفكير الناقد", "q": "لماذا يُنصح بالفحص الطبي الدوري؟", "ans": "لاكتشاف الأمراض والمخاطر الصحية مبكرًا قبل ظهور أعراضها، فيسهل علاجها.", "p": "١٦٠"}, {"t": "tf", "tag": "صواب أم خطأ؟", "q": "يفضّل تجنّب مصافحة الأشخاص المصابين بداء السكري.", "a": 1, "why": "خطأ؛ السكري مرض غير معدٍ لا ينتقل بالمصافحة.", "p": "١٦٠"}, {"t": "mcq", "tag": "أختار الإجابة الصحيحة", "q": "الرشح – الحصبة – الزكام – كورونا المستجد، أمراض تسبّبها:", "o": ["الفيروسات", "البكتيريا", "الفطريات", "الأجسام المضادّة"], "a": 0, "p": "١٦٠"}, {"t": "open", "tag": "التفكير الناقد", "q": "لماذا نحتاج إلى التطعيم، وخاصة في مرحلة الطفولة؟", "ans": "لرفع مناعة الجسم ضد الأمراض.", "p": "١٦٠"}, {"t": "open", "tag": "التفكير الناقد", "q": "تُعدّ السمنة مرضًا غير معدٍ وأحيانًا مزمنًا. ما رأيك بهذه العبارة؟", "ans": "السمنة مرض غير معدٍ، لكنها ليست مزمنة دائمًا؛ إذ يمكن التخلّص منها.", "p": "١٦٠"}, {"t": "tf", "tag": "صواب أم خطأ؟", "q": "الفيروسات مخلوقات حية.", "a": 1, "why": "خطأ؛ للفيروسات بعض صفات المخلوقات الحية، لكنها غير حية.", "p": "١٦٠"}, {"t": "tf", "tag": "صواب أم خطأ؟", "q": "جميع أنواع البكتيريا ضارّة.", "a": 1, "why": "خطأ؛ توجد بكتيريا نافعة.", "p": "١٦٠"}, {"t": "tf", "tag": "صواب أم خطأ؟", "q": "الفطريات مخلوقات لا تُرى بالعين المجرّدة.", "a": 1, "why": "خطأ؛ توجد أنواع تُرى بالعين المجرّدة مثل الكمأة والمشروم.", "p": "١٦٠"}, {"t": "tf", "tag": "صواب أم خطأ؟", "q": "يُعدّ الجمل أحد النواقل الحيوية.", "a": 0, "why": "صواب؛ عندما يكون مصابًا ببعض الأمراض.", "p": "١٦٠"}, {"t": "open", "tag": "", "q": "كيف يتمّ اكتشاف الأمراض؟", "ans": "ظهور الأعراض وزيارة الطبيب للتشخيص • الكشف الطبي • تحليل الدم • الأشعة السينية.", "p": "١٦٠"}, {"t": "open", "tag": "التقويم الأدائي", "q": "صمّمي ملصقًا توضّحين فيه طرق الوقاية من الأمراض.", "ans": "غسل اليدين جيّدًا قبل الأكل • تجنّب الطعام المكشوف • تجنّب مخالطة المرضى دون وسائل وقاية • تجنّب لمس العينين والفم والأنف.", "p": "١٦٠"}], "tests": [{"title": "نموذج اختبار الفصل الرابع", "page": null, "p": "١٦١", "items": [{"t": "mcq", "q": "١) أجسام غير حية قادرة على إصابة المخلوقات الحية بالأمراض، ولا تُرى بالعين المجرّدة.", "o": ["البكتيريا", "الفيروسات", "الفطريات", "الحشرات"], "a": 1}, {"t": "mcq", "q": "٢) حالة غير طبيعية تؤثّر على جسم المخلوق الحي، وترتبط غالبًا بأعراض وعلامات مختلفة، قد تسبّبها الفيروسات والبكتيريا.", "o": ["النوم", "المرض", "الخوف", "الأرق"], "a": 1}, {"t": "mcq", "q": "٣) الأمراض …………… تنتقل من مخلوق لآخر.", "o": ["المعدية", "غير المعدية", "العقلية", "النفسية"], "a": 0}, {"t": "mcq", "q": "٤) من طرق انتقال العدوى:", "o": ["غسل اليدين", "ارتداء الكمامة", "ارتداء القفّازات", "الأطعمة المكشوفة"], "a": 3}, {"t": "mcq", "q": "٥) تُعدّ الكلاب والفئران والطيور والبعوض نواقل:", "o": ["حيوية", "لا حيوية", "صناعية", "طبيعية"], "a": 0}, {"t": "mcq", "q": "٦) خطّ الدفاع الأول عن الجسم:", "o": ["الدماغ", "الجلد", "خلايا الدم الحمراء", "خلايا الدم البيضاء"], "a": 1}, {"t": "mcq", "q": "٧) تنتقل الملاريا من الجسم المصاب إلى الجسم السليم بواسطة:", "o": ["الذباب", "البعوض", "الكلاب", "القطط"], "a": 1}, {"t": "mcq", "q": "٨) أيّ مما يلي يُعدّ من الأمراض غير المعدية؟", "o": ["مرض القلب", "الزكام", "جدري الماء", "الإنفلونزا"], "a": 0}]}], "game": {"kind": "sort", "title": "🧺 صنّفي الأمراض", "note": "اضغطي على المرض، ثم اختاري سلّته الصحيحة.", "bins": [["🔁", "معدٍ"], ["🚫", "غير معدٍ"]], "items": [["🤧", "الزكام", 0], ["🍬", "السكري", 1], ["🤒", "الإنفلونزا", 0], ["❤️", "مرض القلب", 1], ["🔴", "الحصبة", 0], ["⚖️", "السمنة", 1], ["🦠", "كورونا المستجد", 0], ["🩸", "فقر الدم", 1], ["🫧", "جدري الماء", 0]]}};
+const $ = (s) => document.querySelector(s);
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ABJ = ['أ', 'ب', 'ج', 'د'];
+const pg = (p) => p ? `<span class="pg">📖 ص${p}</span>` : '';
+const fig = (f) => f ? `<img class="fig" src="img/${f}" alt="" onclick="zoom(this.src)">` : '';
+// ───── stars, sound, confetti
+let stars = 0, soundOn = true, actx = null;
+function toggleSnd() { soundOn = !soundOn; $('#snd').textContent = soundOn ? '🔔' : '🔕'; }
+function chime(n) {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+    (n > 1 ? [659.3, 830.6, 987.8, 1318.5] : [784, 1046.5]).forEach((f, i) => {
+      const t = actx.currentTime + i * .11, o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .5);
+    });
+  } catch (e) {}
+}
+function pop() {
+  if (!soundOn) return;
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime, n = actx.createBufferSource(), b = actx.createBuffer(1, 4000, 44100), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; n.buffer = b; const g = actx.createGain(); g.gain.value = .5; n.connect(g).connect(actx.destination); n.start(t); } catch (e) {}
+}
+function award(n, el) {
+  stars += n; chime(n); $('#starN').textContent = ar(stars);
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  const a = document.createElement('div'); a.className = 'award';
+  a.innerHTML = `<div class="s">${'⭐'.repeat(n)}</div><div class="t">${n > 1 ? 'رائع! نجمتان' : 'أحسنتِ! نجمة'}</div>`;
+  a.style.left = Math.min(innerWidth - 90, Math.max(90, r.left + r.width / 2)) + 'px'; a.style.top = Math.max(90, r.top + r.height / 2) + 'px';
+  document.body.appendChild(a); setTimeout(() => a.remove(), 1500);
+}
+function confetti() { for (let k = 0; k < 16; k++) { const s = document.createElement('div'); s.className = 'confetti'; s.textContent = ['⭐', '🎈', '💚', '✨', '🎉'][k % 5]; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDelay = Math.random() * .4 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 2500); } }
+function zoom(src) { $('#zimg').src = src; $('#zoom').classList.add('on'); }
+function fullscreen() { const d = document, e = d.documentElement; if (!d.fullscreenElement && !d.webkitFullscreenElement) (e.requestFullscreen || e.webkitRequestFullscreen || (() => {})).call(e); else (d.exitFullscreen || d.webkitExitFullscreen).call(d); }
+function openCard(html) { $('#card').innerHTML = `<button class="x" onclick="closeCard()">✕</button>` + html; $('#modal').classList.add('on'); }
+function closeCard() { $('#modal').classList.remove('on'); if (window.afterClose) { const f = window.afterClose; window.afterClose = null; f(); } }
+$('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeCard(); });
+// ───── one question (mcq / tf / open) rendered into a container; cb(firstTry) when solved
+const QS = {}; let QN = 0;
+function qhtml(q, opt) {
+  const id = 'q' + (QN++); QS[id] = Object.assign({ tries: 0 }, q, opt || {});
+  let h = `${q.tag ? `<span class="tag">${q.tag}</span>` : ''}<div class="qq">${q.q} ${pg(q.p)}</div>${fig(q.fig)}`;
+  if (q.t === 'open') {
+    h += `<p style="margin:.2rem 0;color:var(--pink)">🤔 فكّري في الإجابة أولًا… ثم اكشفيها</p><button class="btn main" onclick="reveal('${id}',this)">👁️ اكشفي الإجابة</button><div class="ans" id="${id}a">✅ ${q.ans}</div>`;
+  } else {
+    const o = q.t === 'tf' ? ['✔ صواب', '✘ خطأ'] : q.o;
+    h += `<div class="opts${o.some((x) => x.length > 26) ? ' one' : ''}">${o.map((x, i) => `<button class="btn" onclick="pick('${id}',${i},this)">${q.t === 'tf' ? '' : ABJ[i] + ') '}${x}</button>`).join('')}</div><div class="ans" id="${id}a">✅ ${q.t === 'tf' ? q.why : (q.why || 'إجابة صحيحة: ' + o[q.a])}</div>`;
+  }
+  return h;
+}
+function pick(id, i, b) {
+  const s = QS[id]; if (s.done) return;
+  if (i === s.a) { s.done = 1; b.classList.add('ok'); $('#' + id + 'a').classList.add('on'); if (!s.tries) award(1, b); if (s.cb) s.cb(!s.tries); }
+  else { s.tries++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); b.disabled = true; }
+}
+function reveal(id, b) { const s = QS[id]; $('#' + id + 'a').classList.add('on'); b.remove(); if (!s.done) { s.done = 1; award(1, $('#' + id + 'a')); if (s.cb) s.cb(true); } }
+// ───── tabs
+const TABS = [['start', '🏁 البداية'], ['map', '🗺️ خريطة الفصل'], ['voc', '🎁 صناديق المفردات'], ['bal', '🎈 بالونات الأسئلة'], ['tests', '📝 نماذج الاختبار'], ['game', '⚡ تحدّي المهارات']];
+$('#nav').innerHTML = TABS.map(([k, t]) => `<button data-k="${k}" onclick="go('${k}')">${t}</button>`).join('');
+function go(k) { document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)); document.querySelectorAll('section').forEach((s) => s.classList.toggle('on', s.id === k)); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+const nextBtn = (k, t) => `<div class="next"><button class="btn main" onclick="go('${k}')">${t} ←</button></div>`;
+// ───── start
+$('#start').innerHTML = `<div class="box hero"><div class="big">${D.icon}</div><h2>مراجعة الفصل ${D.no}</h2><p style="margin:0;font-size:1.25rem;color:var(--c)">${D.title}</p>
+  <ol class="goals"><li>🗺️ أتذكّر أفكار دروس الفصل بالخريطة المفاهيمية.</li><li>🎁 أفتح صناديق المفردات وأكمل كل جملة بالكلمة المناسبة.</li><li>🎈 أفجّر البالونات وأجيب عن أسئلة مراجعة الفصل في الكتاب.</li><li>📝 أحلّ نماذج الاختبار في الكتاب.</li><li>⚡ أطبّق المهارة الأساسية في تحدّي المهارات.</li></ol>
+  <h2 style="margin-top:1rem">📸 الملخص المصوّر</h2><div class="sum">${D.summary.map(([t, s]) => `<div><b>${t}</b>${s}</div>`).join('')}</div>
+  ${nextBtn('map', 'ابدئي المراجعة 🚀')}</div>`;
+// ───── concept map
+let cmAll = 0;
+$('#map').innerHTML = `<div class="box"><span class="strat"><b>الاستراتيجية:</b> الخريطة المفاهيمية – أنظّم أفكاري</span><h2>🗺️ خريطة الفصل ${D.no}</h2><p style="margin:0 0 .6rem">فكّري في كل بطاقة ❓ أولًا… ثم اضغطيها لتتأكدي 🌟</p>
+  <div class="cm-root">${D.map.root}</div><div class="cm-stem"></div>
+  <div class="cm-row">${D.map.lessons.map((L) => `<div class="cm-les"><div class="cm-lh">${L.t}</div>${L.br.map(([t, l]) => `<div class="cm-br"><div class="cm-bt">${t}</div><div class="cm-lv">${l.map((x) => { cmAll++; return `<button class="cm-leaf" onclick="cmTap(this)"><span class="q">❓ فكّري… ثم اضغطي</span><span class="a">${x}</span></button>`; }).join('')}</div></div>`).join('')}</div>`).join('')}</div>
+  <div class="bar"><span class="count" id="cmN">٠ / ${ar(cmAll)}</span><button class="btn" onclick="cmAllShow(1)">👁️ اكشفي الكل</button><button class="btn" onclick="cmAllShow(0)">🙈 أخفي الكل</button></div>
+  ${nextBtn('voc', 'إلى صناديق المفردات 🎁')}</div>`;
+function cmTap(b) { b.classList.toggle('open'); if (b.classList.contains('open') && !b.dataset.got) { b.dataset.got = 1; award(1, b); } cmCount(); }
+function cmAllShow(on) { document.querySelectorAll('.cm-leaf').forEach((b) => b.classList.toggle('open', !!on)); cmCount(); }
+let cmDone = 0; function cmCount() { const n = document.querySelectorAll('.cm-leaf.open').length; $('#cmN').textContent = `${ar(n)} / ${ar(cmAll)}`; if (n === cmAll && !cmDone) { cmDone = 1; confetti(); } }
+// ───── gift boxes (vocabulary)
+const GC = ['#e4577f', '#3f9bd6', '#f0a030', '#8e6fd1', '#2f9e6a', '#e0603f', '#3bb4b0', '#d0459c'];
+const vDone = new Set(); const vWords = D.vocab.map((v) => v[1]).sort(() => Math.random() - .5);
+function vRender() {
+  $('#voc').innerHTML = `<div class="box"><span class="strat"><b>الاستراتيجية:</b> صناديق المفاجآت – بنك الكلمات</span><h2>🎁 صناديق المفردات ${pg(D.vocab_p)}</h2>
+    <p style="margin:0">افتحي الصندوق 🎁… اقرئي الجملة، ثم اختاري الكلمة المناسبة من بنك الكلمات.</p>
+    <div class="bank" style="justify-content:center;margin:.6rem 0">${vWords.map((w) => `<span class="chip${[...vDone].some((k) => D.vocab[k][1] === w) ? ' used' : ''}" style="cursor:default">${w}</span>`).join('')}</div>
+    <div class="gifts">${D.vocab.map((v, k) => `<button class="gift${vDone.has(k) ? ' open done' : ''}" style="--g:${GC[k % GC.length]}" onclick="vOpen(${k},this)"><div class="bx"></div><div class="lid"></div><div class="rv"></div><div class="rh"></div><div class="bow">🎀</div><div class="num">${vDone.has(k) ? v[1] : ar(k + 1)}</div></button>`).join('')}</div>
+    <div class="msg good">${vDone.size === D.vocab.length ? '🏆 فتحتِ كل الصناديق!' : `${ar(vDone.size)} / ${ar(D.vocab.length)}`}</div>
+    ${nextBtn('bal', 'إلى بالونات الأسئلة 🎈')}</div>`;
+}
+function vOpen(k, el) {
+  if (vDone.has(k)) return;
+  el.classList.add('open');
+  setTimeout(() => openCard(`<span class="tag">🎁 الصندوق ${ar(k + 1)}</span><div class="qq">${D.vocab[k][0].replace('……', '<b style="color:var(--pink)">……</b>')}</div><p style="margin:.2rem 0">اختاري الكلمة المناسبة:</p><div class="bank">${vWords.map((w) => `<button class="chip${[...vDone].some((j) => D.vocab[j][1] === w) ? ' used' : ''}" onclick="vPick(${k},this,'${w}')">${w}</button>`).join('')}</div><div class="msg" id="vmsg"></div>`), 380);
+  window.afterClose = () => { if (!vDone.has(k)) el.classList.remove('open'); };
+}
+let vTry = {};
+function vPick(k, b, w) {
+  if (D.vocab[k][1] === w) {
+    vDone.add(k); b.style.background = '#e3f6e6'; b.style.borderColor = 'var(--ok)'; $('#vmsg').className = 'msg good'; $('#vmsg').innerHTML = `✔ ${D.vocab[k][0].replace('……', '<u>' + w + '</u>')}`;
+    if (!vTry[k]) award(1, b); setTimeout(() => { closeCard(); vRender(); if (vDone.size === D.vocab.length) confetti(); }, 1300);
+  } else { vTry[k] = 1; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('#vmsg').className = 'msg bad'; $('#vmsg').textContent = 'حاولي مرة أخرى 💡'; }
+}
+vRender();
+// ───── balloons (book review questions)
+const BC = ['#e4577f', '#3f9bd6', '#f0a030', '#8e6fd1', '#2f9e6a', '#e0603f', '#3bb4b0', '#d0459c', '#5c7cfa'];
+const bDone = new Set();
+function bRender() {
+  $('#bal').innerHTML = `<div class="box"><span class="strat"><b>الاستراتيجية:</b> البالونات المتطايرة – أسئلة مراجعة الفصل</span><h2>🎈 بالونات الأسئلة</h2>
+    <p style="margin:0">اضغطي البالون لتفجّريه 💥 ويظهر السؤال من الكتاب!</p>
+    <div class="sky">${D.balloons.map((q, k) => `<button class="bal${bDone.has(k) ? ' done' : ''}" style="--bc:${BC[k % BC.length]};--i:${k}" onclick="bPop(${k},this)"><div class="b">${bDone.has(k) ? '✔' : ar(k + 1)}</div><div class="s"></div><div class="t">${q.tag || 'سؤال'}</div></button>`).join('')}</div>
+    <div class="msg good">${bDone.size === D.balloons.length ? '🏆 فجّرتِ كل البالونات!' : `${ar(bDone.size)} / ${ar(D.balloons.length)}`}</div>
+    ${nextBtn('tests', 'إلى نماذج الاختبار 📝')}</div>`;
+}
+function bPop(k, el) {
+  if (bDone.has(k)) { openCard(qhtml(D.balloons[k])); return; }
+  pop(); el.classList.add('pop'); const r = el.getBoundingClientRect(); const bm = document.createElement('div'); bm.className = 'boom'; bm.textContent = '💥'; bm.style.left = (r.left + r.width / 2 - 24) + 'px'; bm.style.top = (r.top + 20) + 'px'; document.body.appendChild(bm); setTimeout(() => bm.remove(), 650);
+  setTimeout(() => openCard(qhtml(D.balloons[k], { cb: () => { bDone.add(k); } })), 330);
+  window.afterClose = () => { bRender(); if (bDone.size === D.balloons.length) confetti(); };
+}
+bRender();
+// ───── test models
+let tCur = 0;
+function tRender() {
+  const T = D.tests[tCur];
+  $('#tests').innerHTML = `<div class="box"><span class="strat"><b>الاستراتيجية:</b> التقويم الختامي – أحلّ نماذج الاختبار</span><h2>📝 نماذج الاختبار في الكتاب</h2>
+    <div class="tabs2">${D.tests.map((t, i) => `<button class="${i === tCur ? 'on' : ''}" onclick="tCur=${i};tRender()">${t.title}</button>`).join('')}</div>
+    <div class="${T.page ? 'tgrid' : ''}">${T.page ? `<div class="pagecol"><img src="img/${T.page}" alt="صفحة الكتاب" onclick="zoom(this.src)"><div class="cap">📖 صفحة ${ar(T.page.replace(/\D/g, ''))} من كتابي – اضغطي للتكبير</div></div>` : ''}
+    <div>${T.p ? `<p style="margin:0 0 .4rem">${pg(T.p)}</p>` : ''}${T.items.map((q) => `<div class="ti">${qhtml(q)}</div>`).join('')}</div></div>
+    <div class="next">${tCur > 0 ? `<button class="btn" onclick="tCur--;tRender();scrollTo(0,0)">→ السابق</button> ` : ''}${tCur < D.tests.length - 1 ? `<button class="btn main" onclick="tCur++;tRender();scrollTo(0,0)">التالي ←</button>` : `<button class="btn main" onclick="go('game')">إلى تحدّي المهارات ⚡</button>`}</div></div>`;
+}
+tRender();
+// ───── skills game
+const G = D.game;
+function shuffle(a) { return a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((x) => x[1]); }
+let gi = 0, gStep = 0, gMix = [], gSel = null, gPlaced = {};
+function gameInit() {
+  if (G.kind === 'chain') { const c = G.chains[gi]; gStep = 0; gMix = shuffle(c.items.map((_, i) => i)); gDrawChain(); }
+  else { gPlaced = {}; gSel = null; gMix = shuffle(G.items.map((_, i) => i)); gDrawSort(); }
+}
+function gHead() { return `<span class="strat"><b>الاستراتيجية:</b> التعلّم باللعب – أطبّق المهارة</span><h2>${G.title}</h2><p style="margin:0">${G.note}</p>`; }
+function gDrawChain(msg) {
+  const c = G.chains[gi];
+  $('#game').innerHTML = `<div class="box">${gHead()}<div class="tabs2" style="margin-top:.5rem">${G.chains.map((_, i) => `<button class="${i === gi ? 'on' : ''}" onclick="gi=${i};gameInit()">السلسلة ${ar(i + 1)}</button>`).join('')}</div>
+    <p class="cap" style="text-align:right">📖 ${c.src}</p>
+    <div class="slots">${c.items.map((it, i) => (i ? '<span class="arrow">←</span>' : '') + `<div class="slot${i < gStep ? ' f' : ''}">${i < gStep ? `<em>${it[0]}</em>${it[1]}` : ar(i + 1)}</div>`).join('')}</div>
+    <div class="pool">${gMix.map((i) => `<button class="pc${i < gStep ? ' gone' : ''}" onclick="gTap(${i},this)"><em>${c.items[i][0]}</em>${c.items[i][1]}</button>`).join('')}</div>
+    <div class="msg ${msg ? msg[0] : ''}" id="gmsg">${msg ? msg[1] : ''}</div>
+    ${gStep === c.items.length ? `<div class="ans on">✅ المنتج: ${c.items[0][1]} • المستهلكات: ${c.items.slice(1).map((x) => x[1]).join('، ')}<br>⚡ تنتقل الطاقة من ${c.items[0][1]} إلى ${c.items[c.items.length - 1][1]}، وتقلّ كلما انتقلت.</div>` : ''}</div>`;
+}
+function gTap(i, b) {
+  const c = G.chains[gi];
+  if (i === gStep) { gStep++; award(1, b); gDrawChain(gStep === c.items.length ? ['good', '🏆 أحسنتِ! رتّبتِ السلسلة كاملة'] : ['good', 'أحسنتِ! 🌟']); if (gStep === c.items.length) confetti(); }
+  else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('#gmsg').className = 'msg bad'; $('#gmsg').textContent = gStep ? `فكّري: من يأكل ${c.items[gStep - 1][1]}؟` : 'فكّري: من يصنع غذاءه بنفسه؟ 🌿'; }
+}
+function gDrawSort(msg) {
+  const left = gMix.filter((i) => !(i in gPlaced));
+  $('#game').innerHTML = `<div class="box">${gHead()}
+    <div class="pool" style="margin-top:.6rem">${gMix.map((i) => `<button class="pc${i in gPlaced ? ' gone' : ''}${gSel === i ? ' sel' : ''}" onclick="gSel=${i};gDrawSort()"><em>${G.items[i][0]}</em>${G.items[i][1]}</button>`).join('')}</div>
+    <div class="bins">${G.bins.map((b, k) => `<button class="bin" onclick="gDrop(${k},this)"><b>${b[0]} ${b[1]}</b><div class="in">${Object.keys(gPlaced).filter((i) => gPlaced[i] === k).map((i) => G.items[i][0]).join('')}</div></button>`).join('')}</div>
+    <div class="msg ${msg ? msg[0] : ''}" id="gmsg">${msg ? msg[1] : (gSel === null ? '👆 اختاري بطاقة أولًا' : `اخترتِ: ${G.items[gSel][1]} … إلى أي سلّة؟`)}</div>
+    ${left.length ? '' : `<div class="next"><button class="btn main" onclick="gameInit()">🔄 العبي مرة أخرى</button></div>`}</div>`;
+}
+let gTry = {};
+function gDrop(k, b) {
+  if (gSel === null) { $('#gmsg').className = 'msg bad'; $('#gmsg').textContent = '👆 اختاري بطاقة أولًا'; return; }
+  const it = G.items[gSel];
+  if (it[2] === k) { gPlaced[gSel] = k; if (!gTry[gSel]) award(1, b); const done = Object.keys(gPlaced).length === G.items.length; gSel = null; gDrawSort(['good', done ? '🏆 أحسنتِ! صنّفتِ كل البطاقات' : `✔ ${it[1]} ← ${G.bins[k][1]}`]); if (done) confetti(); }
+  else { gTry[gSel] = 1; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); $('#gmsg').className = 'msg bad'; $('#gmsg').textContent = `🤔 ${it[1]} ليس من «${G.bins[k][1]}»… فكّري مرة ثانية`; }
+}
+gameInit();
+go('start');
+</script>
+</body>
+</html>
