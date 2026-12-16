@@ -73,7 +73,7 @@
 <body>
 <div class="tools">
   <b>🖨️ الاختبار المطبوع</b>
-  <label>النموذج: <select id="sel"><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option><option value="4">أسئلة دروسنا (الشواهد)</option><option value="all">الثلاثة معًا</option><option value="all4">الأربعة معًا</option></select></label>
+  <label>النموذج: <select id="sel"><option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option><option value="4">أسئلة دروسنا (الشواهد)</option><option value="all">الثلاثة معًا</option><option value="all4">الأربعة معًا</option><optgroup label="تدريب علاجي حسب المجال"><option value="b1">علم الأحياء (١)</option><option value="b2">علم الأحياء (٢)</option><option value="p">العلوم الفيزيائية</option><option value="e">علوم الأرض</option></optgroup></select></label>
   <label><input type="checkbox" id="key" checked> مفتاح الإجابة للمعلمة</label>
   <button onclick="print()">طباعة / حفظ PDF</button>
   <a href="index.html" style="color:#fff">← الاختبار التفاعلي</a>
@@ -87,12 +87,17 @@ const S = STD, ar = S.ar, L = ['أ', 'ب', 'ج', 'د'];
 const UC = { [S.units[0]]: '#2f8a3a', [S.units[1]]: '#7b4fc0', [S.units[2]]: '#c2366f' };
 const DC = { [S.LIFE]: '#2f8a3a', [S.PHYS]: '#1e7fb8', [S.EARTH]: '#b0601e' };
 
+const K_ = ['معرفة', [S.K]], A_ = ['تطبيق وتحليل', [S.A, S.N]], R_ = ['استدلال', [S.R]];
+const isSet = f => !!S.SETS[f];
+const QS = f => isSet(f) ? S.set(f) : S.form(f);
+const NM = f => isSet(f) ? S.SETS[f].name : (S.FORMS[f].short || S.FORMS[f].name);
+
 function cover(f) {
   return `
-  <h1><span class="ck">✅</span> ${f === 4 ? 'أسئلة محاكية للاختبار المعياري: من دروسنا' : 'اختبار تدريبي معياري: ' + S.FORMS[f].name}</h1>
-  <p class="sub">العلوم • الصف الرابع الابتدائي • قياس التقدم ١٤٤٨هـ</p>
+  <h1><span class="ck">✅</span> ${isSet(f) ? S.SETS[f].ic + ' تدريب علاجي: ' + S.SETS[f].name : f === 4 ? 'أسئلة محاكية للاختبار المعياري: من دروسنا' : 'اختبار تدريبي معياري: ' + S.FORMS[f].name}</h1>
+  <p class="sub">العلوم • الصف الرابع الابتدائي • ${isSet(f) ? 'المعالجة المعمّقة' : 'قياس التقدم'} ١٤٤٨هـ</p>
   <div class="info"><div>اسم الطالبة: ..................................................</div><div>الفصل: ..............</div><div>التاريخ: ...../...../١٤٤٨هـ</div></div>
-  <div class="specs"><div><b>${ar(S.form(f).length)}</b>سؤالًا</div><div><b>أ ب ج د</b>اختيار من متعدد</div><div><b>${ar(f === 4 ? 50 : 40)}</b>دقيقة تقريبًا</div><div><b>${ar(3)}</b>${f === 4 ? 'فصول من كتابي' : 'مجالات علمية'}</div></div>
+  <div class="specs"><div><b>${ar(QS(f).length)}</b>سؤالًا</div><div><b>أ ب ج د</b>اختيار من متعدد</div><div><b>${ar(isSet(f) ? Math.ceil(QS(f).length * 1.6 / 5) * 5 : f === 4 ? 50 : 40)}</b>دقيقة تقريبًا</div><div><b>${isSet(f) ? ar(new Set(QS(f).map(q => q.sk)).size) : ar(3)}</b>${isSet(f) ? 'مهارة' : f === 4 ? 'فصول من كتابي' : 'مجالات علمية'}</div></div>
   <div class="rules"><ul>
     <li>اقرئي كل سؤال بعناية، وانظري إلى الشكل أو الجدول قبل أن تجيبي.</li>
     <li>انتبهي للكلمات التي تحتها خط مثل <u>غير</u> و<u>أكبر</u> و<u>أقل</u>.</li>
@@ -103,9 +108,9 @@ function cover(f) {
 
 function questions(f) {
   let h = '', last = '';
-  S.form(f).forEach((q, i) => {
-    const g = q.u || q.d;
-    if (g !== last) { last = g; h += `<div class="domh"><span class="dom" style="background:${q.u ? UC[q.u] : DC[q.d]}">🔬 ${g}</span></div>`; }
+  QS(f).forEach((q, i) => {
+    const g = isSet(f) ? q.lv : q.u || q.d;
+    if (g !== last) { last = g; h += `<div class="domh"><span class="dom" style="background:${isSet(f) ? S.SETS[f].color : q.u ? UC[q.u] : DC[q.d]}">${isSet(f) ? '🧠 مستوى: ' : '🔬 '}${g}</span></div>`; }
     const long = q.o.some(o => o.length > 26);
     h += `<div class="q"><div class="h"><span class="n">${ar(i + 1)}</span><div class="t">${q.q}</div></div>${q.fig || ''}
       <div class="o ${long ? 'one' : ''}">${q.o.map((o, k) => `<div><b class="L">${L[k]}</b><span>${o}</span></div>`).join('')}</div></div>`;
@@ -114,30 +119,30 @@ function questions(f) {
 }
 
 function sheet(f, filled) {
-  const qs = S.form(f);
+  const qs = QS(f);
   return `<div class="page-break"></div>
-  <h1><span class="ck">✅</span> ورقة الإجابة: ${S.FORMS[f].short || S.FORMS[f].name}${filled ? ' (للمعلمة)' : ''}</h1>
+  <h1><span class="ck">✅</span> ورقة الإجابة: ${NM(f)}${filled ? ' (للمعلمة)' : ''}</h1>
   ${filled ? '' : `<div class="info"><div>اسم الطالبة: ..................................................</div><div>الفصل: ..............</div><div>التاريخ: ...../...../١٤٤٨هـ</div></div>`}
   <p class="sub">ظلّلي دائرة الإجابة الصحيحة لكل سؤال ●</p>
   <div class="sheet">${qs.map((q, i) => `<div><span class="n">${ar(i + 1)}</span>${q.o.map((_, k) => `<i class="${filled && k === q.a ? 'on' : ''}">${L[k]}</i>`).join('')}</div>`).join('')}</div>
-  ${filled ? '' : `<div class="score">${(f === 4 ? S.units.map(u => [u, qs.filter(q => q.u === u).length]) : [[S.LIFE, 12], [S.PHYS, 8], [S.EARTH, 5]]).map(([n, c]) => `<div>${n}<br>....... / ${ar(c)}</div>`).join('')}<div>المجموع<br>....... / ${ar(qs.length)}</div></div>
+  ${filled ? '' : `<div class="score">${(isSet(f) ? [K_, A_, R_].map(([n, ls]) => [n, qs.filter(q => ls.includes(q.lv)).length]) : f === 4 ? S.units.map(u => [u, qs.filter(q => q.u === u).length]) : [[S.LIFE, 12], [S.PHYS, 8], [S.EARTH, 5]]).map(([n, c]) => `<div>${n}<br>....... / ${ar(c)}</div>`).join('')}<div>المجموع<br>....... / ${ar(qs.length)}</div></div>
   <div class="stars">أقيّم نفسي: ⭐⭐⭐ فهمت تمامًا &nbsp;•&nbsp; ⭐⭐ فهمت &nbsp;•&nbsp; ⭐ أحتاج مساعدة</div>
   <div class="teacher-badge"><span>معلمة العلوم: أ/ شامه البقمي</span></div>`}`;
 }
 
 function key(f) {
-  const qs = S.form(f);
+  const qs = QS(f);
   const n = qs.length, c80 = Math.ceil(n * .8), c50 = Math.ceil(n * .5);
   return `<div class="page-break"></div>
-  <h1><span class="ck">✅</span> مفتاح الإجابة وتحليل المهارات: ${S.FORMS[f].short || S.FORMS[f].name}</h1>
+  <h1><span class="ck">✅</span> مفتاح الإجابة وتحليل المهارات: ${NM(f)}</h1>
   <p class="sub">للمعلمة • التصنيف: متمكّنة ٨٠٪ فأكثر (${ar(c80)} فأكثر) • قريبة من التمكّن ٥٠–٧٩٪ (${ar(c50)}–${ar(c80 - 1)}) • تحتاج دعمًا أقل من ٥٠٪ (${ar(c50 - 1)} فأقل)</p>
-  <table class="key"><tr><th>م</th><th>الإجابة</th><th>${f === 4 ? 'الفصل' : 'المجال'}</th><th>المهارة</th><th>المستوى</th><th>المصدر</th></tr>
+  <table class="key"><tr><th>م</th><th>الإجابة</th><th>${isSet(f) ? 'المجال' : f === 4 ? 'الفصل' : 'المجال'}</th><th>المهارة</th><th>المستوى</th><th>المصدر</th></tr>
   ${qs.map((q, i) => `<tr><td>${ar(i + 1)}</td><td><b>${L[q.a]}</b></td><td>${q.u || q.d}</td><td class="l">${q.sk}</td><td>${q.lv}</td><td class="l">${q.own ? q.own + ' – ' : ''}${q.src}</td></tr>`).join('')}</table>`;
 }
 
 function render() {
   const v = document.getElementById('sel').value, k = document.getElementById('key').checked;
-  const fs = v === 'all' ? [1, 2, 3] : v === 'all4' ? [1, 2, 3, 4] : [+v];
+  const fs = v === 'all' ? [1, 2, 3] : v === 'all4' ? [1, 2, 3, 4] : S.SETS[v] ? [v] : [+v];
   let h = '';
   const only = new URLSearchParams(location.search).get('only') === 'key';
   fs.forEach((f, i) => {

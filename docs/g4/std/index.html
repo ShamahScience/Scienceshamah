@@ -137,6 +137,13 @@ function home() {
       <button class="fcard" style="border-color:#e67e22" onclick="start(0)"><span class="ic">🎲</span><b style="color:#e67e22">نموذج عشوائي</b><small>${ar(25)} سؤالًا من النماذج الثلاثة</small></button>
     </div>
   </div>
+  <div class="box" id="sets">
+    <h2>🎯 تدريب علاجي حسب المجال</h2>
+    <p>اختاري المجال الذي تحتاجين تقويته. الأسئلة متدرّجة من السهل إلى الصعب، وتعرفين الإجابة والشرح بعد كل سؤال.</p>
+    <div class="forms">
+      ${Object.entries(S.SETS).map(([k, x]) => `<button class="fcard" style="border-color:${x.color}" onclick="startSet('${k}')"><span class="ic">${x.ic}</span><b style="color:${x.color}">${x.name}</b><small>${ar(S.set(k).length)} سؤالًا</small></button>`).join('')}
+    </div>
+  </div>
   <div class="box">
     <h2>نصائح قبل الاختبار 💡</h2>
     <ul>
@@ -172,6 +179,15 @@ function start(n) {
   draw();
 }
 
+function startSet(k) {
+  const qs = S.set(k);
+  st = { n: k, qs, ans: Array(qs.length).fill(null), flag: Array(qs.length).fill(false), i: 0, mode: 'learn', end: 0, done: false, shown: Array(qs.length).fill(false) };
+  clearInterval(tick);
+  draw();
+}
+
+function title() { return S.SETS[st.n] ? '🎯 ' + S.SETS[st.n].short : st.n ? (S.FORMS[st.n].short || S.FORMS[st.n].name) : 'نموذج عشوائي'; }
+
 function timer() {
   const el = document.getElementById('tm');
   if (!st || st.done) return clearInterval(tick);
@@ -189,7 +205,7 @@ function draw() {
   const reveal = st.done || (st.mode === 'learn' && st.shown[st.i]);
   app.innerHTML = `
   <div class="bar">
-    <b>${st.n ? (S.FORMS[st.n].short || S.FORMS[st.n].name) : 'نموذج عشوائي'}</b>
+    <b>${title()}</b>
     <div class="prog"><i style="width:${answered / st.qs.length * 100}%"></i></div>
     <span>${ar(answered)} / ${ar(st.qs.length)}</span>
     ${st.end && !st.done ? `<span class="timer" id="tm">⏱️</span>` : ''}
@@ -260,15 +276,16 @@ function result() {
       </div>
     </div>
   </div>
-  <div class="box"><h2>${st.n === 4 ? 'حسب الفصل 📚' : 'حسب المجال 🧪'}</h2><table class="res"><tr><th>${st.n === 4 ? 'الفصل' : 'المجال'}</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group(st.n === 4 ? 'u' : 'd')}</table></div>
+  ${S.SETS[st.n] ? `<div class="box"><h2>${S.SETS[st.n].ic} ${S.SETS[st.n].name}</h2><table class="res"><tr><th>المهارة</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group('sk')}</table></div>` : `<div class="box"><h2>${st.n === 4 ? 'حسب الفصل 📚' : 'حسب المجال 🧪'}</h2><table class="res"><tr><th>${st.n === 4 ? 'الفصل' : 'المجال'}</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group(st.n === 4 ? 'u' : 'd')}</table></div>`}
   <div class="box"><h2>حسب مستوى التفكير 🧠</h2><table class="res"><tr><th>المستوى</th><th>الصحيح</th><th>المستوى</th><th>التصنيف</th></tr>${group('lv')}</table></div>
   ${weak.length ? `<div class="box"><h2>مهارات أحتاج أن أراجعها 📌</h2><p>${[...new Set(weak)].map(w => `<span class="tag" style="font-size:15px;margin:3px;display:inline-block">${w}</span>`).join(' ')}</p></div>` : ''}
-  <div class="box"><div class="nav"><button class="btn main" onclick="st.i=0;draw()">🔍 راجعي إجاباتك</button><button class="btn" onclick="home()">🔁 نموذج آخر</button></div>
-  <p class="note">اكتبي في دفترك: النموذج، وعدد إجاباتك الصحيحة، والمهارات التي تحتاجين مراجعتها، ثم أخبري معلمتك.</p></div>`;
+  <div class="box"><div class="nav"><button class="btn main" onclick="st.i=0;draw()">🔍 راجعي إجاباتك</button><button class="btn" onclick="${S.SETS[st.n] ? `startSet('${st.n}')` : 'home()'}">🔁 ${S.SETS[st.n] ? 'أعيدي المحاولة' : 'نموذج آخر'}</button>${S.SETS[st.n] ? '<button class="btn" onclick="home()">🏠 الرئيسية</button>' : ''}</div>
+  <p class="note">اكتبي في دفترك: ${S.SETS[st.n] ? 'المجال' : 'النموذج'}، وعدد إجاباتك الصحيحة، والمهارات التي تحتاجين مراجعتها، ثم أخبري معلمتك.</p></div>`;
   window.scrollTo({ top: 0 });
 }
 
-home();
+const SP = new URLSearchParams(location.search).get('set');
+if (S.SETS[SP]) startSet(SP); else home();
 </script>
 </body>
 </html>

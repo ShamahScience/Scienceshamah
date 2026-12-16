@@ -518,6 +518,17 @@
   };
   const form = n => Q.filter(x => x.f === n);
 
-  G.STD = { Q, FORMS, form, ar, LIFE, PHYS, EARTH, K, A, R, N, units: [ECO, DIS, NUT],
+  // مجموعات التدريب العلاجي حسب المجال (مرتّبة من المعرفة إلى الاستدلال)
+  const HEALTH = /مرض|أمراض|عدوى|النواقل|المناعة|التطعيم|الصحية|البكتيريا|العادات|المواد الغذائية|الغذاء|بطاقة غذائية|الهرم الغذائي|أعراض|وظائف أعضاء/;
+  const SETS = {
+    b1: { name: 'علم الأحياء (١): المخلوقات الحية والأنظمة البيئية', short: 'الأحياء ١', ic: '🌱', color: '#2f8a3a', d: LIFE, f: x => !HEALTH.test(x.sk) },
+    b2: { name: 'علم الأحياء (٢): الأمراض والتغذية والصحة', short: 'الأحياء ٢', ic: '🍎', color: '#c2366f', d: LIFE, f: x => HEALTH.test(x.sk) },
+    p: { name: 'العلوم الفيزيائية', short: 'الفيزيائية', ic: '⚡', color: '#1e7fb8', d: PHYS, f: () => true },
+    e: { name: 'علوم الأرض', short: 'علوم الأرض', ic: '🌍', color: '#b0601e', d: EARTH, f: () => true },
+  };
+  const LV = [K, A, N, R];
+  const set = k => Q.filter(x => x.d === SETS[k].d && SETS[k].f(x)).map((x, i) => [x, i]).sort((a, b) => LV.indexOf(a[0].lv) - LV.indexOf(b[0].lv) || a[1] - b[1]).map(a => a[0]);
+
+  G.STD = { Q, FORMS, form, SETS, set, ar, LIFE, PHYS, EARTH, K, A, R, N, units: [ECO, DIS, NUT],
     info: { subject: 'العلوم', grade: 'الصف الرابع الابتدائي', year: '١٤٤٨هـ', teacher: 'أ/ شامه البقمي', minutes: 80, count: 25 } };
 })(typeof window !== 'undefined' ? window : globalThis);
