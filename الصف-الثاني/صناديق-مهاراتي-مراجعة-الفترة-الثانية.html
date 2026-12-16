@@ -179,7 +179,7 @@ main{position:relative;z-index:1;padding-block:clamp(16px,3vh,32px) 32px}
   <div class="valance"></div><div class="spot l"></div><div class="spot r"></div>
   <div class="scene pad"><svg class="bunting" id="bunting" viewBox="0 0 1000 44" preserveAspectRatio="none"></svg>
     <h1 class="cheer">مَبْرُوكٌ! أَنْهَيْنَا الْمَنْهَجَ</h1>
-    <p class="cheer2">يَا بَطَلَاتِ الْعُلُومِ… تَعَلَّمْنَا الْمَوَاطِنَ وَالسَّلَاسِلَ الْغِذَائِيَّةَ وَالْأَرْضَ وَالْمَاءَ وَالصُّخُورَ وَالتُّرْبَةَ. افْتَحِي رِسَالَةً… فِيهَا كَلَامٌ لَكِ!</p>
+    <p class="cheer2">يَا أَجْمَلَ بَنَاتِ الصَّفِّ الثَّانِي… يَا بَطَلَاتِ الْعُلُومِ… تَعَلَّمْنَا الْمَوَاطِنَ وَالسَّلَاسِلَ الْغِذَائِيَّةَ وَالْأَرْضَ وَالْمَاءَ وَالصُّخُورَ وَالتُّرْبَةَ. افْتَحِي رِسَالَةً… فِيهَا كَلَامٌ لَكِ!</p>
     <div class="notes" id="notes"></div></div>
   <div class="floor"></div><button class="btn go" id="go">إِلَى صَنَادِيقِ الْمُرَاجَعَةِ</button>
 </section>
@@ -266,7 +266,33 @@ function noiseFx(len, shape, type, freq, vol, at = 0) {
     const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol;
     s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {}
 }
-const claps = (n, spread, vol = .3) => { for (let k = 0; k < n; k++) noiseFx(.03, x => Math.pow(1 - x, 4), 'bandpass', 1400 + Math.random() * 1600, vol * (.7 + Math.random() * .5), Math.random() * spread); };
+// applause that sounds like a room of girls clapping: each clapper has her own speed, tone and place, with a small room echo
+const APL = {};
+function applauseBuf(dur, people) {
+  const key = dur + ':' + people; if (APL[key]) return APL[key];
+  const sr = ac.sampleRate, n = Math.floor(sr * dur), b = ac.createBuffer(2, n, sr), L = b.getChannelData(0), R = b.getChannelData(1);
+  for (let p = 0; p < people; p++) {
+    const rate = 3.2 + Math.random() * 2.4, pan = Math.random(), tone = .25 + Math.random() * .6, loud = .5 + Math.random() * .5, rise = .3 + Math.random() * .35;
+    let t = Math.random() * .3;
+    while (t < dur - .05) {
+      const env = Math.min(1, t / rise) * Math.min(1, (dur - t) / (dur * .45));
+      const len = Math.floor(sr * (.008 + Math.random() * .012)), s0 = Math.floor(t * sr); let prev = 0;
+      for (let i = 0; i < len && s0 + i < n; i++) { const w = Math.random() * 2 - 1; prev = prev * tone + w * (1 - tone);
+        const v = (w - prev) * Math.exp(-i / (len * .35)) * loud * env; L[s0 + i] += v * (1 - pan * .6); R[s0 + i] += v * (.4 + pan * .6); }
+      t += (1 / rate) * (.85 + Math.random() * .3);
+    }
+  }
+  const d1 = Math.floor(sr * .023), d2 = Math.floor(sr * .051);
+  for (const ch of [L, R]) for (let i = n - 1; i >= d2; i--) ch[i] += ch[i - d1] * .22 + ch[i - d2] * .12;
+  let m = 0; for (const ch of [L, R]) for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(ch[i]));
+  for (const ch of [L, R]) for (let i = 0; i < n; i++) ch[i] = ch[i] / (m || 1) * .85;
+  return APL[key] = b;
+}
+const claps = (n, spread, vol = .3) => { if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'highpass'; f.frequency.value = 350;
+    s.buffer = applauseBuf(Math.round((Math.max(1.2, spread + .9)) * 10) / 10, Math.max(6, Math.round(n / 2.2))); g.gain.value = Math.min(1, vol * 2.6);
+    s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} };
 const S = {
   open: () => noiseFx(.45, x => Math.sin(Math.PI * x), 'bandpass', 900, .35),
   good: () => claps(14, .7),
@@ -399,7 +425,7 @@ function stage() {
   $('bunting').innerHTML = '<path d="M0 4q500 30 1000 0" stroke="#fff" stroke-width="2" fill="none"/>' + Array.from({length: 20}, (_, i) => { const x = i * 50 + 6, y = 4 + Math.sin(i / 19 * Math.PI) * 14; return `<path d="M${x} ${y}h36l-18 26z" fill="${C[i % 5]}"/>`; }).join('');
   $('notes').innerHTML = MSG.map((_, i) => `<button class="note" data-m="${i}" aria-label="رسالة ${AR(i + 1)}"><span class="k">${AR(i + 1)}</span>${ENV(['#FFE08A', '#FFC1D9', '#C9E6FF', '#C8F2E2', '#E3D4FF'][i % 5])}</button>`).join('');
 }
-function applause() { claps(60, 2.6); }
+function applause() { setTimeout(() => claps(60, 3.6, .35), 350); }
 $('raise').addEventListener('click', () => { $('stage').classList.add('up'); S.finale(); applause(); confetti(140); setTimeout(() => confetti(100), 1400); });
 $('notes').addEventListener('click', e => { const n = e.target.closest('.note'); if (!n || n.classList.contains('open')) return;
   n.classList.add('open'); n.innerHTML = `<p>${MSG[+n.dataset.m]}</p>`; S.prize(); confetti(40); });
