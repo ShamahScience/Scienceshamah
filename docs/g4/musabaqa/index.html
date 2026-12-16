@@ -68,11 +68,46 @@
   .confetti { position: fixed; top: -2rem; z-index: 65; font-size: 1.6rem; pointer-events: none; animation: fall 2.2s linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
   footer { text-align: center; color: var(--pink); padding: 1rem; font-size: .9rem; }
+
+  body { padding-bottom: 6.5rem; }
+  .bgfloat { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .bgfloat span { position: absolute; bottom: -3rem; font-size: 1.6rem; opacity: .35; animation: rise linear infinite; }
+  @keyframes rise { to { transform: translateY(-115vh) rotate(360deg); } }
+  .wrap { position: relative; z-index: 1; }
+  .mascot { position: fixed; left: .6rem; bottom: 4.2rem; z-index: 30; display: flex; align-items: flex-end; gap: .3rem; pointer-events: none; }
+  .mascot img { width: 5.2rem; height: 6.4rem; object-fit: cover; object-position: center 12%; border-radius: 50% 50% 18px 18px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.15); background: #fff; }
+  .mascot.jump img { animation: jump .6s; }
+  @keyframes jump { 30% { transform: translateY(-1.2rem) rotate(-6deg); } 60% { transform: translateY(0) rotate(4deg); } }
+  .bub { max-width: 14rem; background: #fff; border: 3px solid var(--pink); border-radius: 18px 18px 18px 4px; padding: .35rem .7rem; font-size: .95rem; color: var(--pd); box-shadow: 0 4px 10px rgba(0,0,0,.1); margin-bottom: 3.4rem; }
+  .bub.pop { animation: zin .35s; }
+  @keyframes zin { from { transform: scale(.6); opacity: 0; } }
+  .starbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: linear-gradient(90deg, #8e2a6b, #c2366f); color: #fff; display: flex; align-items: center; gap: .5rem; padding: .45rem .8rem; box-shadow: 0 -4px 14px rgba(0,0,0,.15); }
+  .starbar .lbl { white-space: nowrap; font-size: .95rem; }
+  .starbar .row { flex: 1; display: flex; flex-wrap: wrap; gap: .1rem; direction: rtl; min-height: 1.8rem; align-items: center; }
+  .starbar .row i { font-style: normal; font-size: 1.25rem; animation: land .5s; }
+  .starbar .row i.g { filter: grayscale(1); opacity: .35; animation: none; }
+  @keyframes land { from { transform: scale(2.4); } }
+  .starbar .tot { background: #fff; color: var(--pd); border-radius: 20px; padding: 0 .8rem; font-size: 1.1rem; white-space: nowrap; }
+  .fly { position: fixed; z-index: 80; font-size: 2.2rem; pointer-events: none; transition: all .8s cubic-bezier(.4,-0.3,.6,1.3); }
+  .clap { position: fixed; left: 50%; top: 42%; z-index: 75; font-size: 6rem; pointer-events: none; transform: translate(-50%, -50%); animation: clap 1.1s forwards; }
+  @keyframes clap { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.3) rotate(-8deg); opacity: 1; } 40% { transform: translate(-50%, -50%) scale(1) rotate(8deg); } 60% { transform: translate(-50%, -50%) scale(1.15) rotate(-5deg); } 100% { transform: translate(-50%, -80%) scale(1); opacity: 0; } }
+  .streak { position: fixed; left: 50%; top: 22%; z-index: 76; transform: translateX(-50%); background: linear-gradient(90deg, #f2b632, #f06f9f); color: #fff; border-radius: 30px; padding: .4rem 1.4rem; font-size: 1.4rem; pointer-events: none; animation: zin .4s, fade 2s 1s forwards; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+  @keyframes fade { to { opacity: 0; transform: translate(-50%, -1rem); } }
+  .btn.ok { animation: pulse .6s; }
+  @keyframes pulse { 50% { transform: scale(1.06); box-shadow: 0 0 0 .5rem rgba(31,138,60,.15); } }
+  .card.wob { animation: wob .4s; }
+  @keyframes wob { 30% { transform: rotate(-1deg); } 60% { transform: rotate(1deg); } }
+  .trophy { animation: tro 1.6s ease-in-out infinite; display: inline-block; }
+  @keyframes tro { 50% { transform: translateY(-.5rem) rotate(6deg) scale(1.08); } }
+  @media (max-width: 600px) { .mascot img { width: 3.6rem; height: 4.4rem; } .bub { max-width: 10rem; font-size: .8rem; margin-bottom: 2.4rem; } }
   @media print { body { background: #fff; } .noprint { display: none !important; } }
 </style>
 </head>
 <body>
+<div class="bgfloat" id="bgf"></div>
 <div class="wrap" id="app"></div>
+<div class="mascot noprint" id="masc"><img src="img/girl.jpg" alt=""><div class="bub" id="bub">أهلًا بكِ في المسابقة! 🌸</div></div>
+<div class="starbar noprint" id="sbar" style="display:none"><span class="lbl">⭐ نجومي:</span><div class="row" id="srow"></div><span class="tot" id="stot">٠</span></div>
 <footer class="noprint">إعداد: أ/ شامه البقمي 💚 • المدرسة الابتدائية العشرون لتحفيظ القرآن الكريم</footer>
 <script>
 const BANK = [{"no": "الثالث", "title": "استكشاف الأنظمة البيئية", "icon": "🌿", "color": "#2f8a3a", "qs": [{"t": "voc", "q": "تتشارك سلسلتان غذائيتان أو أكثر لتكوين <b style=\"color:#c2366f\">……</b>", "o": ["شبكة غذائية", "المنطقة الحيوية", "الموطن", "المستهلكات"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "المخلوق الذي لا يستطيع صنع غذائه بنفسه هو من <b style=\"color:#c2366f\">……</b>", "o": ["المستهلكات", "المواءمة", "المنتجات", "تنقرض"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "النظام البيئي الكبير الذي له نباتاته وحيواناته الخاصة يسمّى <b style=\"color:#c2366f\">……</b>", "o": ["المنطقة الحيوية", "المستهلكات", "شبكة غذائية", "المواءمة"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "النظام البيئي الذي يعيش فيه المخلوق الحي، ويجد فيه جميع احتياجاته يسمّى <b style=\"color:#c2366f\">……</b>", "o": ["الموطن", "شبكة غذائية", "المنتجات", "النظام البيئي"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "المخلوق الحي الذي يستعمل طاقة الشمس لصنع الغذاء هو من <b style=\"color:#c2366f\">……</b>", "o": ["المنتجات", "المنطقة الحيوية", "شبكة غذائية", "المستهلكات"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "العوامل الحيوية وغير الحيوية في بيئة معيّنة تكوّن <b style=\"color:#c2366f\">……</b>", "o": ["النظام البيئي", "المنتجات", "تنقرض", "المنطقة الحيوية"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "استجابة المخلوق الحي للتغيّرات في نظامه البيئي تسمّى <b style=\"color:#c2366f\">……</b>", "o": ["المواءمة", "المنطقة الحيوية", "المستهلكات", "شبكة غذائية"], "a": 0, "p": "١٣١"}, {"t": "voc", "q": "عند اختفاء أو عدم وجود أفراد النوع كلّها فإن الأنواع <b style=\"color:#c2366f\">……</b>", "o": ["تنقرض", "المنطقة الحيوية", "المستهلكات", "شبكة غذائية"], "a": 0, "p": "١٣١"}, {"t": "mcq", "q": "يُعدّ الحيوان الموضّح في الصورة:", "o": ["محلِّلًا", "مفترسًا", "آكل أعشاب", "قارتًا"], "a": 1, "fig": "lion.png", "p": "١٣٢"}, {"t": "tf", "q": "هرم الطاقة يبيّن جميع سلاسل الغذاء في النظام البيئي.", "a": 1, "why": "خطأ؛ هرم الطاقة يبيّن كمية الطاقة في كل مستوى في الشبكة الغذائية.", "p": "١٣٢"}, {"t": "tf", "q": "بعض الظواهر الطبيعية قد تسبّب تغيّرات مفاجئة في النظام البيئي.", "a": 0, "why": "صواب؛ فالبراكين والأعاصير والأمطار ظواهر طبيعية تغيّر الأنظمة البيئية.", "p": "١٣٢"}, {"t": "mcq", "q": "أنظر إلى الشكل الذي يوضّح موطن البركة. أيّ مما يأتي يُعدّ من العوامل اللاحيوية؟", "o": ["السلحفاة", "الصخر", "العشب", "الطائر"], "a": 1, "fig": "c3t1.png", "p": "١٣٣"}, {"t": "mcq", "q": "أيّ الحيوانات التالية ينافس الذئب في الشبكة الغذائية؟", "o": ["السحلية", "الفأر", "السلحفاة", "الأفعى المجلجلة"], "a": 3, "fig": "c3t2.png", "p": "١٣٣"}, {"t": "mcq", "q": "أيّ مما يلي يصف انتقال الطاقة في الشكل؟", "o": ["من الخنفساء إلى الضفدع", "من الضفدع إلى الثعبان", "من اللبوة إلى الثعبان", "من اللبوة إلى الضفدع"], "a": 0, "fig": "c3t3.png", "p": "١٣٣"}, {"t": "mcq", "q": "وُضع قانون لحماية الأنواع المهدّدة بالانقراض. ماذا تتوقّعين أن يكون نصّ القانون؟", "o": ["منع صيد جميع أنواع المخلوقات الحية", "السماح بصيد المخلوقات المهدّدة بالانقراض", "توفير الحماية للمخلوقات المهدّدة بالانقراض", "منع هجرة الطيور"], "a": 2, "p": "١٣٣"}, {"t": "mcq", "q": "أنظر إلى الخريطة المفاهيمية: أيّ الأنظمة البيئية يمكن وضعه في الفراغ؟", "o": ["منطقة الغابات", "الصحراء", "المنطقة العشبية", "التندرا"], "a": 1, "fig": "c3t5.png", "p": "١٣٤"}, {"t": "mcq", "q": "فيمَ استُخدمت هذه الخريطة؟", "o": ["توقّع حالة الطقس في منطقة ما", "توزيع المناطق الحيوية في جزء من العالم", "توزيع اليابسة والمحيطات والبحيرات", "توزيع المستهلكات في المناطق"], "a": 1, "fig": "c3t6.png", "p": "١٣٤"}, {"t": "mcq", "q": "تشير الأشكال بالترتيب (من اليمين إلى اليسار) إلى:", "o": ["هرم طاقة، سلسلة غذائية، شبكة غذائية", "سلسلة غذائية، شبكة غذائية، هرم طاقة", "شبكة غذائية، سلسلة غذائية، هرم طاقة", "هرم طاقة، شبكة غذائية، سلسلة غذائية"], "a": 1, "fig": "c3u1.png", "p": "١٣٥"}, {"t": "mcq", "q": "ما الجزء في الصورة الذي يشير إلى المنتجات؟", "o": ["(١)", "(٢)", "(٣)", "(٤)"], "a": 1, "fig": "c3u2.png", "p": "١٣٥", "keep": 1}, {"t": "mcq", "q": "ما المصطلح المناسب لوصف الصحراء بالنسبة للجمل؟", "o": ["موطن", "منطقة حيوية", "إطار بيئي", "نظام بيئي"], "a": 0, "p": "١٣٥"}, {"t": "mcq", "q": "تشير الأشكال إلى المناطق الحيوية. أيّ مما يلي يعبّر عن الترتيب الصحيح لها؟", "o": ["مناطق الغابات، المناطق الجبلية، الصحراء، المناطق العشبية", "المناطق الجبلية، مناطق الغابات، الصحراء، المناطق العشبية", "المناطق العشبية، المناطق الجبلية، مناطق الغابات، الصحراء", "المناطق الجبلية، الصحراء، مناطق الغابات، المناطق العشبية"], "a": 0, "fig": "c3u4.png", "p": "١٣٥"}, {"t": "chain", "q": "رتّبي المخلوقات الحية لتكوين سلسلة غذائية صحيحة:", "items": [["🌿", "النبات"], ["🐛", "اليرقة"], ["🦗", "السرعوف"], ["🐦", "العصفور"], ["🐍", "الثعبان"], ["🦉", "البومة"]], "src": "من هرم الطاقة في نموذج اختبار (١) ص١٣٤"}, {"t": "chain", "q": "رتّبي المخلوقات الحية لتكوين سلسلة غذائية صحيحة:", "items": [["🌸", "نبات الشوك"], ["🐛", "اليرقة"], ["🦗", "السرعوف"], ["🦎", "السحلية"], ["🦉", "البومة"]], "src": "من شكل السلسلة الغذائية في نموذج اختبار (٢) ص١٣٥"}]}, {"no": "الرابع", "title": "الأمراض والعدوى", "icon": "🦠", "color": "#7a4fc0", "qs": [{"t": "voc", "q": "<b style=\"color:#c2366f\">……</b> حالة غير طبيعية تؤثّر على جسم المخلوق الحي، ترتبط غالبًا بأعراض وعلامات.", "o": ["المرض", "الأنف والفم", "المناعة", "الفيروسات"], "a": 0, "p": "١٥٩"}, {"t": "voc", "q": "<b style=\"color:#c2366f\">……</b> تهاجم جسم المخلوق الحي وتسبّب له المرض.", "o": ["الفيروسات", "المياه الملوثة", "الأنف والفم", "المناعة"], "a": 0, "p": "١٥٩"}, {"t": "voc", "q": "تجنّب السباحة في <b style=\"color:#c2366f\">……</b>", "o": ["المياه الملوثة", "الأنف والفم", "المرض", "المناعة"], "a": 0, "p": "١٥٩"}, {"t": "voc", "q": "ينبغي تغطية <b style=\"color:#c2366f\">……</b> بمناديل ورقية عند العطس.", "o": ["الأنف والفم", "المياه الملوثة", "التطعيم", "المناعة"], "a": 0, "p": "١٥٩"}, {"t": "voc", "q": "<b style=\"color:#c2366f\">……</b> جرعات يوصى بها للتقليل من فرصة الإصابة بالمرض.", "o": ["التطعيم", "الفيروسات", "المناعة", "المرض"], "a": 0, "p": "١٥٩"}, {"t": "voc", "q": "قدرة الجسم على التصدّي لمسبّبات الأمراض تسمّى <b style=\"color:#c2366f\">……</b>", "o": ["المناعة", "الأنف والفم", "المياه الملوثة", "المرض"], "a": 0, "p": "١٥٩"}, {"t": "tf", "q": "يفضّل تجنّب مصافحة الأشخاص المصابين بداء السكري.", "a": 1, "why": "خطأ؛ السكري مرض غير معدٍ لا ينتقل بالمصافحة.", "p": "١٦٠"}, {"t": "mcq", "q": "الرشح – الحصبة – الزكام – كورونا المستجد، أمراض تسبّبها:", "o": ["الفيروسات", "البكتيريا", "الفطريات", "الأجسام المضادّة"], "a": 0, "p": "١٦٠"}, {"t": "tf", "q": "الفيروسات مخلوقات حية.", "a": 1, "why": "خطأ؛ للفيروسات بعض صفات المخلوقات الحية، لكنها غير حية.", "p": "١٦٠"}, {"t": "tf", "q": "جميع أنواع البكتيريا ضارّة.", "a": 1, "why": "خطأ؛ توجد بكتيريا نافعة.", "p": "١٦٠"}, {"t": "tf", "q": "الفطريات مخلوقات لا تُرى بالعين المجرّدة.", "a": 1, "why": "خطأ؛ توجد أنواع تُرى بالعين المجرّدة مثل الكمأة والمشروم.", "p": "١٦٠"}, {"t": "tf", "q": "يُعدّ الجمل أحد النواقل الحيوية.", "a": 0, "why": "صواب؛ عندما يكون مصابًا ببعض الأمراض.", "p": "١٦٠"}, {"t": "mcq", "q": "أجسام غير حية قادرة على إصابة المخلوقات الحية بالأمراض، ولا تُرى بالعين المجرّدة.", "o": ["البكتيريا", "الفيروسات", "الفطريات", "الحشرات"], "a": 1, "p": "١٦١"}, {"t": "mcq", "q": "حالة غير طبيعية تؤثّر على جسم المخلوق الحي، وترتبط غالبًا بأعراض وعلامات مختلفة، قد تسبّبها الفيروسات والبكتيريا.", "o": ["النوم", "المرض", "الخوف", "الأرق"], "a": 1, "p": "١٦١"}, {"t": "mcq", "q": "الأمراض …………… تنتقل من مخلوق لآخر.", "o": ["المعدية", "غير المعدية", "العقلية", "النفسية"], "a": 0, "p": "١٦١"}, {"t": "mcq", "q": "من طرق انتقال العدوى:", "o": ["غسل اليدين", "ارتداء الكمامة", "ارتداء القفّازات", "الأطعمة المكشوفة"], "a": 3, "p": "١٦١"}, {"t": "mcq", "q": "تُعدّ الكلاب والفئران والطيور والبعوض نواقل:", "o": ["حيوية", "لا حيوية", "صناعية", "طبيعية"], "a": 0, "p": "١٦١"}, {"t": "mcq", "q": "خطّ الدفاع الأول عن الجسم:", "o": ["الدماغ", "الجلد", "خلايا الدم الحمراء", "خلايا الدم البيضاء"], "a": 1, "p": "١٦١"}, {"t": "mcq", "q": "تنتقل الملاريا من الجسم المصاب إلى الجسم السليم بواسطة:", "o": ["الذباب", "البعوض", "الكلاب", "القطط"], "a": 1, "p": "١٦١"}, {"t": "mcq", "q": "أيّ مما يلي يُعدّ من الأمراض غير المعدية؟", "o": ["مرض القلب", "الزكام", "جدري الماء", "الإنفلونزا"], "a": 0, "p": "١٦١"}]}, {"no": "الخامس", "title": "التغذية والصحة", "icon": "🍎", "color": "#c2366f", "qs": [{"t": "voc", "q": "<b style=\"color:#c2366f\">……</b> هو دليل يحدّد حاجات الفرد الغذائية التي يجب تناولها.", "o": ["الهرم الغذائي", "الماء", "الأملاح المعدنية", "الكربوهيدرات"], "a": 0, "p": "١٨١"}, {"t": "voc", "q": "<b style=\"color:#c2366f\">……</b> هي مصدر الطاقة الرئيس في الجسم.", "o": ["الكربوهيدرات", "الأملاح المعدنية", "الماء", "البروتينات"], "a": 0, "p": "١٨١"}, {"t": "voc", "q": "ينبغي ممارسة <b style=\"color:#c2366f\">……</b> بشكل يومي.", "o": ["الرياضة", "الكربوهيدرات", "البروتينات", "الماء"], "a": 0, "p": "١٨١"}, {"t": "voc", "q": "المواد التي تدخل في تكوين العظام والأسنان هي <b style=\"color:#c2366f\">……</b>", "o": ["الأملاح المعدنية", "الماء", "الرياضة", "الكربوهيدرات"], "a": 0, "p": "١٨١"}, {"t": "voc", "q": "<b style=\"color:#c2366f\">……</b> تساعد الجسم على النمو وتعويض الخلايا التالفة.", "o": ["البروتينات", "الأملاح المعدنية", "الكربوهيدرات", "الهرم الغذائي"], "a": 0, "p": "١٨١"}, {"t": "voc", "q": "يشكّل <b style=\"color:#c2366f\">……</b> ثلثي جسم الإنسان.", "o": ["الماء", "الرياضة", "البروتينات", "الهرم الغذائي"], "a": 0, "p": "١٨١"}, {"t": "tf", "q": "المصدر الغذائي الوحيد المناسب للإنسان هو النبات.", "a": 1, "why": "خطأ؛ لأن الغذاء المتوازن يجب أن يحتوي على جميع أنواع الغذاء التي يحتاجها الجسم.", "p": "١٨٢"}, {"t": "tf", "q": "يمكن تناول الأطعمة الغنية بالدهون بكميات كبيرة.", "a": 1, "why": "خطأ؛ لأن الإكثار منها يسبّب السمنة وأمراض القلب.", "p": "١٨٢"}, {"t": "tf", "q": "المشروبات الغازية مشروبات صحية يمكن شربها يوميًا.", "a": 1, "why": "خطأ؛ لأنها تسبّب السمنة والسكري.", "p": "١٨٢"}, {"t": "mcq", "q": "موادّ غذائية يؤدي الإكثار من تناولها إلى الإصابة بالسمنة:", "o": ["الفيتامينات والبروتينات", "الدهون والكربوهيدرات", "الأملاح المعدنية والفيتامينات", "البروتينات والأملاح المعدنية"], "a": 1, "p": "١٨٣"}, {"t": "mcq", "q": "المصدر الرئيس للطاقة في أجسامنا:", "o": ["الأملاح المعدنية", "الفيتامينات", "البروتينات", "الكربوهيدرات"], "a": 3, "p": "١٨٣"}, {"t": "mcq", "q": "أيّ مما يلي لا يُستخدم في تنظيف الأسنان؟", "o": ["الصابون", "المسواك", "الفرشاة والمعجون", "خيط الأسنان"], "a": 0, "p": "١٨٣"}, {"t": "mcq", "q": "أيّ الكلمات التالية تصف الشكل أدناه؟", "o": ["الغذاء", "الهرم الغذائي", "الطاقة", "مثلث الطاقة"], "a": 1, "fig": "c5t4.png", "p": "١٨٣"}, {"t": "mcq", "q": "عند تناول كمية متنوعة ومناسبة من الأطعمة يوميًا، فإن الغذاء يصبح:", "o": ["محدّدًا", "متوازنًا", "ناقصًا", "ملوّثًا"], "a": 1, "p": "١٨٣"}, {"t": "mcq", "q": "يُعدّ الحديد من المعادن التي تدخل في تركيب الدم، وهو ينتمي إلى مجموعة:", "o": ["الفيتامينات", "الأملاح المعدنية", "الألياف", "الدهون"], "a": 1, "p": "١٨٣"}, {"t": "mcq", "q": "الصورة التي تمثّل الغذاء الصحي:", "o": ["١", "٢", "٣", "٤"], "a": 2, "fig": "c5t7.png", "p": "١٨٣", "keep": 1}, {"t": "mcq", "q": "من المجموعات الغذائية التي تساعد على المحافظة على صحة الجسم والوقاية من الأمراض:", "o": ["الأملاح المعدنية", "الكربوهيدرات", "البروتينات", "الفيتامينات"], "a": 3, "p": "١٨٤"}, {"t": "mcq", "q": "تعرّض أحمد لكسر في القدم. ما المشروب الذي تنصحينه به ليمدّ جسمه بالكالسيوم؟", "o": ["القهوة", "مشروب غازي", "الحليب", "الشاي"], "a": 2, "p": "١٨٤"}, {"t": "mcq", "q": "أيّ مما يلي من فوائد شرب الماء؟", "o": ["المحافظة على ثبات درجة حرارة الجسم", "مصدر هام للطاقة", "إمداد الجسم بالدهون", "تخزين البروتينات"], "a": 0, "p": "١٨٤"}, {"t": "mcq", "q": "صِلي: الفيروسات ←", "o": ["التسمّم الغذائي", "التهاب الجلد", "الزكام", "الملاريا"], "a": 2, "p": "١٨٦"}, {"t": "mcq", "q": "صِلي: البكتيريا ←", "o": ["التسمّم الغذائي", "التهاب الجلد", "الزكام", "الملاريا"], "a": 0, "p": "١٨٦"}, {"t": "mcq", "q": "صِلي: الفطريات ←", "o": ["التسمّم الغذائي", "التهاب الجلد", "الزكام", "الملاريا"], "a": 1, "p": "١٨٦"}, {"t": "mcq", "q": "صِلي: الطفيليات ←", "o": ["التسمّم الغذائي", "التهاب الجلد", "الزكام", "الملاريا"], "a": 3, "p": "١٨٦"}, {"t": "mcq", "q": "من مخاطر نقص الكالسيوم الإصابة:", "o": ["بالسكّري", "بهشاشة العظام", "بالجدري", "بالحصبة"], "a": 1, "p": "١٨٦"}, {"t": "mcq", "q": "أيّ الأغذية التالية يحتوي على أعلى نسبة من البروتينات؟", "o": ["الأرز", "التمر", "الجزر", "البيض"], "a": 3, "p": "١٨٦"}, {"t": "mcq", "q": "تسلك سلوك المخلوقات الحية أحيانًا وسلوك الأشياء غير الحية أحيانًا أخرى:", "o": ["الفيروسات", "البكتيريا", "الفطريات", "الطفيليات"], "a": 0, "p": "١٨٦"}, {"t": "mcq", "q": "للمحافظة على صحة الجسم لا بدّ من تجنّب الإكثار من شرب …… والقيام بـ ……", "o": ["المنبّهات – التمارين الرياضية", "التمارين الرياضية – التغذية الجيدة", "الماء – التمارين الرياضية", "الماء – التغذية الجيدة"], "a": 0, "p": "١٨٦"}, {"t": "mcq", "q": "ما الوظيفة الرئيسة لخلايا الدم البيضاء في الجسم؟", "o": ["استهداف مسبّبات الأمراض ومكافحة العدوى", "نقل ثاني أكسيد الكربون إلى الرئتين لإخراجه", "الارتباط بالأكسجين للقيام بعملية التنفّس", "مساعدة الدم على التخثّر"], "a": 0, "p": "١٨٧"}, {"t": "mcq", "q": "أيّ من الطرق التالية لا تنتقل عن طريقها مسبّبات الأمراض؟", "o": ["تجنّب استخدام أدوات الآخرين", "شرب المياه الملوّثة", "لمس الأسطح المتّسخة", "مخالطة أشخاص مصابين بالمرض"], "a": 0, "p": "١٨٧"}, {"t": "mcq", "q": "أيّ مما يلي لا يُعدّ من الأعراض المصاحبة للأمراض المعدية؟", "o": ["ارتفاع في درجة الحرارة", "زيادة في النشاط البدني", "الشعور بالصداع", "احتقان في الحلق"], "a": 1, "p": "١٨٧"}, {"t": "mcq", "q": "أيّ مما يلي من المخلوقات المجهرية الضارّة بجميع أنواعها؟", "o": ["الطحالب", "الفيروسات", "البكتيريا", "الفطريات"], "a": 1, "p": "١٨٧"}, {"t": "mcq", "q": "الهرم الغذائي: أيّ الأرقام يمثّل مجموعة الأطعمة التي يجب تناولها بكميات قليلة؟", "o": ["(١)", "(٣)", "(٤)", "(٥)"], "a": 0, "fig": "c5u16.png", "p": "١٨٧", "keep": 1}, {"t": "mcq", "q": "أيّ المواد الغذائية التالية تُعدّ غذاءً متوازنًا؟", "o": ["حليب – شوكولاتة – أرز – خبز – كعك", "سمك – خبز – جزر – زبدة – عنب", "لحم – دجاج – بيض – خبز – بطاطس", "تفاح – برتقال – طماطم – أرز – خبز"], "a": 1, "p": "١٨٨"}]}];
@@ -91,6 +126,40 @@ function chime(ok) {
 }
 function star(el) { const r = el.getBoundingClientRect(), a = document.createElement('div'); a.className = 'award'; a.textContent = '⭐'; a.style.left = (r.left + r.width / 2) + 'px'; a.style.top = (r.top + r.height / 2) + 'px'; document.body.appendChild(a); setTimeout(() => a.remove(), 1200); }
 function confetti() { for (let k = 0; k < 18; k++) { const s = document.createElement('div'); s.className = 'confetti'; s.textContent = ['⭐', '🎉', '💗', '✨', '🏆'][k % 5]; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDelay = Math.random() * .5 + 's'; document.body.appendChild(s); setTimeout(() => s.remove(), 2800); } }
+
+// ───── fun layer: floating background, mascot talk, applause, flying stars, streaks
+(function () { const b = document.getElementById('bgf'), em = ['⭐', '💗', '🌸', '✨', '🎈', '🌟']; for (let k = 0; k < 14; k++) { const sp = document.createElement('span'); sp.textContent = em[k % em.length]; sp.style.left = Math.random() * 100 + 'vw'; sp.style.animationDuration = (12 + Math.random() * 14) + 's'; sp.style.animationDelay = (-Math.random() * 20) + 's'; b.appendChild(sp); } })();
+const PRAISE = ['ممتاز يا بطلة! 👏', 'رائع! استمري 🌟', 'أحسنتِ يا عالمة! 🔬', 'ما شاء الله عليكِ! 💗', 'إجابة ذكية! 🧠', 'برافو! 🎉', 'تألّق! ✨'];
+const CHEER = ['لا بأس… فكّري مرة ثانية 🤔', 'قريبة! حاولي من جديد 💪', 'ركّزي… أنتِ تقدرين 🌱'];
+const rnd = (a) => a[Math.floor(Math.random() * a.length)];
+function say(t, jump) { const b = document.getElementById('bub'); b.textContent = t; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (jump) { const m = document.getElementById('masc'); m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump'); } }
+function applause() {
+  if (!soundOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime;
+    for (let k = 0; k < 26; k++) {
+      const t = t0 + Math.random() * 1.3, n = actx.createBufferSource(), len = 2200, buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 260);
+      n.buffer = buf; const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1200 + Math.random() * 1400; f.Q.value = .9;
+      const g = actx.createGain(); g.gain.value = .35 * (1 - (t - t0) / 1.6); n.connect(f).connect(g).connect(actx.destination); n.start(t);
+    }
+  } catch (e) {}
+}
+function bigClap(emoji) { const c = document.createElement('div'); c.className = 'clap'; c.textContent = emoji || '👏'; document.body.appendChild(c); setTimeout(() => c.remove(), 1150); }
+let streak = 0, got = [];
+function sbarDraw() { const r = document.getElementById('srow'); r.innerHTML = got.map((g) => g ? '<i>⭐</i>' : '<i class="g">⭐</i>').join(''); document.getElementById('stot').textContent = ar(score); }
+function flyStar(el, n) {
+  const r = el.getBoundingClientRect(), row = document.getElementById('srow').getBoundingClientRect();
+  for (let k = 0; k < n; k++) { const f = document.createElement('div'); f.className = 'fly'; f.textContent = '⭐'; f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = (r.top) + 'px'; document.body.appendChild(f);
+    setTimeout(() => { f.style.left = (row.right - 30 - k * 20) + 'px'; f.style.top = (row.top) + 'px'; f.style.transform = 'scale(.5)'; f.style.opacity = '.4'; }, 40 + k * 120); setTimeout(() => f.remove(), 950 + k * 120); }
+}
+function onRight(el, pts) {
+  streak++; applause(); bigClap(pts === 2 ? '👏' : '👍'); say(rnd(PRAISE), true); flyStar(el, pts);
+  for (let k = 0; k < pts; k++) got.push(1); setTimeout(sbarDraw, 900);
+  if (streak > 0 && streak % 3 === 0) { const s = document.createElement('div'); s.className = 'streak'; s.textContent = `🔥 ${ar(streak)} إجابات صحيحة متتالية!`; document.body.appendChild(s); setTimeout(() => s.remove(), 3200); confetti(); }
+}
+function onWrong(final) { streak = 0; say(final ? 'نتعلّم من الخطأ… هذه هي الإجابة 💡' : rnd(CHEER)); const c = document.querySelector('.card'); if (c) { c.classList.remove('wob'); void c.offsetWidth; c.classList.add('wob'); } if (final) { got.push(0); sbarDraw(); } }
 // ───── start: name + chapter
 function start() {
   $('#app').innerHTML = `<div class="card"><div class="big">🏆</div><h1>مسابقة مراجعة الفصول</h1><p class="sub">العلوم – الصف الرابع الابتدائي • من أسئلة الكتاب</p>
@@ -101,7 +170,7 @@ function start() {
     <p class="warn" id="warn"></p>
     <div class="center"><button class="btn main" onclick="go()">ابدئي المسابقة 🚀</button></div></div>`;
 }
-function pickCh(i) { name = $('#nm').value.trim(); chSel = i; start(); }
+function pickCh(i) { name = $('#nm').value.trim(); chSel = i; start(); say('اختيار رائع! اضغطي «ابدئي المسابقة» 🚀', true); }
 function go() {
   name = $('#nm').value.trim();
   if (!name) { $('#warn').textContent = 'اكتبي اسمكِ أولًا 🌸'; $('#nm').focus(); return; }
@@ -109,7 +178,7 @@ function go() {
   if (chSel === -1) { const all = BANK.flatMap((c) => c.qs.map((q) => Object.assign({ ch: c.no }, q))); Q = shuffle(all).slice(0, 20); }
   else Q = BANK[chSel].qs.map((q) => Object.assign({ ch: BANK[chSel].no }, q));
   Q = Q.map((q) => q.t === 'voc' || q.t === 'mcq' ? Object.assign({}, q, mixOpts(q)) : q);
-  qi = 0; score = 0; log = []; ask();
+  qi = 0; score = 0; log = []; streak = 0; got = []; document.getElementById('sbar').style.display = 'flex'; sbarDraw(); say(`هيا نبدأ يا ${name}! 🚀`, true); ask();
 }
 function mixOpts(q) { if (q.keep) return {}; const idx = shuffle(q.o.map((_, i) => i)); return { o: idx.map((i) => q.o[i]), a: idx.indexOf(q.a) }; }
 // ───── one question
@@ -132,12 +201,12 @@ const esc = (s) => s.replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&':
 function ans(i, b) {
   const q = Q[qi]; if (q.done) return;
   if (i === q.a) {
-    q.done = 1; b.classList.add('ok'); const pts = tries === 0 ? 2 : 1; score += pts; star(b); chime(true);
+    q.done = 1; b.classList.add('ok'); const pts = tries === 0 ? 2 : 1; score += pts; onRight(b, pts);
     document.querySelectorAll('.opts .btn').forEach((x) => x.disabled = true);
     $('#fb').className = 'fb good'; $('#fb').innerHTML = (tries === 0 ? 'أحسنتِ! +٢ ⭐⭐' : 'أحسنتِ! +١ ⭐') + (q.why ? `<br><span style="color:#2b5a35;font-size:.95rem">${q.why}</span>` : '');
     log.push([q, tries === 0]); nextBtn();
   } else {
-    tries++; chime(false); b.classList.add('no'); b.disabled = true; $('#fb').className = 'fb bad';
+    tries++; chime(false); b.classList.add('no'); b.disabled = true; $('#fb').className = 'fb bad'; onWrong(tries >= 2 || q.t === 'tf');
     if (tries >= 2 || q.t === 'tf') { // reveal after two wrong tries (one for true/false)
       q.done = 1; const o = document.querySelectorAll('.opts .btn'); o[q.a].classList.add('ok'); o.forEach((x) => x.disabled = true);
       $('#fb').innerHTML = `الإجابة الصحيحة: ${q.t === 'tf' ? (q.a === 0 ? 'صواب' : 'خطأ') : q.o[q.a]}${q.why ? `<br><span style="font-size:.95rem">${q.why}</span>` : ''}`; log.push([q, false]); nextBtn();
@@ -159,23 +228,23 @@ function cTap(i, b) {
     const old = document.querySelectorAll('.card > p, .card > .slots, .card > .pool'); old.forEach((e) => e.remove());
     $('.qq').insertAdjacentHTML('afterend', chainHtml(q));
     if (cStep === q.items.length) {
-      q.done = 1; const pts = tries === 0 ? 2 : (tries <= 2 ? 1 : 0); score += pts; log.push([q, tries === 0]); star($('.slots'));
+      q.done = 1; const pts = tries === 0 ? 2 : (tries <= 2 ? 1 : 0); score += pts; log.push([q, tries === 0]); if (pts) onRight($('.slots'), pts); else { got.push(0); sbarDraw(); say('رتّبتِها في النهاية… أحسنتِ المحاولة 🌱'); }
       $('#fb').className = 'fb good'; $('#fb').textContent = pts === 2 ? 'أحسنتِ! رتّبتِ السلسلة كاملة +٢ ⭐⭐' : `رتّبتِ السلسلة كاملة 👏 +${ar(pts)} ⭐`; nextBtn();
     } else { $('#fb').className = 'fb good'; $('#fb').textContent = 'أحسنتِ! 🌟'; }
-  } else { tries++; chime(false); b.classList.add('no'); $('#fb').className = 'fb bad'; $('#fb').textContent = cStep ? `فكّري: من يأكل ${q.items[cStep - 1][1]}؟` : 'فكّري: من يصنع غذاءه بنفسه؟ 🌿'; setTimeout(() => b.classList.remove('no'), 400); }
+  } else { tries++; chime(false); onWrong(false); b.classList.add('no'); $('#fb').className = 'fb bad'; $('#fb').textContent = cStep ? `فكّري: من يأكل ${q.items[cStep - 1][1]}؟` : 'فكّري: من يصنع غذاءه بنفسه؟ 🌿'; setTimeout(() => b.classList.remove('no'), 400); }
 }
 // ───── result
 function finish() {
   const max = Q.length * 2, pct = score / max, st = pct >= .85 ? 3 : pct >= .6 ? 2 : 1;
   const wrong = log.filter(([, ok]) => !ok);
   const msg = st === 3 ? 'ممتاز! أنتِ عالمة متميّزة 🌟' : st === 2 ? 'أحسنتِ! راجعي الأسئلة التي أخطأتِ فيها 💪' : 'لا بأس… راجعي الفصل وحاولي مرة أخرى 🌱';
-  $('#app').innerHTML = `<div class="cert"><div class="big">🏆</div><div style="color:var(--pink)">شهادة إنجاز – مسابقة مراجعة ${chSel === -1 ? 'الفصول' : 'الفصل ' + BANK[chSel].no}</div>
+  $('#app').innerHTML = `<div class="cert"><div class="big"><span class="trophy">🏆</span></div><div style="color:var(--pink)">شهادة إنجاز – مسابقة مراجعة ${chSel === -1 ? 'الفصول' : 'الفصل ' + BANK[chSel].no}</div>
     <div class="nm">${esc(name)}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
     <div class="score">${ar(score)} / ${ar(max)}</div><p style="margin:.3rem 0">${msg}</p>
     <p style="margin:.2rem 0;color:#6b6478;font-size:.9rem">العلوم – الصف الرابع • المدرسة الابتدائية العشرون لتحفيظ القرآن الكريم • أ/ شامه البقمي</p>
     ${wrong.length ? `<div class="rv"><p style="margin:.4rem 0;color:var(--pd)">📝 أسئلة أراجعها:</p>${wrong.map(([q]) => `<div>${q.q.replace(/<[^>]+>/g, '')} ← <b>${q.t === 'chain' ? q.items.map((x) => x[1]).join(' ← ') : q.t === 'tf' ? (q.a === 0 ? 'صواب' : 'خطأ') : q.o[q.a]}</b></div>`).join('')}</div>` : ''}
     <div class="next noprint"><button class="btn main" onclick="go()">🔄 أعيدي المسابقة</button> <button class="btn" onclick="chSel=null;start()">📚 فصل آخر</button> <button class="btn" onclick="print()">🖨️ طباعة</button></div></div>`;
-  if (st >= 2) confetti();
+  applause(); setTimeout(applause, 900); confetti(); setTimeout(confetti, 1200); say(st === 3 ? `أبدعتِ يا ${name}! 🏆` : `أحسنتِ يا ${name}! 💗`, true);
 }
 start();
 </script>
