@@ -1773,5 +1773,13 @@ try { const tv = document.getElementById('tvid'); tv.play().catch(() => {}); } c
 
 </script>
 <script src="../../assets/draw.js"></script>
+<!-- وضع الطالبة: ?s=1 → المحطات والأسئلة فقط (بدون البداية والظرف والقرعة) -->
+<style>
+  body.stu .tab[data-p="start"], body.stu .tab[data-p="surprise"], body.stu .tab[data-p="draw"], body.stu #start, body.stu #surprise, body.stu #draw,
+  body.stu [onclick*="'surprise'"], body.stu [onclick*="'draw'"], body.stu .fs { display: none !important; }
+</style>
+<script>
+  if (/[?&]s=1\b/.test(location.search)) { document.body.classList.add('stu'); addEventListener('load', () => { try { go('stations'); } catch (e) {} }); }
+</script>
 </body>
 </html>
