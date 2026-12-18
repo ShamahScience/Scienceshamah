@@ -913,6 +913,8 @@
   .exfig { max-width: min(100%, 420px); max-height: 30vh; object-fit: contain; border: 2px solid #ccd; border-radius: 10px; cursor: zoom-in; }
   .exend { text-align: center; } .exend .big { font-size: 44px; margin: 10px 0; }
 
+  .src { font-size: 14px; color: #556; margin: 0 0 8px; }
+
 </style>
 </head>
 <body data-env="sky">
@@ -945,7 +947,7 @@
       <span class="strat"><b>خطة المراجعة:</b> مراجعة التجميعات</span>
       <h2>🗺️ كيف نراجعُ التجميعات؟</h2>
       <ol>
-        <li>جمعنا أسئلةَ <b>١١ اختبارًا مركزيًّا</b>: <span id="tjExams"></span>.</li>
+        <li>جمعنا أسئلةَ <b>١١ اختبارًا مركزيًّا</b>: <span id="tjExams"></span>. <small>(المصدر: تجميعات قناة @oobcnc على تيليجرام)</small></li>
         <li>رتّبنا الأسئلةَ حسبَ <b>الفصل</b>، ثم حسبَ <b>عددِ مرّاتِ تكرارِها</b>.</li>
         <li>الشارة <span class="rp r3">🔥 تكرّر ٥ مرّات</span> تعني أنَّ السؤالَ جاءَ في ٥ اختباراتٍ مختلفة… ركّزي عليه!</li>
         <li>اضغطي الإجابة لتعرفي صحّتَها، وكلُّ إجابةٍ صحيحةٍ من أوّلِ مرّةٍ = نجمة ⭐</li>
@@ -1452,7 +1454,7 @@ const STATIONS = [
   ...[1, 2, 3, 4, 5, 6].map((ch) => ({ icon: CHN[ch][2], name: `الفصل ${CHN[ch][0]}: ${CHN[ch][1]}`, tag: 'ف' + ar(ch), html: () => chStation(ch) })),
   { icon: '🖼️', name: 'الصور المتكرّرة في الاختبارات', tag: '🖼️', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> أقرأ الشكل – الصور التي تكرّرت في الاختبارات</span><h2>🖼️ الصورُ التي تكرّرت في الاختبارات</h2>
-    <p class="lead">اضغطي الصورةَ لتكبّريها والكتابةِ عليها، ثم اضغطي السؤالَ لتظهرَ الإجابة.</p><div class="fgrid">${[...FIGS].sort((a, b) => b.n - a.n).map(fcard).join('')}</div>` },
+    <p class="lead">اضغطي الصورةَ لتكبّريها والكتابةِ عليها، ثم اضغطي السؤالَ لتظهرَ الإجابة.</p><p class="src">📎 مصدر الأسئلة والصور: تجميعات الاختبارات المركزية – قناة @oobcnc على تيليجرام، جزاهم الله خيرًا.</p><div class="fgrid">${[...FIGS].sort((a, b) => b.n - a.n).map(fcard).join('')}</div>` },
   { icon: '🏆', name: 'اختبار التجميعات', tag: '🏆', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> التقويم الختامي – ١٥ سؤالًا عشوائيًّا من الأسئلة المتكرّرة</span><h2>🏆 اختبارُ التجميعات</h2><div id="exam" class="exam"></div>`, after: () => exStart() },
 ];
