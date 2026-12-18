@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خريطة ذهنية متحركة: موارد الأرض والحفاظ عليها</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: radial-gradient(ellipse at 70% 30%, #1d2b3a, #0b1118 70%); color: #fff; font-family: 'Noto Naskh Arabic', serif; overflow: hidden; }
+  #ttl { position: absolute; top: 14px; right: 0; left: 0; text-align: center; font-family: 'Aref Ruqaa', serif; font-size: clamp(26px, 4vw, 44px); color: #ffd27a; text-shadow: 0 2px 12px #0008; pointer-events: none; transition: opacity .6s; }
+  #sub { position: absolute; top: clamp(58px, 9vh, 80px); right: 0; left: 0; text-align: center; font-size: clamp(14px, 1.8vw, 19px); color: #9fb3c8; pointer-events: none; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .nd { opacity: 0; transform-box: fill-box; transform-origin: right center; transform: scale(.6) translateX(30px); transition: opacity .7s, transform .7s cubic-bezier(.2,1.4,.4,1); }
+  .nd.on { opacity: 1; transform: none; }
+  .nd.cur rect.card { filter: drop-shadow(0 0 14px var(--c)); }
+  .ed { fill: none; stroke-width: 3; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1s ease; opacity: .85; }
+  .ed.on { stroke-dashoffset: 0; }
+  text { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; }
+  #bar { position: absolute; bottom: 12px; left: 0; right: 0; display: flex; gap: 10px; justify-content: center; }
+  #bar button { font: inherit; font-size: 17px; border: 2px solid #ffd27a; background: #0b1118cc; color: #ffd27a; border-radius: 999px; padding: 5px 18px; cursor: pointer; }
+  #cr { position: absolute; bottom: 14px; right: 18px; color: #6d8196; font-size: 14px; }
+  body.rec #bar { display: none; }
+</style>
+</head>
+<body>
+<div id="ttl">موارد الأرض والحفاظ عليها</div>
+<div id="sub">خريطة ذهنية متحركة • العلوم – الصف السادس • الفصل السادس</div>
+<svg id="sv"><g id="world"><g id="edges"></g><g id="nodes"></g></g></svg>
+<div id="bar"><button onclick="play()">▶ تشغيل</button><button onclick="step()">التالي ←</button><button onclick="reset()">↺ من البداية</button></div>
+<div id="cr">أ/ شامه البقمي</div>
+<script>
+// الشجرة: [العنوان، الوصف، الأيقونة، اللون، الأبناء]
+const T = ['موارد الأرض', 'نحميها ونحافظ عليها', '🌍', '#ffd27a', [
+  ['التربة', 'مورد متجدّد', '🟫', '#c98a4b', [
+    ['مكوّناتها', 'فتات صخور + دبال + ماء + هواء', '🪨', '#c98a4b', []],
+    ['نطاقاتها', 'أ: سطحية غنية بالدبال • ب • ج', '📊', '#c98a4b', []],
+    ['طرق حفظها', 'المصاطب • الحراثة الكنتورية • الأشرطة المتبادلة', '🌱', '#c98a4b', []],
+    ['وأيضًا', 'مصدّات الرياح • الدورة الزراعية • التسميد', '🌳', '#c98a4b', []],
+  ]],
+  ['حماية الموارد', 'اليابسة والماء والهواء', '🛡️', '#4fc3a1', [
+    ['التلوّث', 'إضافة مواد ضارة للتربة والماء والهواء', '⚠️', '#4fc3a1', []],
+    ['تنقية المياه', 'فصل ← ترسيب ← ترشيح ← كلور', '💧', '#4fc3a1', []],
+    ['القواعد الثلاث', 'الترشيد • إعادة الاستخدام • التدوير', '♻️', '#4fc3a1', []],
+  ]],
+  ['مصادر الطاقة', 'للكهرباء والوقود', '⚡', '#7aa7ff', [
+    ['الوقود الأحفوري', 'فحم • نفط • غاز • غير متجدّد ويلوّث', '🛢️', '#ff8a7a', []],
+    ['المصادر البديلة', 'متجدّدة ونظيفة', '🌞', '#7aa7ff', [
+      ['الخلايا الشمسية', 'تحوّل أشعة الشمس إلى كهرباء', '☀️', '#7aa7ff', []],
+      ['طاقة الرياح', 'مراوح الهواء تولّد الكهرباء', '🌬️', '#7aa7ff', []],
+      ['الكهرومائية', 'المياه الجارية عند السدود', '🌊', '#7aa7ff', []],
+      ['الحرارية الجوفية', 'حرارة باطن الأرض والينابيع', '🌋', '#7aa7ff', []],
+      ['الكتلة الحيوية', 'فضلات النباتات والحيوانات', '🌿', '#7aa7ff', []],
+    ]],
+  ]],
+]];
+const W = 350, H = 76, GX = 110, GY = 22;
+const N = []; let leaf = 0;
+function lay(t, d, par) { const n = { t: t[0], s: t[1], ic: t[2], c: t[3], d, par, kids: [] }; N.push(n);
+  n.kids = t[4].map((k) => lay(k, d + 1, n));
+  if (!n.kids.length) { n.y = leaf * (H + GY); leaf++; } else n.y = (n.kids[0].y + n.kids[n.kids.length - 1].y) / 2;
+  n.x = -d * (W + GX); return n; }
+lay(T, 0, null);
+const NS = 'http://www.w3.org/2000/svg', mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+N.forEach((n, i) => {
+  n.id = i; const g = mk('g', { class: 'nd', id: 'n' + i, style: `--c:${n.c}` });
+  const root = n.d === 0, w = root ? W + 20 : W, h = root ? H + 20 : H;
+  n.w = w; n.h = h; n.cx = n.x - w; n.cy = n.y - h / 2 + H / 2;
+  g.appendChild(mk('rect', { class: 'card', x: n.cx, y: n.cy, width: w, height: h, rx: 16, fill: root ? '#2a2412' : '#142130', stroke: n.c, 'stroke-width': root ? 4 : 2.5 }));
+  g.appendChild(mk('circle', { cx: n.x - 30, cy: n.cy + h / 2, r: 22, fill: n.c, opacity: .22 }));
+  const ic = mk('text', { x: n.x - 30, y: n.cy + h / 2 + 9, 'font-size': 25, 'text-anchor': 'middle' }); ic.textContent = n.ic; g.appendChild(ic);
+  const t1 = mk('text', { x: n.x - 62, y: n.cy + h / 2 - 4, 'font-size': root ? 30 : 23, fill: '#fff', 'text-anchor': 'start' }); t1.textContent = n.t; g.appendChild(t1);
+  const t2 = mk('text', { x: n.x - 62, y: n.cy + h / 2 + 24, 'font-size': root ? 18 : 15.5, fill: n.c, 'text-anchor': 'start' }); t2.textContent = n.s; g.appendChild(t2);
+  if (n.kids.length) g.appendChild(mk('circle', { cx: n.cx, cy: n.cy + h / 2, r: 7, fill: '#0b1118', stroke: n.c, 'stroke-width': 2.5 }));
+  document.getElementById('nodes').appendChild(g);
+  if (n.par) { const p = n.par, x1 = p.cx, y1 = p.cy + p.h / 2, x2 = n.x, y2 = n.cy + h / 2, mx = (x1 + x2) / 2;
+    document.getElementById('edges').appendChild(mk('path', { class: 'ed', id: 'e' + i, d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`, stroke: n.c })); }
+});
+// الكاميرا
+const sv = document.getElementById('sv'); let vb = null;
+const all = () => { const xs = N.flatMap((n) => [n.cx, n.x]), ys = N.flatMap((n) => [n.cy, n.cy + n.h]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; };
+function fit(b, pad) { const [x0, y0, x1, y1] = b, w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2, ar = innerWidth / innerHeight;
+  let W2 = w, H2 = h; if (W2 / H2 < ar) W2 = H2 * ar; else H2 = W2 / ar; return [(x0 + x1) / 2 - W2 / 2, (y0 + y1) / 2 - H2 / 2 - H2 * .04, W2, H2]; }
+function cam(to, ms) { const from = vb || to, t0 = performance.now();
+  (function f(now) { const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    vb = from.map((v, i) => v + (to[i] - v) * e); sv.setAttribute('viewBox', vb.join(' ')); if (k < 1) requestAnimationFrame(f); })(t0); }
+function boxOf(ns) { const xs = ns.flatMap((n) => [n.cx, n.x]), ys = ns.flatMap((n) => [n.cy, n.cy + n.h]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }
+// التسلسل: كل فرع يتوسّع مع تتبّع الكاميرا، ثم نظرة كاملة
+let k = 0, timer = null;
+function show(i) { document.querySelectorAll('.nd.cur').forEach((e) => e.classList.remove('cur'));
+  const n = N[i], g = document.getElementById('n' + i); g.classList.add('on', 'cur'); const ed = document.getElementById('e' + i); if (ed) ed.classList.add('on');
+  const focus = n.par ? [n.par, ...n.par.kids.filter((x) => document.getElementById('n' + x.id).classList.contains('on'))] : [n];
+  cam(fit(boxOf(focus), 120), 1100); document.getElementById('ttl').style.opacity = i ? 0 : 1; document.getElementById('sub').style.opacity = i ? 0 : 1; }
+function step() { if (k < N.length) { show(k); k++; } else { document.querySelectorAll('.nd.cur').forEach((e) => e.classList.remove('cur')); cam(fit(all(), 110), 1800); document.getElementById('ttl').style.opacity = 0; return false; } return true; }
+function play() { clearInterval(timer); if (!k) step(); timer = setInterval(() => { if (!step()) clearInterval(timer); }, +(new URLSearchParams(location.search).get('ms') || 1900)); }
+function reset() { clearInterval(timer); k = 0; document.querySelectorAll('.on').forEach((e) => e.classList.remove('on')); cam(fit(boxOf([N[0]]), 260), 600); document.getElementById('ttl').style.opacity = 1; document.getElementById('sub').style.opacity = 1; }
+vb = fit(boxOf([N[0]]), 260); sv.setAttribute('viewBox', vb.join(' '));
+addEventListener('resize', () => { vb = null; reset(); });
+if (location.search.includes('rec')) document.body.classList.add('rec');
+</script>
+</body>
+</html>
