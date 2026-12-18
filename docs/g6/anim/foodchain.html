@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح متحرك: السلسلة الغذائية وهرم الطاقة</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --g: #1b6e3a; --ink: #1d2a22; --sun: #f6b93b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Naskh Arabic', serif; background: linear-gradient(#eaf6ff, #f4fbef); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+  header { text-align: center; padding: 10px 12px 0; }
+  header h1 { font-family: 'Aref Ruqaa', serif; color: var(--g); margin: 0; font-size: clamp(24px, 4vw, 40px); }
+  header p { margin: 2px 0 0; color: #7a3e00; font-size: clamp(14px, 2vw, 18px); }
+  .stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px 12px; min-height: 0; }
+  svg { width: min(100%, 1100px); height: auto; max-height: 62vh; background: #fff; border-radius: 22px; border: 4px solid #cfe6d6; box-shadow: 0 6px 20px #0001; }
+  .cap { margin: 0 auto 8px; width: min(96%, 1100px); min-height: 92px; background: #fffaf0; border: 3px dashed #c99a2e; border-radius: 18px; padding: 10px 16px; font-size: clamp(18px, 2.6vw, 26px); line-height: 1.7; text-align: center; }
+  .cap b { color: var(--g); } .cap .k { color: #c0161c; }
+  .bar { display: flex; gap: 10px; justify-content: center; align-items: center; padding: 0 12px 14px; flex-wrap: wrap; }
+  .bar button { font: inherit; font-size: 19px; border: 3px solid var(--g); background: #fff; color: var(--g); border-radius: 999px; padding: 6px 20px; cursor: pointer; }
+  .bar button.main { background: var(--g); color: #fff; }
+  .dots { display: flex; gap: 6px; } .dots i { width: 13px; height: 13px; border-radius: 50%; background: #cfe6d6; display: block; } .dots i.on { background: var(--g); }
+  /* الحركة */
+  .el { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .6s, transform .6s; transform: scale(.4); }
+  .el.show { opacity: 1; transform: scale(1); }
+  .ar { stroke-dasharray: 400; stroke-dashoffset: 400; transition: stroke-dashoffset 1.2s ease; opacity: 0; }
+  .ar.show { stroke-dashoffset: 0; opacity: 1; }
+  .glow { animation: glow 1.4s ease-in-out infinite; }
+  @keyframes glow { 50% { filter: drop-shadow(0 0 10px #f6b93b); } }
+  .flow { stroke-dasharray: 6 10; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -32; } }
+  .lv { transform-box: fill-box; transform-origin: bottom center; transform: scaleY(0); transition: transform .8s; }
+  .lv.show { transform: scaleY(1); }
+  .fade { transition: opacity .6s; } .fade.hide { opacity: 0; pointer-events: none; }
+  text { font-family: 'Noto Naskh Arabic', serif; font-weight: 700; }
+</style>
+</head>
+<body>
+<header><h1>السلسلة الغذائية وانتقال الطاقة</h1><p>شرح متحرك للمهارة • العلوم – الصف السادس • أ/ شامه البقمي</p></header>
+<div class="stage">
+<svg viewBox="0 0 1100 520" id="sv">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0161c"/></marker>
+    <marker id="ahs" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f6a400"/></marker>
+  </defs>
+  <!-- المشهد ١: السلسلة -->
+  <g id="chain" class="fade">
+    <g class="el" id="sun"><circle cx="985" cy="95" r="52" fill="#ffd54f" class="glow"/><text x="985" y="108" font-size="44" text-anchor="middle">☀️</text><text x="985" y="178" font-size="22" text-anchor="middle" fill="#a06a00">الشمس</text></g>
+    <path class="ar" id="a0" d="M930,120 Q880,180 860,250" fill="none" stroke="#f6a400" stroke-width="6" marker-end="url(#ahs)"/>
+    <g class="el" id="n1"><circle cx="830" cy="320" r="62" fill="#e3f5e1" stroke="#2e8b45" stroke-width="4"/><text x="830" y="342" font-size="58" text-anchor="middle">🌾</text><text x="830" y="415" font-size="23" text-anchor="middle" fill="#2e8b45">نبات</text><text x="830" y="445" font-size="20" text-anchor="middle" fill="#c0161c">مُنتِج</text></g>
+    <path class="ar" id="a1" d="M760,320 L650,320" fill="none" stroke="#c0161c" stroke-width="6" marker-end="url(#ah)"/>
+    <g class="el" id="n2"><circle cx="585" cy="320" r="58" fill="#fff4d6" stroke="#c99a2e" stroke-width="4"/><text x="585" y="342" font-size="54" text-anchor="middle">🦗</text><text x="585" y="410" font-size="23" text-anchor="middle" fill="#a06a00">جرادة</text><text x="585" y="440" font-size="20" text-anchor="middle" fill="#c0161c">مستهلك أوّل</text></g>
+    <path class="ar" id="a2" d="M520,320 L415,320" fill="none" stroke="#c0161c" stroke-width="6" marker-end="url(#ah)"/>
+    <g class="el" id="n3"><circle cx="350" cy="320" r="58" fill="#fff4d6" stroke="#c99a2e" stroke-width="4"/><text x="350" y="342" font-size="54" text-anchor="middle">🦎</text><text x="350" y="410" font-size="23" text-anchor="middle" fill="#a06a00">سحلية</text><text x="350" y="440" font-size="20" text-anchor="middle" fill="#c0161c">مستهلك ثانٍ</text></g>
+    <path class="ar" id="a3" d="M285,320 L180,320" fill="none" stroke="#c0161c" stroke-width="6" marker-end="url(#ah)"/>
+    <g class="el" id="n4"><circle cx="115" cy="320" r="58" fill="#fde8e8" stroke="#c0392b" stroke-width="4"/><text x="115" y="342" font-size="54" text-anchor="middle">🦅</text><text x="115" y="410" font-size="23" text-anchor="middle" fill="#c0392b">صقر</text><text x="115" y="440" font-size="20" text-anchor="middle" fill="#c0161c">مستهلك ثالث</text></g>
+    <g class="el" id="n5"><rect x="420" y="40" width="260" height="100" rx="20" fill="#efe7f8" stroke="#6a4bc4" stroke-width="4"/><text x="490" y="108" font-size="50" text-anchor="middle">🍄</text><text x="600" y="90" font-size="23" text-anchor="middle" fill="#6a4bc4">فطريات وبكتيريا</text><text x="600" y="122" font-size="20" text-anchor="middle" fill="#c0161c">مُحلِّلات</text></g>
+    <g id="dec" class="fade hide"><path class="flow" d="M830,258 Q760,150 680,110" fill="none" stroke="#6a4bc4" stroke-width="4"/><path class="flow" d="M585,262 L585,140" fill="none" stroke="#6a4bc4" stroke-width="4"/><path class="flow" d="M350,262 Q380,170 430,120" fill="none" stroke="#6a4bc4" stroke-width="4"/><path class="flow" d="M115,262 Q200,120 420,95" fill="none" stroke="#6a4bc4" stroke-width="4"/></g>
+    <g id="en" class="fade hide"><path class="flow" d="M770,380 L130,380" fill="none" stroke="#f6a400" stroke-width="5"/><text x="450" y="500" font-size="24" text-anchor="middle" fill="#a06a00">⚡ الطاقة تنتقل في اتجاه الأسهم وتقلّ عند كل مستوى</text></g>
+  </g>
+  <!-- المشهد ٢: هرم الطاقة -->
+  <g id="pyr" class="fade hide">
+    <g class="lv" id="p1"><rect x="250" y="400" width="600" height="80" rx="8" fill="#7cc576"/><text x="550" y="450" font-size="26" text-anchor="middle" fill="#123">🌾 المنتجات • ١٠٠٠٠ وحدة طاقة</text></g>
+    <g class="lv" id="p2"><rect x="330" y="310" width="440" height="80" rx="8" fill="#f9d56e"/><text x="550" y="360" font-size="25" text-anchor="middle" fill="#123">🦗 مستهلك أوّل • ١٠٠٠</text></g>
+    <g class="lv" id="p3"><rect x="410" y="220" width="280" height="80" rx="8" fill="#f6a96b"/><text x="550" y="270" font-size="24" text-anchor="middle" fill="#123">🦎 مستهلك ثانٍ • ١٠٠</text></g>
+    <g class="lv" id="p4"><rect x="480" y="130" width="140" height="80" rx="8" fill="#e5735f"/><text x="550" y="180" font-size="23" text-anchor="middle" fill="#fff">🦅 ١٠</text></g>
+    <g class="el" id="p10"><rect x="880" y="200" width="200" height="140" rx="16" fill="#fff4d6" stroke="#c99a2e" stroke-width="3"/><text x="980" y="250" font-size="22" text-anchor="middle" fill="#7a3e00">ينتقل فقط</text><text x="980" y="292" font-size="38" text-anchor="middle" fill="#c0161c">١٠٪</text><text x="980" y="325" font-size="20" text-anchor="middle" fill="#7a3e00">للمستوى التالي</text></g>
+    <g class="el" id="pq"><rect x="20" y="200" width="210" height="140" rx="16" fill="#e8f1ec" stroke="#1b6e3a" stroke-width="3"/><text x="125" y="250" font-size="21" text-anchor="middle" fill="#1b6e3a">القاعدة: أكبر طاقة</text><text x="125" y="290" font-size="21" text-anchor="middle" fill="#1b6e3a">القمّة: أقلّ طاقة</text><text x="125" y="325" font-size="18" text-anchor="middle" fill="#555">وأقلّ عدد مخلوقات</text></g>
+  </g>
+</svg>
+</div>
+<div class="cap" id="cap"></div>
+<div class="bar"><button onclick="go(-1)">→ السابق</button><button class="main" id="play" onclick="auto()">▶ تشغيل تلقائي</button><button onclick="go(1)">التالي ←</button><div class="dots" id="dots"></div><button onclick="go(-99)">↺ من البداية</button></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const STEPS = [
+  { on: [], t: 'اليوم نتعلّم مهارة: <b>كيف تنتقل الطاقة في السلسلة الغذائية؟</b> اضغطي «التالي» لنرسم الخريطة خطوة خطوة 👇' },
+  { on: ['sun'], t: '☀️ تبدأ كل طاقة في النظام البيئي من <b>الشمس</b>.' },
+  { on: ['a0', 'n1'], t: '🌾 النبات يصنع غذاءه بنفسه بالبناء الضوئي، فهو <span class="k">مُنتِج</span>؛ وتبدأ به السلسلة دائمًا.' },
+  { on: ['a1', 'n2'], t: '🦗 الجرادة تأكل النبات، فهي <span class="k">مستهلك أوّل</span>. السهم يشير إلى من يأكل، أي في اتجاه انتقال الطاقة.' },
+  { on: ['a2', 'n3'], t: '🦎 السحلية تأكل الجرادة، فهي <span class="k">مستهلك ثانٍ</span>.' },
+  { on: ['a3', 'n4'], t: '🦅 الصقر يأكل السحلية، فهو <span class="k">مستهلك ثالث</span> في قمّة السلسلة.' },
+  { on: ['n5'], show: ['dec'], t: '🍄 عندما تموت المخلوقات تحلّلها <span class="k">المحلِّلات</span> (الفطريات والبكتيريا)، فتعود الموادّ إلى التربة.' },
+  { on: [], show: ['dec', 'en'], t: '⚡ تذكّري: <b>الطاقة تنتقل في اتجاه الأسهم</b>: شمس ← نبات ← جرادة ← سحلية ← صقر.' },
+  { scene: 'pyr', on: ['p1'], t: '🔺 نحوّل السلسلة إلى <b>هرم الطاقة</b>: في القاعدة <span class="k">المنتجات</span> وعندها أكبر كمية طاقة.' },
+  { scene: 'pyr', on: ['p1', 'p2', 'p10'], t: '🦗 ينتقل إلى المستهلك الأوّل <span class="k">١٠٪</span> فقط من الطاقة، والباقي يُستهلك في حياة المخلوق ويضيع حرارة.' },
+  { scene: 'pyr', on: ['p1', 'p2', 'p3', 'p10'], t: '🦎 ومن المستهلك الأوّل إلى الثاني ١٠٪ أيضًا: ١٠٠٠ ← ١٠٠.' },
+  { scene: 'pyr', on: ['p1', 'p2', 'p3', 'p4', 'p10', 'pq'], t: '🦅 فتصل إلى القمّة طاقة قليلة جدًّا، لذلك <b>عدد المخلوقات في القمّة قليل</b>. 🌟 هذه هي المهارة!' },
+];
+let k = 0, timer = null;
+$('dots').innerHTML = STEPS.map(() => '<i></i>').join('');
+function render() {
+  const s = STEPS[k], pyr = s.scene === 'pyr';
+  $('chain').classList.toggle('hide', pyr); $('pyr').classList.toggle('hide', !pyr);
+  const upto = new Set(); STEPS.slice(0, k + 1).forEach((x) => { if ((x.scene === 'pyr') === pyr) x.on.forEach((i) => upto.add(i)); });
+  document.querySelectorAll('.el,.ar,.lv').forEach((e) => e.classList.toggle('show', upto.has(e.id)));
+  ['dec', 'en'].forEach((id) => $(id).classList.toggle('hide', !(s.show || []).includes(id)));
+  $('cap').innerHTML = s.t;
+  document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i <= k));
+}
+function go(d) { k = d === -99 ? 0 : Math.max(0, Math.min(STEPS.length - 1, k + d)); render(); if (d === -99) stop(); }
+function stop() { clearInterval(timer); timer = null; $('play').textContent = '▶ تشغيل تلقائي'; }
+function auto() { if (timer) return stop(); $('play').textContent = '⏸ إيقاف'; if (k >= STEPS.length - 1) k = 0; render(); timer = setInterval(() => { if (k >= STEPS.length - 1) return stop(); go(1); }, 4200); }
+addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); });
+render();
+</script>
+</body>
+</html>
