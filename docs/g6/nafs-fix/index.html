@@ -116,10 +116,27 @@ const SK = [
 const app = document.getElementById('app');
 const qp = new URLSearchParams(location.search);
 let S = null;
+// خطة الطالبة الشخصية من الباركود: ?lv=1|2|3&m=1,5
+const P = (() => {
+  const lv = +qp.get('lv'), m = (qp.get('m') || '').split(/[,،]/).map(Number).filter(n => n >= 1 && n <= 6);
+  if (lv >= 1 && lv <= 3) { const o = { lv, m }; try { localStorage.setItem('nafsfix:plan', JSON.stringify(o)); } catch (e) {} return o; }
+  try { return JSON.parse(localStorage.getItem('nafsfix:plan')); } catch (e) { return null; }
+})();
+const LVS = { 1: ['المستوى الأدنى', 'خطة المعالجة', '#c2366f', '#fde4ec', '🤝'], 2: ['المستوى المتوسط', 'خطة التحسين والدعم', '#a87a00', '#fff3c4', '💪'], 3: ['المستوى الأعلى', 'خطة الإثراء', '#2f8a3a', '#e3f4d7', '🌟'] };
+const card = i => { const s = SK[i]; return `<button class="card" style="border-color:${s.c}" onclick="open_(${i},'learn')"><span class="ic">${s.ic}</span><b style="color:${s.c}">${ar(i + 1)}. ${s.t}</b><small>شرح + ${ar(5)} أسئلة</small></button>`; };
 function home() {
   S = null; history.replaceState(null, '', location.pathname);
-  app.innerHTML = `<div class="box"><h2>اختاري المهارة 🌟</h2><p>في كل مهارة: <b>📖 شرح مبسّط</b> ثم <b>🎮 خمسة أسئلة</b> تعرفين بعد كل سؤال إجابتك والسبب.</p>
-  <div class="cards">${SK.map((s, i) => `<button class="card" style="border-color:${s.c}" onclick="open_(${i},'learn')"><span class="ic">${s.ic}</span><b style="color:${s.c}">${ar(i + 1)}. ${s.t}</b><small>شرح + ${ar(5)} أسئلة</small></button>`).join('')}</div></div>`;
+  let h = '';
+  if (P) {
+    const L = LVS[P.lv];
+    h += `<div class="box" style="border-color:${L[2]};background:${L[3]}"><h2 style="color:${L[2]}">${L[4]} خطتي: ${L[1]}</h2><p style="margin:0">${L[0]}</p></div>`;
+    if (P.m.length) h += `<div class="box"><h2>📌 مهاراتي المطلوبة (${ar(P.m.length)})</h2><p>ابدئي بالشرح ثم حلّي الأسئلة حتى تصلي إلى ${ar(4)} من ${ar(5)} فأكثر.</p><div class="cards">${P.m.map(n => card(n - 1)).join('')}</div></div>`;
+    else h += `<div class="box"><h2>🏆 أتقنتِ جميع المهارات!</h2></div>`;
+    if (P.lv === 3) h += `<div class="box" style="border-color:#2f8a3a"><h2>🚀 تحديات الإثراء</h2><div class="cards"><a class="card" style="border-color:#c9a43a;text-decoration:none" href="../nafs-race/"><span class="ic">🥇</span><b>سباق نافس الذهبي</b><small>أسئلة استدلالية متقدمة</small></a><a class="card" style="border-color:#6b4fc0;text-decoration:none" href="../nafs-skills.html"><span class="ic">🌟</span><b>بمهاراتي أنافس</b><small>٢٠ سؤالًا في ٤ مجموعات</small></a></div></div>`;
+    const rest = SK.map((_, i) => i).filter(i => !P.m.includes(i + 1));
+    if (rest.length) h += `<details class="box"><summary><b>بقية المهارات للمراجعة</b></summary><div class="cards" style="margin-top:8px">${rest.map(card).join('')}</div></details>`;
+  } else h = `<div class="box"><h2>اختاري المهارة 🌟</h2><p>في كل مهارة: <b>📖 شرح مبسّط</b> ثم <b>🎮 خمسة أسئلة</b> تعرفين بعد كل سؤال إجابتك والسبب.</p><div class="cards">${SK.map((_, i) => card(i)).join('')}</div></div>`;
+  app.innerHTML = h;
 }
 function mix(q, i) { const o = q[1].map((t, k) => [t, k]); let s = (i * 7 + q[0].length) % 4; for (let r = 0; r < s; r++) o.push(o.shift()); return o; }
 function open_(k, tab) {
