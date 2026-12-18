@@ -81,11 +81,11 @@ notes(s, 'رسالة «بريد السعادة» بنصها: كل نقرة تُ�
 s = D.slide(A('stage.jpg'), 'zoom')
 tbox(s, 1.5, .45, 10.3, .9, f'شُكْرًا لِأُمَّهَاتِ بَطَلَاتِنَا · {CLS}', 36, ROSE, None, align='c')
 cells = []
-n = len(NAMES_LIST); cols = 5 if n > 16 else (4 if n > 9 else 3)
+n = len(NAMES_LIST); cols = 6 if n > 20 else (5 if n > 16 else (4 if n > 9 else 3))
 for k, nm in enumerate(NAMES_LIST):
     r, c = divmod(k, cols)
-    w = 2.42 if cols == 5 else 3.0; x = 12.75 - (c + 1) * w - c * .12 - max(0, 4 - cols) * 1.6; y = 1.55 + r * (1.05 if cols == 5 else 1.22)
-    cells.append(tbox(s, x, y, w, .9 if cols == 5 else 1.0, [[('♥ ', '#F49AC1', 12), (nm, PLUM, 15 if cols == 5 else 19)]], 17, fill='#FFFBF7', line='#F3C2D7', lw=2.5, align='c', radius=.4, margin=.03))
+    w = {6: 2.0, 5: 2.42}.get(cols, 3.0); x = 12.75 - (c + 1) * w - c * .1 - max(0, 4 - cols) * 1.6; y = 1.5 + r * {6: .88, 5: 1.05}.get(cols, 1.22)
+    cells.append(tbox(s, x, y, w, {6: .78, 5: .9}.get(cols, 1.0), [[('♥ ', '#F49AC1', 11), (nm, PLUM, {6: 14, 5: 15}.get(cols, 19))]], 15, fill='#FFFBF7', line='#F3C2D7', lw=2.5, align='c', radius=.4, margin=.03))
 bal = balloons(s, [.2, 12.3])
 rise(s, bal)
 click(s, tuple([cl_, 'zoom', S(s, 'applause')] if k == 0 else [cl_, 'zoom'] for k, cl_ in enumerate(cells)))
