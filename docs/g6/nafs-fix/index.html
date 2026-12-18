@@ -118,7 +118,7 @@ const qp = new URLSearchParams(location.search);
 let S = null;
 // خطة الطالبة الشخصية من الباركود: ?lv=1|2|3&m=1,5
 const P = (() => {
-  const lv = +qp.get('lv'), m = (qp.get('m') || '').split(/[,،]/).map(Number).filter(n => n >= 1 && n <= 6);
+  const lv = +qp.get('lv'), m = (qp.get('m') ?? '1,2,3,4,5,6').split(/[,،]/).map(Number).filter(n => n >= 1 && n <= 6);
   if (lv >= 1 && lv <= 3) { const o = { lv, m }; try { localStorage.setItem('nafsfix:plan', JSON.stringify(o)); } catch (e) {} return o; }
   try { return JSON.parse(localStorage.getItem('nafsfix:plan')); } catch (e) { return null; }
 })();
