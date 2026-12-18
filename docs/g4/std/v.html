@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيديوهات المهارة – علوم رابع</title>
+<style>body{font-family:Tahoma,sans-serif;background:#eef5e8;text-align:center;padding:40px 16px;color:#23293a}a{display:inline-block;margin-top:14px;background:#2f8a3a;color:#fff;padding:10px 22px;border-radius:14px;text-decoration:none;font-weight:700}</style>
+</head><body>
+<h2 id="t">🎬 فيديوهات المهارة</h2><p>جارٍ فتح الفيديوهات…</p><a id="go" href="#">افتحي الفيديوهات</a>
+<script>
+// فيديوهات كل مجال (بحث يوتيوب؛ يمكن استبدال أي رابط بفيديو محدد لاحقًا)
+var V = {
+  b1: ['علم الأحياء (١): الأنظمة البيئية والسلاسل الغذائية', 'السلاسل والشبكات الغذائية علوم رابع'],
+  b2: ['علم الأحياء (٢): الأمراض والتغذية', 'الهرم الغذائي والأمراض علوم رابع ابتدائي'],
+  p:  ['العلوم الفيزيائية: حالات المادة', 'حالات المادة وتغيرها علوم رابع ابتدائي'],
+  e:  ['علوم الأرض: دورة الماء والطقس', 'دورة الماء والطقس علوم رابع ابتدائي']
+};
+var d = V[new URLSearchParams(location.search).get('d')] || V.b1;
+document.getElementById('t').textContent = '🎬 ' + d[0];
+var u = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(d[1]);
+document.getElementById('go').href = u;
+setTimeout(function () { location.href = u; }, 600);
+</script>
+</body></html>
