@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-game="nafs-q" data-title="أسئلة محاكية – نافس علوم">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسئلة محاكية – مهارات نافس – علوم سادس</title>
+<script>
+// يحدد المهارة من الرابط قبل تحميل student.js حتى تصل النتيجة باسم المهارة
+(function () {
+  var N = ['الموصلات والعوازل', 'حركة الصفائح', 'معالجة المياه', 'تكاثر الحزازيات', 'بيانات الزلازل', 'الطاقة وتحولاتها'];
+  var s = +new URLSearchParams(location.search).get('s');
+  if (s >= 1 && s <= 6) { document.documentElement.dataset.game = 'nafs-q' + s; document.documentElement.dataset.title = 'أسئلة محاكية: ' + N[s - 1]; }
+})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#1E5E3A;--g2:#2f8a3a;--ink:#23293a;--red:#d23b3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Naskh Arabic',Tahoma,serif;font-weight:700;color:var(--ink);background:#eef5e8;font-size:19px;line-height:1.85}
+header{background:var(--g);color:#fff;padding:10px 16px;text-align:center}header h1{margin:0;font-size:22px}header small{font-size:14px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.box{background:#fff;border:3px solid var(--g2);border-radius:20px;padding:14px 16px;margin-bottom:12px;box-shadow:0 4px 0 #c8dfc0}
+.q{font-size:20px;margin:4px 0 10px}
+table.d{border-collapse:collapse;margin:6px auto;font-size:17px}table.d th,table.d td{border:2px solid #9cc79a;padding:4px 14px;text-align:center}table.d th{background:var(--g);color:#fff}
+.opts{display:grid;gap:8px}
+.op{display:flex;gap:10px;align-items:center;text-align:right;border:3px solid #cfd8e6;border-radius:14px;background:#fff;padding:8px 12px;font:inherit;font-size:18px;cursor:pointer;color:var(--ink)}
+.op i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-size:16px}
+.op.sel{border-color:#1e7fb8;background:#e3f1fb}.op.ok{border-color:var(--g2);background:#e1f6d9}.op.no{border-color:var(--red);background:#fdeaea}
+.ex{margin-top:8px;background:#fff3c4;border:2px dashed #c9a43a;border-radius:14px;padding:6px 12px;font-size:17px}
+.btn{font:inherit;font-size:19px;border:3px solid var(--g2);border-radius:14px;background:var(--g2);color:#fff;padding:8px 20px;cursor:pointer;display:block;margin:14px auto 0}
+.btn:disabled{opacity:.45}
+.score{font-size:46px;color:var(--g);text-align:center;margin:0}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.dots b{width:14px;height:14px;border-radius:50%;background:#cfd8e6}.dots b.on{background:var(--g2)}
+.cards{display:grid;gap:10px}.cards a{display:block;border:3px solid var(--g2);border-radius:16px;padding:10px 14px;color:inherit;text-decoration:none;background:#fff}
+</style>
+</head>
+<body>
+<header><h1 id="ttl">🎯 أسئلة محاكية</h1><small>العلوم • الصف السادس • أ/ شامه البقمي 💚</small></header>
+<main id="app"></main>
+<script>
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const L = ['أ', 'ب', 'ج', 'د'];
+const T = (rows) => `<table class="d"><tr><th>المحطة</th><th>زمن وصول الموجات</th></tr>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+// الخيار الصحيح أول خيار في البيانات، ويُخلط عند العرض
+const SK = [
+ { ic: '🔌', t: 'الموصلات والعوازل', qs: [
+  ['أي المجموعات الآتية تحتوي على مادة موصلة وأخرى عازلة للكهرباء؟', ['الألومنيوم والزجاج', 'الألومنيوم والنحاس', 'الحديد والفضة', 'المطاط والخشب'], 'الألومنيوم فلز موصل، والزجاج عازل.'],
+  ['أي المجموعات الآتية تحتوي على مادتين عازلتين للكهرباء؟', ['البلاستيك والمطاط', 'النحاس والبلاستيك', 'الحديد والمطاط', 'الألومنيوم والحديد'], 'البلاستيك والمطاط كلاهما عازل.'],
+  ['أرادت سلمى صنع مقبض لمفك كهربائي. أي المواد الآتية أنسب؟', ['البلاستيك', 'النحاس', 'الحديد', 'الألومنيوم'], 'المقبض يجب أن يكون عازلًا ليحمي اليد، والبلاستيك عازل.']] },
+ { ic: '🌋', t: 'حركة الصفائح', qs: [
+  ['يظهر في قاع المحيط شق طويل تخرج منه الصهارة وتتكوّن حوله سلسلة جبلية. ما سبب تكوّنها؟', ['تباعد صفيحتين وصعود الصهارة بينهما', 'تصادم صفيحتين قارّيتين وانثناء صخورهما', 'تراكم رواسب الأنهار عند حافة القارة', 'انزلاق صفيحتين إحداهما بمحاذاة الأخرى'], 'في قاع المحيط تتباعد الصفائح فتصعد الصهارة وتبرد مكوّنة سلسلة جبلية.'],
+  ['تكوّنت سلسلة جبال عالية جدًّا على اليابسة مع انثناء الصخور. ما السبب الأرجح؟', ['تصادم صفيحتين قارّيتين', 'تباعد صفيحتين في قاع المحيط', 'ترسّب الرمال بفعل الرياح', 'ذوبان الجليد'], 'التصادم يثني الصخور ويرفعها جبالًا عالية.'],
+  ['ماذا يتكوّن عندما تتباعد صفيحتان في قاع المحيط؟', ['قشرة محيطية جديدة وحيد محيطي', 'جبال مطوية على اليابسة', 'صحراء رملية', 'نهر جديد'], 'الصهارة الصاعدة تبرد فتكوّن قشرة جديدة وسلسلة جبلية تحت الماء.']] },
+ { ic: '💧', t: 'معالجة المياه', qs: [
+  ['بعد ترشيح مياه البئر أظهر الفحص وجود بكتيريا ضارّة. أي الإجراءات الآتية يجعلها آمنة للشرب؟', ['إضافة الكلور', 'ترشيحها مرة أخرى بالرمل', 'تركها في الحوض لتترسّب', 'تمريرها عبر المصافي'], 'الكلور يقتل البكتيريا، أما الترشيح والترسيب والمصافي فتزيل الشوائب فقط.'],
+  ['ما الهدف من إضافة الكلور في محطة معالجة المياه؟', ['قتل المخلوقات الدقيقة الضارّة', 'إزالة الرمل والحصى', 'ترسيب المواد الثقيلة', 'تحلية المياه'], 'الكلور مادة مطهّرة تقتل البكتيريا.'],
+  ['ما المرحلة التي تأتي بعد الترشيح في معالجة المياه؟', ['التطهير', 'الترسيب', 'جمع المياه', 'التبخير'], 'الترتيب: ترسيب ← ترشيح ← تطهير.']] },
+ { ic: '🌿', t: 'تكاثر الحزازيات', qs: [
+  ['أيّ ممّا يأتي يتكوّن بعد حدوث الإخصاب في النبات الحزازي؟', ['محفظة الأبواغ', 'البويضة', 'الفرع الأنثوي', 'الفرع الذكري'], 'البويضة والفرعان موجودة قبل الإخصاب، ومحفظة الأبواغ تتكوّن بعده.'],
+  ['ماذا تحتاج الخلية الذكرية في الحزازيات لتصل إلى البويضة؟', ['الماء', 'الرياح', 'الحشرات', 'التربة الجافة'], 'الخلية الذكرية تسبح في الماء لتصل إلى البويضة.'],
+  ['ماذا تطلق محفظة الأبواغ في النبات الحزازي؟', ['أبواغًا', 'بذورًا', 'أزهارًا', 'ثمارًا'], 'الحزازيات لا تكوّن بذورًا، بل تتكاثر بالأبواغ.']] },
+ { ic: '📈', t: 'بيانات الزلازل', qs: [
+  [T([['جدة', '٣٠ ثانية'], ['الطائف', '١٠ ثوانٍ'], ['مكة المكرمة', '٢٠ ثانية']]) + 'أيّ ترتيب يبدأ بالمحطة الأقرب إلى المركز السطحي للزلزال وينتهي بالأبعد؟', ['الطائف، مكة المكرمة، جدة', 'جدة، مكة المكرمة، الطائف', 'مكة المكرمة، الطائف، جدة', 'الطائف، جدة، مكة المكرمة'], 'نرتّب من الزمن الأقل (١٠) إلى الأكبر (٣٠).'],
+  [T([['تبوك', '٤٥ ثانية'], ['المدينة المنورة', '١٥ ثانية'], ['ينبع', '٢٥ ثانية']]) + 'أيّ المحطات أبعد عن المركز السطحي للزلزال؟', ['تبوك', 'المدينة المنورة', 'ينبع', 'المحطات على البعد نفسه'], 'الزمن الأكبر (٤٥ ثانية) يعني المسافة الأبعد.'],
+  [T([['الدمام', '٨ ثوانٍ'], ['الرياض', '٢٢ ثانية'], ['الأحساء', '١٤ ثانية']]) + 'أيّ ترتيب يبدأ بالمحطة الأقرب إلى المركز السطحي للزلزال وينتهي بالأبعد؟', ['الدمام، الأحساء، الرياض', 'الرياض، الأحساء، الدمام', 'الأحساء، الدمام، الرياض', 'الدمام، الرياض، الأحساء'], 'نرتّب من الزمن الأقل (٨) إلى الأكبر (٢٢).']] },
+ { ic: '💡', t: 'الطاقة وتحولاتها', qs: [
+  ['أعطى مصباحان الضوء نفسه خلال ساعة، وأطلق الثاني حرارة أكثر. ماذا نستنتج؟', ['استهلك الثاني طاقة أكبر، لأنه حوّل طاقة أكثر إلى حرارة', 'استهلك الثاني طاقة أكبر، لأنه حوّل طاقة أكثر إلى ضوء', 'استهلك الأول طاقة أكبر، لأنه أعطى الضوء نفسه بحرارة أقل', 'تساوى استهلاكهما، لأنهما أعطيا الضوء نفسه'], 'الضوء متساوٍ، والحرارة الزائدة طاقة إضافية استهلكها الثاني.'],
+  ['أيّ المصباحين أكثر توفيرًا للكهرباء إذا أعطيا الضوء نفسه؟', ['المصباح الذي يطلق حرارة أقل', 'المصباح الذي يطلق حرارة أكثر', 'المصباح الأكبر حجمًا', 'المصباح الأثقل وزنًا'], 'الحرارة الأقل تعني طاقة مهدرة أقل.'],
+  ['في المصباح الكهربائي تتحوّل الطاقة الكهربائية إلى:', ['طاقة ضوئية وطاقة حرارية', 'طاقة ضوئية فقط', 'طاقة حركية', 'طاقة كيميائية'], 'المصباح يضيء ويسخن معًا.']] },
+];
+const app = document.getElementById('app');
+const s = +new URLSearchParams(location.search).get('s');
+let A = [], st = 0, done = false;
+function mix(q, i) { const o = q[1].map((t, k) => [t, k]); const r = (i * 5 + s * 3 + 1) % 4; for (let j = 0; j < r; j++) o.push(o.shift()); return o; }
+function list() {
+  app.innerHTML = `<div class="box"><p style="margin:0 0 8px">اختاري المهارة:</p><div class="cards">${SK.map((k, i) => `<a href="?s=${i + 1}">${k.ic} ${ar(i + 1)}. ${k.t}</a>`).join('')}</div></div>`;
+}
+function draw() {
+  const K = SK[s - 1];
+  document.getElementById('ttl').textContent = `${K.ic} ${K.t}`;
+  if (done) {
+    const r = A.filter((a, i) => a === 0).length;
+    app.innerHTML = `<div class="box"><p class="score">${ar(r)} من ${ar(3)}</p><p style="text-align:center">${r === 3 ? 'ممتاز! أتقنتِ المهارة 🌟' : r === 2 ? 'أحسنتِ، اقتربتِ من الإتقان 💪' : 'راجعي الشرح وحاولي مرة أخرى 🤝'}</p>
+    ${K.qs.map((q, i) => `<div class="ex"><b>${ar(i + 1)}) ${A[i] === 0 ? '✔' : '✘'}</b> الإجابة: ${q[1][0]}<br>${q[2]}</div>`).join('')}
+    <a class="btn" style="text-align:center;text-decoration:none;width:fit-content" href="./?k=${s}&t=learn">📖 شرح المهارة</a></div>`;
+    return;
+  }
+  const q = K.qs[st];
+  app.innerHTML = `<div class="box"><div class="dots">${K.qs.map((_, i) => `<b class="${i <= st ? 'on' : ''}"></b>`).join('')}</div><p style="margin:0">السؤال ${ar(st + 1)} من ${ar(3)}</p><div class="q">${q[0]}</div>
+  <div class="opts">${mix(q, st).map(([t, k], j) => `<button class="op ${A[st] === k ? 'sel' : ''}" onclick="A[${st}]=${k};draw()"><i>${L[j]}</i><span>${t}</span></button>`).join('')}</div>
+  <button class="btn" ${A[st] === undefined ? 'disabled' : ''} onclick="nx()">${st < 2 ? 'التالي ←' : 'إنهاء وإرسال ✔'}</button></div>`;
+}
+function nx() {
+  if (st < 2) { st++; draw(); return; }
+  done = true; draw();
+  window.reportGame && window.reportGame(A.filter(a => a === 0).length, 3);
+}
+s >= 1 && s <= 6 ? draw() : list();
+</script>
+<script src="../../assets/student.js"></script>
+</body>
+</html>
