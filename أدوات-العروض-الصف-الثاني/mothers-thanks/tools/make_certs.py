@@ -165,6 +165,7 @@ body{margin:0;font-family:Almarai,Tajawal,sans-serif;color:#5A3A57;background:#c
 .p3{background:linear-gradient(90deg,transparent,#F8D3E2 15%,#F8D3E2 85%,transparent);padding:1mm 10mm;font-weight:700;color:#8A4E85!important}
 .name{display:flex;align-items:flex-end;gap:2mm;font:700 16pt 'El Messiri';color:#8A4E85;margin-top:1mm}
 .nameline{display:inline-block;width:80mm;border-bottom:.6mm dashed #D99AB8;height:7mm}
+.nameline.filled{width:auto;min-width:80mm;height:auto;padding:0 5mm .5mm;font:700 22pt/1.2 'El Messiri';font-style:normal;color:#C2568A;text-align:center;border-bottom-style:solid}
 .foot{margin-top:1mm;font:700 16pt 'El Messiri';color:#7B4570;border-top:.4mm solid #EBC5D6;padding-top:1.6mm}
 .tag{position:absolute;top:10mm;right:12mm;width:36mm;text-align:center}
 .tag .tbow{width:34mm;display:block;margin:0 auto -7mm;position:relative;z-index:1}
@@ -194,8 +195,13 @@ body{margin:0;font-family:Almarai,Tajawal,sans-serif;color:#5A3A57;background:#c
 .d5 .tag{right:auto;left:14mm;top:auto;bottom:12mm}
 .d5 .a5{left:4mm;top:40mm;width:104mm}
 '''
+# with a names file (one name per line, kept outside the repository) every girl gets her own page, the five designs in turn
+NAMES = [x.strip() for x in open(sys.argv[3]).read().split('\n') if x.strip()] if len(sys.argv) > 3 else []
+PAGES = [p1, p2, p3, p4, p5]
+esc = lambda x: x.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+BODY = ''.join(PAGES[k % 5].replace('<i class="nameline"></i>', f'<i class="nameline filled">{esc(n)}</i>') for k, n in enumerate(NAMES)) if NAMES else ''.join(PAGES)
 html = f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بريد السعادة</title>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body>{defs()}{p1}{p2}{p3}{p4}{p5}</body></html>'''
+<style>{CSS}</style></head><body>{defs()}{BODY}</body></html>'''
 open(OUT, 'w').write(html)
 print('ok')
