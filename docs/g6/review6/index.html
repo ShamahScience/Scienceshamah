@@ -1475,6 +1475,22 @@ const T79 = [
 ];
 const CHK = [['١', 169], ['٢', 169], ['٣', 172], ['٤', 172], ['٥', 180], ['٦', 182], ['٧', 179], ['٨', 182], ['٩', 181]];
 
+// ───── تجميعات الفصل السادس مقسومة على الدرسين (درس حماية الموارد: الطاقة والتلوث والقواعد الثلاث)
+const RESW = /(^|[^ن])طاقة|وقود|ترشيد|تدوير|استخدام|التلوث|الخلايا الشمسية|كتلة|رياح|كهرومائ|حرارية|القواعد|المبيدات/;
+const isRes = (c) => RESW.test(c.topic);
+const FIGL = { soil: 'soil', wind: 'res', dam: 'res' };
+function tjSt(icon, name, which, pages) {
+  return { icon, tag: 'تجميعات', name, tip: 'حللنا الفصل… والآن أسئلة الاختبارات المركزية لهذا الدرس، الشارة الحمراء أهمّ 🔥', html: () => {
+    const all = CL.filter((q) => q.ch === 6 && (which === 'res') === isRes(q)), rep = all.filter((q) => q.n >= 2), one = all.filter((q) => q.n < 2);
+    const figs = FIGS.filter((f) => f.ch === 6 && FIGL[f.k] === which);
+    return `<span class="strat"><b>الاستراتيجية:</b> التدريب على أسئلة الاختبارات – الأكثر تكرارًا أوّلًا</span><h2>${icon} ${name} <small style="font-size:.6em;color:#667">(${pages})</small></h2>
+    <p class="lead">أسئلةُ هذا الدرس كما جاءت في <b>الاختبارات المركزية ١٤٤٧هـ</b>، بعد مطابقتها بالكتاب. الشارة تبيّن كم مرّة تكرّر السؤال 🔥</p>
+    ${figs.length ? `<h3>🖼️ صورٌ جاءت في الاختبارات</h3><div class="fgrid">${figs.map((f) => `<div class="fc" style="--c:${COL}"><figure onclick="zoom('${TJ}${f.img}')"><img src="${TJ}${f.img}" alt=""></figure><div class="fx"><span class="rp ${rcls(f.n)}">${f.n >= 2 ? '🖼️ تكرّرت في ' + ar(f.n) + ' اختبارات' : '🖼️ وردت مرّة'}</span><b>${esc(f.t)}</b><div class="flip2" onclick="this.classList.add('on')"><span>❓ ${esc(f.q)}</span><i>👆 اضغطي للإجابة</i><em>✅ ${esc(f.a)}</em></div></div></div>`).join('')}</div>` : ''}
+    <h3>🔥 الأسئلة المتكرّرة</h3><div class="qlist">${qlist(rep)}</div>
+    ${one.length ? `<h3>📌 أسئلة وردت مرّة واحدة</h3><div class="qlist">${qlist(one, rep.length)}</div>` : ''}
+    <p class="src">📎 المصدر: تجميعات الاختبارات المركزية – قناة @oobcnc على تيليجرام.</p>`; } };
+}
+
 const STATIONS = [
   { icon: '📸', tag: 'ص١٨٦', name: 'ملخص مصوّر والمطويات', tip: 'نبدأ بالملخص المصوّر… اقرئي فكرة كل درس واشرحيها لزميلتك 📸', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> التعلّم بالصور – ملخص مصوّر والمطويات</span><h2>📸 مراجعةُ الفصلِ السادس: ملخّصٌ مصوّر</h2>
@@ -1501,11 +1517,8 @@ const STATIONS = [
     <span class="strat"><b>الاستراتيجية:</b> نموذج اختبار – أجيبُ عن الأسئلة</span><h2>📝 نموذجُ اختبار: الأسئلة (٧–٩)</h2>
     ${bk('p190', 190)}<div class="qlist">${qlist(T79)}</div>
     <h3>✅ أتحقّقُ من فهمي: أرجعُ إلى صفحةِ كلِّ سؤالٍ في كتابي</h3><div class="chk">${CHK.map(([q, p]) => `<span><b>س${q}</b> ص${ar(p)}</span>`).join('')}</div>` },
-  { icon: '🔥', tag: 'ف٦', name: 'أسئلة الاختبارات المركزية – الفصل السادس', tip: 'هذه أسئلةُ الفصلِ السادسِ في الاختبارات المركزية… الشارةُ الحمراءُ أهمّ 🔥', html: () => {
-    const all = CL.filter((q) => q.ch === 6), rep = all.filter((q) => q.n >= 2), one = all.filter((q) => q.n < 2);
-    return `<span class="strat"><b>الاستراتيجية:</b> التدريب على أسئلة الاختبارات – الأكثر تكرارًا أوّلًا</span><h2>🔥 أسئلةُ الاختباراتِ المركزيةِ – الفصل السادس</h2>
-    <div class="qlist">${qlist(rep)}</div>${one.length ? `<details class="more"><summary>📌 أسئلة وردت مرّة واحدة (${ar(one.length)}) – اضغطي لعرضها</summary><div class="qlist">${qlist(one, rep.length)}</div></details>` : ''}
-    <p class="src">📎 المصدر: تجميعات الاختبارات المركزية – قناة @oobcnc على تيليجرام.</p>`; } },
+  tjSt('🟫', 'تجميعات درس التربة', 'soil', 'ص١٦٥–١٧٣'),
+  tjSt('🛡️', 'تجميعات درس حماية الموارد', 'res', 'ص١٧٦–١٨٣'),
   { icon: '🏆', tag: '🏆', name: 'تحدّي الفصل السادس', tip: 'اختبري نفسك… النجمة للإجابة الصحيحة من أوّل مرّة 🏆', html: () => `
     <span class="strat"><b>الاستراتيجية:</b> التقويم الختامي – أسئلة عشوائية من الفصل</span><h2>🏆 تحدّي الفصلِ السادس</h2><div id="exam" class="exam"></div>`, after: () => exStart() },
 ];
