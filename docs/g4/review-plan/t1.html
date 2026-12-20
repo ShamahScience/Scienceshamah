@@ -131,7 +131,7 @@ function confetti() { for (let k = 0; k < 18; k++) { const s = document.createEl
 // ───── fun layer: floating background, mascot talk, applause, flying stars, streaks
 (function () { const b = document.getElementById('bgf'), em = ['⭐', '💗', '🌸', '✨', '🎈', '🌟']; for (let k = 0; k < 14; k++) { const sp = document.createElement('span'); sp.textContent = em[k % em.length]; sp.style.left = Math.random() * 100 + 'vw'; sp.style.animationDuration = (12 + Math.random() * 14) + 's'; sp.style.animationDelay = (-Math.random() * 20) + 's'; b.appendChild(sp); } })();
 const PRAISE = ['ممتاز يا بطلة! 👏', 'رائع! استمري 🌟', 'أحسنتِ يا عالمة! 🔬', 'ما شاء الله عليكِ! 💗', 'إجابة ذكية! 🧠', 'برافو! 🎉', 'تألّق! ✨'];
-const CHEER = ['لا بأس… فكّري مرة ثانية 🤔', 'قريبة! حاولي من جديد 💪', 'ركّزي… أنتِ تقدرين 🌱'];
+const CHEER = ['لا بأس… فكّري مرة أخرى 🤔', 'قريبة! حاولي من جديد 💪', 'ركّزي… أنتِ قادرة 🌱'];
 const rnd = (a) => a[Math.floor(Math.random() * a.length)];
 function say(t, jump) { const b = document.getElementById('bub'); b.textContent = t; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if (jump) { const m = document.getElementById('masc'); m.classList.remove('jump'); void m.offsetWidth; m.classList.add('jump'); } }
 function applause() {
@@ -163,7 +163,7 @@ function onRight(el, pts) {
 function onWrong(final) { streak = 0; say(final ? 'نتعلّم من الخطأ… هذه هي الإجابة 💡' : rnd(CHEER)); const c = document.querySelector('.card'); if (c) { c.classList.remove('wob'); void c.offsetWidth; c.classList.add('wob'); } if (final) { got.push(0); sbarDraw(); } }
 // ───── start: name + chapter
 function start() {
-  $('#app').innerHTML = `<div class="card"><div class="big">🏆</div><h1>نستعد للاختبار بثقة</h1><p class="sub">اختبار الحصة الأولى • الفصل الأول: ممالك المخلوقات الحية<br>٢٠ سؤالًا • لكل سؤال محاولة وحدة 🎯</p>
+  $('#app').innerHTML = `<div class="card"><div class="big">🏆</div><h1>نستعد للاختبار بثقة</h1><p class="sub">اختبار الحصة الأولى • الفصل الأول: ممالك المخلوقات الحية<br>٢٠ سؤالًا • لكل سؤال محاولة واحدة 🎯</p>
     <label class="l" for="nm">✏️ اكتبي اسمكِ:</label><input class="name" id="nm" maxlength="40" placeholder="اسمكِ هنا" autocomplete="off" value="${name.replace(/"/g, '')}">
     <p class="warn" id="warn"></p>
     <div class="center"><button class="btn main" onclick="go()">ابدئي الاختبار 🚀</button></div></div>`;
@@ -229,13 +229,13 @@ function cTap(i, b) {
       q.done = 1; const pts = tries === 0 ? 1 : 0; score += pts; log.push([q, tries === 0]); if (pts) onRight($('.slots'), pts); else { got.push(0); sbarDraw(); say('رتّبتِها في النهاية… أحسنتِ المحاولة 🌱'); }
       $('#fb').className = 'fb good'; $('#fb').textContent = pts === 1 ? 'أحسنتِ! رتّبتِ كاملة من أول مرة +١ ⭐' : `رتّبتِ السلسلة كاملة 👏 +${ar(pts)} ⭐`; nextBtn();
     } else { $('#fb').className = 'fb good'; $('#fb').textContent = 'أحسنتِ! 🌟'; }
-  } else { tries++; chime(false); onWrong(false); b.classList.add('no'); $('#fb').className = 'fb bad'; $('#fb').textContent = q.food ? (cStep ? `فكّري: من يأكل ${q.items[cStep - 1][1]}؟` : 'فكّري: من يصنع غذاءه بنفسه؟ 🌿') : `فكّري: وش يجي بعد ${cStep ? q.items[cStep - 1][1] : 'البداية'}؟`; setTimeout(() => b.classList.remove('no'), 400); }
+  } else { tries++; chime(false); onWrong(false); b.classList.add('no'); $('#fb').className = 'fb bad'; $('#fb').textContent = q.food ? (cStep ? `فكّري: من يأكل ${q.items[cStep - 1][1]}؟` : 'فكّري: من يصنع غذاءه بنفسه؟ 🌿') : `فكّري: ما الذي يأتي بعد ${cStep ? q.items[cStep - 1][1] : 'البداية'}؟`; setTimeout(() => b.classList.remove('no'), 400); }
 }
 // ───── result
 function finish() {
   const max = Q.length, pct = score / max, st = pct >= .85 ? 3 : pct >= .6 ? 2 : 1;
   const wrong = log.filter(([, ok]) => !ok);
-  const msg = st === 3 ? 'ممتاز! أنتِ عالمة متميّزة 🌟' : st === 2 ? 'أحسنتِ! راجعي الأسئلة التي أخطأتِ فيها 💪' : 'لا بأس… ارجعي لأسئلة المراجعة وحاولي مرة ثانية 🌱';
+  const msg = st === 3 ? 'ممتاز! أنتِ عالمة متميّزة 🌟' : st === 2 ? 'أحسنتِ! راجعي الأسئلة التي أخطأتِ فيها 💪' : 'لا بأس… ارجعي لأسئلة المراجعة وحاولي مرة أخرى 🌱';
   $('#app').innerHTML = `<div class="cert"><div class="big"><span class="trophy">🏆</span></div><div style="color:var(--pink)">شهادة إنجاز – اختبار الحصة الأولى</div>
     <div class="nm">${esc(name)}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
     <div class="score">${ar(score)} / ${ar(max)}</div><p style="margin:.3rem 0">${msg}</p>
