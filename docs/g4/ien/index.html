@@ -31,6 +31,7 @@ footer small{display:block;font-size:.75rem;opacity:.75}
 <footer>العلوم – الصف الرابع الابتدائي 💗<small>الفيديوهات من قناة عين دروس الرسمية • إعداد: أ/ شامه البقمي</small></footer>
 <script>
 const btn={};
+(()=>{const c=new URLSearchParams(location.search).get('c');const el=c&&document.getElementById('c'+c);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),300);})();
 document.querySelectorAll('.th').forEach(b=>{btn[b.dataset.id]=b;b.addEventListener('click',()=>{
   document.querySelectorAll('iframe').forEach(f=>f.replaceWith(btn[f.dataset.id]));
   const f=document.createElement('iframe');f.dataset.id=b.dataset.id;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=b.getAttribute('aria-label');
