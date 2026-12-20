@@ -158,14 +158,14 @@ function card(s,it,i){if(it.t==='sec')return `<h3 class="sub">${it.q}</h3>`;cons
       ${fin?fb(fin.ok,(fin.ok?'👏 ممتاز! ترتيب صحيح.<br>':'الترتيب الصحيح: <b>'+it.order.join(' ← ')+'</b><br>')+it.note):''}
       <div class="act">${fin?'':`<button class="btn" data-chk="${k}" ${pick.length<it.order.length?'disabled':''}>✔ تحقّقي</button>`}<button class="btn alt" data-clr="${k}">↺ من جديد</button></div></div>`}
 }
-const TIP={'بنك الكلمات – أكمل الفراغ':'اقرئي الجملة كاملة، وبعدين اختاري الكلمة المناسبة من البنك 🔤','فكّري، زاوجي، شاركي':'فكّري لحالك أول وكتبي إجابتك، بعدين ناقشي زميلتك، وبعدها اضغطي <b>اعرضي الإجابة</b> 💭','أسئلة محاكية للاختبار – أحلّ ثم أتحقّق':'اقرئي السؤال مرتين، واستبعدي الخيارات الخطأ، بعدين اختاري ✂️','الترتيب التسلسلي – أرتّب البطاقات':'رتّبي البطاقات خطوة خطوة، وبعدين اضغطي <b>تحقّقي</b> 🪜'};
+const TIP={'بنك الكلمات – أكمل الفراغ':'اقرئي الجملة كاملة، ثم اختاري الكلمة المناسبة من البنك 🔤','فكّري، زاوجي، شاركي':'فكّري وحدك أولًا واكتبي إجابتك، ثم ناقشي زميلتك، وبعدها اضغطي <b>اعرضي الإجابة</b> 💭','أسئلة محاكية للاختبار – أحلّ ثم أتحقّق':'اقرئي السؤال مرتين، واستبعدي الخيارات الخاطئة، ثم اختاري ✂️','الترتيب التسلسلي – أرتّب البطاقات':'رتّبي البطاقات خطوة بخطوة، ثم اضغطي <b>تحقّقي</b> 🪜'};
 const IMG=['point.png','present.png','doctor.jpg','doctor2.jpg'];
 const coach=(s,i)=>`<div class="coach"><img src="img/${IMG[i%4]}" alt=""><div class="bub"><b>${s.strat}</b><br>${TIP[s.strat]||''}</div></div>`;
 function outs(){const row=(t,i,g)=>{const k='o-'+g+i,v=S[k];return `<div class="orow"><span>${t}</span><button class="${v==='y'?'on':''}" data-o="${k}" data-v="y" aria-label="أتقنت">😊</button><button class="${v==='r'?'on':''}" data-o="${k}" data-v="r" aria-label="أحتاج مراجعة">🔁</button></div>`};
   const plan=DATA.sections.map((s,k)=>`<div class="pl"><b>المحطة ${AR(k+1)}</b> ${s.icon} ${s.name}<span class="ps">⏱ ${AR(s.mins)} دقائق • ${s.strat} • ${AR(Q(s).length)} سؤالًا</span></div>`).join('');
-  return `<div class="sh"><h2>🗺️ خطة الحصة ${DATA.ord}</h2><p>نمشي على المحطات بالترتيب، وكل محطة لها وقتها. نفس أسئلة مراجعة المهارات اللي ذاكرتيها 💪</p></div>
+  return `<div class="sh"><h2>🗺️ خطة الحصة ${DATA.ord}</h2><p>ننتقل بين المحطات بالترتيب، ولكل محطة وقتها المحدّد، والأسئلة من مراجعة المهارات 💪</p></div>
   <div class="pwrap"><div class="plan"><div class="pl"><b>البداية</b> 🎯 نواتج التعلم<span class="ps">⏱ ٣ دقائق • أقيّم نفسي قبل المراجعة</span></div>${plan}<div class="pl"><b>الختام</b> ✅ أرجع لنواتج التعلم<span class="ps">⏱ ٢ دقيقتان • أقيّم نفسي بعد المراجعة</span></div></div><img src="img/doctor2.jpg" alt=""></div>
-  <div class="sh"><h2>🎯 نواتج التعلم – وش لازم أعرف؟</h2><p>اقرئي كل ناتج، واضغطي 😊 إذا أتقنتِه، أو 🔁 إذا تحتاجين ترجعين له.</p></div>
+  <div class="sh"><h2>🎯 نواتج التعلم: المهارات التي يجب أن أتعلّمها</h2><p>اقرئي كل ناتج، واضغطي 😊 إذا أتقنتِه، أو 🔁 إذا احتجتِ إلى مراجعته.</p></div>
   <div class="outs">${DATA.outs.map((o,g)=>`<div class="oc ${o[2]}"><h3>${o[0]}</h3>${o[1].map((t,i)=>row(t,i,o[2]+g)).join('')}</div>`).join('')}</div>
   <div class="next"><button class="btn" data-t="${DATA.sections[0].id}">ابدئي المحطة الأولى ←</button></div>`}
 function render(){const m=document.getElementById('main');
