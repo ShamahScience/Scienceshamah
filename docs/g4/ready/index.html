@@ -240,7 +240,7 @@ function finish() {
   const max = Q.length, pct = score / max, st = pct >= .85 ? 3 : pct >= .6 ? 2 : 1;
   const wrong = log.filter(([, ok]) => !ok);
   const msg = st === 3 ? 'ممتاز! أنتِ عالمة متميّزة 🌟' : st === 2 ? 'أحسنتِ! راجعي الأسئلة التي أخطأتِ فيها 💪' : 'لا بأس… راجعي الفصل وحاولي مرة أخرى 🌱';
-  $('#app').innerHTML = `<div class="cert"><div class="big"><span class="trophy">🏆</span></div><div style="color:var(--pink)">شهادة إتقان المهارات 🎓<br><span style="font-size:1.05rem;color:#2b2433">أتمّت مراجعة ${chSel === -1 ? 'مهارات جميع الفصول' : 'مهارات الفصل ' + BANK[chSel].no + ' (' + BANK[chSel].title + ')'}</span></div>
+  $('#app').innerHTML = `<div class="cert"><div class="big"><span class="trophy">🏆</span></div><div style="color:var(--pink)">شهادة إتقان نواتج التعلم 🎓<br><span style="font-size:1.05rem;color:#2b2433">أتمّت مراجعة ${chSel === -1 ? 'نواتج تعلم جميع الفصول' : 'نواتج تعلم الفصل ' + BANK[chSel].no + ' (' + BANK[chSel].title + ')'}</span></div>
     <div class="nm">${esc(name)}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
     <div class="score">${ar(score)} / ${ar(max)}</div><p style="margin:.3rem 0">${msg}</p>
     <p style="margin:.2rem 0;color:#6b6478;font-size:.9rem">العلوم – الصف الرابع الابتدائي • الفصل الدراسي الأول</p>
