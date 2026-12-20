@@ -244,6 +244,7 @@ function finish() {
     <div class="nm">${esc(name)}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
     <div class="score">${ar(score)} / ${ar(max)}</div><p style="margin:.3rem 0">${msg}</p>
     <p style="margin:.2rem 0;color:#6b6478;font-size:.9rem">العلوم – الصف الرابع الابتدائي • الفصل الدراسي الأول</p>
+    <p style="margin:.1rem 0;color:var(--pd);font-size:.85rem">إعداد: أ/ شامه البقمي</p>
     ${wrong.length ? `<div class="rv"><p style="margin:.4rem 0;color:var(--pd)">📝 أسئلة أراجعها:</p>${wrong.map(([q]) => `<div>${q.q.replace(/<[^>]+>/g, '')} ← <b>${q.t === 'chain' ? q.items.map((x) => x[1]).join(' ← ') : q.t === 'tf' ? (q.a === 0 ? 'صواب' : 'خطأ') : q.o[q.a]}</b></div>`).join('')}</div>` : ''}
     <div class="next noprint"><button class="btn main" onclick="go()">🔄 أعيدي الاختبار</button> <button class="btn" onclick="chSel=null;start()">📚 مسابقة أخرى</button> <button class="btn" onclick="print()">🖨️ طباعة</button></div></div>`;
   applause(); setTimeout(applause, 900); confetti(); setTimeout(confetti, 1200); say(st === 3 ? `أبدعتِ يا ${name}! 🏆` : `أحسنتِ يا ${name}! 💗`, true);
