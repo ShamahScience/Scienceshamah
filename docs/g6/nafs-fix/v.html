@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فيديو المهارة – علوم سادس</title>
+<style>body{font-family:Tahoma,sans-serif;background:#eef5e8;text-align:center;padding:40px 16px;color:#23293a}a{display:inline-block;margin-top:14px;background:#2f8a3a;color:#fff;padding:10px 22px;border-radius:14px;text-decoration:none;font-weight:700}</style>
+</head><body>
+<h2 id="t">🎬 فيديو المهارة</h2><p>جارٍ فتح الفيديوهات…</p><a id="go" href="#">افتحي الفيديوهات</a>
+<script>
+// فيديوهات كل مهارة (بحث يوتيوب؛ يمكن استبدال أي سطر برابط فيديو محدد)
+var V = {
+  1: ['الموصلات والعوازل الكهربائية', 'الموصلات والعوازل الكهربائية علوم'],
+  2: ['حركة الصفائح وتكوّن الجبال', 'حركة الصفائح الأرضية وتكون الجبال علوم'],
+  3: ['معالجة المياه وتطهيرها', 'مراحل معالجة المياه الترسيب الترشيح التطهير'],
+  4: ['تكاثر الحزازيات', 'دورة حياة الحزازيات علوم سادس'],
+  5: ['قراءة بيانات الزلازل', 'تحديد مركز الزلزال محطات الرصد علوم'],
+  6: ['الطاقة وتحوّلاتها', 'تحولات الطاقة في المصباح الكهربائي علوم']
+};
+var d = V[+new URLSearchParams(location.search).get('s')] || V[1];
+document.getElementById('t').textContent = '🎬 ' + d[0];
+var u = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(d[1]);
+document.getElementById('go').href = u;
+setTimeout(function () { location.href = u; }, 600);
+</script>
+</body></html>
