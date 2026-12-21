@@ -80,6 +80,9 @@ function draw() {
     const r = A.filter((a, i) => a === 0).length;
     app.innerHTML = `<div class="box"><p class="score">${ar(r)} من ${ar(3)}</p><p style="text-align:center">${r === 3 ? 'ممتاز! أتقنتِ المهارة 🌟' : r === 2 ? 'أحسنتِ، اقتربتِ من الإتقان 💪' : 'راجعي الشرح وحاولي مرة أخرى 🤝'}</p>
     ${K.qs.map((q, i) => `<div class="ex"><b>${ar(i + 1)}) ${A[i] === 0 ? '✔' : '✘'}</b> الإجابة: ${q[1][0]}<br>${q[2]}</div>`).join('')}
+    <div class="box" style="margin-top:12px;border-color:#c9a43a;background:#fffbea"><p style="margin:0 0 6px;text-align:center">🏅 شهادتك جاهزة! اكتبي اسمك ثم أرسليها لمعلمتك</p>
+    <input id="nm" placeholder="اكتبي اسمك" value="${me()}" style="font:inherit;width:100%;border:3px solid #cfd8e6;border-radius:14px;padding:6px 12px">
+    <button class="btn" onclick="cert(${r})">🏅 شهادتي – حفظ وإرسال</button><img id="ci" style="display:none;width:100%;margin-top:10px;border-radius:12px"></div>
     <a class="btn" style="text-align:center;text-decoration:none;width:fit-content" href="./?k=${s}&t=learn">📖 شرح المهارة</a></div>`;
     return;
   }
@@ -92,6 +95,38 @@ function nx() {
   if (st < 2) { st++; draw(); return; }
   done = true; draw();
   window.reportGame && window.reportGame(A.filter(a => a === 0).length, 3);
+}
+function me() { try { const m = JSON.parse(localStorage.getItem('platform:me')); return (m && m.name || '').replace(/"/g, ''); } catch (e) { return ''; } }
+async function cert(r) {
+  const nm = document.getElementById('nm').value.trim();
+  if (!nm) { document.getElementById('nm').focus(); return; }
+  const K = SK[s - 1], c = document.createElement('canvas'), W = 1400, H = 990; c.width = W; c.height = H;
+  const x = c.getContext('2d'), F = "'Noto Naskh Arabic',Tahoma,serif";
+  try { await document.fonts.load("700 40px 'Noto Naskh Arabic'"); } catch (e) {}
+  x.fillStyle = '#fffdf6'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = '#1E5E3A'; x.lineWidth = 18; x.strokeRect(25, 25, W - 50, H - 50);
+  x.strokeStyle = '#c9a43a'; x.lineWidth = 5; x.strokeRect(55, 55, W - 110, H - 110);
+  x.direction = 'rtl'; x.textAlign = 'center';
+  const t = (str, y, sz, col) => { x.font = `700 ${sz}px ${F}`; x.fillStyle = col; x.fillText(str, W / 2, y); };
+  t('المملكة العربية السعودية • وزارة التعليم', 125, 28, '#555');
+  t('الابتدائية العشرون لتحفيظ القرآن الكريم', 168, 28, '#555');
+  t(r === 3 ? '🏅 شهادة إتقان مهارة' : '🏅 شهادة إنجاز', 285, 72, '#1E5E3A');
+  t('تُمنح الطالبة', 375, 34, '#333');
+  t(nm, 470, 66, '#a3204f');
+  t('لإكمالها معالجة مهارة', 555, 34, '#333');
+  t(`${K.ic} ${K.t}`, 635, 50, '#1E5E3A');
+  t(`النتيجة: ${ar(r)} من ${ar(3)}  ${'⭐'.repeat(r)}`, 720, 40, '#7a4f00');
+  t('العلوم – الصف السادس – مهارات نافس', 785, 28, '#555');
+  const d = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  x.font = `700 30px ${F}`; x.fillStyle = '#333';
+  x.textAlign = 'right'; x.fillText('معلمة العلوم: أ/ شامه البقمي 💚', W - 130, 890);
+  x.textAlign = 'left'; x.fillText(d, 130, 890);
+  const url = c.toDataURL('image/png'), im = document.getElementById('ci'); im.src = url; im.style.display = 'block';
+  c.toBlob(async b => {
+    const f = new File([b], 'شهادة-' + K.t + '.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'شهادتي' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = url; a.download = f.name; a.click();
+  }, 'image/png');
 }
 s >= 1 && s <= 6 ? draw() : list();
 </script>
