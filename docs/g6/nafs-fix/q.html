@@ -35,6 +35,7 @@ table.d{border-collapse:collapse;margin:6px auto;font-size:17px}table.d th,table
 </head>
 <body>
 <header><h1 id="ttl">🎯 أسئلة محاكية</h1><small>العلوم • الصف السادس • أ/ شامه البقمي 💚</small></header>
+<div id="who" style="text-align:center;background:#fffbea;padding:4px;font-size:16px"></div>
 <main id="app"></main>
 <script>
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
@@ -88,7 +89,7 @@ function draw() {
     ${ALL ? `<div class="ex">${SK.map((k, ki) => `${k.ic} ${k.t}: <b>${ar(per[ki])} من ${ar(3)}</b>`).join('<br>')}</div>` : ''}
     ${Q.map((x, i) => `<div class="ex"><b>${ar(i + 1)}) ${ok(i) ? '✔' : '✘'}</b> الإجابة: ${x[0][1][0]}<br>${x[0][2]}</div>`).join('')}
     ${ALL ? `<div class="box" style="margin-top:12px;border-color:#c9a43a;background:#fffbea"><p style="margin:0 0 6px;text-align:center">🏅 شهادتك جاهزة! اكتبي اسمك ثم أرسليها لمعلمتك</p>
-    <input id="nm" placeholder="اكتبي اسمك" value="${me()}" style="font:inherit;width:100%;border:3px solid #cfd8e6;border-radius:14px;padding:6px 12px">
+    <input id="nm" placeholder="اكتبي اسمك" value="${me()}" ${me() ? 'readonly' : ''} style="font:inherit;width:100%;border:3px solid #cfd8e6;border-radius:14px;padding:6px 12px">
     <button class="btn" onclick="cert(${r},[${per}])">🏅 شهادتي – حفظ وإرسال</button><img id="ci" style="display:none;width:100%;margin-top:10px;border-radius:12px"></div>`
     : `<a class="btn" style="text-align:center;text-decoration:none;width:fit-content;background:#c9a43a;border-color:#c9a43a" href="?s=7">🏅 حلّي جميع المهارات واحصلي على الشهادة</a>`}
     <a class="btn" style="text-align:center;text-decoration:none;width:fit-content" href="./${ALL ? '' : `?k=${s}&t=learn`}">📖 شرح المهارات</a></div>`;
@@ -136,6 +137,9 @@ async function cert(r, per) {
   }, 'image/png');
 }
 n ? draw() : list();
+// اسم الطالبة يظهر فوق، ولو الجهاز عليه اسم غيرها تقدر تغيّره
+function showWho() { const w = document.getElementById('who'), m = me(); w.innerHTML = m ? `👤 الطالبة: ${m.replace(/</g, '')} <button onclick="localStorage.removeItem('platform:me');location.reload()" style="font:inherit;font-size:13px;border:1px solid #c9a43a;background:#fff;border-radius:10px;cursor:pointer">لستِ أنتِ؟ غيّري الاسم</button>` : ''; }
+showWho(); addEventListener('storage', showWho); setInterval(showWho, 1500);
 </script>
 <script src="../../assets/student.js"></script>
 </body>
