@@ -8,6 +8,7 @@
   var N = ['الموصلات والعوازل', 'حركة الصفائح', 'معالجة المياه', 'تكاثر الحزازيات', 'بيانات الزلازل', 'الطاقة وتحولاتها'];
   var s = +new URLSearchParams(location.search).get('s');
   if (s >= 1 && s <= 6) { document.documentElement.dataset.game = 'nafs-q' + s; document.documentElement.dataset.title = 'أسئلة محاكية: ' + N[s - 1]; }
+  if (s === 7) { document.documentElement.dataset.game = 'nafs-q-all'; document.documentElement.dataset.title = 'أسئلة محاكية: جميع المهارات'; }
 })();
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
@@ -68,67 +69,73 @@ const SK = [
 ];
 const app = document.getElementById('app');
 const s = +new URLSearchParams(location.search).get('s');
+const ALL = s === 7;
+// كل المهارات = ١٨ سؤالًا في رابط واحد، والشهادة بعد إنهائها كلها
+const Q = ALL ? SK.flatMap((k, ki) => k.qs.map(q => [q, ki])) : (s >= 1 && s <= 6 ? SK[s - 1].qs.map(q => [q, s - 1]) : []);
+const n = Q.length;
 let A = [], st = 0, done = false;
-function mix(q, i) { const o = q[1].map((t, k) => [t, k]); const r = (i * 5 + s * 3 + 1) % 4; for (let j = 0; j < r; j++) o.push(o.shift()); return o; }
+function mix(q, i) { const o = q[1].map((t, k) => [t, k]); const r = (i * 5 + (ALL ? 2 : s) * 3 + 1) % 4; for (let j = 0; j < r; j++) o.push(o.shift()); return o; }
 function list() {
-  app.innerHTML = `<div class="box"><p style="margin:0 0 8px">اختاري المهارة:</p><div class="cards">${SK.map((k, i) => `<a href="?s=${i + 1}">${k.ic} ${ar(i + 1)}. ${k.t}</a>`).join('')}</div></div>`;
+  app.innerHTML = `<div class="box"><div class="cards"><a href="?s=7" style="background:#fffbea;border-color:#c9a43a">🏅 جميع المهارات (${ar(18)} سؤالًا) + الشهادة</a></div><p style="margin:12px 0 8px">أو اختاري مهارة واحدة:</p><div class="cards">${SK.map((k, i) => `<a href="?s=${i + 1}">${k.ic} ${ar(i + 1)}. ${k.t}</a>`).join('')}</div></div>`;
 }
+const ok = i => A[i] === 0;
 function draw() {
-  const K = SK[s - 1];
-  document.getElementById('ttl').textContent = `${K.ic} ${K.t}`;
+  document.getElementById('ttl').textContent = ALL ? '🏅 أسئلة محاكية – جميع المهارات' : `${SK[s - 1].ic} ${SK[s - 1].t}`;
   if (done) {
-    const r = A.filter((a, i) => a === 0).length;
-    app.innerHTML = `<div class="box"><p class="score">${ar(r)} من ${ar(3)}</p><p style="text-align:center">${r === 3 ? 'ممتاز! أتقنتِ المهارة 🌟' : r === 2 ? 'أحسنتِ، اقتربتِ من الإتقان 💪' : 'راجعي الشرح وحاولي مرة أخرى 🤝'}</p>
-    ${K.qs.map((q, i) => `<div class="ex"><b>${ar(i + 1)}) ${A[i] === 0 ? '✔' : '✘'}</b> الإجابة: ${q[1][0]}<br>${q[2]}</div>`).join('')}
-    <div class="box" style="margin-top:12px;border-color:#c9a43a;background:#fffbea"><p style="margin:0 0 6px;text-align:center">🏅 شهادتك جاهزة! اكتبي اسمك ثم أرسليها لمعلمتك</p>
+    const r = A.filter((a, i) => ok(i)).length;
+    const per = SK.map((k, ki) => Q.map((x, i) => x[1] === ki ? ok(i) : null).filter(v => v !== null)).map(v => v.filter(Boolean).length);
+    app.innerHTML = `<div class="box"><p class="score">${ar(r)} من ${ar(n)}</p><p style="text-align:center">${r === n ? 'ممتاز! أتقنتِ 🌟' : r >= n * 2 / 3 ? 'أحسنتِ، اقتربتِ من الإتقان 💪' : 'راجعي الشرح وحاولي مرة أخرى 🤝'}</p>
+    ${ALL ? `<div class="ex">${SK.map((k, ki) => `${k.ic} ${k.t}: <b>${ar(per[ki])} من ${ar(3)}</b>`).join('<br>')}</div>` : ''}
+    ${Q.map((x, i) => `<div class="ex"><b>${ar(i + 1)}) ${ok(i) ? '✔' : '✘'}</b> الإجابة: ${x[0][1][0]}<br>${x[0][2]}</div>`).join('')}
+    ${ALL ? `<div class="box" style="margin-top:12px;border-color:#c9a43a;background:#fffbea"><p style="margin:0 0 6px;text-align:center">🏅 شهادتك جاهزة! اكتبي اسمك ثم أرسليها لمعلمتك</p>
     <input id="nm" placeholder="اكتبي اسمك" value="${me()}" style="font:inherit;width:100%;border:3px solid #cfd8e6;border-radius:14px;padding:6px 12px">
-    <button class="btn" onclick="cert(${r})">🏅 شهادتي – حفظ وإرسال</button><img id="ci" style="display:none;width:100%;margin-top:10px;border-radius:12px"></div>
-    <a class="btn" style="text-align:center;text-decoration:none;width:fit-content" href="./?k=${s}&t=learn">📖 شرح المهارة</a></div>`;
+    <button class="btn" onclick="cert(${r},[${per}])">🏅 شهادتي – حفظ وإرسال</button><img id="ci" style="display:none;width:100%;margin-top:10px;border-radius:12px"></div>`
+    : `<a class="btn" style="text-align:center;text-decoration:none;width:fit-content;background:#c9a43a;border-color:#c9a43a" href="?s=7">🏅 حلّي جميع المهارات واحصلي على الشهادة</a>`}
+    <a class="btn" style="text-align:center;text-decoration:none;width:fit-content" href="./${ALL ? '' : `?k=${s}&t=learn`}">📖 شرح المهارات</a></div>`;
     return;
   }
-  const q = K.qs[st];
-  app.innerHTML = `<div class="box"><div class="dots">${K.qs.map((_, i) => `<b class="${i <= st ? 'on' : ''}"></b>`).join('')}</div><p style="margin:0">السؤال ${ar(st + 1)} من ${ar(3)}</p><div class="q">${q[0]}</div>
+  const [q, ki] = Q[st];
+  app.innerHTML = `<div class="box">${ALL ? `<p style="margin:0;color:#1E5E3A">${SK[ki].ic} ${SK[ki].t}</p>` : `<div class="dots">${Q.map((_, i) => `<b class="${i <= st ? 'on' : ''}"></b>`).join('')}</div>`}<p style="margin:0">السؤال ${ar(st + 1)} من ${ar(n)}</p><div class="q">${q[0]}</div>
   <div class="opts">${mix(q, st).map(([t, k], j) => `<button class="op ${A[st] === k ? 'sel' : ''}" onclick="A[${st}]=${k};draw()"><i>${L[j]}</i><span>${t}</span></button>`).join('')}</div>
-  <button class="btn" ${A[st] === undefined ? 'disabled' : ''} onclick="nx()">${st < 2 ? 'التالي ←' : 'إنهاء وإرسال ✔'}</button></div>`;
+  <button class="btn" ${A[st] === undefined ? 'disabled' : ''} onclick="nx()">${st < n - 1 ? 'التالي ←' : 'إنهاء وإرسال ✔'}</button></div>`;
 }
 function nx() {
-  if (st < 2) { st++; draw(); return; }
-  done = true; draw();
-  window.reportGame && window.reportGame(A.filter(a => a === 0).length, 3);
+  if (st < n - 1) { st++; draw(); scrollTo(0, 0); return; }
+  done = true; draw(); scrollTo(0, 0);
+  window.reportGame && window.reportGame(A.filter((a, i) => ok(i)).length, n);
 }
 function me() { try { const m = JSON.parse(localStorage.getItem('platform:me')); return (m && m.name || '').replace(/"/g, ''); } catch (e) { return ''; } }
-async function cert(r) {
+async function cert(r, per) {
   const nm = document.getElementById('nm').value.trim();
   if (!nm) { document.getElementById('nm').focus(); return; }
-  const K = SK[s - 1], c = document.createElement('canvas'), W = 1400, H = 990; c.width = W; c.height = H;
+  const c = document.createElement('canvas'), W = 1400, H = 990; c.width = W; c.height = H;
   const x = c.getContext('2d'), F = "'Noto Naskh Arabic',Tahoma,serif";
   try { await document.fonts.load("700 40px 'Noto Naskh Arabic'"); } catch (e) {}
   x.fillStyle = '#fffdf6'; x.fillRect(0, 0, W, H);
   x.strokeStyle = '#1E5E3A'; x.lineWidth = 18; x.strokeRect(25, 25, W - 50, H - 50);
   x.strokeStyle = '#c9a43a'; x.lineWidth = 5; x.strokeRect(55, 55, W - 110, H - 110);
   x.direction = 'rtl'; x.textAlign = 'center';
-  const t = (str, y, sz, col) => { x.font = `700 ${sz}px ${F}`; x.fillStyle = col; x.fillText(str, W / 2, y); };
-  t('المملكة العربية السعودية • وزارة التعليم', 125, 28, '#555');
-  t('الابتدائية العشرون لتحفيظ القرآن الكريم', 168, 28, '#555');
-  t(r === 3 ? '🏅 شهادة إتقان مهارة' : '🏅 شهادة إنجاز', 285, 72, '#1E5E3A');
-  t('تُمنح الطالبة', 375, 34, '#333');
-  t(nm, 470, 66, '#a3204f');
-  t('لإكمالها معالجة مهارة', 555, 34, '#333');
-  t(`${K.ic} ${K.t}`, 635, 50, '#1E5E3A');
-  t(`النتيجة: ${ar(r)} من ${ar(3)}  ${'⭐'.repeat(r)}`, 720, 40, '#7a4f00');
-  t('العلوم – الصف السادس – مهارات نافس', 785, 28, '#555');
+  const t = (str, y, sz, col, X = W / 2) => { x.font = `700 ${sz}px ${F}`; x.fillStyle = col; x.fillText(str, X, y); };
+  t('المملكة العربية السعودية • وزارة التعليم', 118, 27, '#555');
+  t('الابتدائية العشرون لتحفيظ القرآن الكريم', 158, 27, '#555');
+  t(r === 18 ? '🏅 شهادة إتقان' : '🏅 شهادة إنجاز', 255, 70, '#1E5E3A');
+  t('تُمنح الطالبة', 330, 32, '#333');
+  t(nm, 415, 62, '#a3204f');
+  t('لإكمالها معالجة مهارات العلوم (نافس) بنجاح', 490, 32, '#333');
+  SK.forEach((k, i) => t(`${k.ic} ${k.t}: ${ar(per[i])} من ${ar(3)}`, 570 + Math.floor(i / 2) * 55, 30, '#1E5E3A', i % 2 ? 420 : 980));
+  t(`المجموع: ${ar(r)} من ${ar(18)}`, 780, 42, '#7a4f00');
   const d = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
   x.font = `700 30px ${F}`; x.fillStyle = '#333';
-  x.textAlign = 'right'; x.fillText('معلمة العلوم: أ/ شامه البقمي 💚', W - 130, 890);
-  x.textAlign = 'left'; x.fillText(d, 130, 890);
+  x.textAlign = 'right'; x.fillText('معلمة العلوم: أ/ شامه البقمي 💚', W - 130, 895);
+  x.textAlign = 'left'; x.fillText(d, 130, 895);
   const url = c.toDataURL('image/png'), im = document.getElementById('ci'); im.src = url; im.style.display = 'block';
   c.toBlob(async b => {
-    const f = new File([b], 'شهادة-' + K.t + '.png', { type: 'image/png' });
+    const f = new File([b], 'شهادة-العلوم.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'شهادتي' }); return; } catch (e) { if (e.name === 'AbortError') return; } }
     const a = document.createElement('a'); a.href = url; a.download = f.name; a.click();
   }, 'image/png');
 }
-s >= 1 && s <= 6 ? draw() : list();
+n ? draw() : list();
 </script>
 <script src="../../assets/student.js"></script>
 </body>
