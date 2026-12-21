@@ -103,6 +103,16 @@
   @media print { body { background: #fff; } .noprint { display: none !important; } }
 .izz{display:block;width:min(100%,900px);margin:10px auto 0;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.12)} footer small.by{display:block;font-size:.72rem;opacity:.75;margin-top:2px} footer{padding-bottom:110px}
 .cmpt{width:100%;border-collapse:collapse;margin:.4rem 0;font-size:.92rem;background:#fff}.cmpt th{background:#FFF1C9;color:#7A5A00}.cmpt th,.cmpt td{border:1px solid #E8C97A;padding:.3rem .45rem;text-align:center}.tjsrc{font-size:.8rem;color:#8E2566;margin:.25rem 0 0;font-weight:700}.pg.rep{background:#FDE7F1;border-color:#E9A0C2;color:#8E2566}.pg.bas{background:#E8F6EC;border-color:#9ED3AE;color:#226b3a}
+
+.kc{position:relative;background:#fffdf8;border:3px solid #B8860B;outline:7px double #8E2566;outline-offset:6px;border-radius:14px;margin:18px 10px 22px;padding:20px 16px 16px;text-align:center;color:#2A1424;overflow:hidden}
+.kc:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,#FDE4EF 0 70px,transparent 71px),radial-gradient(circle at 100% 100%,#FDE4EF 0 70px,transparent 71px);pointer-events:none}
+.kc>*{position:relative}.kc .kh{display:flex;justify-content:space-between;font-size:.72rem;line-height:1.5;color:#555;text-align:right}.kc .kh div:last-child{text-align:left}
+.kc .kt{font-family:'Aref Ruqaa',serif;font-size:2.2rem;color:#8E2566;margin:.3rem 0 0;line-height:1.3}.kc .ks{color:#B8860B;font-weight:800;margin:.1rem 0 .5rem;font-size:.95rem}
+.kc .km{margin:.2rem 0;font-size:1rem}.kc .knm{font-family:'Aref Ruqaa',serif;font-size:2.4rem;color:#0f4a3c;border-bottom:2px dotted #B8860B;display:inline-block;padding:0 1.2rem;margin:.2rem 0 .4rem;line-height:1.4}
+.kc .kw{font-size:.98rem;line-height:1.9;margin:.2rem 0}.kc .kst{font-size:1.6rem;margin:.2rem 0}.kc .kf{display:flex;justify-content:space-between;align-items:flex-end;margin-top:.8rem;font-size:.82rem;color:#444}
+.kc .seal{width:64px;height:64px;border-radius:50%;background:radial-gradient(#F7D774,#B8860B);display:grid;place-items:center;font-size:1.9rem;box-shadow:0 0 0 4px #fff,0 0 0 6px #B8860B;margin:auto}
+.kbtns{text-align:center;margin:-6px 0 10px}
+@media print{body *{visibility:hidden}.kc,.kc *{visibility:visible}.kc{position:fixed;inset:8mm;margin:0}}
 </style>
 </head>
 <body>
@@ -238,18 +248,35 @@ function cTap(i, b) {
   } else { tries++; chime(false); onWrong(false); b.classList.add('no'); $('#fb').className = 'fb bad'; $('#fb').textContent = q.food ? (cStep ? `فكّري: من يأكل ${q.items[cStep - 1][1]}؟` : 'فكّري: من يصنع غذاءه بنفسه؟ 🌿') : `فكّري: ما الذي يأتي بعد ${cStep ? q.items[cStep - 1][1] : 'البداية'}؟`; setTimeout(() => b.classList.remove('no'), 400); }
 }
 // ───── result
+
+function hijriNow() { try { return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date()); } catch (e) { return ''; } }
+function certHtml(st, max) {
+  const what = chSel === -1 ? 'جميع فصول المنهج' : BANK[chSel].lbl ? 'المقارنات في فصول المنهج' : 'الفصل ' + BANK[chSel].no + ': ' + BANK[chSel].title;
+  return `<div class="kc" id="kcert"><div class="kh"><div>المملكة العربية السعودية<br>وزارة التعليم<br>الابتدائية ٢٠ لتحفيظ القرآن الكريم</div><div>العلوم<br>الصف السادس الابتدائي<br>الفصل الدراسي الأول</div></div>
+    <div class="seal">🏅</div><h2 class="kt">شهادة إتقان نواتج التعلم</h2><p class="ks">أتقني نواتج التعلم في العلوم واستعدي للاختبارات المركزية</p>
+    <p class="km">تُمنح هذه الشهادة للطالبة المتميّزة</p><div class="knm">${esc(name)}</div>
+    <p class="kw">لإتمامها مراجعة <b>${what}</b><br>وحصولها على <b>${ar(score)} من ${ar(max)}</b></p><div class="kst">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
+    <p class="kw" style="color:#8E2566">متمنّين لها دوام التفوّق والنجاح 🌸</p>
+    <div class="kf"><span>${hijriNow()}</span><span>معلمة المادة<br><b style="font-family:'Aref Ruqaa',serif;font-size:1.15rem;color:#0f4a3c">أ/ شامه البقمي</b></span></div></div>
+    <div class="kbtns noprint"><button class="btn main" onclick="saveCert()">📥 احفظي الشهادة صورة</button> <button class="btn" onclick="print()">🖨️ اطبعي الشهادة</button></div>`;
+}
+function saveCert() {
+  const go2 = () => html2canvas(document.getElementById('kcert'), { scale: 2, backgroundColor: '#ffffff' }).then((c) => { const a = document.createElement('a'); a.download = 'شهادة_' + name + '.png'; a.href = c.toDataURL('image/png'); a.click(); });
+  if (window.html2canvas) return go2();
+  const s = document.createElement('script'); s.src = 'html2canvas.min.js'; s.onload = go2; s.onerror = () => alert('تعذّر الحفظ… استخدمي زر الطباعة أو صوّري الشاشة 📸'); document.head.appendChild(s);
+}
 function finish() {
   const max = Q.length, pct = score / max, st = pct >= .85 ? 3 : pct >= .6 ? 2 : 1;
   const wrong = log.filter(([, ok]) => !ok);
   const msg = st === 3 ? 'ممتاز! أنتِ عالمة متميّزة 🌟' : st === 2 ? 'أحسنتِ! راجعي الأسئلة التي أخطأتِ فيها 💪' : 'لا بأس… راجعي الفصل وحاولي مرة أخرى 🌱';
-  $('#app').innerHTML = `<div class="cert"><div class="big"><span class="trophy">🏆</span></div><div style="color:var(--pink)">شهادة إتقان نواتج التعلم 🎓<br><span style="font-size:1.05rem;color:#2b2433">أتمّت مراجعة ${chSel === -1 ? 'نواتج تعلم جميع الفصول' : (BANK[chSel].lbl ? BANK[chSel].lbl.replace('⚖️ ','') + ' (' + BANK[chSel].title + ')' : 'نواتج تعلم الفصل ' + BANK[chSel].no + ' (' + BANK[chSel].title + ')')}</span></div>
+  $('#app').innerHTML = `<div class="cert"><div class="big"><span class="trophy">🏆</span></div><div style="color:var(--pink)">نتيجتكِ 🎯<br><span style="font-size:1.05rem;color:#2b2433">أتمّت مراجعة ${chSel === -1 ? 'نواتج تعلم جميع الفصول' : (BANK[chSel].lbl ? BANK[chSel].lbl.replace('⚖️ ','') + ' (' + BANK[chSel].title + ')' : 'نواتج تعلم الفصل ' + BANK[chSel].no + ' (' + BANK[chSel].title + ')')}</span></div>
     <div class="nm">${esc(name)}</div><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}</div>
     <div class="score">${ar(score)} / ${ar(max)}</div><p style="margin:.3rem 0">${msg}</p>
     <p style="margin:.2rem 0;color:#6b6478;font-size:.9rem">العلوم – الصف السادس الابتدائي • الفصل الدراسي الأول</p>
     <p style="margin:.1rem 0;color:var(--pd);font-size:.85rem">إعداد: أ/ شامه البقمي</p>
     ${wrong.length ? `<div class="rv"><p style="margin:.4rem 0;color:var(--pd)">📝 أسئلة أراجعها:</p>${wrong.map(([q]) => `<div>${q.q.replace(/<[^>]+>/g, '')} ← <b>${q.t === 'chain' ? q.items.map((x) => x[1]).join(' ← ') : q.t === 'tf' ? (q.a === 0 ? 'صواب' : 'خطأ') : q.o[q.a]}</b></div>`).join('')}</div>` : ''}
     <div class="next noprint"><button class="btn main" onclick="go()">🔄 أعيدي المحاولة</button> <button class="btn" onclick="chSel=null;start()">📚 فصل آخر</button> <button class="btn" onclick="print()">🖨️ طباعة</button></div></div>`;
-  applause(); setTimeout(applause, 900); confetti(); setTimeout(confetti, 1200); say(st === 3 ? `أبدعتِ يا ${name}! 🏆` : `أحسنتِ يا ${name}! 💗`, true);
+  $('#app').insertAdjacentHTML('afterbegin', certHtml(st, max)); applause(); setTimeout(applause, 900); confetti(); setTimeout(confetti, 1200); say(st === 3 ? `أبدعتِ يا ${name}! 🏆` : `أحسنتِ يا ${name}! 💗`, true);
 }
 start();
 </script>
