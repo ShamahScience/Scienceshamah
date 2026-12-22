@@ -442,12 +442,13 @@ $('card').addEventListener('click', e => {
 });
 $('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? 'الْأَصْوَاتُ: مُتَوَقِّفَةٌ' : 'الْأَصْوَاتُ: تَعْمَلُ'; e.target.setAttribute('aria-pressed', MUTE); });
 $('reset').addEventListener('click', e => { const b = e.currentTarget;
-  if (b.dataset.sure) { st = {name: st.name, done: []}; save(); doors(); b.textContent = 'مِنَ الْبِدَايَةِ'; delete b.dataset.sure; }
+  if (b.dataset.sure) { st = {name: '', done: [], mem: []}; save(); doors(); verses(); adhkar(); for (const x of $('tabs').children) x.classList.toggle('on', x.dataset.t === 'pDoors'); for (const id of ['pDoors', 'pQuran', 'pAdhkar']) $(id).hidden = id !== 'pDoors'; $('ov').hidden = true; $('nm').value = ''; $('nmw').textContent = ''; $('who').hidden = false; $('hello').textContent = 'خَلْفَ كُلِّ بَابٍ سُؤَالٌ وَهَدِيَّةٌ! اطْرُقِي الْبَابَ، وَأَجِيبِي، وَاجْمَعِي الْهَدَايَا الْعِشْرِينَ لِتَحْصُلِي عَلَى شَهَادَتِكِ.'; S.knock(); b.textContent = 'مِنَ الْبِدَايَةِ'; delete b.dataset.sure; }
   else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'مِنَ الْبِدَايَةِ'; }, 3000); } });
 const hello = () => { $('hello').textContent = 'أَهْلًا يَا ' + st.name + '… اطْرُقِي الْأَبْوَابَ الْعِشْرِينَ، وَاجْمَعِي الْهَدَايَا لِتَحْصُلِي عَلَى شَهَادَتِكِ! 🎁'; };
 $('nmgo').addEventListener('click', () => { const v = $('nm').value.trim(); if (!v) { $('nmw').textContent = 'اكْتُبِي اسْمَكِ أَوَّلًا 🌸'; return; }
   st.name = v; save(); $('who').hidden = true; hello(); S.prize(); confetti(80); gifts(3); });
 $('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('nmgo').click(); });
+if (/[?&]new\b/.test(location.search)) st = {name: '', done: [], mem: []};
 sky(); doors(); verses(); adhkar();
 if (st.name) { $('who').hidden = true; hello(); }
 }
