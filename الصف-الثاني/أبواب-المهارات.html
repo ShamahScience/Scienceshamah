@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>أبواب المهارات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Grade 2 science: twenty doors, one skill question behind each, from the first skill of period one to the last of period two.
    A door opens with a swing; a right answer leaves it open with a prize behind it, claps and balloons; twenty doors = certificate.
@@ -94,6 +94,33 @@ main{position:relative;z-index:1;padding-block:8px 40px}
 .gift{position:fixed;z-index:10;bottom:-200px;pointer-events:none;animation:up 4.5s ease-out forwards;width:110px}
 @keyframes up{to{transform:translateY(-125vh) rotate(-8deg)}}
 input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-radius:16px;text-align:center;width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:1100px;margin:10px auto 6px}
+.tabs button{background:#fff;border:3px solid #E5D3F3;border-radius:99px;padding:6px 18px;font:800 clamp(17px,2vw,22px) 'Baloo Bhaijaan 2';box-shadow:0 4px 0 #E5D3F3}
+.tabs button.on{background:var(--purple);border-color:var(--purple);color:#fff;box-shadow:0 4px 0 #5A2FA3}
+.dua{max-width:900px;margin:8px auto 14px;background:#fff;border:3px solid #2FBF97;border-radius:20px;padding:10px 16px;text-align:center;box-shadow:0 5px 0 #BFEBDD}
+.dua b{display:block;font:800 16px Tajawal;color:#1E8C6C}
+.ayah{font:700 clamp(24px,3.2vw,36px)/1.9 Amiri,serif;color:#2A2250}
+.ayah .an{color:#1E8C6C;font-size:.8em}
+.ref{font:700 15px Tajawal;color:#7a6680}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px;max-width:1100px;margin:0 auto}
+.vc{background:#fff;border:4px solid #E5D3F3;border-radius:22px;padding:14px 16px;text-align:center;display:grid;gap:6px;align-content:start;box-shadow:0 5px 0 #E5D3F3}
+.vc.ok{border-color:#2FBF97;box-shadow:0 5px 0 #BFEBDD}
+.vc .st{font:800 16px Tajawal;color:#1E8C6C}
+.vc .lk{font:700 14px Tajawal;background:#FFF4D6;border-radius:99px;padding:2px 12px;justify-self:center}
+.adh{font:800 clamp(22px,2.6vw,30px)/1.5 Amiri,serif;color:#2A2250}
+.when{font:700 16px Tajawal;color:#7a6680}
+.cnt{justify-self:center;display:flex;gap:10px;align-items:center}
+.cnt button{width:74px;height:74px;border-radius:50%;background:var(--mint);color:#fff;font:800 26px 'Baloo Bhaijaan 2';box-shadow:0 5px 0 #1E8C6C}
+.cnt button:active{transform:translateY(3px);box-shadow:0 2px 0 #1E8C6C}
+.cnt span{font:800 22px 'Baloo Bhaijaan 2'}
+.treasure{margin:12px auto 4px;max-width:640px;background:#F1FBF6;border:3px dashed #2FBF97;border-radius:18px;padding:10px 14px}
+.treasure b{font:800 16px Tajawal;color:#1E8C6C}
+.blank{display:inline-block;min-width:90px;border-bottom:4px dashed #F28C28;color:transparent}
+.steps3{display:flex;gap:8px;justify-content:center;margin:6px 0}.steps3 i{width:14px;height:14px;border-radius:50%;background:#eadcea}.steps3 i.on{background:var(--mint)}
+.wseq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;margin:8px 0;font:700 26px Amiri,serif}
+.wseq span{border-bottom:3px solid #2FBF97;padding:0 6px}
+.words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.words .opt{min-height:56px;font:700 24px Amiri,serif}
 @media(max-width:760px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:520px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}.qrow{grid-template-columns:minmax(0,1fr)}.emo{justify-self:center}.balloons{height:260px}.bal{width:31%}.bal .ball{font-size:14px;padding:6px}}
 @media(prefers-reduced-motion:reduce){.sky,.burst,.gift{display:none}.bal,.slot.next{animation:none}.door{transition:none}}
@@ -107,8 +134,20 @@ input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-ra
 </header>
 <svg class="bunting" id="bunting" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
 <main class="pad">
+  <nav class="tabs" id="tabs"><button data-t="pDoors" class="on">🚪 أَبْوَابُ الْمَهَارَاتِ</button><button data-t="pQuran">📖 حِفْظُ الْآيَاتِ</button><button data-t="pAdhkar">📿 أَذْكَارِي</button></nav>
+  <section id="pDoors">
+  <div class="dua"><b>دُعَاءُ الْبِدَايَةِ 🤲</b><span class="ayah">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</span> <span class="ref">[طه: ٢٥–٢٦]</span></div>
   <p class="hello" id="hello">خَلْفَ كُلِّ بَابٍ سُؤَالٌ وَهَدِيَّةٌ! اطْرُقِي الْبَابَ، وَأَجِيبِي، وَاجْمَعِي الْهَدَايَا الْعِشْرِينَ لِتَحْصُلِي عَلَى شَهَادَتِكِ.</p>
   <div class="doors" id="doors"></div>
+  </section>
+  <section id="pQuran" hidden>
+    <p class="hello">📖 آيَاتٌ عَنِ الْمَاءِ وَالنَّبَاتِ وَالْحَيَوَانِ وَالْجِبَالِ… اقْرَئِي، وَأَكْمِلِي، وَرَتِّبِي، لِتَحْفَظِي الْآيَةَ!</p>
+    <div class="grid2" id="verses"></div>
+  </section>
+  <section id="pAdhkar" hidden>
+    <p class="hello">📿 أَذْكَارُ يَوْمِي… اضْغَطِي الزِّرَّ الْأَخْضَرَ كُلَّمَا قُلْتِ الذِّكْرَ.</p>
+    <div class="grid2" id="adhkar"></div>
+  </section>
 </main>
 <section class="ov" id="who" aria-label="اسم الطالبة"><div class="card" style="--c:#8E5BD8;text-align:center;max-width:620px">
   <div class="emo">🚪✨</div>
@@ -207,6 +246,90 @@ const S = {
 };
 
 // ---------- state (each girl's own device)
+
+// ---------- a treasure behind every door: a dhikr or a useful tip
+const TR = [
+ ['ذِكْرٌ', 'بِسْمِ اللَّهِ', 'أَقُولُهَا قَبْلَ أَنْ أَبْدَأَ أَيَّ عَمَلٍ.'],
+ ['فَائِدَةٌ', '🌱', 'ازْرَعِي بَذْرَةً فِي كَأْسٍ، وَاسْقِيهَا، وَرَاقِبِيهَا كُلَّ يَوْمٍ.'],
+ ['ذِكْرٌ', 'سُبْحَانَ اللَّهِ', 'أَقُولُهَا عِنْدَمَا أَرَى جَمَالَ خَلْقِ اللَّهِ: الشَّمْسَ وَالْأَزْهَارَ.'],
+ ['فَائِدَةٌ', '🍎', 'كُلِي الْفَوَاكِهَ وَالْخُضَارَ كُلَّ يَوْمٍ، فَهِيَ غِذَاءٌ مُفِيدٌ لِجِسْمِكِ.'],
+ ['ذِكْرٌ', 'مَا شَاءَ اللَّهُ', 'أَقُولُهَا عِنْدَمَا يُعْجِبُنِي شَيْءٌ.'],
+ ['فَائِدَةٌ', '🐦', 'ارْحَمِي الْحَيَوَانَاتِ، وَضَعِي لِلطُّيُورِ مَاءً فِي الْحَرِّ.'],
+ ['ذِكْرٌ', 'الْحَمْدُ لِلَّهِ', 'أَقُولُهَا بَعْدَ الْأَكْلِ وَالشُّرْبِ.'],
+ ['فَائِدَةٌ', '🦋', 'لَا تُؤْذِي الْفَرَاشَاتِ وَالنَّحْلَ، فَهِيَ تُسَاعِدُ الْأَزْهَارَ.'],
+ ['ذِكْرٌ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'كَنْزٌ مِنْ كُنُوزِ الْجَنَّةِ.'],
+ ['فَائِدَةٌ', '🏡', 'حَافِظِي عَلَى نَظَافَةِ بَيْتِكِ وَمَدْرَسَتِكِ… فَهُمَا مَوْطِنُكِ!'],
+ ['ذِكْرٌ', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'أَقُولُهَا فِي الصَّبَاحِ وَالْمَسَاءِ.'],
+ ['فَائِدَةٌ', '💧', 'اشْرَبِي الْمَاءَ كُلَّ يَوْمٍ، وَلَا تُسْرِفِي فِيهِ.'],
+ ['ذِكْرٌ', 'أَسْتَغْفِرُ اللَّهَ', 'أُكْثِرُ مِنْهَا فِي كُلِّ وَقْتٍ.'],
+ ['فَائِدَةٌ', '🍞', 'لَا تَرْمِي الطَّعَامَ… خُذِي مَا يَكْفِيكِ وَاشْكُرِي اللَّهَ.'],
+ ['ذِكْرٌ', 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'أَقُولُهَا عِنْدَ الْخُرُوجِ مِنَ الْبَيْتِ.'],
+ ['آيَةٌ', '﴿أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ﴾', 'سُورَةُ الْغَاشِيَةِ: ١٧ · الْجَمَلُ آيَةٌ مِنْ آيَاتِ اللَّهِ.'],
+ ['ذِكْرٌ', 'اللَّهُمَّ صَيِّبًا نَافِعًا', 'أَقُولُهَا عِنْدَ نُزُولِ الْمَطَرِ 🌧️'],
+ ['فَائِدَةٌ', '🧣', 'الْبَسِي مَلَابِسَ دَافِئَةً فِي الْبَرْدِ، كَمَا يَحْمِي الْفَرْوُ حَيَوَانَاتِ الْقُطْبِ.'],
+ ['ذِكْرٌ', 'اللَّهُ أَكْبَرُ', 'أَقُولُهَا عِنْدَمَا أَصْعَدُ مَكَانًا عَالِيًا ⛰️'],
+ ['فَائِدَةٌ', '🌳', 'حَافِظِي عَلَى التُّرْبَةِ وَالْأَشْجَارِ، وَلَا تَرْمِي النُّفَايَاتِ عَلَى الْأَرْضِ.']
+];
+// ---------- verses to memorise (each linked to a science skill)
+const V = [
+ {s: 'طه', p: [['رَبِّ اشْرَحْ لِي صَدْرِي', '٢٥'], ['وَيَسِّرْ لِي أَمْرِي', '٢٦']], h: 'صَدْرِي', lk: 'دُعَاءٌ قَبْلَ التَّعَلُّمِ'},
+ {s: 'طه', p: [['وَقُل رَّبِّ زِدْنِي عِلْمًا', '١١٤']], h: 'عِلْمًا', lk: 'دُعَاءُ طَالِبَةِ الْعِلْمِ', part: 1},
+ {s: 'الْأَنْبِيَاءِ', p: [['وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ', '٣٠']], h: 'الْمَاءِ', lk: 'حَاجَاتُ الْمَخْلُوقَاتِ الْحَيَّةِ', part: 1},
+ {s: 'النُّورِ', p: [['وَاللَّهُ خَلَقَ كُلَّ دَابَّةٍ مِّن مَّاءٍ', '٤٥']], h: 'دَابَّةٍ', lk: 'الْحَيَوَانَاتُ', part: 1},
+ {s: 'النَّبَإِ', p: [['أَلَمْ نَجْعَلِ الْأَرْضَ مِهَادًا', '٦'], ['وَالْجِبَالَ أَوْتَادًا', '٧']], h: 'أَوْتَادًا', lk: 'أَشْكَالُ سَطْحِ الْأَرْضِ'},
+ {s: 'النَّبَإِ', p: [['وَأَنزَلْنَا مِنَ الْمُعْصِرَاتِ مَاءً ثَجَّاجًا', '١٤'], ['لِّنُخْرِجَ بِهِ حَبًّا وَنَبَاتًا', '١٥'], ['وَجَنَّاتٍ أَلْفَافًا', '١٦']], h: 'وَنَبَاتًا', lk: 'النَّبَاتُ يَحْتَاجُ إِلَى الْمَاءِ'},
+ {s: 'الْغَاشِيَةِ', p: [['أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ', '١٧']], h: 'الْإِبِلِ', lk: 'الْجَمَلُ وَمَوْطِنُهُ'},
+ {s: 'النَّحْلِ', p: [['وَأَوْحَىٰ رَبُّكَ إِلَى النَّحْلِ أَنِ اتَّخِذِي مِنَ الْجِبَالِ بُيُوتًا وَمِنَ الشَّجَرِ وَمِمَّا يَعْرِشُونَ', '٦٨']], h: 'النَّحْلِ', lk: 'مَوْطِنُ النَّحْلِ'}
+];
+// ---------- my daily adhkar
+const ADH = [
+ {t: 'بِسْمِ اللَّهِ', w: 'قَبْلَ الْأَكْلِ وَقَبْلَ كُلِّ عَمَلٍ 🍽️', c: 1},
+ {t: 'الْحَمْدُ لِلَّهِ', w: 'بَعْدَ الْأَكْلِ وَالشُّرْبِ، وَعِنْدَ الْعُطَاسِ 🤧', c: 1},
+ {t: 'الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ', w: 'عِنْدَ الِاسْتِيقَاظِ مِنَ النَّوْمِ ☀️', c: 1},
+ {t: 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', w: 'عِنْدَ الْخُرُوجِ مِنَ الْبَيْتِ 🚪', c: 1},
+ {t: 'رَبِّ زِدْنِي عِلْمًا', w: 'قَبْلَ الْمُذَاكَرَةِ 📚', c: 1},
+ {t: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', w: 'فِي الصَّبَاحِ وَالْمَسَاءِ، مِئَةَ مَرَّةٍ 🌅', c: 100},
+ {t: 'سُبْحَانَ اللَّهِ', w: 'بَعْدَ الصَّلَاةِ ٣٣ مَرَّةً، ثُمَّ الْحَمْدُ لِلَّهِ ٣٣، ثُمَّ اللَّهُ أَكْبَرُ ٣٣ 🕌', c: 33},
+ {t: 'اللَّهُمَّ صَيِّبًا نَافِعًا', w: 'عِنْدَ نُزُولِ الْمَطَرِ 🌧️', c: 1},
+ {t: 'مَا شَاءَ اللَّهُ', w: 'عِنْدَمَا يُعْجِبُنِي شَيْءٌ 🌸', c: 1},
+ {t: 'أَسْتَغْفِرُ اللَّهَ', w: 'أُكْثِرُ مِنْهَا فِي كُلِّ وَقْتٍ 💚', c: 1},
+ {t: 'بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا', w: 'قَبْلَ النَّوْمِ 🌙', c: 1}
+];
+const ayahHtml = (v, hide) => `<span class="ayah">﴿${v.p.map(([a, n]) => (hide ? a.split(' ').map(w => w === v.h ? '<span class="blank">' + w + '</span>' : w).join(' ') : a) + ` <span class="an">(${n})</span>`).join(' ')}﴾</span>`;
+const vref = v => `سُورَةُ ${v.s}${v.part ? ' · مِنَ الْآيَةِ' : ''}`;
+function verses() {
+  const mem = st.mem || [];
+  $('verses').innerHTML = V.map((v, i) => `<div class="vc ${mem.includes(i) ? 'ok' : ''}"><span class="lk">🔬 ${v.lk}</span>${ayahHtml(v)}<span class="ref">${vref(v)}</span>
+    ${mem.includes(i) ? '<span class="st">⭐ حَفِظْتُهَا!</span>' : ''}<button class="btn" data-v="${i}" style="justify-self:center">${mem.includes(i) ? 'أُرَاجِعُهَا' : 'احْفَظِيهَا'}</button></div>`).join('');
+}
+function adhkar() {
+  $('adhkar').innerHTML = ADH.map((a, i) => `<div class="vc" id="ad${i}"><span class="adh">${a.t}</span><span class="when">${a.w}</span>
+    <div class="cnt"><button data-a="${i}" aria-label="قلتُ الذكر">📿</button><span id="ac${i}">٠ / ${AR(a.c)}</span></div></div>`).join('');
+}
+const AC = {};
+$('adhkar').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const i = +b.dataset.a, a = ADH[i];
+  AC[i] = Math.min(a.c, (AC[i] || 0) + 1); $('ac' + i).textContent = AR(AC[i]) + ' / ' + AR(a.c); S.tap();
+  if (AC[i] === a.c) { $('ad' + i).classList.add('ok'); S.good(); confetti(30); setTimeout(() => { AC[i] = 0; }, 400); } });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; S.tap();
+  for (const x of $('tabs').children) x.classList.toggle('on', x === b);
+  for (const id of ['pDoors', 'pQuran', 'pAdhkar']) $(id).hidden = id !== b.dataset.t; });
+let mv = null;
+$('verses').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) memo(+b.dataset.v, 0); });
+function memo(i, step) {
+  const v = V[i]; mv = {i, step, reads: 0, picked: 0};
+  $('card').style.setProperty('--c', '#2FBF97'); $('ov').hidden = false;
+  const dots = `<div class="steps3">${[0, 1, 2].map(k => `<i class="${k <= step ? 'on' : ''}"></i>`).join('')}</div>`;
+  const head = `<div class="top"><span class="chip">📖 ${vref(v)}</span><span class="kind">${['١) اقْرَئِي وَكَرِّرِي', '٢) أَكْمِلِي الْكَلِمَةَ', '٣) رَتِّبِي الْكَلِمَاتِ'][step]}</span></div>${dots}`;
+  let body = '';
+  if (step === 0) body = `<div style="text-align:center">${ayahHtml(v)}<p class="when">اقْرَئِي الْآيَةَ ثَلَاثَ مَرَّاتٍ، وَاضْغَطِي الزِّرَّ بَعْدَ كُلِّ مَرَّةٍ.</p>
+    <div class="cnt"><button id="read" aria-label="قرأتها">📖</button><span id="rc">٠ / ٣</span></div></div>`;
+  else if (step === 1) { const others = V.filter((_, k) => k !== i).map(x => x.h).filter(w => w !== v.h); const opts = [v.h, others[(i * 3) % others.length], others[(i * 5 + 2) % others.length]].filter((w, k, a) => a.indexOf(w) === k);
+    body = `<div style="text-align:center">${ayahHtml(v, true)}<p class="when">مَا الْكَلِمَةُ النَّاقِصَةُ؟</p><div class="words">${mix(opts.length).map(k => `<button class="opt" data-w="${opts[k]}">${opts[k]}</button>`).join('')}</div></div>`; }
+  else { const words = v.p.map(x => x[0]).join(' ').split(' ').slice(0, 8);
+    mv.words = words; body = `<p class="when" style="text-align:center">${words.length < v.p.map(x => x[0]).join(' ').split(' ').length ? 'رَتِّبِي أَوَّلَ الْآيَةِ:' : 'رَتِّبِي كَلِمَاتِ الْآيَةِ:'}</p><div class="wseq" id="wseq"></div><div class="words">${mix(words.length).map(k => `<button class="opt" data-r="${words[k]}">${words[k]}</button>`).join('')}</div>`; }
+  $('card').innerHTML = head + body + `<div id="msg"></div><div class="foot"><button class="btn" id="vnx" hidden>${step < 2 ? 'الْخُطْوَةُ التَّالِيَةُ' : 'حَفِظْتُهَا! ⭐'}</button><button class="btn ghost" id="vcl">إِغْلَاقٌ</button></div>`;
+}
+function memoOk() { S.good(); confetti(30); $('msg').innerHTML = `<div class="msg good">${CHEERS[Math.floor(Math.random() * CHEERS.length)]} ✓</div>`; $('vnx').hidden = false; }
 const KEY = 'skills-doors-v1';
 let st = {name: '', done: []}, cur = null;
 try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.done)) st = v; } catch (e) {}
@@ -247,6 +370,7 @@ $('doors').addEventListener('click', e => {
 });
 
 function ask(i) {
+  mv = null;
   const q = Q[i]; cur = {i, picked: [], done: false};
   $('card').style.setProperty('--c', COL[i % COL.length]); $('ov').hidden = false;
   const kinds = {mc: 'اخْتَارِي الْإِجَابَةَ الصَّحِيحَةَ', tf: 'صَحٌّ أَمْ خَطَأٌ؟', bal: 'فَرْقِعِي الْبَالُونَ الصَّحِيحَ', order: 'رَتِّبِي بِالضَّغْطِ'};
@@ -270,6 +394,7 @@ function prize() {
   S.prize(); confetti(90); gifts(4);
   $('card').innerHTML = `<div class="reveal">${sticker(i)}<h2>هَدِيَّتُكِ: ${PRIZE[i % 10]}!</h2>
     <p style="font:700 20px Tajawal">فَتَحْتِ بَابَ مَهَارَةِ: ${Q[i].n}</p>
+    <div class="treasure"><b>🎁 كَنْزُ الْبَابِ: ${TR[i][0]}</b><div class="${TR[i][0] === 'فَائِدَةٌ' ? 'emo' : 'adh'}" style="${TR[i][0] === 'فَائِدَةٌ' ? 'font-size:46px' : ''}">${TR[i][1]}</div><div class="when" style="color:#3A2340">${TR[i][2]}</div></div>
     <p style="font:800 22px 'Baloo Bhaijaan 2'">${AR(st.done.length)} مِنْ ${AR(Q.length)} بَابًا 🚪</p>
     <div class="foot" style="justify-content:center"><button class="btn" id="back">${st.done.length === Q.length ? 'الْمُفَاجَأَةُ الْكُبْرَى!' : 'الْبَابُ التَّالِي'}</button></div></div>`;
   doors();
@@ -282,7 +407,7 @@ function finale() {
     <p style="font:700 21px Tajawal;margin:4px 0">تَشْهَدُ مُعَلِّمَةُ الْعُلُومِ بِأَنَّ الطَّالِبَةَ</p>
     <p style="font:800 clamp(32px,5vw,48px)/1.2 'Baloo Bhaijaan 2';color:#E85A8B;margin:6px 0;border-bottom:3px dashed #FFC93C;display:inline-block;padding:0 24px">${esc(st.name)}</p>
     <p style="font:700 20px Tajawal">فَتَحَتِ الْأَبْوَابَ الْعِشْرِينَ، وَأَجَابَتْ عَنْ أَسْئِلَةِ مَهَارَاتِ الْعُلُومِ لِلْفَتْرَتَيْنِ الْأُولَى وَالثَّانِيَةِ.</p>
-    <div class="row">${Q.map((_, i) => sticker(i)).join('')}</div>
+    ${(st.mem || []).length ? `<p style="font:700 20px Tajawal;color:#1E8C6C">وَحَفِظَتْ ${AR(st.mem.length)} مِنْ ${AR(V.length)} آيَاتٍ 📖⭐</p>` : ''}<div class="row">${Q.map((_, i) => sticker(i)).join('')}</div>
     <p style="font:800 22px 'Baloo Bhaijaan 2'">أَحْسَنْتِ يَا بَطَلَةَ الْعُلُومِ! 🌟</p>
     <p style="font:700 16px Tajawal">${date} · الصَّفُّ الثَّانِي · مُعَلِّمَتُكِ: أ/ شامه البقمي</p>
     <p style="font:500 14px Tajawal;margin:0">صَوِّرِي الشَّهَادَةَ وَأَرْسِلِيهَا لِمُعَلِّمَتِكِ!</p>
@@ -290,6 +415,15 @@ function finale() {
   $('ov').hidden = false;
 }
 $('card').addEventListener('click', e => {
+  if (mv) {
+    if (e.target.closest('#vcl')) { mv = null; $('ov').hidden = true; return; }
+    if (e.target.closest('#vnx')) { if (mv.step < 2) memo(mv.i, mv.step + 1); else { st.mem = st.mem || []; if (!st.mem.includes(mv.i)) st.mem.push(mv.i); save(); S.prize(); confetti(100); gifts(3);
+      $('card').innerHTML = `<div class="reveal"><div class="emo">📖⭐</div><h2>أَحْسَنْتِ يَا حَافِظَةَ الْقُرْآنِ!</h2>${ayahHtml(V[mv.i])}<p class="ref">${vref(V[mv.i])}</p><div class="foot" style="justify-content:center"><button class="btn" id="vcl">آيَةٌ أُخْرَى</button></div></div>`; verses(); } return; }
+    if (e.target.closest('#read')) { if (mv.reads < 3) { mv.reads++; $('rc').textContent = AR(mv.reads) + ' / ٣'; S.tap(); if (mv.reads === 3) memoOk(); } return; }
+    const w = e.target.closest('[data-w]'); if (w) { if (w.dataset.w === V[mv.i].h) { w.classList.add('right'); $('card').querySelector('.blank').style.color = 'inherit'; memoOk(); } else { w.classList.add('wrong'); S.oops(); setTimeout(() => w.classList.remove('wrong'), 450); } return; }
+    const r = e.target.closest('[data-r]'); if (r && !r.classList.contains('used')) { if (r.dataset.r === mv.words[mv.picked]) { mv.picked++; r.classList.add('used'); S.tap(); $('wseq').insertAdjacentHTML('beforeend', `<span>${r.dataset.r}</span>`); if (mv.picked === mv.words.length) memoOk(); } else { r.classList.add('wrong'); S.oops(); setTimeout(() => r.classList.remove('wrong'), 450); } }
+    return;
+  }
   if (e.target.closest('#cl')) { $('ov').hidden = true; doors(); return; }
   if (e.target.closest('#back')) { if (st.done.length === Q.length) finale(); else $('ov').hidden = true; return; }
   if (e.target.closest('#nx')) { if (st.done.includes(cur.i)) { $('ov').hidden = true; } else prize(); return; }
@@ -314,7 +448,7 @@ const hello = () => { $('hello').textContent = 'أَهْلًا يَا ' + st.nam
 $('nmgo').addEventListener('click', () => { const v = $('nm').value.trim(); if (!v) { $('nmw').textContent = 'اكْتُبِي اسْمَكِ أَوَّلًا 🌸'; return; }
   st.name = v; save(); $('who').hidden = true; hello(); S.prize(); confetti(80); gifts(3); });
 $('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('nmgo').click(); });
-sky(); doors();
+sky(); doors(); verses(); adhkar();
 if (st.name) { $('who').hidden = true; hello(); }
 }
 </script>
