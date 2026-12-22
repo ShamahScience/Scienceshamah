@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أبواب المهارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Grade 2 science: twenty doors, one skill question behind each, from the first skill of period one to the last of period two.
+   A door opens with a swing; a right answer leaves it open with a prize behind it, claps and balloons; twenty doors = certificate.
+   Sounds are claps, pops and knocks only (no music). No student names are stored here: each girl types her own on her device. */
+:root{color-scheme:light;--ink:#3A2340;--pink:#E85A8B;--purple:#8E5BD8;--sky:#3DA5E8;--sun:#FFC93C;--mint:#2FBF97;--ok:#22A06B;--bad:#E5484D;--wall:#FDEBD3}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#FDEBD3;color:var(--ink)}
+body{font:17px/1.5 Tajawal,system-ui,sans-serif;direction:rtl;overflow-x:clip;min-height:100vh;
+  background:repeating-linear-gradient(90deg,#FDEBD3 0 60px,#FBE3C6 60px 120px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+.pad{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{position:relative;z-index:2;background:linear-gradient(#8E5BD8,#6E3FC0);color:#fff;padding-block:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;box-shadow:0 6px 0 #5A2FA3}
+h1{margin:0;font:800 clamp(30px,4.4vw,50px)/1.05 'Baloo Bhaijaan 2',sans-serif}
+.sub{margin:2px 0 0;font-size:15px;opacity:.92}
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.count{background:#fff;color:var(--ink);border-radius:99px;padding:4px 14px;font:800 18px 'Baloo Bhaijaan 2'}
+.hbtn{background:#ffffff26;border:2px solid #ffffff66;border-radius:99px;padding:4px 14px;font-weight:700;color:#fff}
+.sig{background:#fff;color:var(--purple);border-radius:99px;padding:3px 14px;font:700 15px Tajawal}
+.bunting{display:block;width:100%;height:34px}
+main{position:relative;z-index:1;padding-block:8px 40px}
+.hello{max-width:1100px;margin:6px auto 14px;text-align:center;font:800 clamp(19px,2.2vw,26px)/1.4 'Baloo Bhaijaan 2'}
+.doors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.8vw,22px);max-width:1100px;margin:0 auto}
+.slot{position:relative;aspect-ratio:3/4.2;perspective:900px;border-radius:14px 14px 6px 6px;background:#3A2340;box-shadow:0 0 0 6px #fff,0 8px 0 6px #E8CFA9}
+.behind{position:absolute;inset:6px;border-radius:10px 10px 4px 4px;background:radial-gradient(circle at 50% 40%,#FFF7D6,#FFE08A);display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:6px}
+.behind svg{width:62%}
+.behind b{font:800 clamp(12px,1.4vw,16px)/1.2 'Baloo Bhaijaan 2'}
+.door{position:absolute;inset:6px;border-radius:10px 10px 4px 4px;transform-origin:right center;transition:transform .9s cubic-bezier(.3,.7,.3,1);display:grid;align-content:space-between;justify-items:center;padding:12% 8% 10%;
+  background:linear-gradient(90deg,#0000 0 49%,#0000001a 49% 51%,#0000 51%),var(--c);box-shadow:inset 0 0 0 4px #ffffff40}
+.door::before,.door::after{content:"";position:absolute;left:14%;right:14%;border:3px solid #ffffff55;border-radius:8px}
+.door::before{top:9%;height:32%}.door::after{bottom:8%;height:38%}
+.door .no{position:relative;z-index:1;width:clamp(36px,4.4vw,52px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font:800 clamp(20px,2.4vw,28px) 'Baloo Bhaijaan 2';box-shadow:0 3px 0 #0002}
+.door .nm{position:relative;z-index:1;background:#fff;border-radius:10px;padding:2px 6px;font:800 clamp(11px,1.25vw,15px)/1.25 'Baloo Bhaijaan 2';text-align:center}
+.door .knob{position:absolute;left:10%;top:52%;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3B0,#D99A00);box-shadow:0 2px 0 #0003}
+.slot:hover .door{transform:rotateY(-14deg)}
+.slot.open .door{transform:rotateY(-108deg)}
+.slot.next{animation:glow 1.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px #FFC93C,0 8px 0 6px #E8CFA9,0 0 26px 6px #FFC93C}}
+.per{grid-column:1/-1;text-align:center;font:800 clamp(22px,2.8vw,32px)/1.2 'Baloo Bhaijaan 2';background:#fff;border:3px dashed var(--purple);border-radius:18px;padding:4px 12px;margin-top:6px}
+.ov{position:fixed;inset:0;z-index:5;background:#3a234099;display:grid;place-items:center;padding:14px}
+.card{width:min(980px,100%);max-height:calc(100% - 6px);overflow:auto;background:#fff;border-radius:28px;border:7px solid var(--c,var(--pink));padding:clamp(16px,3vw,32px);position:relative;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.chip{border-radius:99px;padding:4px 14px;font:700 16px Tajawal;color:#fff;background:var(--c,var(--pink))}
+.kind{font:700 15px Tajawal;color:#7a6680}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.q{font:800 clamp(24px,3.3vw,38px)/1.3 'Baloo Bhaijaan 2',sans-serif;margin:10px 0 16px}
+.emo{font-size:clamp(56px,8vw,92px);line-height:1}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.opt{min-height:74px;border-radius:18px;background:#FFF7FB;border:4px solid #f0d5e3;box-shadow:0 4px 0 #f0d5e3;font:700 clamp(19px,2.2vw,25px)/1.3 'Baloo Bhaijaan 2',sans-serif;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:center;position:relative}
+.opt i{font-style:normal;font-size:1.7em;line-height:1}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #f0d5e3}
+.opt.right{background:#E3F8EC;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{background:#FDE7E8;border-color:var(--bad);animation:shake .4s}
+.opt.used{opacity:.45;pointer-events:none}
+.opt .tag{position:absolute;top:-12px;right:-8px;width:34px;height:34px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font:800 18px 'Baloo Bhaijaan 2'}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.seq span{min-width:110px;min-height:54px;border-radius:14px;border:3px dashed #d9c3dc;display:grid;place-items:center;font:800 20px 'Baloo Bhaijaan 2';padding:4px 10px}
+.seq span.f{border-style:solid;border-color:var(--ok);background:#E3F8EC}
+.balloons{position:relative;height:clamp(240px,34vh,300px);margin-top:10px}
+.bal{position:absolute;bottom:0;width:min(27%,170px);display:grid;justify-items:center;animation:float 3s ease-in-out infinite}
+.bal .ball{width:100%;aspect-ratio:.82;border-radius:50% 50% 46% 46%;display:grid;place-items:center;color:#fff;font:800 clamp(16px,2.2vw,23px)/1.2 'Baloo Bhaijaan 2';padding:10px;text-align:center;box-shadow:inset -10px -12px 0 #0000001f}
+.bal .str{width:2px;height:40px;background:#9a8aa0}
+.bal.gone{animation:boom .35s forwards}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes boom{to{transform:scale(1.5);opacity:0}}
+.msg{margin-top:14px;border-radius:16px;padding:10px 14px;font:800 clamp(19px,2.2vw,24px) 'Baloo Bhaijaan 2';text-align:center;color:#fff}
+.good{background:var(--ok)}.try{background:#F28C28}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.btn{background:var(--sun);color:var(--ink);border-radius:99px;padding:10px 26px;font:800 clamp(18px,2vw,22px) 'Baloo Bhaijaan 2';box-shadow:0 5px 0 #D99A00}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #D99A00}
+.btn.ghost{background:#f3e9f4;box-shadow:0 5px 0 #d9c3dc}
+.reveal{text-align:center}
+.reveal svg{width:min(170px,40vw)}
+.reveal h2{font:800 clamp(28px,4vw,44px)/1.2 'Baloo Bhaijaan 2';margin:6px 0;color:var(--c)}
+.cert{border:6px double var(--pink);border-radius:26px;padding:clamp(16px,3vw,30px);background:#FFFBFD;text-align:center}
+.cert h2{font:800 clamp(34px,6vw,60px)/1.1 'Baloo Bhaijaan 2';margin:6px 0;color:var(--purple)}
+.cert .row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0}.cert .row svg{width:40px;height:40px}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bl{position:absolute;bottom:-160px;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-130vh)}}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.gift{position:fixed;z-index:10;bottom:-200px;pointer-events:none;animation:up 4.5s ease-out forwards;width:110px}
+@keyframes up{to{transform:translateY(-125vh) rotate(-8deg)}}
+input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-radius:16px;text-align:center;width:100%}
+@media(max-width:760px){.doors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.doors{grid-template-columns:repeat(3,minmax(0,1fr))}.qrow{grid-template-columns:minmax(0,1fr)}.emo{justify-self:center}.balloons{height:260px}.bal{width:31%}.bal .ball{font-size:14px;padding:6px}}
+@media(prefers-reduced-motion:reduce){.sky,.burst,.gift{display:none}.bal,.slot.next{animation:none}.door{transition:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky"></div>
+<header class="pad">
+  <div><h1>أَبْوَابُ الْمَهَارَاتِ 🚪</h1><p class="sub">العلوم · الصف الثاني · عشرون سؤالًا من أول مهارة إلى آخر مهارة</p></div>
+  <div class="hbar"><span class="count" id="count">٠ / ٢٠</span><button class="hbtn" id="mute" aria-pressed="false">الْأَصْوَاتُ: تَعْمَلُ</button><button class="hbtn" id="reset">مِنَ الْبِدَايَةِ</button><span class="sig">أ/ شامه البقمي</span></div>
+</header>
+<svg class="bunting" id="bunting" viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"></svg>
+<main class="pad">
+  <p class="hello" id="hello">خَلْفَ كُلِّ بَابٍ سُؤَالٌ وَهَدِيَّةٌ! اطْرُقِي الْبَابَ، وَأَجِيبِي، وَاجْمَعِي الْهَدَايَا الْعِشْرِينَ لِتَحْصُلِي عَلَى شَهَادَتِكِ.</p>
+  <div class="doors" id="doors"></div>
+</main>
+<section class="ov" id="who" aria-label="اسم الطالبة"><div class="card" style="--c:#8E5BD8;text-align:center;max-width:620px">
+  <div class="emo">🚪✨</div>
+  <h2 style="margin:6px 0 0;font:800 clamp(28px,4vw,42px)/1.2 'Baloo Bhaijaan 2'">أَهْلًا يَا عَالِمَةُ!</h2>
+  <p style="font:700 20px Tajawal;margin:8px 0 14px">اكْتُبِي اسْمَكِ لِيَظْهَرَ عَلَى شَهَادَتِكِ</p>
+  <input id="nm" maxlength="30" autocomplete="off" placeholder="اسْمُكِ هُنَا">
+  <p id="nmw" style="color:#E5484D;font:700 16px Tajawal;min-height:22px;margin:6px 0"></p>
+  <button class="btn" id="nmgo">افْتَحِي الْأَبْوَابَ</button></div></section>
+<div class="ov" id="ov" hidden><div class="card" id="card"></div></div>
+<div class="burst" id="burst"></div>
+<script>
+{
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const $ = id => document.getElementById(id);
+const COL = ['#E85A8B', '#8E5BD8', '#3DA5E8', '#F2A21B', '#2FBF97', '#F2709C', '#6C63FF', '#20A4B8', '#F28C28', '#C2568A'];
+const SPLIT = 9;
+// twenty questions: the first nine are period one, the last eleven period two
+const Q = [
+ {n: 'الطَّرِيقَةُ الْعِلْمِيَّةُ', k: 'mc', e: '👀', q: 'أَوَّلُ خُطْوَةٍ فِي الطَّرِيقَةِ الْعِلْمِيَّةِ أَنْ:', o: ['أُلَاحِظَ', 'أَنَامَ', 'أَلْعَبَ'], a: 0},
+ {n: 'النَّبَاتَاتُ مَخْلُوقَاتٌ حَيَّةٌ', k: 'tf', e: '🌻', q: 'النَّبَاتُ مَخْلُوقٌ حَيٌّ يَنْمُو وَيَتَغَيَّرُ.', a: 0},
+ {n: 'حَاجَاتُ النَّبَاتِ', k: 'bal', e: '☀️', q: 'فَرْقِعِي بَالُونَ: يَحْتَاجُهُ النَّبَاتُ لِيَصْنَعَ غِذَاءَهُ', o: ['ضَوْءُ الشَّمْسِ', 'الْحَلْوَى', 'الظَّلَامُ'], a: 0},
+ {n: 'الْبَذْرَةُ', k: 'mc', e: '🌱', q: 'تَنْمُو النَّبْتَةُ الْجَدِيدَةُ مِنَ:', o: [['الْبَذْرَةِ', '🫘'], ['الصَّخْرَةِ', '🪨'], ['الْغَيْمَةِ', '☁️']], a: 0},
+ {n: 'دَوْرَةُ حَيَاةِ النَّبَاتِ', k: 'order', q: 'رَتِّبِي دَوْرَةَ حَيَاةِ النَّبَاتِ: اضْغَطِي الْبِدَايَةَ أَوَّلًا', o: [['نَبَاتٌ بَالِغٌ', '🪴'], ['بَذْرَةٌ', '🫘'], ['أَزْهَارٌ', '🌸'], ['نَبْتَةٌ صَغِيرَةٌ', '🌱']], a: [1, 3, 0, 2]},
+ {n: 'تَصْنِيفُ الْحَيَوَانَاتِ', k: 'mc', e: '🐦', q: 'حَيَوَانٌ يُغَطِّي جِسْمَهُ الرِّيشُ وَلَهُ جَنَاحَانِ، هُوَ مِنَ:', o: [['الطُّيُورِ', '🐦'], ['الْأَسْمَاكِ', '🐟'], ['الثَّدْيِيَّاتِ', '🐄']], a: 0},
+ {n: 'دَوْرَةُ حَيَاةِ الدَّجَاجَةِ', k: 'order', q: 'رَتِّبِي دَوْرَةَ حَيَاةِ الدَّجَاجَةِ: اضْغَطِي الْبِدَايَةَ أَوَّلًا', o: [['كَتْكُوتٌ', '🐥'], ['بَيْضَةٌ', '🥚'], ['دَجَاجَةٌ', '🐔']], a: [1, 0, 2]},
+ {n: 'دَوْرَةُ حَيَاةِ الْفَرَاشَةِ', k: 'order', q: 'رَتِّبِي دَوْرَةَ حَيَاةِ الْفَرَاشَةِ: اضْغَطِي الْبِدَايَةَ أَوَّلًا', o: [['يَرَقَةٌ', '🐛'], ['فَرَاشَةٌ', '🦋'], ['بَيْضَةٌ', '🥚'], ['عَذْرَاءُ', '🟢']], a: [2, 0, 3, 1]},
+ {n: 'أُقَارِنُ دَوْرَتَيِ الْحَيَاةِ', k: 'tf', e: '🥚', q: 'تَبْدَأُ دَوْرَةُ حَيَاةِ الدَّجَاجَةِ وَدَوْرَةُ حَيَاةِ الْفَرَاشَةِ بِالْبَيْضَةِ.', a: 0},
+ {n: 'الْمَوْطِنُ', k: 'mc', e: '🏞️', q: 'الْمَكَانُ الَّذِي يَعِيشُ فِيهِ الْمَخْلُوقُ الْحَيُّ وَيَحْصُلُ مِنْهُ عَلَى حَاجَاتِهِ يُسَمَّى:', o: ['الْغِذَاءَ', 'الْمَوْطِنَ', 'الْهَوَاءَ'], a: 1},
+ {n: 'كُلُّ مَخْلُوقٍ وَمَوْطِنُهُ', k: 'mc', e: '🦆', q: 'أَيْنَ تَعِيشُ الْبَطَّةُ؟', o: [['الْبُحَيْرَةُ', '🏞️'], ['الصَّحْرَاءُ', '🏜️'], ['الْمِنْطَقَةُ الْقُطْبِيَّةُ', '🧊']], a: 0},
+ {n: 'حَاجَاتُ الْمَخْلُوقَاتِ', k: 'tf', e: '💧', q: 'لَا تَحْتَاجُ الْمَخْلُوقَاتُ الْحَيَّةُ إِلَى الْمَاءِ لِتَعِيشَ.', a: 1},
+ {n: 'الْمُنْتِجُ وَالْمُسْتَهْلِكُ', k: 'bal', e: '🌿', q: 'فَرْقِعِي بَالُونَ: الْمَخْلُوقُ الْحَيُّ الَّذِي يَصْنَعُ غِذَاءَهُ بِنَفْسِهِ', o: ['الْمُسْتَهْلِكُ', 'الْمُنْتِجُ', 'السِّلْسِلَةُ الْغِذَائِيَّةُ'], a: 1},
+ {n: 'السِّلْسِلَةُ الْغِذَائِيَّةُ', k: 'order', q: 'رَتِّبِي السِّلْسِلَةَ الْغِذَائِيَّةَ: مَنْ يُؤْكَلُ أَوَّلًا ثُمَّ مَنْ يَأْكُلُهُ', o: [['جَرَادَةٌ', '🦗'], ['ثُعْبَانٌ', '🐍'], ['عُشْبٌ', '🌾'], ['ضِفْدَعٌ', '🐸']], a: [2, 0, 3, 1]},
+ {n: 'الْمُفْتَرِسُ وَالْفَرِيسَةُ', k: 'bal', e: '🦁', q: 'فَرْقِعِي بَالُونَ: حَيَوَانٌ يَصْطَادُ حَيَوَانَاتٍ أُخْرَى وَيَأْكُلُهَا', o: ['الْفَرِيسَةُ', 'الْمُفْتَرِسُ', 'الْمُنْتِجُ'], a: 1},
+ {n: 'حَيَوَانَاتٌ وَمَوَاطِنُ', k: 'mc', e: '🐪', q: 'مَا الَّذِي يُسَاعِدُ الْجَمَلَ عَلَى السَّيْرِ فَوْقَ الرِّمَالِ؟', o: ['الْأَجْنِحَةُ', 'الزَّعَانِفُ', 'الْأَقْدَامُ الْعَرِيضَةُ'], a: 2},
+ {n: 'الْغَابَاتُ', k: 'mc', e: '🍂', q: 'مَاذَا يَحْدُثُ لِمُعْظَمِ أَشْجَارِ الْغَابَاتِ فِي فَصْلِ الْخَرِيفِ؟', o: ['تَعِيشُ فِي الْمَاءِ', 'يَتَغَيَّرُ لَوْنُ أَوْرَاقِهَا وَتَتَسَاقَطُ', 'تَنْمُو بِلَا أَوْرَاقٍ'], a: 1},
+ {n: 'أَصِفُ الْمَوَاطِنَ', k: 'mc', e: '🧊', q: 'مِنْطَقَةٌ شَدِيدَةُ الْبُرُودَةِ:', o: [['الصَّحْرَاءُ الْحَارَّةُ', '🏜️'], ['الْغَابَةُ الْمَطِيرَةُ', '🌧️'], ['الْمِنْطَقَةُ الْقُطْبِيَّةُ', '🐧']], a: 2},
+ {n: 'أَشْكَالُ سَطْحِ الْأَرْضِ', k: 'bal', e: '⛰️', q: 'فَرْقِعِي بَالُونَ: أَرْضٌ مُرْتَفِعَةٌ وَلَهَا قِمَّةٌ', o: ['السَّهْلُ', 'الْوَادِي', 'الْجَبَلُ'], a: 2},
+ {n: 'الْمَاءُ وَالصُّخُورُ وَالتُّرْبَةُ', k: 'mc', e: '🪱', q: 'الدُّبَالُ تُرْبَةٌ تَحْوِي الْكَثِيرَ مِنْ:', o: ['بَقَايَا النَّبَاتَاتِ وَالْحَيَوَانَاتِ الْمُتَحَلِّلَةِ', 'الْحَصَى الْكَبِيرِ', 'الْمِلْحِ'], a: 0}
+];
+const CHEERS = ['أَحْسَنْتِ!', 'رَائِعٌ!', 'مُمْتَازٌ!', 'بُرَافُو!', 'يَا سَلَامُ! 🌟', 'عَالِمَةٌ ذَكِيَّةٌ!'];
+const PRIZE = ['نَجْمَةٌ', 'قَلْبٌ', 'تَاجٌ', 'وَرْدَةٌ', 'مِيدَالِيَّةٌ', 'قَوْسُ قُزَحٍ', 'فَرَاشَةٌ', 'قَمَرٌ', 'كَأْسٌ', 'بَالُونٌ'];
+function sticker(k) {
+  const s = ['<path d="M50 8l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#FFC93C" stroke="#D99A00" stroke-width="4"/>',
+    '<path d="M50 86C18 64 8 46 14 30c6-16 28-18 36-2 8-16 30-14 36 2 6 16-4 34-36 56z" fill="#F2709C" stroke="#C9446F" stroke-width="4"/>',
+    '<path d="M14 72L20 28l18 20 12-30 12 30 18-20 6 44z" fill="#FFC93C" stroke="#D99A00" stroke-width="4"/><circle cx="50" cy="16" r="6" fill="#E85A8B"/><rect x="14" y="72" width="72" height="10" rx="4" fill="#F2A900"/>',
+    '<g fill="#F28CB8" stroke="#C9446F" stroke-width="3">' + [0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="28" rx="14" ry="20" transform="rotate(${a} 50 50)"/>`).join('') + '</g><circle cx="50" cy="50" r="12" fill="#FFC93C"/>',
+    '<path d="M34 6h12l8 30h-12zM66 6H54l-8 30h12z" fill="#3DA5E8"/><circle cx="50" cy="62" r="28" fill="#FFC93C" stroke="#D99A00" stroke-width="4"/><path d="M50 46l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fff"/>',
+    ['#E5484D', '#F28C28', '#FFC93C', '#2FBF97', '#3DA5E8', '#8E5BD8'].map((c, i) => `<path d="M${8 + i * 6} 78a${42 - i * 6} ${42 - i * 6} 0 0 1 ${84 - i * 12} 0" fill="none" stroke="${c}" stroke-width="6"/>`).join(''),
+    '<ellipse cx="32" cy="38" rx="22" ry="26" fill="#8E5BD8"/><ellipse cx="68" cy="38" rx="22" ry="26" fill="#8E5BD8"/><ellipse cx="34" cy="70" rx="15" ry="16" fill="#F2709C"/><ellipse cx="66" cy="70" rx="15" ry="16" fill="#F2709C"/><rect x="46" y="22" width="8" height="62" rx="4" fill="#3A2340"/>',
+    '<path d="M62 10a40 40 0 1 0 28 62A32 32 0 1 1 62 10z" fill="#FFD966" stroke="#D99A00" stroke-width="4"/><circle cx="76" cy="26" r="4" fill="#FFC93C"/>',
+    '<path d="M26 12h48v20c0 18-10 30-24 30S26 50 26 32z" fill="#FFC93C" stroke="#D99A00" stroke-width="4"/><path d="M26 18H12c0 14 8 20 16 20M74 18h14c0 14-8 20-16 20" fill="none" stroke="#D99A00" stroke-width="4"/><rect x="44" y="60" width="12" height="14" fill="#D99A00"/><rect x="30" y="74" width="40" height="12" rx="4" fill="#8E5BD8"/>',
+    '<ellipse cx="50" cy="38" rx="28" ry="33" fill="#E85A8B"/><path d="M45 70h10l-5 7z" fill="#E85A8B"/><path d="M50 77q-8 10 0 20" stroke="#9a8aa0" fill="none" stroke-width="2"/><ellipse cx="40" cy="26" rx="6" ry="10" fill="#fff" opacity=".5"/>'][k % 10];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}</svg>`;
+}
+const GIFT = c => `<svg viewBox="0 0 140 130" aria-hidden="true"><rect x="16" y="54" width="108" height="70" rx="8" fill="${c}"/><rect x="62" y="54" width="16" height="70" fill="#fff"/><rect x="8" y="36" width="124" height="24" rx="6" fill="${c}"/><rect x="62" y="36" width="16" height="24" fill="#fff"/><ellipse cx="52" cy="24" rx="18" ry="11" transform="rotate(-20 52 24)" fill="#fff" stroke="${c}" stroke-width="4"/><ellipse cx="88" cy="24" rx="18" ry="11" transform="rotate(20 88 24)" fill="#fff" stroke="${c}" stroke-width="4"/><circle cx="70" cy="34" r="9" fill="#fff" stroke="${c}" stroke-width="4"/></svg>`;
+
+// ---------- sound: noise only (claps, pops, knocks)
+let ac, MUTE = false;
+function noiseFx(len, shape, type, freq, vol, at = 0) {
+  if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol;
+    s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {}
+}
+const APL = {};
+function applauseBuf(dur, people) {
+  const key = dur + ':' + people; if (APL[key]) return APL[key];
+  const sr = ac.sampleRate, n = Math.floor(sr * dur), b = ac.createBuffer(2, n, sr), L = b.getChannelData(0), R = b.getChannelData(1);
+  for (let p = 0; p < people; p++) {
+    const rate = 3.2 + Math.random() * 2.4, pan = Math.random(), tone = .25 + Math.random() * .6, loud = .5 + Math.random() * .5, rise = .3 + Math.random() * .35;
+    for (let t = Math.random() * .3; t < dur; t += 1 / rate * (.85 + Math.random() * .3)) {
+      const env = Math.min(1, t / rise) * Math.min(1, (dur - t) / (dur * .45));
+      const len = Math.floor(sr * (.008 + Math.random() * .012)), s0 = Math.floor(t * sr); let prev = 0;
+      for (let i = 0; i < len && s0 + i < n; i++) { const w = Math.random() * 2 - 1; prev = prev * tone + w * (1 - tone);
+        const v = (w - prev) * Math.exp(-i / (len * .35)) * loud * env; L[s0 + i] += v * (1 - pan * .6); R[s0 + i] += v * (.4 + pan * .6); }
+    }
+  }
+  const d1 = Math.floor(sr * .023), d2 = Math.floor(sr * .051);
+  for (const ch of [L, R]) for (let i = n - 1; i >= d2; i--) ch[i] += ch[i - d1] * .22 + ch[i - d2] * .12;
+  let m = 0; for (const ch of [L, R]) for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(ch[i]));
+  for (const ch of [L, R]) for (let i = 0; i < n; i++) ch[i] = ch[i] / (m || 1) * .85;
+  return APL[key] = b;
+}
+const claps = (n, spread, vol = .3) => { if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'highpass'; f.frequency.value = 350;
+    s.buffer = applauseBuf(Math.round((Math.max(1.2, spread + .9)) * 10) / 10, Math.max(6, Math.round(n / 2.2))); g.gain.value = Math.min(1, vol * 2.6);
+    s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} };
+const knock = () => [0, .16, .32].forEach(t => noiseFx(.06, x => Math.pow(1 - x, 4), 'lowpass', 420, .9, t));
+const S = {
+  knock, creak: () => noiseFx(.6, x => Math.sin(Math.PI * x) * .6, 'bandpass', 700, .25, .45),
+  good: () => claps(14, .7), oops: () => noiseFx(.18, x => Math.pow(1 - x, 2), 'lowpass', 260, .5),
+  pop: () => noiseFx(.09, x => Math.pow(1 - x, 3), 'highpass', 600, .6), tap: () => noiseFx(.025, x => Math.pow(1 - x, 6), 'highpass', 2500, .3),
+  prize: () => claps(40, 1.8), finale: () => claps(80, 3.2)
+};
+
+// ---------- state (each girl's own device)
+const KEY = 'skills-doors-v1';
+let st = {name: '', done: []}, cur = null;
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.done)) st = v; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const mix = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lab = o => Array.isArray(o) ? o[0] : o, emo = o => Array.isArray(o) ? `<i>${o[1]}</i>` : '';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+
+function confetti(n = 60) {
+  const b = $('burst'), C = ['#E85A8B', '#8E5BD8', '#3DA5E8', '#FFC93C', '#2FBF97'];
+  for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${C[i % 5]};animation-duration:${1.6 + Math.random() * 1.8}s;animation-delay:${Math.random() * .4}s`; b.appendChild(e); setTimeout(() => e.remove(), 4200); }
+}
+function gifts(n = 4) {
+  for (let i = 0; i < n; i++) { const g = document.createElement('div'); g.className = 'gift'; g.style.left = (8 + Math.random() * 80) + '%'; g.style.animationDelay = (i * .35) + 's'; g.innerHTML = GIFT(COL[(i * 3) % COL.length]); document.body.appendChild(g); setTimeout(() => g.remove(), 6500); }
+}
+function sky() {
+  const C = ['#E85A8B', '#8E5BD8', '#3DA5E8', '#FFC93C', '#2FBF97', '#F28C28'];
+  $('sky').innerHTML = Array.from({length: 9}, (_, i) => `<svg class="bl" viewBox="0 0 60 120" width="${40 + (i % 3) * 14}" style="left:${3 + i * 11}%;animation-duration:${15 + (i % 4) * 4}s;animation-delay:-${i * 2.5}s;opacity:.5"><ellipse cx="30" cy="34" rx="26" ry="32" fill="${C[i % 6]}"/><path d="M26 66h8l-4 6z" fill="${C[i % 6]}"/><path d="M30 72q-8 16 0 30t0 18" stroke="#9a8aa0" fill="none" stroke-width="1.5"/></svg>`).join('');
+  const B = ['#FFC93C', '#E85A8B', '#3DA5E8', '#2FBF97', '#8E5BD8'];
+  $('bunting').innerHTML = '<path d="M0 3q500 22 1000 0" stroke="#8E5BD8" stroke-width="2" fill="none"/>' + Array.from({length: 24}, (_, i) => { const x = i * 41.6 + 4, y = 3 + Math.sin(i / 23 * Math.PI) * 10; return `<path d="M${x} ${y}h30l-15 21z" fill="${B[i % 5]}"/>`; }).join('');
+}
+function doors() {
+  const next = Q.findIndex((_, i) => !st.done.includes(i));
+  $('doors').innerHTML = Q.map((q, i) => {
+    const head = i === 0 ? '<h2 class="per">مَهَارَاتُ الْفَتْرَةِ الْأُولَى 🌱</h2>' : i === SPLIT ? '<h2 class="per">مَهَارَاتُ الْفَتْرَةِ الثَّانِيَةِ 🌍</h2>' : '';
+    const open = st.done.includes(i);
+    return head + `<button class="slot ${open ? 'open' : ''} ${i === next ? 'next' : ''}" data-i="${i}" aria-label="الباب ${AR(i + 1)}: ${q.n}${open ? '، مفتوح' : ''}">
+      <span class="behind">${sticker(i)}<b>${PRIZE[i % 10]}</b></span>
+      <span class="door" style="--c:${COL[i % COL.length]}"><span class="no">${AR(i + 1)}</span><span class="knob"></span><span class="nm">${q.n}</span></span></button>`;
+  }).join('');
+  $('count').textContent = AR(st.done.length) + ' / ' + AR(Q.length);
+}
+$('doors').addEventListener('click', e => {
+  const s = e.target.closest('.slot'); if (!s) return;
+  const i = +s.dataset.i; S.knock();
+  if (!st.done.includes(i)) { s.classList.add('open'); S.creak(); setTimeout(() => ask(i), 750); }
+  else ask(i);
+});
+
+function ask(i) {
+  const q = Q[i]; cur = {i, picked: [], done: false};
+  $('card').style.setProperty('--c', COL[i % COL.length]); $('ov').hidden = false;
+  const kinds = {mc: 'اخْتَارِي الْإِجَابَةَ الصَّحِيحَةَ', tf: 'صَحٌّ أَمْ خَطَأٌ؟', bal: 'فَرْقِعِي الْبَالُونَ الصَّحِيحَ', order: 'رَتِّبِي بِالضَّغْطِ'};
+  let body = '';
+  if (q.k === 'tf') body = `<div class="opts">${['صَحٌّ ✓', 'خَطَأٌ ✗'].map((o, k) => `<button class="opt" data-o="${k}">${o}</button>`).join('')}</div>`;
+  else if (q.k === 'bal') { const C = ['#E85A8B', '#3DA5E8', '#8E5BD8'];
+    body = `<div class="balloons">${mix(q.o.length).map((k, p) => `<button class="bal" data-o="${k}" style="right:${4 + p * 33}%;animation-delay:-${p * .8}s"><span class="ball" style="background:${C[p]}">${q.o[k]}</span><span class="str"></span></button>`).join('')}</div>`; }
+  else if (q.k === 'order') body = `<div class="seq" id="seq">${q.a.map((_, k) => `<span>${AR(k + 1)}</span>`).join('')}</div><div class="opts">${mix(q.o.length).map(k => `<button class="opt" data-o="${k}">${emo(q.o[k])}<span>${lab(q.o[k])}</span></button>`).join('')}</div>`;
+  else body = `<div class="opts">${mix(q.o.length).map(k => `<button class="opt" data-o="${k}">${emo(q.o[k])}<span>${lab(q.o[k])}</span></button>`).join('')}</div>`;
+  $('card').innerHTML = `<div class="top"><span class="chip">الْبَابُ ${AR(i + 1)} · ${q.n}</span><span class="kind">${kinds[q.k]}</span></div>
+    <div class="qrow"><div class="q">${q.q}</div>${q.e ? `<div class="emo" aria-hidden="true">${q.e}</div>` : ''}</div>${body}<div id="msg"></div>
+    <div class="foot"><button class="btn" id="nx" hidden>${st.done.includes(i) ? 'رُجُوعٌ إِلَى الْأَبْوَابِ' : 'خُذِي الْهَدِيَّةَ!'}</button><button class="btn ghost" id="cl">إِغْلَاقٌ</button></div>`;
+}
+function result(ok, el) {
+  if (ok) { cur.done = true; S.good(); confetti(30); $('msg').innerHTML = `<div class="msg good">${CHEERS[Math.floor(Math.random() * CHEERS.length)]} إِجَابَةٌ صَحِيحَةٌ ✓</div>`; $('nx').hidden = false; $('card').querySelectorAll('[data-o]').forEach(b => b.disabled = true); }
+  else { S.oops(); $('msg').innerHTML = `<div class="msg try">حَاوِلِي مَرَّةً أُخْرَى… أَنْتِ تَسْتَطِيعِينَ! 💪</div>`; }
+}
+function prize() {
+  const i = cur.i, first = !st.done.includes(i);
+  if (first) { st.done.push(i); save(); }
+  S.prize(); confetti(90); gifts(4);
+  $('card').innerHTML = `<div class="reveal">${sticker(i)}<h2>هَدِيَّتُكِ: ${PRIZE[i % 10]}!</h2>
+    <p style="font:700 20px Tajawal">فَتَحْتِ بَابَ مَهَارَةِ: ${Q[i].n}</p>
+    <p style="font:800 22px 'Baloo Bhaijaan 2'">${AR(st.done.length)} مِنْ ${AR(Q.length)} بَابًا 🚪</p>
+    <div class="foot" style="justify-content:center"><button class="btn" id="back">${st.done.length === Q.length ? 'الْمُفَاجَأَةُ الْكُبْرَى!' : 'الْبَابُ التَّالِي'}</button></div></div>`;
+  doors();
+}
+function finale() {
+  S.finale(); confetti(140); gifts(8); setTimeout(() => { confetti(100); claps(60, 2.6); }, 1600);
+  const date = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
+  $('card').style.setProperty('--c', '#8E5BD8');
+  $('card').innerHTML = `<div class="cert"><div class="emo">🚪🏆🚪</div><p style="font:700 20px Tajawal;margin:0">شَهَادَةُ إِتْقَانٍ</p><h2>فَتَحْتُ أَبْوَابَ الْمَهَارَاتِ!</h2>
+    <p style="font:700 21px Tajawal;margin:4px 0">تَشْهَدُ مُعَلِّمَةُ الْعُلُومِ بِأَنَّ الطَّالِبَةَ</p>
+    <p style="font:800 clamp(32px,5vw,48px)/1.2 'Baloo Bhaijaan 2';color:#E85A8B;margin:6px 0;border-bottom:3px dashed #FFC93C;display:inline-block;padding:0 24px">${esc(st.name)}</p>
+    <p style="font:700 20px Tajawal">فَتَحَتِ الْأَبْوَابَ الْعِشْرِينَ، وَأَجَابَتْ عَنْ أَسْئِلَةِ مَهَارَاتِ الْعُلُومِ لِلْفَتْرَتَيْنِ الْأُولَى وَالثَّانِيَةِ.</p>
+    <div class="row">${Q.map((_, i) => sticker(i)).join('')}</div>
+    <p style="font:800 22px 'Baloo Bhaijaan 2'">أَحْسَنْتِ يَا بَطَلَةَ الْعُلُومِ! 🌟</p>
+    <p style="font:700 16px Tajawal">${date} · الصَّفُّ الثَّانِي · مُعَلِّمَتُكِ: أ/ شامه البقمي</p>
+    <p style="font:500 14px Tajawal;margin:0">صَوِّرِي الشَّهَادَةَ وَأَرْسِلِيهَا لِمُعَلِّمَتِكِ!</p>
+    <div class="foot" style="justify-content:center"><button class="btn ghost" id="cl">رُجُوعٌ</button></div></div>`;
+  $('ov').hidden = false;
+}
+$('card').addEventListener('click', e => {
+  if (e.target.closest('#cl')) { $('ov').hidden = true; doors(); return; }
+  if (e.target.closest('#back')) { if (st.done.length === Q.length) finale(); else $('ov').hidden = true; return; }
+  if (e.target.closest('#nx')) { if (st.done.includes(cur.i)) { $('ov').hidden = true; } else prize(); return; }
+  const el = e.target.closest('[data-o]'); if (!el || cur.done) return;
+  const q = Q[cur.i], k = +el.dataset.o;
+  if (q.k === 'order') {
+    const need = q.a[cur.picked.length];
+    if (k === need) { cur.picked.push(k); S.tap(); el.classList.add('used');
+      const slot = $('seq').children[cur.picked.length - 1]; slot.classList.add('f'); slot.textContent = lab(q.o[k]);
+      if (cur.picked.length === q.a.length) result(true); }
+    else { el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 450); result(false); }
+    return;
+  }
+  if (q.k === 'bal') { if (k === q.a) { el.classList.add('gone'); S.pop(); result(true); } else { el.animate([{transform: 'translateX(-8px)'}, {transform: 'translateX(8px)'}, {transform: 'none'}], 400); result(false); } return; }
+  const ok = k === q.a; el.classList.add(ok ? 'right' : 'wrong'); if (!ok) setTimeout(() => el.classList.remove('wrong'), 450); result(ok);
+});
+$('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? 'الْأَصْوَاتُ: مُتَوَقِّفَةٌ' : 'الْأَصْوَاتُ: تَعْمَلُ'; e.target.setAttribute('aria-pressed', MUTE); });
+$('reset').addEventListener('click', e => { const b = e.currentTarget;
+  if (b.dataset.sure) { st = {name: st.name, done: []}; save(); doors(); b.textContent = 'مِنَ الْبِدَايَةِ'; delete b.dataset.sure; }
+  else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'مِنَ الْبِدَايَةِ'; }, 3000); } });
+const hello = () => { $('hello').textContent = 'أَهْلًا يَا ' + st.name + '… اطْرُقِي الْأَبْوَابَ الْعِشْرِينَ، وَاجْمَعِي الْهَدَايَا لِتَحْصُلِي عَلَى شَهَادَتِكِ! 🎁'; };
+$('nmgo').addEventListener('click', () => { const v = $('nm').value.trim(); if (!v) { $('nmw').textContent = 'اكْتُبِي اسْمَكِ أَوَّلًا 🌸'; return; }
+  st.name = v; save(); $('who').hidden = true; hello(); S.prize(); confetti(80); gifts(3); });
+$('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('nmgo').click(); });
+sky(); doors();
+if (st.name) { $('who').hidden = true; hello(); }
+}
+</script>
+</body>
+</html>
