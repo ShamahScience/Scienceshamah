@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>قطار المهارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@500;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Grade 2 science: «قطار المهارات». The train stops at twenty stations, one per skill of periods one and two
+   (new questions on the same skills). A right answer loads a wagon, shows a dhikr or tip, and the train sets off again.
+   Sounds are claps, pops and train puffs only (no music). No student names are stored: each girl types hers on the certificate. */
+:root{--ink:#3A2340;--pink:#E85A8B;--purple:#8E5BD8;--sun:#FFC93C;--mint:#2FBF97;--ok:#22A06B;--bad:#E5484D}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;color:var(--ink);font:17px/1.5 Tajawal,system-ui,sans-serif;direction:rtl;background:#BFE8FF}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+.world{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#8FD3FF,#DDF3FF 62%,#BDE7A6 62%)}
+.layer{position:absolute;left:0;width:200%;background-repeat:repeat-x;animation:slide linear infinite;animation-play-state:paused}
+.moving .layer{animation-play-state:running}
+@keyframes slide{to{transform:translateX(50%)}}
+.clouds{top:6%;height:24%;animation-duration:60s}
+.hills{bottom:30%;height:22%;animation-duration:26s}
+.trees{bottom:27%;height:14%;animation-duration:12s}
+.ground{bottom:0;height:30%;background:#9BD77C;width:100%;animation:none}
+.track{position:absolute;left:0;bottom:15%;width:200%;height:6%;animation:slide 1.2s linear infinite;animation-play-state:paused}
+.sun{position:absolute;top:7%;left:8%;width:12vmin;height:12vmin;border-radius:50%;background:#FFD54A;box-shadow:0 0 0 2vmin #FFE58A88}
+.hud{position:fixed;top:0;inset-inline:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:8px 12px}
+.title{font:800 clamp(22px,3.4vw,38px)/1 'Baloo Bhaijaan 2';color:#fff;text-shadow:0 3px 0 #6E3FC0,0 0 12px #6E3FC0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#fff;border-radius:99px;padding:3px 12px;font:800 clamp(15px,1.8vw,19px) 'Baloo Bhaijaan 2';box-shadow:0 3px 0 #0002}
+.hb{background:#ffffffd9;border-radius:99px;padding:3px 12px;font:700 14px Tajawal;box-shadow:0 3px 0 #0002}
+.sig{background:var(--purple);color:#fff;border-radius:99px;padding:3px 12px;font:700 14px Tajawal}
+.progress{position:fixed;z-index:2;top:clamp(56px,9vh,74px);inset-inline:12px;height:12px;border-radius:99px;background:#ffffff99;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2FBF97,#FFC93C);border-radius:99px;transition:width .8s}
+/* the station */
+.station{position:absolute;bottom:20%;width:clamp(190px,30vw,330px);transition:right 2.6s cubic-bezier(.2,.7,.3,1);right:-45%}
+.station.here{right:4%}
+@media(max-width:600px){.station{width:42vw;bottom:21%}.train{bottom:17%}}
+.station.gone{transition:right 2.4s ease-in;right:120%}
+.station svg{width:100%;display:block}
+.sign{position:absolute;top:-2%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;border:4px solid var(--c,#8E5BD8);border-radius:16px;padding:2px 14px;font:800 clamp(15px,2vw,22px)/1.3 'Baloo Bhaijaan 2';box-shadow:0 4px 0 #0002;text-align:center}
+.sign small{display:block;font:700 clamp(12px,1.4vw,15px) Tajawal;color:#7a6680}
+/* the train */
+.train{position:absolute;bottom:17.5%;left:2%;display:flex;flex-direction:row-reverse;align-items:flex-end;gap:4px;direction:ltr;transform-origin:bottom}
+.moving .train{animation:bob .35s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.engine{width:clamp(120px,20vw,210px);position:relative}
+.engine svg{transform:scaleX(-1);display:block}
+.wagon{width:clamp(70px,11vw,118px);position:relative;animation:hook .5s ease-out}
+@keyframes hook{from{transform:translateX(-40px);opacity:0}}
+.wagon .cargo{position:absolute;left:50%;top:6%;transform:translateX(-50%);font-size:clamp(26px,4vw,44px);line-height:1}
+.wagon .n{position:absolute;left:50%;bottom:34%;transform:translateX(-50%);font:800 clamp(12px,1.5vw,16px) 'Baloo Bhaijaan 2';color:#fff}
+.more{align-self:center;background:#fff;border-radius:99px;padding:2px 10px;font:800 16px 'Baloo Bhaijaan 2';margin-bottom:30px}
+.wheel{transform-box:fill-box;transform-origin:center}
+.moving .wheel{animation:spin .5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.smoke{position:absolute;left:72%;top:-10%;pointer-events:none}
+.smoke i{position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;opacity:0}
+.moving .smoke i{animation:puff 1.4s ease-out infinite}
+.smoke i:nth-child(2){animation-delay:.45s!important}.smoke i:nth-child(3){animation-delay:.9s!important}
+@keyframes puff{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(-50px,-70px) scale(2.4)}}
+.go{position:fixed;z-index:3;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--sun);border-radius:99px;padding:14px 38px;font:800 clamp(24px,3.6vw,36px) 'Baloo Bhaijaan 2';box-shadow:0 7px 0 #D99A00;animation:pulse 1.2s ease-in-out infinite}
+.go:active{transform:translateX(-50%) translateY(4px);box-shadow:0 3px 0 #D99A00}
+@keyframes pulse{50%{box-shadow:0 7px 0 #D99A00,0 0 0 12px #FFC93C66}}
+/* cards */
+.ov{position:fixed;inset:0;z-index:6;background:#3a234088;display:grid;place-items:center;padding:12px}
+.card{width:min(940px,100%);max-height:calc(100% - 6px);overflow:auto;background:#fff;border-radius:28px;border:7px solid var(--c,var(--pink));padding:clamp(14px,3vw,30px);animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.tag{border-radius:99px;padding:4px 14px;font:700 16px Tajawal;color:#fff;background:var(--c,var(--pink))}
+.kind{font:700 15px Tajawal;color:#7a6680}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.q{font:800 clamp(22px,3.2vw,36px)/1.3 'Baloo Bhaijaan 2',sans-serif;margin:8px 0 14px}
+.emo{font-size:clamp(52px,8vw,86px);line-height:1}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:12px}
+.opt{min-height:70px;border-radius:18px;background:#FFF7FB;border:4px solid #f0d5e3;box-shadow:0 4px 0 #f0d5e3;font:700 clamp(18px,2.2vw,24px)/1.3 'Baloo Bhaijaan 2',sans-serif;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:center}
+.opt i{font-style:normal;font-size:1.6em;line-height:1}
+.opt.right{background:#E3F8EC;border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
+.opt.wrong{background:#FDE7E8;border-color:var(--bad);animation:shake .4s}
+.opt.used{opacity:.4;pointer-events:none}
+.opt.ball{border-radius:50% 50% 46% 46%;min-height:120px;color:#fff;border:0;box-shadow:inset -10px -12px 0 #0000001f;animation:float 3s ease-in-out infinite}
+.opt.ball.gone{animation:boom .35s forwards}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes boom{to{transform:scale(1.5);opacity:0}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.seq{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.seq span{min-width:110px;min-height:52px;border-radius:14px;border:3px dashed #d9c3dc;display:grid;place-items:center;font:800 19px 'Baloo Bhaijaan 2';padding:4px 10px}
+.seq span.f{border-style:solid;border-color:var(--ok);background:#E3F8EC}
+.msg{margin-top:12px;border-radius:16px;padding:8px 14px;font:800 clamp(18px,2.2vw,23px) 'Baloo Bhaijaan 2';text-align:center;color:#fff}
+.good{background:var(--ok)}.try{background:#F28C28}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{background:var(--sun);color:var(--ink);border-radius:99px;padding:10px 28px;font:800 clamp(19px,2.2vw,24px) 'Baloo Bhaijaan 2';box-shadow:0 5px 0 #D99A00}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #D99A00}
+.btn.ghost{background:#f3e9f4;box-shadow:0 5px 0 #d9c3dc}
+.center{text-align:center}
+.treasure{margin:12px auto 4px;max-width:640px;background:#F1FBF6;border:3px dashed #2FBF97;border-radius:18px;padding:10px 14px;text-align:center}
+.treasure b{font:800 16px Tajawal;color:#1E8C6C}
+.treasure .big{font:700 clamp(24px,3.4vw,34px)/1.6 Amiri,serif;color:#2A2250}
+.cert{border:6px double var(--pink);border-radius:26px;padding:clamp(14px,3vw,28px);background:#FFFBFD;text-align:center}
+.cert h2{font:800 clamp(32px,5.5vw,56px)/1.1 'Baloo Bhaijaan 2';margin:6px 0;color:var(--purple)}
+input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-radius:16px;text-align:center;width:100%;max-width:420px}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:560px){.qrow{grid-template-columns:minmax(0,1fr)}.emo{justify-self:center}.title{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.layer,.track,.moving .train,.moving .wheel,.go{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="world" id="world">
+  <div class="sun"></div>
+  <div class="layer clouds" id="clouds"></div>
+  <div class="layer hills" id="hills"></div>
+  <div class="layer trees" id="trees"></div>
+  <div class="layer ground"></div>
+  <div class="track" id="track"></div>
+  <div class="station" id="station"><div class="sign" id="sign"></div>
+    <svg viewBox="0 0 300 220" aria-hidden="true"><rect x="20" y="70" width="260" height="130" rx="10" fill="#FFF4E0" stroke="#C98A4B" stroke-width="6"/><path d="M6 78L150 20L294 78z" fill="#E85A8B" stroke="#B83E6C" stroke-width="6" stroke-linejoin="round"/><rect x="120" y="120" width="60" height="80" rx="8" fill="#8E5BD8"/><rect x="45" y="110" width="50" height="42" rx="6" fill="#BFE8FF" stroke="#C98A4B" stroke-width="5"/><rect x="205" y="110" width="50" height="42" rx="6" fill="#BFE8FF" stroke="#C98A4B" stroke-width="5"/><circle cx="168" cy="162" r="5" fill="#FFC93C"/><rect x="0" y="200" width="300" height="16" rx="4" fill="#B9A58C"/></svg></div>
+  <div class="train" id="train"></div>
+</div>
+<div class="hud">
+  <span class="title">قِطَارُ الْمَهَارَاتِ 🚂</span>
+  <div class="chips"><span class="chip" id="hSt">🚉 ٠ / ٢٠</span><span class="chip" id="hWg">🚃 ٠</span></div>
+  <div class="chips"><button class="hb" id="mute">🔊</button><button class="hb" id="restart">مِنَ الْبِدَايَةِ</button><span class="sig">أ/ شامه البقمي</span></div>
+</div>
+<div class="progress"><i id="bar"></i></div>
+<button class="go" id="go" hidden>🚂 انْطَلِقْ!</button>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+<div class="burst" id="burst"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const mix = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lab = o => Array.isArray(o) ? o[0] : o, emo = o => Array.isArray(o) ? `<i>${o[1]}</i>` : '';
+const CHEERS = ['أَحْسَنْتِ!', 'رَائِعٌ!', 'مُمْتَازٌ!', 'بُرَافُو!', 'يَا سَلَامُ! 🌟', 'عَالِمَةٌ ذَكِيَّةٌ!'];
+const COL = ['#E85A8B', '#8E5BD8', '#3DA5E8', '#F2A21B', '#2FBF97', '#F2709C', '#6C63FF', '#20A4B8', '#F28C28', '#C2568A'];
+const SPLIT = 9;
+// twenty stations: the same skills as «أبواب المهارات», with new questions
+const Q = [
+ {n: 'الطَّرِيقَةُ الْعِلْمِيَّةُ', k: 'mc', e: '🔍', q: 'عِنْدَمَا أَنْظُرُ إِلَى الْوَرَقَةِ لِأَعْرِفَ شَكْلَهَا وَلَوْنَهَا، فَأَنَا:', o: ['أُلَاحِظُ', 'أَنَامُ', 'أُغَنِّي'], a: 0},
+ {n: 'النَّبَاتَاتُ مَخْلُوقَاتٌ حَيَّةٌ', k: 'tf', e: '🌿', q: 'النَّبَاتُ يَحْتَاجُ إِلَى الْمَاءِ وَالْهَوَاءِ لِيَعِيشَ.', a: 0},
+ {n: 'حَاجَاتُ النَّبَاتِ', k: 'bal', e: '🌻', q: 'فَرْقِعِي بَالُونَ شَيْءٍ لَا يَحْتَاجُهُ النَّبَاتُ', o: ['الْمَاءُ', 'ضَوْءُ الشَّمْسِ', 'الْحَلْوَى'], a: 2},
+ {n: 'الْبَذْرَةُ', k: 'mc', e: '🫘', q: 'مَاذَا يَنْمُو مِنَ الْبَذْرَةِ عِنْدَمَا نَزْرَعُهَا وَنَسْقِيهَا؟', o: [['نَبْتَةٌ صَغِيرَةٌ', '🌱'], ['كَتْكُوتٌ', '🐥'], ['صَخْرَةٌ', '🪨']], a: 0},
+ {n: 'دَوْرَةُ حَيَاةِ النَّبَاتِ', k: 'order', q: 'رَتِّبِي: اضْغَطِي الْبِدَايَةَ أَوَّلًا', o: [['نَبَاتٌ لَهُ أَزْهَارٌ', '🌷'], ['بَذْرَةٌ', '🫘'], ['نَبْتَةٌ صَغِيرَةٌ', '🌱']], a: [1, 2, 0]},
+ {n: 'تَصْنِيفُ الْحَيَوَانَاتِ', k: 'mc', e: '🐾', q: 'أَيُّ هَذِهِ الْحَيَوَانَاتِ مِنَ الثَّدْيِيَّاتِ؟', o: [['الْقِطَّةُ', '🐱'], ['السَّمَكَةُ', '🐟'], ['الْعُصْفُورُ', '🐦']], a: 0},
+ {n: 'دَوْرَةُ حَيَاةِ الدَّجَاجَةِ', k: 'tf', e: '🐣', q: 'يَخْرُجُ الْكَتْكُوتُ مِنَ الْبَيْضَةِ.', a: 0},
+ {n: 'دَوْرَةُ حَيَاةِ الْفَرَاشَةِ', k: 'bal', e: '🦋', q: 'فَرْقِعِي بَالُونَ: مَاذَا يَخْرُجُ مِنَ الْعَذْرَاءِ؟', o: ['الْفَرَاشَةُ', 'الْيَرَقَةُ', 'الْبَيْضَةُ'], a: 0},
+ {n: 'أُقَارِنُ دَوْرَتَيِ الْحَيَاةِ', k: 'mc', e: '🥚', q: 'بِمَاذَا تَتَشَابَهُ دَوْرَتَا حَيَاةِ الدَّجَاجَةِ وَالْفَرَاشَةِ؟', o: ['كِلْتَاهُمَا تَبْدَأُ بِبَيْضَةٍ', 'كِلْتَاهُمَا فِيهَا يَرَقَةٌ', 'كِلْتَاهُمَا فِيهَا عَذْرَاءُ'], a: 0},
+ {n: 'الْمَوْطِنُ', k: 'tf', e: '🏞️', q: 'الْمَوْطِنُ هُوَ الْمَكَانُ الَّذِي يَعِيشُ فِيهِ الْمَخْلُوقُ الْحَيُّ وَيَحْصُلُ مِنْهُ عَلَى حَاجَاتِهِ.', a: 0},
+ {n: 'كُلُّ مَخْلُوقٍ وَمَوْطِنُهُ', k: 'mc', e: '🐟', q: 'أَيْنَ تَعِيشُ السَّمَكَةُ؟', o: [['الْبُحَيْرَةُ', '🏞️'], ['الصَّحْرَاءُ', '🏜️'], ['الْغَابَةُ', '🌲']], a: 0},
+ {n: 'حَاجَاتُ الْمَخْلُوقَاتِ', k: 'mc', e: '🐰', q: 'تَحْتَاجُ الْمَخْلُوقَاتُ الْحَيَّةُ لِتَعِيشَ إِلَى:', o: ['الْغِذَاءِ وَالْمَاءِ وَالْهَوَاءِ', 'الْأَلْعَابِ', 'الْحَلْوَى فَقَطْ'], a: 0},
+ {n: 'الْمُنْتِجُ وَالْمُسْتَهْلِكُ', k: 'bal', e: '🌿', q: 'فَرْقِعِي بَالُونَ الْمُسْتَهْلِكِ: يَأْكُلُ غِذَاءَهُ وَلَا يَصْنَعُهُ', o: ['الْأَرْنَبُ', 'الْعُشْبُ', 'الشَّجَرَةُ'], a: 0},
+ {n: 'السِّلْسِلَةُ الْغِذَائِيَّةُ', k: 'order', q: 'رَتِّبِي السِّلْسِلَةَ: مَنْ يُؤْكَلُ أَوَّلًا ثُمَّ مَنْ يَأْكُلُهُ', o: [['أَرْنَبٌ', '🐇'], ['ثَعْلَبٌ', '🦊'], ['عُشْبٌ', '🌾']], a: [2, 0, 1]},
+ {n: 'الْمُفْتَرِسُ وَالْفَرِيسَةُ', k: 'mc', e: '🐍', q: 'الثُّعْبَانُ يَصْطَادُ الضِّفْدَعَ وَيَأْكُلُهُ. فَالْفَرِيسَةُ هِيَ:', o: [['الضِّفْدَعُ', '🐸'], ['الثُّعْبَانُ', '🐍']], a: 0},
+ {n: 'حَيَوَانَاتٌ وَمَوَاطِنُ', k: 'mc', e: '🐻‍❄️', q: 'مَا الَّذِي يُسَاعِدُ الدُّبَّ الْقُطْبِيَّ عَلَى الْعَيْشِ فِي الْبَرْدِ؟', o: ['فَرْوُهُ الْكَثِيفُ', 'زَعَانِفُهُ', 'أَجْنِحَتُهُ'], a: 0},
+ {n: 'الْغَابَاتُ', k: 'tf', e: '🌳', q: 'تَكْثُرُ الْأَشْجَارُ فِي الْغَابَةِ.', a: 0},
+ {n: 'أَصِفُ الْمَوَاطِنَ', k: 'bal', e: '🐪', q: 'فَرْقِعِي بَالُونَ: مَوْطِنٌ حَارٌّ جَافٌّ يَعِيشُ فِيهِ الْجَمَلُ', o: ['الصَّحْرَاءُ', 'الْمِنْطَقَةُ الْقُطْبِيَّةُ', 'الْغَابَةُ الْمَطِيرَةُ'], a: 0},
+ {n: 'أَشْكَالُ سَطْحِ الْأَرْضِ', k: 'mc', e: '🗺️', q: 'أَرْضٌ وَاسِعَةٌ وَمُنْبَسِطَةٌ تُسَمَّى:', o: [['السَّهْلُ', '🌾'], ['الْجَبَلُ', '⛰️'], ['الْوَادِي', '🏞️']], a: 0},
+ {n: 'التُّرْبَةُ وَمَوَارِدُ الْأَرْضِ', k: 'mc', e: '🪴', q: 'التُّرْبَةُ تُسَاعِدُ النَّبَاتَاتِ عَلَى:', o: ['النُّمُوِّ', 'الطَّيَرَانِ', 'السِّبَاحَةِ'], a: 0}
+];
+// a dhikr, a tip or a verse with every loaded wagon
+const TR = [
+ ['ذِكْرٌ', 'بِسْمِ اللَّهِ', 'أَقُولُهَا قَبْلَ أَنْ أَبْدَأَ أَيَّ عَمَلٍ.'],
+ ['فَائِدَةٌ', '🌱', 'ازْرَعِي بَذْرَةً فِي كَأْسٍ، وَاسْقِيهَا، وَرَاقِبِيهَا كُلَّ يَوْمٍ.'],
+ ['ذِكْرٌ', 'سُبْحَانَ اللَّهِ', 'أَقُولُهَا عِنْدَمَا أَرَى جَمَالَ خَلْقِ اللَّهِ.'],
+ ['فَائِدَةٌ', '🍎', 'كُلِي الْفَوَاكِهَ وَالْخُضَارَ، فَهِيَ غِذَاءٌ مُفِيدٌ لِجِسْمِكِ.'],
+ ['ذِكْرٌ', 'مَا شَاءَ اللَّهُ', 'أَقُولُهَا عِنْدَمَا يُعْجِبُنِي شَيْءٌ.'],
+ ['فَائِدَةٌ', '🐦', 'ارْحَمِي الْحَيَوَانَاتِ، وَضَعِي لِلطُّيُورِ مَاءً فِي الْحَرِّ.'],
+ ['ذِكْرٌ', 'الْحَمْدُ لِلَّهِ', 'أَقُولُهَا بَعْدَ الْأَكْلِ وَالشُّرْبِ.'],
+ ['فَائِدَةٌ', '🦋', 'لَا تُؤْذِي الْفَرَاشَاتِ وَالنَّحْلَ، فَهِيَ تُسَاعِدُ الْأَزْهَارَ.'],
+ ['ذِكْرٌ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'كَنْزٌ مِنْ كُنُوزِ الْجَنَّةِ.'],
+ ['آيَةٌ', '﴿رَبِّ زِدْنِي عِلْمًا﴾', 'سُورَةُ طه: ١١٤ · دُعَاءُ طَالِبَةِ الْعِلْمِ.'],
+ ['فَائِدَةٌ', '🏡', 'حَافِظِي عَلَى نَظَافَةِ بَيْتِكِ وَمَدْرَسَتِكِ… فَهُمَا مَوْطِنُكِ!'],
+ ['ذِكْرٌ', 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'أَقُولُهَا فِي الصَّبَاحِ وَالْمَسَاءِ.'],
+ ['فَائِدَةٌ', '💧', 'اشْرَبِي الْمَاءَ كُلَّ يَوْمٍ، وَلَا تُسْرِفِي فِيهِ.'],
+ ['ذِكْرٌ', 'أَسْتَغْفِرُ اللَّهَ', 'أُكْثِرُ مِنْهَا فِي كُلِّ وَقْتٍ.'],
+ ['فَائِدَةٌ', '🍞', 'لَا تَرْمِي الطَّعَامَ… خُذِي مَا يَكْفِيكِ وَاشْكُرِي اللَّهَ.'],
+ ['آيَةٌ', '﴿أَفَلَا يَنظُرُونَ إِلَى الْإِبِلِ كَيْفَ خُلِقَتْ﴾', 'سُورَةُ الْغَاشِيَةِ: ١٧'],
+ ['ذِكْرٌ', 'اللَّهُمَّ صَيِّبًا نَافِعًا', 'أَقُولُهَا عِنْدَ نُزُولِ الْمَطَرِ 🌧️'],
+ ['ذِكْرٌ', 'بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ', 'أَقُولُهَا عِنْدَ الْخُرُوجِ مِنَ الْبَيْتِ.'],
+ ['ذِكْرٌ', 'اللَّهُ أَكْبَرُ', 'أَقُولُهَا عِنْدَمَا أَصْعَدُ مَكَانًا عَالِيًا ⛰️'],
+ ['فَائِدَةٌ', '🌳', 'حَافِظِي عَلَى التُّرْبَةِ وَالْأَشْجَارِ، وَلَا تَرْمِي النُّفَايَاتِ عَلَى الْأَرْضِ.']
+];
+
+// ---------------- sound: noise only
+let ac, MUTE = false;
+function noiseFx(len, shape, type, freq, vol, at = 0) {
+  if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol;
+    s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {}
+}
+const APL = {};
+function applauseBuf(dur, people) {
+  const key = dur + ':' + people; if (APL[key]) return APL[key];
+  const sr = ac.sampleRate, n = Math.floor(sr * dur), b = ac.createBuffer(2, n, sr), L = b.getChannelData(0), R = b.getChannelData(1);
+  for (let p = 0; p < people; p++) {
+    const rate = 3.2 + Math.random() * 2.4, pan = Math.random(), tone = .25 + Math.random() * .6, loud = .5 + Math.random() * .5, rise = .3 + Math.random() * .35;
+    for (let t = Math.random() * .3; t < dur; t += 1 / rate * (.85 + Math.random() * .3)) {
+      const env = Math.min(1, t / rise) * Math.min(1, (dur - t) / (dur * .45));
+      const len = Math.floor(sr * (.008 + Math.random() * .012)), s0 = Math.floor(t * sr); let prev = 0;
+      for (let i = 0; i < len && s0 + i < n; i++) { const w = Math.random() * 2 - 1; prev = prev * tone + w * (1 - tone);
+        const v = (w - prev) * Math.exp(-i / (len * .35)) * loud * env; L[s0 + i] += v * (1 - pan * .6); R[s0 + i] += v * (.4 + pan * .6); }
+    }
+  }
+  const d1 = Math.floor(sr * .023), d2 = Math.floor(sr * .051);
+  for (const ch of [L, R]) for (let i = n - 1; i >= d2; i--) ch[i] += ch[i - d1] * .22 + ch[i - d2] * .12;
+  let m = 0; for (const ch of [L, R]) for (let i = 0; i < n; i++) m = Math.max(m, Math.abs(ch[i]));
+  for (const ch of [L, R]) for (let i = 0; i < n; i++) ch[i] = ch[i] / (m || 1) * .85;
+  return APL[key] = b;
+}
+const claps = (n, spread, vol = .3) => { if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = 'highpass'; f.frequency.value = 350;
+    s.buffer = applauseBuf(Math.round((Math.max(1.2, spread + .9)) * 10) / 10, Math.max(6, Math.round(n / 2.2))); g.gain.value = Math.min(1, vol * 2.6);
+    s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} };
+const puffs = sec => { for (let t = 0; t < sec; t += .32) noiseFx(.14, x => Math.sin(Math.PI * x) * (1 - x), 'bandpass', 700, .16, t); };
+const S = {
+  pop: () => noiseFx(.09, x => Math.pow(1 - x, 3), 'highpass', 600, .6), tap: () => noiseFx(.025, x => Math.pow(1 - x, 6), 'highpass', 2500, .3),
+  oops: () => noiseFx(.18, x => Math.pow(1 - x, 2), 'lowpass', 260, .5), clunk: () => noiseFx(.12, x => Math.pow(1 - x, 4), 'lowpass', 300, .9),
+  good: () => claps(14, .7), prize: () => claps(40, 1.8), finale: () => claps(80, 3.2)
+};
+function confetti(n = 60) {
+  const b = $('burst'), C = ['#E85A8B', '#8E5BD8', '#3DA5E8', '#FFC93C', '#2FBF97'];
+  for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.style.cssText = `left:${Math.random() * 100}%;background:${C[i % 5]};animation-duration:${1.6 + Math.random() * 1.8}s;animation-delay:${Math.random() * .4}s`; b.appendChild(e); setTimeout(() => e.remove(), 4200); }
+}
+
+// ---------------- progress on this device
+const KEY = 'skills-train-v1';
+const fresh = () => ({i: 0, loaded: [], name: '', started: false});
+let st = fresh();
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && Array.isArray(v.loaded)) st = {...fresh(), ...v}; } catch (e) {}
+if (/[?&]new\b/.test(location.search)) st = fresh();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+// ---------------- scenery (drawn once as tiled SVG backgrounds)
+const svgUrl = s => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
+$('clouds').style.backgroundImage = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="160"><g fill="#fff" opacity=".95"><ellipse cx="90" cy="60" rx="60" ry="26"/><ellipse cx="130" cy="44" rx="40" ry="28"/><ellipse cx="380" cy="100" rx="70" ry="24"/><ellipse cx="420" cy="84" rx="40" ry="26"/></g></svg>');
+$('clouds').style.backgroundSize = 'auto 100%';
+$('hills').style.backgroundImage = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="200" preserveAspectRatio="none"><path d="M0 200 Q100 40 220 140 T460 90 T800 150 V200z" fill="#7FC66A"/><path d="M0 200 Q160 110 300 170 T620 130 T800 180 V200z" fill="#6AB458"/></svg>');
+$('hills').style.backgroundSize = 'auto 100%';
+$('trees').style.backgroundImage = svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="140"><g><rect x="40" y="80" width="10" height="50" fill="#8A5A2B"/><circle cx="45" cy="70" r="30" fill="#3E9E4F"/><rect x="180" y="90" width="9" height="40" fill="#8A5A2B"/><circle cx="184" cy="82" r="22" fill="#4CAF50"/><circle cx="300" cy="118" r="10" fill="#FF8FB1"/><circle cx="318" cy="122" r="9" fill="#FFC93C"/><rect x="340" y="86" width="10" height="44" fill="#8A5A2B"/><circle cx="345" cy="76" r="26" fill="#3E9E4F"/></g></svg>');
+$('trees').style.backgroundSize = 'auto 100%';
+$('track').style.background = `${svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="60" height="40"><rect x="8" y="8" width="14" height="30" rx="3" fill="#8A5A2B"/><rect x="38" y="8" width="14" height="30" rx="3" fill="#8A5A2B"/></svg>')} repeat-x, linear-gradient(#0000 18%,#777 18% 30%,#0000 30% 74%,#777 74% 86%,#0000 86%)`;
+$('track').style.backgroundSize = 'auto 100%, 100% 100%';
+
+// ---------------- the train
+const ENGINE = `<svg viewBox="0 0 220 150" aria-hidden="true"><rect x="20" y="62" width="150" height="58" rx="12" fill="#E85A8B"/><rect x="118" y="22" width="62" height="98" rx="10" fill="#8E5BD8"/><rect x="128" y="34" width="42" height="34" rx="6" fill="#BFE8FF"/><rect x="40" y="32" width="22" height="34" rx="4" fill="#3A2340"/><rect x="34" y="24" width="34" height="12" rx="4" fill="#3A2340"/><rect x="6" y="104" width="22" height="14" rx="4" fill="#FFC93C"/><circle cx="20" cy="84" r="9" fill="#FFE58A"/><rect x="172" y="70" width="22" height="50" rx="6" fill="#F2709C"/>
+  <g class="wheel"><circle cx="58" cy="124" r="20" fill="#3A2340"/><circle cx="58" cy="124" r="9" fill="#FFC93C"/><rect x="56" y="104" width="4" height="40" fill="#FFC93C"/></g>
+  <g class="wheel"><circle cx="146" cy="124" r="20" fill="#3A2340"/><circle cx="146" cy="124" r="9" fill="#FFC93C"/><rect x="144" y="104" width="4" height="40" fill="#FFC93C"/></g></svg>`;
+const WAGON = c => `<svg viewBox="0 0 120 110" aria-hidden="true"><rect x="6" y="34" width="108" height="50" rx="10" fill="${c}"/><rect x="12" y="40" width="96" height="10" rx="4" fill="#ffffff55"/><rect x="0" y="70" width="8" height="8" fill="#3A2340"/>
+  <g class="wheel"><circle cx="32" cy="90" r="14" fill="#3A2340"/><circle cx="32" cy="90" r="6" fill="#FFC93C"/><rect x="30" y="76" width="4" height="28" fill="#FFC93C"/></g>
+  <g class="wheel"><circle cx="88" cy="90" r="14" fill="#3A2340"/><circle cx="88" cy="90" r="6" fill="#FFC93C"/><rect x="86" y="76" width="4" height="28" fill="#FFC93C"/></g></svg>`;
+function drawTrain() {
+  const max = innerWidth < 600 ? 2 : innerWidth < 900 ? 3 : 4, show = st.loaded.slice(-max);
+  $('train').innerHTML = `<div class="engine">${ENGINE}<div class="smoke"><i></i><i></i><i></i></div></div>` +
+    show.map((i, k) => `<div class="wagon" style="${k === show.length - 1 && drawTrain.fresh ? '' : 'animation:none'}">${WAGON(COL[i % COL.length])}<span class="cargo">${Q[i].e || (Array.isArray(Q[i].a) ? Q[i].o[Q[i].a[Q[i].a.length - 1]][1] : '📦')}</span><span class="n">${AR(i + 1)}</span></div>`).join('') +
+    (st.loaded.length > max ? `<span class="more">+${AR(st.loaded.length - max)} 🚃</span>` : '');
+  drawTrain.fresh = false;
+}
+function hud() {
+  $('hSt').textContent = '🚉 ' + AR(st.loaded.length) + ' / ' + AR(Q.length);
+  $('hWg').textContent = '🚃 ' + AR(st.loaded.length);
+  $('bar').style.width = (st.loaded.length / Q.length * 100) + '%';
+}
+
+// ---------------- driving between stations
+let busy = false;
+function setStation(i) {
+  const s = $('station'), sign = $('sign');
+  if (i >= Q.length) { sign.style.setProperty('--c', '#FFC93C'); sign.innerHTML = '🏆 مَحَطَّةُ التَّمَيُّزِ<small>آخِرُ مَحَطَّةٍ</small>'; }
+  else { sign.style.setProperty('--c', COL[i % COL.length]); sign.innerHTML = `مَحَطَّةُ ${AR(i + 1)}: ${Q[i].n}<small>${i < SPLIT ? 'مَهَارَاتُ الْفَتْرَةِ الْأُولَى 🌱' : 'مَهَارَاتُ الْفَتْرَةِ الثَّانِيَةِ 🌍'}</small>`; }
+  s.className = 'station';
+}
+function drive() {
+  if (busy) return; busy = true; $('go').hidden = true;
+  const s = $('station');
+  s.className = 'station here gone';             // the old station slides away
+  $('world').classList.add('moving'); puffs(3.2);
+  setTimeout(() => { setStation(st.i); void s.offsetWidth; s.className = 'station here'; }, 1100);
+  setTimeout(() => { $('world').classList.remove('moving'); S.clunk(); busy = false; arrive(); }, 3900);
+}
+function arrive() { if (st.i >= Q.length) finale(); else ask(st.i); }
+$('go').addEventListener('click', () => { S.tap(); drive(); });
+
+// ---------------- questions
+let cur = null;
+function ask(i) {
+  const q = Q[i]; cur = {i, picked: [], done: false};
+  $('card').style.setProperty('--c', COL[i % COL.length]); $('ov').hidden = false;
+  const kinds = {mc: 'اخْتَارِي الْإِجَابَةَ الصَّحِيحَةَ', tf: 'صَحٌّ أَمْ خَطَأٌ؟', bal: 'فَرْقِعِي الْبَالُونَ الصَّحِيحَ', order: 'رَتِّبِي بِالضَّغْطِ'};
+  let body = '';
+  if (q.k === 'tf') body = `<div class="opts">${['صَحٌّ ✓', 'خَطَأٌ ✗'].map((o, k) => `<button class="opt" data-o="${k}">${o}</button>`).join('')}</div>`;
+  else if (q.k === 'bal') { const C = ['#E85A8B', '#3DA5E8', '#8E5BD8']; body = `<div class="opts">${mix(q.o.length).map((k, p) => `<button class="opt ball" data-o="${k}" style="background:${C[p]};animation-delay:-${p * .8}s">${q.o[k]}</button>`).join('')}</div>`; }
+  else if (q.k === 'order') body = `<div class="seq" id="seq">${q.a.map((_, k) => `<span>${AR(k + 1)}</span>`).join('')}</div><div class="opts">${mix(q.o.length).map(k => `<button class="opt" data-o="${k}">${emo(q.o[k])}<span>${lab(q.o[k])}</span></button>`).join('')}</div>`;
+  else body = `<div class="opts">${mix(q.o.length).map(k => `<button class="opt" data-o="${k}">${emo(q.o[k])}<span>${lab(q.o[k])}</span></button>`).join('')}</div>`;
+  $('card').innerHTML = `<div class="top"><span class="tag">🚉 مَحَطَّةُ ${AR(i + 1)} · ${q.n}</span><span class="kind">${kinds[q.k]}</span></div>
+    <div class="qrow"><div class="q">${q.q}</div>${q.e ? `<div class="emo" aria-hidden="true">${q.e}</div>` : ''}</div>${body}<div id="msg"></div>
+    <div class="foot"><button class="btn" id="nx" hidden>🚃 حَمِّلِي الْعَرَبَةَ!</button></div>`;
+}
+function ok() { cur.done = true; S.good(); confetti(30); $('msg').innerHTML = `<div class="msg good">${CHEERS[Math.floor(Math.random() * CHEERS.length)]} ✓</div>`; $('nx').hidden = false; }
+function no() { S.oops(); $('msg').innerHTML = `<div class="msg try">حَاوِلِي مَرَّةً أُخْرَى… أَنْتِ تَسْتَطِيعِينَ! 💪</div>`; }
+function loaded() {
+  const i = cur.i; cur = null;
+  if (!st.loaded.includes(i)) st.loaded.push(i);
+  st.i = i + 1; save(); hud(); drawTrain.fresh = true; drawTrain(); S.clunk(); S.prize(); confetti(70);
+  const [k, a, b] = TR[i];
+  const big = k === 'فَائِدَةٌ' ? `<div class="emo">${a}</div>` : `<div class="big">${a}</div>`;
+  $('card').innerHTML = `<div class="center"><div class="emo">🚃✨</div><h2 style="font:800 clamp(26px,4vw,40px)/1.2 'Baloo Bhaijaan 2';margin:6px 0;color:var(--c)">حَمَّلْنَا الْعَرَبَةَ ${AR(i + 1)}!</h2>
+    <p style="font:700 19px Tajawal;margin:0">أَتْقَنْتِ مَهَارَةَ: ${Q[i].n}</p></div>
+    <div class="treasure"><b>🎁 هَدِيَّةُ الْمَحَطَّةِ: ${k === 'ذِكْرٌ' ? '📿 ذِكْرٌ' : k === 'آيَةٌ' ? '📖 آيَةٌ' : '💡 فَائِدَةٌ'}</b>${big}<div style="font:700 17px Tajawal">${b}</div></div>
+    <div class="foot"><button class="btn" id="back">${i + 1 < Q.length ? (k === 'ذِكْرٌ' ? 'قُلْتُهَا ✓ إِلَى الْقِطَارِ' : 'إِلَى الْقِطَارِ 🚂') : '🏆 إِلَى آخِرِ مَحَطَّةٍ'}</button></div>`;
+}
+$('card').addEventListener('input', e => { if (e.target.id === 'cnm') { st.name = e.target.value.trim(); save(); $('cname').textContent = st.name; } });
+$('card').addEventListener('click', e => {
+  if (e.target.closest('#start')) { st.started = true; save(); $('ov').hidden = true; S.prize(); confetti(60); drive(); return; }
+  if (e.target.closest('#back')) { $('ov').hidden = true; $('go').hidden = false; return; }
+  if (e.target.closest('#again')) { st = fresh(); st.started = true; save(); location.href = location.pathname + '?new'; return; }
+  if (e.target.closest('#cl')) { $('ov').hidden = true; return; }
+  if (!cur) return;
+  if (e.target.closest('#nx')) { loaded(); return; }
+  if (cur.done) return;
+  const el = e.target.closest('[data-o]'); if (!el) return;
+  const q = Q[cur.i], k = +el.dataset.o;
+  if (q.k === 'order') {
+    if (k === q.a[cur.picked.length]) { cur.picked.push(k); S.tap(); el.classList.add('used'); const s = $('seq').children[cur.picked.length - 1]; s.classList.add('f'); s.textContent = lab(q.o[k]); if (cur.picked.length === q.a.length) ok(); }
+    else { el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 450); no(); }
+    return;
+  }
+  if (q.k === 'bal') { if (k === q.a) { el.classList.add('gone'); S.pop(); ok(); } else no(); return; }
+  if (k === q.a) { el.classList.add('right'); ok(); } else { el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 450); no(); }
+});
+function finale() {
+  S.finale(); confetti(140); setTimeout(() => { confetti(100); claps(60, 2.6); }, 1500);
+  const date = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
+  $('card').style.setProperty('--c', '#8E5BD8');
+  $('card').innerHTML = `<div class="cert"><div class="emo">🚂🏆🚃</div><p style="font:700 20px Tajawal;margin:0">شَهَادَةُ إِتْقَانٍ</p><h2>وَصَلَ قِطَارُ مَهَارَاتِي!</h2>
+    <p style="font:700 21px Tajawal;margin:4px 0">تَشْهَدُ مُعَلِّمَةُ الْعُلُومِ بِأَنَّ الطَّالِبَةَ</p>
+    <p id="cname" style="min-height:1.2em;font:800 clamp(30px,5vw,46px)/1.2 'Baloo Bhaijaan 2';color:#E85A8B;margin:4px 0;border-bottom:3px dashed #FFC93C;display:inline-block;padding:0 24px">${esc(st.name)}</p>
+    <div><input id="cnm" maxlength="30" autocomplete="off" placeholder="اكْتُبِي اسْمَكِ هُنَا ✏️" value="${esc(st.name)}"></div>
+    <p style="font:700 19px Tajawal">حَمَّلَتْ ${AR(st.loaded.length)} عَرَبَةً مِنْ مَهَارَاتِ الْعُلُومِ لِلْفَتْرَتَيْنِ الْأُولَى وَالثَّانِيَةِ.</p>
+    <p style="font:800 22px 'Baloo Bhaijaan 2'">أَحْسَنْتِ يَا بَطَلَةَ الْعُلُومِ! 🌟</p>
+    <p style="font:700 16px Tajawal">${date} · الصَّفُّ الثَّانِي · مُعَلِّمَتُكِ: أ/ شامه البقمي</p>
+    <p style="font:500 14px Tajawal;margin:0">صَوِّرِي الشَّهَادَةَ وَأَرْسِلِيهَا لِمُعَلِّمَتِكِ!</p>
+    <div class="foot"><button class="btn" id="again">🚂 رِحْلَةٌ جَدِيدَةٌ</button></div></div>`;
+  $('ov').hidden = false;
+}
+
+// ---------------- start
+$('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
+$('restart').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.sure) { st = fresh(); save(); location.href = location.pathname + '?new'; } else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'مِنَ الْبِدَايَةِ'; }, 3000); } });
+hud(); drawTrain(); setStation(Math.min(st.i, Q.length)); $('station').className = 'station here';
+if (st.started && st.i > 0) {
+  $('card').style.setProperty('--c', '#8E5BD8');
+  $('card').innerHTML = `<div class="center"><div class="emo">🚂</div><h2 style="font:800 clamp(26px,4vw,40px)/1.2 'Baloo Bhaijaan 2';margin:6px 0">أَهْلًا بِكِ مِنْ جَدِيدٍ!</h2><p style="font:700 19px Tajawal">قِطَارُكِ حَمَّلَ ${AR(st.loaded.length)} عَرَبَاتٍ… نُكْمِلُ الرِّحْلَةَ!</p></div><div class="foot"><button class="btn" id="cl">نُكْمِلُ 🚂</button></div>`;
+  if (st.i >= Q.length) finale(); else { $('go').hidden = false; $('station').className = 'station'; }
+} else {
+  $('station').className = 'station';
+  $('card').style.setProperty('--c', '#8E5BD8');
+  $('card').innerHTML = `<div class="center"><div class="emo">🚂🚃🚃</div><h2 style="font:800 clamp(28px,4.4vw,44px)/1.2 'Baloo Bhaijaan 2';margin:6px 0">قِطَارُ الْمَهَارَاتِ</h2>
+    <p style="font:700 clamp(18px,2.2vw,22px) Tajawal;margin:4px 0">٢٠ مَحَطَّةً لِمَهَارَاتِ الْعُلُومِ: الْفَتْرَةِ الْأُولَى وَالثَّانِيَةِ</p>
+    <p style="font:700 clamp(17px,2vw,20px) Tajawal;color:#7a6680;margin:4px 0">فِي كُلِّ مَحَطَّةٍ سُؤَالٌ… أَجِيبِي صَحِيحًا لِتُحَمِّلِي عَرَبَةً 🚃</p></div>
+    <div class="foot"><button class="btn" id="start" style="font-size:clamp(28px,4vw,40px);padding:14px 46px">ارْكَبِي الْقِطَارَ! 🚂</button></div>`;
+}
+window.__t = {get st() { return st; }, Q, get busy() { return busy; }};
+}
+</script>
+</body>
+</html>
