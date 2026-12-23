@@ -32,7 +32,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 .dpad .u{grid-column:2}.dpad .l{grid-column:1;grid-row:2}.dpad .d{grid-column:2;grid-row:2}.dpad .r{grid-column:3;grid-row:2}
 .jpad{right:max(14px,env(safe-area-inset-right))}
 .walk{width:auto!important;height:auto!important;border-radius:99px!important;padding:14px 30px;background:#FFC93C!important;font:800 clamp(22px,3vw,30px) 'Baloo Bhaijaan 2'!important}
-.walk.stop{background:#2FBF97!important;color:#fff}
+.ctl button{width:clamp(112px,16vw,150px)!important;height:clamp(112px,16vw,150px)!important;border-radius:50%!important;font-size:clamp(44px,6vw,58px)!important;line-height:1;display:grid!important;place-items:center;align-content:center;gap:2px;border:5px solid #fff!important;box-shadow:0 7px 0 #0003!important}
+.ctl button span{font:800 clamp(18px,2.4vw,24px) 'Baloo Bhaijaan 2'}
+.cw{left:max(16px,env(safe-area-inset-left))}.cw button{background:#2FBF97!important;color:#fff}
+.cj{right:max(16px,env(safe-area-inset-right))}.cj button{background:#FFC93C!important}
+.ctl button.on{transform:translateY(5px);box-shadow:0 2px 0 #0003!important;filter:brightness(1.08)}
+.cj button.hint{animation:hint .8s ease-in-out infinite}@keyframes hint{50%{transform:scale(1.14);box-shadow:0 0 0 10px #FFC93C88!important}}
 .jpad{left:50%;right:auto!important;transform:translateX(-50%)}
 .jpad button{width:clamp(84px,12vw,120px);height:clamp(84px,12vw,120px);border-radius:50%;background:#FFC93Cee;font-size:clamp(18px,2.4vw,24px)}
 .toast{position:fixed;z-index:4;left:50%;top:clamp(56px,9vh,90px);transform:translateX(-50%);width:min(620px,calc(100% - 24px));background:#fff;border:4px solid var(--mint);border-radius:20px;padding:10px 16px;text-align:center;box-shadow:0 6px 0 #0002;animation:pop .3s ease-out}
@@ -99,11 +104,13 @@ input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-ra
   <div class="chips"><span class="chip" id="hGate">🚪 ٠ / ٢٠</span><span class="chip" id="hStar">⭐ ٠</span><span class="chip" id="hLamp">🏮 ٠</span><span class="chip" id="hQuran">📖 ٠</span></div>
   <div class="chips"><button class="hb" id="mute">🔊</button><button class="hb" id="restart">مِنَ الْبِدَايَةِ</button><span class="sig">أ/ شامه البقمي</span></div>
 </div>
-<div class="pad jpad"><button id="walk" class="walk">✋ قِفِي</button></div>
+<div class="pad ctl cw"><button id="go" data-k="up" aria-label="امشي">👟<span>امْشِي</span></button></div>
+<div class="pad ctl cj"><button id="hop" data-k="jump" aria-label="اقفزي">🦘<span>اقْفِزِي</span></button></div>
 <div class="toast" id="toast" hidden></div>
 <section class="ov" id="who" hidden><div class="card" style="--c:#8E5BD8;max-width:680px">
   <div class="center emo">🧱👧🏻⭐</div>
   <h2 class="center" style="margin:6px 0 0;font:800 clamp(26px,4vw,40px)/1.2 'Baloo Bhaijaan 2'">أَهْلًا بِكِ فِي عَالَمِ الْمَهَارَاتِ!</h2>
+  <div class="how"><div><b>👟</b>اضْغَطِي «امْشِي» وَاسْتَمِرِّي</div><div><b>🦘</b>عِنْدَ آخِرِ الْمِنَصَّةِ: «اقْفِزِي»</div><div><b>🚪</b>أَجِيبِي عِنْدَ الْبَوَّابَاتِ</div></div>
   <p class="center" style="font:700 18px Tajawal;margin:6px 0">رِحْلَةٌ فِي كُلِّ مَهَارَاتِ الْعُلُومِ: الْفَتْرَةِ الْأُولَى وَالْفَتْرَةِ الثَّانِيَةِ</p>
   <div class="center" style="margin-top:14px"><button class="btn" id="nmgo" style="font-size:clamp(28px,4vw,40px);padding:14px 46px">ادْخُلِي! 🚀</button></div></div></section>
 <div class="ov" id="ov" hidden><div class="card" id="card"></div></div>
@@ -371,23 +378,32 @@ for (const b of document.querySelectorAll('.pad [data-k]')) {
   const k = b.dataset.k, on = e => { e.preventDefault(); keys[k] = true; b.classList.add('on'); try { b.setPointerCapture(e.pointerId); } catch (x) {} }, off = () => { keys[k] = false; b.classList.remove('on'); };
   b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('lostpointercapture', off);
 }
+let hinted = 0;
+function edgeHint() { $('hop').classList.add('hint'); if (toastT <= 0 && performance.now() - hinted > 6000) { hinted = performance.now(); toast('<b>🦘 اضْغَطِي «اقْفِزِي»!</b><span class="sm">لِتَقْفِزِي إِلَى الْمِنَصَّةِ التَّالِيَةِ</span>', 2.2); } }
+canvas.addEventListener('pointerdown', () => { if (!paused) keys.jump = true; });
 let walking = true, paused = true, last = performance.now(), toastT = 0;
 const camPos = new THREE.Vector3(0, 6, 10);
 function step(dt) {
   let ix = (keys.right ? 1 : 0) - (keys.left ? 1 : 0), iz = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
-  if (walking && !ix && !iz) {   // she walks and jumps by herself
-    const cur = plats.find(q => Math.abs(P.x - q.x) < q.w / 2 + .3 && Math.abs(P.z - q.z) < q.d / 2 + .3 && Math.abs(P.y - q.y) < .3);
-    const ahead = plats.filter(q => q.z < P.z - .5 && q !== cur).sort((a, b) => b.z - a.z)[0];
+  const curP = plats.find(q => Math.abs(P.x - q.x) < q.w / 2 + .3 && Math.abs(P.z - q.z) < q.d / 2 + .3 && Math.abs(P.y - q.y) < .3);
+  if (keys.up && !ix) {   // she steers by herself toward the next platform (or a lantern)
+    const ahead = plats.filter(q => q.z < P.z - .5 && q !== curP).sort((a, b) => b.z - a.z)[0];
     let tx = ahead ? ahead.x : 0;
-    if (cur && cur.w >= 8) { const l = lamps.find(l => !l.got && Math.abs(l.g.position.z - cur.z) < cur.d / 2 && P.z > l.g.position.z - .3); if (l) tx = l.g.position.x; }
-    iz = -1; ix = P.x > tx + .3 ? -1 : P.x < tx - .3 ? 1 : 0;
-    if (cur && ahead && P.z < cur.z - cur.d / 2 + .6 && ahead.z < cur.z - cur.d / 2 - .3) keys.jump = true;
+    if (curP && curP.w >= 8) { const l = lamps.find(l => !l.got && Math.abs(l.g.position.z - curP.z) < curP.d / 2 && P.z > l.g.position.z - .3); if (l) tx = l.g.position.x; }
+    ix = P.x > tx + .3 ? -1 : P.x < tx - .3 ? 1 : 0;
   }
   const sp = 5.5;
   let vx = ix * sp, vz = iz * sp; if (ix && iz) { vx *= .75; vz *= .75; }
-  if ((keys.jump) && (P.ground || P.coyote > 0)) { P.vy = 10; P.ground = false; P.coyote = 0; S.jump(); keys.jump = false; }
+  if ((keys.jump) && (P.ground || P.coyote > 0)) { $('hop').classList.remove('hint'); P.vy = 10; P.ground = false; P.coyote = 0; S.jump(); keys.jump = false; }
   P.vy -= 24 * dt; const oy = P.y;
-  P.x += vx * dt; P.z += vz * dt; P.y += P.vy * dt;
+  let nx = P.x + vx * dt, nz = P.z + vz * dt;
+  if (P.ground && curP) {   // no falling off an edge: only a jump leaves the platform
+    const m = .25, fz = curP.z - curP.d / 2 + m;
+    nx = Math.max(curP.x - curP.w / 2 + m, Math.min(curP.x + curP.w / 2 - m, nx));
+    nz = Math.min(curP.z + curP.d / 2 - m + (nz > P.z ? 0 : 99), nz);
+    if (nz < fz) { nz = fz; if (keys.up) edgeHint(); }
+  }
+  P.x = nx; P.z = nz; P.y += P.vy * dt;
   // gates block the way until answered
   for (const g of gates) if (!g.open && P.z < g.z + .7 && P.z > g.z - 1.2) { P.z = g.z + .7; if (!paused) ask(g); }
   // land on platforms
@@ -510,13 +526,11 @@ function finale() {
 }
 
 // ---------------- start
-$('walk').addEventListener('click', e => { walking = !walking; const b = e.currentTarget; b.textContent = walking ? '✋ قِفِي' : '👣 امْشِي'; b.classList.toggle('stop', !walking); S.tap(); });
-addEventListener('keydown', e => { if (e.code === 'Enter' && e.target.tagName !== 'INPUT' && $('ov').hidden) $('walk').click(); });
 $('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
 $('restart').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.sure) { st = fresh(); save(); location.href = location.pathname; } else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'مِنَ الْبِدَايَةِ'; }, 3000); } });
 $('nmgo').addEventListener('click', () => {
   st.started = true; save(); $('who').hidden = true; paused = false; walking = true; S.prize(); confetti(80);
-  toast('<b>🤲 دُعَاءُ الْبِدَايَةِ</b><div class="big">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</div><span class="sm">[طه: ٢٥–٢٦] · الْبِنْتُ تَمْشِي لِوَحْدِهَا… وَأَنْتِ أَجِيبِي عِنْدَ الْبَوَّابَاتِ!</span>', 7); });
+  toast('<b>🤲 دُعَاءُ الْبِدَايَةِ</b><div class="big">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</div><span class="sm">[طه: ٢٥–٢٦] · اضْغَطِي 👟 «امْشِي»، وَعِنْدَ الْحَافَّةِ 🦘 «اقْفِزِي»!</span>', 7); });
 hud();
 requestAnimationFrame(frame);
 // open at once; the signs are redrawn when the web fonts arrive
