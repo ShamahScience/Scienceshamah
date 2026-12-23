@@ -107,7 +107,7 @@
         .c-sad{opacity:0;animation:fadeIn 1s 6.5s forwards}.c-ok{animation:fadeOut 1s 6.5s forwards}@keyframes fadeOut{to{opacity:0}}
         .c-lvl{transform-origin:700px 346px;animation:drain 3s 7s forwards}@keyframes drain{to{transform:scaleY(.2);fill:#ef5350}}` },
 
-    virus: { title: '🦠 الفيروسات', steps: [[0, 'خلية في جسم مخلوق حي'], [2.5, 'فيروس يلتصق بالخلية… ويستعدّ لمهاجمتها والدخول إليها'], [5, 'يدخل الفيروس إلى الخلية ويهاجمها 🦠'], [7.5, 'تهاجم الفيروسات جسم المخلوق الحي وتسبّب له المرض، مثل الأنفلونزا وكورونا المستجد.']],
+    virus: { title: '🦠 الفيروسات', steps: [[0, 'خلية في جسم مخلوق حي'], [2.5, 'فيروس يلتصق بالخلية… ويستعدّ لمهاجمتها والدخول إليها'], [5, 'يدخل الفيروس إلى الخلية ويهاجمها 🦠'], [7.5, 'تهاجم الفيروسات جسم المخلوق الحي وتسبّب له المرض، مثل الإنفلونزا وكورونا المستجد.']],
       svg: () => `${sky('#ede7f6', '#fff')}<circle class="v-cell" cx="420" cy="230" r="130" fill="#b39ddb" stroke="${INK}" stroke-width="5"/><circle cx="440" cy="220" r="40" fill="#7e57c2" stroke="${INK}" stroke-width="3"/>
         ${germ(740, 90, 20, '#9ccc65', 'v-one')}
         ${range(6, (i) => germ(420 + Math.cos(i) * 60, 230 + Math.sin(i) * 60, 12, '#9ccc65', 'v-many', `--tx:${Math.cos(i) * 230}px;--ty:${Math.sin(i) * 170}px;animation-delay:${7 + i * .15}s`))}`,

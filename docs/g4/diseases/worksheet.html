@@ -149,7 +149,7 @@ const vWords = shuffle(VOC.map((v) => v[0]));
 $('#vocab').innerHTML = shuffle(VOC).map(([w, d]) => `<div class="row item" data-a="${w}">${sel(vWords)} <span>← ${d}</span> <span class="mark"></span></div>`).join('');
 
 // ٢ التصنيف
-const CL = [['السكري', 0, 'diabetes'], ['الأنفلونزا', 1], ['السمنة', 0, 'obesity'], ['الكوليرا', 1], ['فقر الدم', 0, 'anemia'], ['السل', 1, 'tb'], ['الحساسية', 0, 'allergy'], ['القدم الرياضي', 1, 'foot']];
+const CL = [['السكري', 0, 'diabetes'], ['الإنفلونزا', 1], ['السمنة', 0, 'obesity'], ['الكوليرا', 1], ['فقر الدم', 0, 'anemia'], ['السل', 1, 'tb'], ['الحساسية', 0, 'allergy'], ['القدم الرياضي', 1, 'foot']];
 $('#classify').innerHTML = shuffle(CL).map(([n, v, im]) => `<div class="item" data-a="${v}">${im ? `<img src="img/${im}.jpg" alt="${n}">` : ''}<b>${n}</b>
   <div class="chips" style="justify-content:center"><button class="chip" data-v="1">🦠 معدٍ</button><button class="chip" data-v="0">🧍‍♀️ غير معدٍ</button></div><span class="mark"></span></div>`).join('');
 
