@@ -105,10 +105,7 @@ input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-ra
   <div class="center emo">🧱👧🏻⭐</div>
   <h2 class="center" style="margin:6px 0 0;font:800 clamp(26px,4vw,40px)/1.2 'Baloo Bhaijaan 2'">أَهْلًا بِكِ فِي عَالَمِ الْمَهَارَاتِ!</h2>
   <p class="center" style="font:700 18px Tajawal;margin:6px 0">رِحْلَةٌ فِي كُلِّ مَهَارَاتِ الْعُلُومِ: الْفَتْرَةِ الْأُولَى وَالْفَتْرَةِ الثَّانِيَةِ</p>
-  <div class="how"><div><b>👧🏻</b>الْبِنْتُ تَمْشِي وَتَقْفِزُ لِوَحْدِهَا</div><div><b>🚪</b>عِنْدَ كُلِّ بَوَّابَةٍ: أَجِيبِي عَنِ السُّؤَالِ</div><div><b>🏮</b>الْفَوَانِيسُ فِيهَا أَذْكَارٌ وَفَوَائِدُ</div><div><b>🏆</b>فِي النِّهَايَةِ: شَهَادَتُكِ!</div></div>
-  <input id="nm" maxlength="30" autocomplete="off" placeholder="اكْتُبِي اسْمَكِ هُنَا">
-  <p id="nmw" class="center" style="color:#E5484D;font:700 16px Tajawal;min-height:22px;margin:6px 0"></p>
-  <div class="center"><button class="btn" id="nmgo">ابْدَئِي الرِّحْلَةَ! 🚀</button></div></div></section>
+  <div class="center" style="margin-top:14px"><button class="btn" id="nmgo" style="font-size:clamp(28px,4vw,40px);padding:14px 46px">ادْخُلِي! 🚀</button></div></div></section>
 <div class="ov" id="ov" hidden><div class="card" id="card"></div></div>
 <div class="burst" id="burst"></div>
 <script>/*THREE*/</script>
@@ -414,6 +411,7 @@ function openGate(g) {
   save(); hud(); $('ov').hidden = true; paused = false; S.prize(); confetti(70);
   toast(g.type === 'q' ? `<b>🚪 انْفَتَحَتِ الْبَوَّابَةُ ${AR(g.i + 1)}!</b><span class="sm">${AR(st.gates.length)} مِنْ ${AR(Q.length)} مَهَارَةً… تَابِعِي الرِّحْلَةَ!</span>` : `<b>📖 أَحْسَنْتِ يَا حَافِظَةَ الْقُرْآنِ!</b><span class="sm">حَفِظْتِ ${AR(st.mem.length)} آيَاتٍ</span>`, 3);
 }
+$('card').addEventListener('input', e => { if (e.target.id === 'cnm') { st.name = e.target.value.trim(); save(); $('cname').textContent = st.name; } });
 $('card').addEventListener('click', e => {
   if (e.target.closest('#lampOk')) { $('ov').hidden = true; paused = false; S.tap(); return; }
   if (e.target.closest('#cl')) { if (st.won && !cur) { $('ov').hidden = true; paused = false; return; } $('ov').hidden = true; P.z = cur.g.z + 2.6; paused = false; cur = null; return; }
@@ -442,7 +440,7 @@ function finale() {
   $('card').style.setProperty('--c', '#8E5BD8');
   $('card').innerHTML = `<div class="cert"><div class="emo">🧱🏆⭐</div><p style="font:700 20px Tajawal;margin:0">شَهَادَةُ إِتْقَانٍ</p><h2>أَتْمَمْتُ رِحْلَةَ عَالَمِ الْمَهَارَاتِ!</h2>
     <p style="font:700 21px Tajawal;margin:4px 0">تَشْهَدُ مُعَلِّمَةُ الْعُلُومِ بِأَنَّ الطَّالِبَةَ</p>
-    <p style="font:800 clamp(30px,5vw,46px)/1.2 'Baloo Bhaijaan 2';color:#E85A8B;margin:4px 0;border-bottom:3px dashed #FFC93C;display:inline-block;padding:0 24px">${esc(st.name)}</p>
+    <p id="cname" style="min-height:1.2em;font:800 clamp(30px,5vw,46px)/1.2 'Baloo Bhaijaan 2';color:#E85A8B;margin:4px 0;border-bottom:3px dashed #FFC93C;display:inline-block;padding:0 24px">${st.name ? esc(st.name) : ''}</p><div ${st.name ? 'hidden' : ''}><input id="cnm" maxlength="30" autocomplete="off" placeholder="اكْتُبِي اسْمَكِ هُنَا ✏️" style="max-width:420px"></div>
     <p style="font:700 19px Tajawal">عَبَرَتْ بَوَّابَاتِ مَهَارَاتِ الْعُلُومِ لِلْفَتْرَتَيْنِ الْأُولَى وَالثَّانِيَةِ.</p>
     <div class="stats"><span>🚪 ${AR(st.gates.length)} مَهَارَةً</span><span>📖 ${AR(st.mem.length)} آيَاتٍ</span><span>🏮 ${AR(st.lamps.length)} فَانُوسًا</span><span>⭐ ${AR(st.stars.length)} نَجْمَةً</span></div>
     <p style="font:800 22px 'Baloo Bhaijaan 2'">أَحْسَنْتِ يَا بَطَلَةَ الْعُلُومِ! 🌟</p>
@@ -457,17 +455,16 @@ $('walk').addEventListener('click', e => { walking = !walking; const b = e.curre
 addEventListener('keydown', e => { if (e.code === 'Enter' && e.target.tagName !== 'INPUT' && $('ov').hidden) $('walk').click(); });
 $('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
 $('restart').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.sure) { st = fresh(); save(); location.href = location.pathname; } else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'مِنَ الْبِدَايَةِ'; }, 3000); } });
-$('nmgo').addEventListener('click', () => { const v = $('nm').value.trim(); if (!v) { $('nmw').textContent = 'اكْتُبِي اسْمَكِ أَوَّلًا 🌸'; return; }
-  st.name = v; save(); $('who').hidden = true; paused = false; walking = true; S.prize(); confetti(80);
+$('nmgo').addEventListener('click', () => {
+  st.started = true; save(); $('who').hidden = true; paused = false; walking = true; S.prize(); confetti(80);
   toast('<b>🤲 دُعَاءُ الْبِدَايَةِ</b><div class="big">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</div><span class="sm">[طه: ٢٥–٢٦] · الْبِنْتُ تَمْشِي لِوَحْدِهَا… وَأَنْتِ أَجِيبِي عِنْدَ الْبَوَّابَاتِ!</span>', 7); });
-$('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('nmgo').click(); });
 hud();
 requestAnimationFrame(frame);
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => {
-  relabel(); $('loading').hidden = true;
-  if (st.name) { paused = false; toast(`<b>أَهْلًا يَا ${esc(st.name)}! 🌸</b><span class="sm">نُكْمِلُ الرِّحْلَةَ مِنْ آخِرِ بَوَّابَةٍ فَتَحْتِهَا.</span>`, 4); }
-  else $('who').hidden = false;
-}, 200));
+// open at once; the signs are redrawn when the web fonts arrive
+$('loading').hidden = true;
+if (st.started) { paused = false; toast(`<b>أَهْلًا بِكِ مِنْ جَدِيدٍ! 🌸</b><span class="sm">نُكْمِلُ الرِّحْلَةَ مِنْ آخِرِ بَوَّابَةٍ فَتَحْتِهَا.</span>`, 4); }
+else $('who').hidden = false;
+if (document.fonts) document.fonts.ready.then(relabel);
 window.__w = {get P() { return P; }, get st() { return st; }, plats, gates, Q, V, ask: g => ask(g), keys};
 }
 </script>
