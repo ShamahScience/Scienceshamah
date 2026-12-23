@@ -99,7 +99,7 @@ input{font:700 24px Tajawal;padding:10px 14px;border:4px solid #f0d5e3;border-ra
   <div class="chips"><span class="chip" id="hGate">🚪 ٠ / ٢٠</span><span class="chip" id="hStar">⭐ ٠</span><span class="chip" id="hLamp">🏮 ٠</span><span class="chip" id="hQuran">📖 ٠</span></div>
   <div class="chips"><button class="hb" id="mute">🔊</button><button class="hb" id="restart">مِنَ الْبِدَايَةِ</button><span class="sig">أ/ شامه البقمي</span></div>
 </div>
-<div class="pad jpad"><button id="walk" class="walk">⏸ قِفِي</button></div>
+<div class="pad jpad"><button id="walk" class="walk">✋ قِفِي</button></div>
 <div class="toast" id="toast" hidden></div>
 <section class="ov" id="who" hidden><div class="card" style="--c:#8E5BD8;max-width:680px">
   <div class="center emo">🧱👧🏻⭐</div>
@@ -512,7 +512,7 @@ function finale() {
 }
 
 // ---------------- start
-$('walk').addEventListener('click', e => { walking = !walking; const b = e.currentTarget; b.textContent = walking ? '⏸ قِفِي' : '▶ امْشِي'; b.classList.toggle('stop', !walking); S.tap(); });
+$('walk').addEventListener('click', e => { walking = !walking; const b = e.currentTarget; b.textContent = walking ? '✋ قِفِي' : '👣 امْشِي'; b.classList.toggle('stop', !walking); S.tap(); });
 addEventListener('keydown', e => { if (e.code === 'Enter' && e.target.tagName !== 'INPUT' && $('ov').hidden) $('walk').click(); });
 $('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
 $('restart').addEventListener('click', e => { const b = e.currentTarget; if (b.dataset.sure) { st = fresh(); save(); location.href = location.pathname; } else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'مِنَ الْبِدَايَةِ'; }, 3000); } });
