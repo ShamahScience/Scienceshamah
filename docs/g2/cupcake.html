@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مخبز الكب كيك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* A short fun game for grade 2 girls: build a cupcake in five taps (cup, cake, frosting, sprinkles, topping),
+   serve it to a little bear, and keep it in your gallery. Sounds are pops and claps only (no music). */
+:root{--ink:#4A2A45;--pink:#F06A9B;--cream:#FFF6EC;--sun:#FFC93C;--mint:#2FBF97}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;color:var(--ink);font:18px/1.5 Tajawal,system-ui,sans-serif;direction:rtl;overflow-x:clip;
+  background:#FFE3EE repeating-linear-gradient(90deg,#FFE3EE 0 40px,#FFD6E6 40px 80px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px max(16px,4vw);background:#fff;box-shadow:0 5px 0 #F5C3D6}
+h1{margin:0;font:800 clamp(26px,4vw,42px)/1 'Baloo Bhaijaan 2';color:var(--pink)}
+.hb{background:#FFF0F6;border-radius:99px;padding:4px 14px;font:700 15px Tajawal}
+.sig{background:var(--pink);color:#fff;border-radius:99px;padding:4px 14px;font:700 14px Tajawal}
+.awning{height:28px;background:repeating-linear-gradient(90deg,#F06A9B 0 50px,#fff 50px 100px);border-radius:0 0 50% 50%/0 0 100% 100%;margin:0 0 8px}
+main{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw) 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,3vw,30px);align-items:start}
+.stage{background:#fff;border-radius:30px;border:5px solid #F5C3D6;padding:14px;text-align:center;position:sticky;top:10px}
+.stage svg.cake{width:min(100%,360px);height:auto;display:block;margin:0 auto}
+.panel{background:#fff;border-radius:30px;border:5px solid #F5C3D6;padding:clamp(14px,2.4vw,24px)}
+.steps{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.steps i{width:16px;height:16px;border-radius:50%;background:#F5D9E4}.steps i.on{background:var(--pink)}
+.ask{font:800 clamp(24px,3.4vw,36px)/1.2 'Baloo Bhaijaan 2';text-align:center;margin:4px 0 12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(96px,30%),1fr));gap:12px}
+.pick{aspect-ratio:1;border-radius:24px;background:#FFF6FA;border:5px solid #F5D9E4;display:grid;place-items:center;font-size:clamp(38px,6vw,54px);box-shadow:0 5px 0 #F5D9E4;transition:transform .15s}
+.pick:active{transform:translateY(4px);box-shadow:0 1px 0 #F5D9E4}
+.pick.on{border-color:var(--pink);box-shadow:0 5px 0 var(--pink);transform:scale(1.05)}
+.pick .sw{width:62%;aspect-ratio:1;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #0001}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:16px}
+.btn{background:var(--sun);color:var(--ink);border-radius:99px;padding:12px 30px;font:800 clamp(20px,2.6vw,28px) 'Baloo Bhaijaan 2';box-shadow:0 6px 0 #D99A00}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #D99A00}
+.btn.ghost{background:#FFF0F6;box-shadow:0 6px 0 #F5C3D6}
+.btn.big{display:block;margin:12px auto 0;font-size:clamp(24px,3.4vw,34px)}
+.serve{text-align:center}
+.bear{font-size:clamp(70px,12vw,120px);line-height:1;display:inline-block;animation:hop 1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-10px) rotate(-4deg)}}
+.bubble{display:inline-block;background:#fff;border:4px solid var(--pink);border-radius:22px;padding:6px 18px;font:800 clamp(22px,3vw,30px) 'Baloo Bhaijaan 2';margin:6px 0}
+.small{font:700 16px Tajawal;color:#8a6a85}
+.gallery{grid-column:1/-1;background:#fff;border-radius:30px;border:5px solid #F5C3D6;padding:14px}
+.gallery h2{margin:0 0 8px;font:800 clamp(22px,3vw,30px) 'Baloo Bhaijaan 2';text-align:center}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;background:repeating-linear-gradient(#0000 0 112px,#E9C9A8 112px 122px)}
+.shelf svg{width:100%;height:auto}
+.empty{grid-column:1/-1;text-align:center;color:#8a6a85;font:700 17px Tajawal}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:28px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.pop{animation:popin .35s ease-out}
+@keyframes popin{from{transform:scale(.6);opacity:0}}
+@media(max-width:720px){main{grid-template-columns:minmax(0,1fr)}.stage{position:static}.stage svg.cake{width:min(70%,280px)}}
+@media(prefers-reduced-motion:reduce){.bear,.burst{animation:none;display:none}}
+</style>
+</head>
+<body>
+<header><h1>مَخْبَزُ الْكَبْ كَيْك 🧁</h1><div style="display:flex;gap:8px;align-items:center"><button class="hb" id="mute">🔊</button><span class="sig">أ/ شامه البقمي</span></div></header>
+<div class="awning"></div>
+<main>
+  <section class="stage"><svg class="cake" id="cake" viewBox="0 0 300 320" aria-label="الكب كيك"></svg></section>
+  <section class="panel" id="panel"></section>
+  <section class="gallery"><h2>مَعْرِضُ الْكَبْ كَيْك 🏪</h2><div class="shelf" id="shelf"></div></section>
+</main>
+<div class="burst" id="burst"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// the five steps and their choices
+const CUPS = ['#F06A9B', '#8E5BD8', '#3DA5E8', '#2FBF97', '#FFB020', '#F28C28'];
+const CAKES = [['#F4D6A0', 'فَانِيلَا'], ['#7A4A2E', 'شُوكُولَاتَة'], ['#F7A8C8', 'فَرَاوِلَة'], ['#C8E86B', 'فُسْتُق']];
+const FROST = ['#FFFFFF', '#FFB6D0', '#C9B2FF', '#A8E6FF', '#B9F2D6', '#FFE58A', '#8B5A3C'];
+const SPR = [['none', '🚫'], ['dots', '🎊'], ['stars', '⭐'], ['hearts', '💗'], ['choc', '🍫']];
+const TOP = ['🍓', '🍒', '⭐', '💖', '👑', '🦋', '🌸', '🍫', '🕯️', '🌈'];
+const STEPS = [
+  {k: 'cup', ask: 'اخْتَارِي لَوْنَ الْكُوبِ', list: CUPS.map(c => ({v: c, html: `<span class="sw" style="background:${c}"></span>`}))},
+  {k: 'cake', ask: 'اخْتَارِي طَعْمَ الْكَيْكِ', list: CAKES.map(([c, n]) => ({v: c, html: `<span class="sw" style="background:${c}"></span>`, n}))},
+  {k: 'frost', ask: 'اخْتَارِي لَوْنَ الْكِرِيمَةِ', list: FROST.map(c => ({v: c, html: `<span class="sw" style="background:${c}"></span>`}))},
+  {k: 'spr', ask: 'رُشِّي الزِّينَةَ!', list: SPR.map(([v, e]) => ({v, html: e}))},
+  {k: 'top', ask: 'ضَعِي شَيْئًا فَوْقَهَا', list: TOP.map(e => ({v: e, html: e}))}
+];
+const BEARS = ['🧸', '🐰', '🐱', '🐼', '🦄', '🐻'];
+const YUM = ['يَمْ يَمْ! 😋', 'لَذِيذَةٌ جِدًّا! 💕', 'أَجْمَلُ كَبْ كَيْك! 🌟', 'شُكْرًا يَا شِيف! 👩🏻‍🍳', 'وَاوْ! رَائِعَةٌ! ✨'];
+
+// ---------------- sound: pops and claps only
+let ac, MUTE = false;
+function noiseFx(len, shape, type, freq, vol, at = 0) {
+  if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol;
+    s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {}
+}
+const pop = () => noiseFx(.08, x => Math.pow(1 - x, 3), 'highpass', 900, .55);
+const shake = () => { for (let k = 0; k < 6; k++) noiseFx(.05, x => Math.pow(1 - x, 2), 'highpass', 4000, .25, k * .07); };
+const claps = n => { for (let k = 0; k < n; k++) noiseFx(.03, x => Math.pow(1 - x, 5), 'bandpass', 1500 + Math.random() * 1500, .5, k * .09 + Math.random() * .05); };
+function rain(list = ['💖', '⭐', '🎉', '🧁', '✨'], n = 26) {
+  const b = $('burst');
+  for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.textContent = list[i % list.length]; e.style.cssText = `left:${Math.random() * 96}%;animation-duration:${1.8 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s`; b.appendChild(e); setTimeout(() => e.remove(), 4200); }
+}
+
+// ---------------- drawing the cupcake
+let seed = 1;
+const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+function cupcake(c, id = 'm') {
+  seed = 7;
+  const cup = c.cup || '#F5D9E4', cake = c.cake || '#F4D6A0', fr = c.frost;
+  let s = `<defs><clipPath id="cl${id}"><path d="M60 190 L240 190 L222 300 Q150 312 78 300 Z"/></clipPath></defs>`;
+  s += `<ellipse cx="150" cy="306" rx="110" ry="12" fill="#0000001a"/>`;
+  // cake dome (shows under the frosting)
+  s += `<path d="M58 196 Q60 120 150 118 Q240 120 242 196 Z" fill="${cake}" stroke="#00000022" stroke-width="3"/>`;
+  // cup with pleats
+  s += `<path d="M60 190 L240 190 L222 300 Q150 312 78 300 Z" fill="${cup}"/>`;
+  s += `<g clip-path="url(#cl${id})" stroke="#ffffff66" stroke-width="7">${[80, 105, 130, 155, 180, 205, 230].map(x => `<line x1="${x}" y1="186" x2="${150 + (x - 150) * .82}" y2="310"/>`).join('')}</g>`;
+  s += `<rect x="54" y="184" width="192" height="14" rx="7" fill="${cup}" stroke="#00000022" stroke-width="2"/>`;
+  if (fr) {   // a swirl of frosting
+    s += `<path d="M48 198 Q40 168 76 160 Q70 128 110 124 Q112 96 150 92 Q188 96 190 124 Q230 128 224 160 Q260 168 252 198 Q150 214 48 198 Z" fill="${fr}" stroke="#00000020" stroke-width="3"/>`;
+    s += `<path d="M86 168 Q150 182 214 168 M112 134 Q150 146 188 134" fill="none" stroke="#ffffff99" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<path d="M124 100 Q150 60 176 100 Z" fill="${fr}" stroke="#00000020" stroke-width="3"/>`;
+  }
+  if (fr && c.spr && c.spr !== 'none') {
+    const P = Array.from({length: 22}, () => [70 + rnd() * 160, 108 + rnd() * 84]).filter(([x, y]) => y > 200 - (1 - Math.abs(x - 150) / 105) * 100);
+    const col = ['#F06A9B', '#3DA5E8', '#FFC93C', '#2FBF97', '#8E5BD8', '#F28C28'];
+    s += P.map(([x, y], i) => c.spr === 'dots' ? `<rect x="${x}" y="${y}" width="12" height="5" rx="2.5" fill="${col[i % 6]}" transform="rotate(${rnd() * 180} ${x} ${y})"/>`
+      : c.spr === 'stars' ? `<path d="M${x} ${y - 7}l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7z" fill="#FFC93C" stroke="#E0A000" stroke-width="1"/>`
+      : c.spr === 'hearts' ? `<path d="M${x} ${y + 5}c-6-4-8-8-6-11 2-3 6-2 6 1 0-3 4-4 6-1 2 3 0 7-6 11z" fill="#F06A9B"/>`
+      : `<rect x="${x}" y="${y}" width="10" height="4" rx="2" fill="#6B3A22" transform="rotate(${rnd() * 180} ${x} ${y})"/>`).join('');
+  }
+  if (c.top) s += `<text x="150" y="${fr ? 84 : 116}" font-size="62" text-anchor="middle">${c.top}</text>`;
+  return s;
+}
+
+// ---------------- the game
+const KEY = 'cupcake-shop-v1';
+let made = [];
+try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(v)) made = v.slice(-12); } catch (e) {}
+const saveMade = () => { try { localStorage.setItem(KEY, JSON.stringify(made.slice(-12))); } catch (e) {} };
+let cur = {}, step = 0;
+function draw() { $('cake').innerHTML = cupcake(cur); }
+function panel() {
+  const S = STEPS[step];
+  $('panel').innerHTML = `<div class="steps">${STEPS.map((_, k) => `<i class="${k <= step ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="ask">${S.ask}</div>
+    <div class="picks">${S.list.map(o => `<button class="pick ${cur[S.k] === o.v ? 'on' : ''}" data-v="${o.v}" aria-label="${o.n || o.v}">${o.html}</button>`).join('')}</div>
+    <div class="nav">${step ? '<button class="btn ghost" id="prev">رُجُوعٌ</button>' : '<span></span>'}<button class="btn" id="next" ${cur[S.k] ? '' : 'hidden'}>${step < STEPS.length - 1 ? 'التَّالِي ✓' : 'قَدِّمِيهَا! 🎁'}</button></div>`;
+}
+function serve() {
+  const bear = BEARS[made.length % BEARS.length], yum = YUM[Math.floor(Math.random() * YUM.length)];
+  made.push({...cur}); saveMade(); shelf();
+  claps(16); setTimeout(() => claps(16), 500); rain();
+  $('panel').innerHTML = `<div class="serve pop"><div class="bear">${bear}</div><div><span class="bubble">${yum}</span></div>
+    <p style="font:800 clamp(22px,3vw,30px) 'Baloo Bhaijaan 2';margin:6px 0">أَحْسَنْتِ يَا شِيفُ! 👩🏻‍🍳</p>
+    <p class="small">صَنَعْتِ ${AR(made.length)} كَبْ كَيْك 🧁 · قُولِي «بِسْمِ اللَّهِ» قَبْلَ الْأَكْلِ 🤲</p>
+    <button class="btn big" id="again">كَبْ كَيْك جَدِيدَةٌ 🧁</button></div>`;
+}
+function shelf() {
+  $('shelf').innerHTML = made.length ? made.slice().reverse().map((c, i) => `<svg viewBox="0 0 300 320" aria-hidden="true">${cupcake(c, 'g' + i)}</svg>`).join('') : '<p class="empty">هُنَا تَظْهَرُ الْكَبْ كَيْك الَّتِي تَصْنَعِينَهَا 💕</p>';
+}
+$('panel').addEventListener('click', e => {
+  const p = e.target.closest('.pick');
+  if (p) { const S = STEPS[step]; cur[S.k] = p.dataset.v; S.k === 'spr' ? shake() : pop(); draw(); panel();
+    $('cake').classList.remove('pop'); void $('cake').offsetWidth; $('cake').classList.add('pop'); return; }
+  if (e.target.closest('#next')) { pop(); if (step < STEPS.length - 1) { step++; panel(); } else serve(); return; }
+  if (e.target.closest('#prev')) { pop(); step--; panel(); return; }
+  if (e.target.closest('#again')) { pop(); cur = {}; step = 0; draw(); panel(); return; }
+});
+$('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
+draw(); panel(); shelf();
+}
+</script>
+</body>
+</html>
