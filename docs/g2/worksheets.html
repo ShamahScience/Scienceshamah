@@ -11,6 +11,7 @@
    Interactive only in the gentlest way: tapping the right answer marks it with a green ring and a star. */
 :root{--ink:#2B2340;--line:#D6E6F5;--margin:#F2A0A8;--ok:#1E9E62;--bad:#D9434B;--star:#F5B400;--accent:#7A4E9A}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0;background:#ECE7E1;color:var(--ink);font:19px/1.9 'Noto Naskh Arabic',Amiri,serif;direction:rtl}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px;background:#ffffffee;box-shadow:0 2px 8px #0001}
@@ -80,12 +81,15 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 .allok{display:none;text-align:center;font:700 22px Amiri,serif;color:var(--ok);margin-top:10px}
 .rules.done+.allok{display:block}
 .anthem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
-.flag{width:clamp(150px,24vw,230px)}
+.vbox{position:relative;width:clamp(200px,30vw,300px);aspect-ratio:9/16;max-height:72vh;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 4px 14px #0003}
+.vbox video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;background:#0007;color:#fff;font-size:54px}
+.vplay span{font:700 20px 'Noto Naskh Arabic';background:#006C35;border-radius:999px;padding:2px 18px}
 .lines{display:grid;gap:4px}
 .ln{text-align:center;font:700 clamp(22px,3.2vw,30px)/1.8 Amiri,serif;border-radius:10px;padding:0 10px}
 .ln.on{background:#E6F5EC;color:#0B6B3A}
 .stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
-@media(max-width:640px){.anthem{grid-template-columns:1fr}.flag{justify-self:center}.pre{padding:9mm 7mm}}
+@media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
 @media print{.pre{display:none}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.74;width:283mm;height:401mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
@@ -109,8 +113,8 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 <section class="pre" id="anthem">
   <h2>💚 النَّشِيدُ الْوَطَنِيُّ</h2>
   <div class="anthem"><div class="lines" id="lines"></div>
-    <svg class="flag" viewBox="0 0 300 200" role="img" aria-label="علم المملكة العربية السعودية"><rect width="300" height="200" rx="8" fill="#006C35"/><text x="150" y="88" text-anchor="middle" fill="#fff" font-family="Amiri, serif" font-weight="700" font-size="30">لا إله إلا الله محمد رسول الله</text><path d="M70 130 H220" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M220 130 l14 -6 v12 z M76 122 v16" fill="#fff" stroke="#fff" stroke-width="5"/></svg></div>
-  <p class="stand">نَقِفُ بِاحْتِرَامٍ وَنُرَدِّدُ مَعًا… اضْغَطِي عَلَى كُلِّ سَطْرٍ عِنْدَ تَرْدِيدِهِ</p>
+    <div class="vbox"><video id="anthemV" src="vid/anthem.mp4" playsinline controls preload="metadata"></video><button class="vplay" id="vplay" aria-label="تشغيل النشيد الوطني">🎬<span>شَغِّلِي النَّشِيدَ</span></button></div></div>
+  <p class="stand">نَقِفُ بِاحْتِرَامٍ، وَنُشَغِّلُ النَّشِيدَ، وَنُرَدِّدُ مَعَهُ 💚</p>
 </section>
 <div id="sheets"></div>
 <script>
@@ -239,13 +243,17 @@ $('reset').addEventListener('click', () => { render(); scrollTo(0, 0); });
 render();
 
 // class rules (tap to reveal) and the national anthem (tap each line while reciting)
-const RULES = [['✋', 'أَرْفَعُ يَدِي قَبْلَ أَنْ أَتَكَلَّمَ'], ['👂', 'أَسْتَمِعُ إِلَى مُعَلِّمَتِي بِانْتِبَاهٍ'], ['🤝', 'أَحْتَرِمُ زَمِيلَاتِي وَأَتَعَاوَنُ مَعَهُنَّ'],
+const RULES = [['🎙️', 'أُغْلِقُ الْمَايِكْ، وَلَا أَفْتَحُهُ إِلَّا إِذَا طَلَبَتْ مُعَلِّمَتِي'], ['✋', 'أَرْفَعُ يَدِي قَبْلَ أَنْ أَتَكَلَّمَ'], ['👂', 'أَسْتَمِعُ إِلَى مُعَلِّمَتِي بِانْتِبَاهٍ'], ['🤝', 'أَحْتَرِمُ زَمِيلَاتِي وَأَتَعَاوَنُ مَعَهُنَّ'],
   ['🧹', 'أُحَافِظُ عَلَى نَظَافَةِ صَفِّي'], ['🪑', 'أَجْلِسُ فِي مَكَانِي بِهُدُوءٍ'], ['🌟', 'أُشَارِكُ بِحَمَاسٍ وَأُحَاوِلُ دَائِمًا']];
 $('ruleList').innerHTML = RULES.map(([ic, tx], i) => `<button class="rule" data-r="${i}"><span class="ic">${ic}</span><span class="tx">${tx}</span><span class="hint">اضْغَطِي 👆</span></button>`).join('');
 $('ruleList').addEventListener('click', e => { const r = e.target.closest('.rule'); if (!r || r.classList.contains('open')) return; r.classList.add('open'); tick(true);
   if ($('ruleList').querySelectorAll('.rule.open').length === RULES.length) $('ruleList').classList.add('done'); });
 const ANTHEM = ['سَارِعِي لِلْمَجْدِ وَالْعَلْيَاءِ', 'مَجِّدِي لِخَالِقِ السَّمَاءِ', 'وَارْفَعِي الْخَفَّاقَ أَخْضَرْ', 'يَحْمِلُ النُّورَ الْمُسَطَّرْ', 'رَدِّدِي اللَّهُ أَكْبَرْ', 'يَا مَوْطِنِي', 'مَوْطِنِي عِشْتَ فَخْرَ الْمُسْلِمِينْ', 'عَاشَ الْمَلِيكْ لِلْعَلَمْ وَالْوَطَنْ'];
 $('lines').innerHTML = ANTHEM.map((l, i) => `<button class="ln" data-l="${i}">${l}</button>`).join('');
+const av = $('anthemV');
+$('vplay').addEventListener('click', () => { $('vplay').hidden = true; av.currentTime = 0; av.play().catch(() => { $('vplay').hidden = false; }); });
+av.addEventListener('play', () => { $('vplay').hidden = true; });
+av.addEventListener('ended', () => { $('vplay').hidden = false; $('vplay').querySelector('span').textContent = 'نُعِيدُ النَّشِيدَ'; });
 $('lines').addEventListener('click', e => { const l = e.target.closest('.ln'); if (!l) return; document.querySelectorAll('.ln').forEach(x => x.classList.toggle('on', x === l)); });
 }
 </script>
