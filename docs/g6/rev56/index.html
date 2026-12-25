@@ -925,7 +925,7 @@
   .bkrow { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; } .bkrow figure { margin: 0; cursor: zoom-in; text-align: center; } .bkrow img { width: 100%; border: 3px solid #cfe3d4; border-radius: 12px; } .bkrow figcaption { font-size: 15px; }
 
 </style>
-</head>
+<style>.ctq{position:relative;max-width:520px;margin:6px auto 0}.ctq img{width:100%;display:block;border-radius:18px;box-shadow:0 4px 14px #0002}.ctc{position:absolute;left:4%;right:4%;top:69.5%;height:23.5%;border:3px dashed #c99a2e;border-radius:16px;background:rgba(255,250,235,.97);font:inherit;font-size:clamp(15px,2.2vw,20px);color:#7a3e00;cursor:pointer;padding:8px}</style></head>
 <body data-env="sky">
 <header>
   <img class="girl" src="../soil/img/guard_face.png" alt="العالمة الصغيرة">
@@ -1439,6 +1439,19 @@ function concepts(c) {
 function cfOpen(b) { if (b.classList.contains('on')) return; b.classList.add('on'); award(1, b); }
 function wsKeys(c) { const k = [].concat(c.key || []); const w = c.pages.filter((p) => p[0].includes('ورقة')); return { w, k }; }
 
+
+// ───── أسئلة تفكير ناقد (بطاقات المعلمة: سميه العباد) – كل بطاقة محطة
+const CT = { 1: [[1, 'كيف يوضح العنب والزبيب حالة الاتزان؟'], [7, 'لماذا قد يكون النقل النشط مهمًّا للخلية؟']],
+  2: [[8, 'التنفس وحركة الجفون سلوك موروث؟'], [9, 'لون الأزهار الناتجة من زهرة حمراء'], [10, 'مخطط السلالة والغمّازات']],
+  3: [[2, 'الانشطار الثنائي والاقتران'], [3, 'أين توجد الدياتومات؟'], [11, 'النتح في المناطق الممطرة والجافة'], [12, 'لو اختفت الملقِّحات فجأة'], [13, 'النباتات مصدر غذاء مهم'], [14, 'إنزيمات العفن وهضم الطعام'], [15, 'التكاثر الجنسي واللاجنسي للمخلوقات المجهرية']],
+  4: [[0, 'هل جهاز التنفس جزء من جهاز الإخراج؟'], [4, 'الأرنب عندما يشاهد ثعلبًا'], [5, 'لو استغرقت أوامر الدماغ دقيقة']],
+  5: [[6, 'الصحراء في النهار والليل']],
+  6: [[16, 'قمم الجبال والتربة السطحية'], [17, 'الخلايا الشمسية والمكيّفات'], [18, 'أيّ المصادر البديلة يفضّل الناس؟']] };
+function ctStations(c, tag, nm) {
+  (CT[c.num] || []).forEach(([n, t], j) => SECS.push({ icon: '🤔', tag, name: `${nm} • تفكير ناقد ${ar(j + 1)}: ${t}`, html: () => `
+    <span class="strat"><b>الاستراتيجية:</b> التفكير الناقد – أفكّر وأناقش ثم أتحقّق</span><h2 style="color:${c.c}">🤔 أسئلة تفكير ناقد – الفصل ${c.n}</h2>
+    <div class="ctq"><img src="../tajmeeat/img/ct/ct${n}.jpg" alt="${esc(t)}"><button class="ctc" onclick="this.remove()">💡 فكّري وناقشي زميلتك أولًا… ثم اضغطي لإظهار الإجابة</button></div>`, tip: 'اقرئي السؤال وفكّري جيدًا… ثم اضغطي لتظهر الإجابة 🤔' }));
+}
 const SECS = [];
 D.CHP.forEach((c) => {
   const tag = 'ف' + ar(c.num), nm = `الفصل ${c.n}`;
@@ -1467,6 +1480,7 @@ D.CHP.forEach((c) => {
     <h3>🔥 الأسئلة المتكرّرة</h3><div class="qlist">${qlist(rep)}</div>
     ${one.length ? `<details class="more"><summary>📌 أسئلة وردت مرّة واحدة (${ar(one.length)}) – اضغطي لعرضها</summary><div class="qlist">${qlist(one, rep.length)}</div></details>` : ''}
     <p class="src">📎 المصدر: تجميعات الاختبارات المركزية – قناة @oobcnc على تيليجرام.</p>`; }, tip: 'ركّزي على الأسئلة ذات الشارة الحمراء… جاءت في أغلب الاختبارات 🔥' });
+  ctStations(c, tag, nm);
 });
 
 // ───── تحدّي الفصلين
