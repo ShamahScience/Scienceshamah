@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أوراق عمل العلوم – الصف السادس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Grade 2 science worksheets: plain ruled paper, one sheet per unit, name and date at the top, Naskh type.
+   Interactive only in the gentlest way: tapping the right answer marks it with a green ring and a star. */
+:root{--ink:#2B2340;--line:#D6E6F5;--margin:#F2A0A8;--ok:#1E9E62;--bad:#D9434B;--star:#F5B400;--accent:#7A4E9A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#ECE7E1;color:var(--ink);font:19px/1.9 'Noto Naskh Arabic',Amiri,serif;direction:rtl}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px;background:#ffffffee;box-shadow:0 2px 8px #0001}
+.bar button{border:2px solid #CFC3DA;border-radius:10px;padding:2px 16px;background:#fff;font:600 16px 'Noto Naskh Arabic'}
+.bar .tot{font:700 17px 'Noto Naskh Arabic';padding:2px 10px}
+.sheet{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;position:relative;padding:14mm 18mm 12mm 14mm;
+  background-image:linear-gradient(90deg,transparent calc(100% - 13mm),var(--margin) calc(100% - 13mm),var(--margin) calc(100% - 12.6mm),transparent calc(100% - 12.6mm)),
+                   repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 0,0 6px}
+.izz{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 8px;box-shadow:0 2px 6px #0002}
+.head{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;border:2px solid #CBBFD8;border-radius:12px;padding:8px 14px;background:#fffffff2}
+.head .row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
+.head label{font-weight:700}
+.head input{font:600 18px 'Noto Naskh Arabic';border:0;border-bottom:2px dotted #8a7a9a;background:transparent;width:13em;padding:0 4px;color:var(--ink)}
+.head .pic{font-size:52px;line-height:1;grid-row:1/3;grid-column:2}
+h1{font:700 clamp(26px,4.2vw,36px)/1.5 Amiri,serif;text-align:center;margin:14px 0 4px;color:var(--accent)}
+h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
+.q{margin:18px 0 6px}
+.qh{display:flex;align-items:center;gap:10px;font:700 21px 'Noto Naskh Arabic';background:#F6F1FA;border-right:6px solid var(--accent);border-radius:8px;padding:2px 12px}
+.qh .no{background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-size:18px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:start;margin:10px 0 4px}
+.item .n{font-weight:700;min-width:1.6em}
+.item .t{font-weight:600}
+.item .e{font-size:34px;line-height:1.1}
+.opts{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:2px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:999px;font:600 19px 'Noto Naskh Arabic';border:2px solid transparent}
+.opt::before{content:"";width:16px;height:16px;border:2px solid #8a7a9a;border-radius:50%;flex:none}
+.opt:hover{background:#F6F1FA}
+.opt.right{border-color:var(--ok);color:var(--ok)}
+.opt.right::before{background:var(--ok);border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);color:var(--bad);animation:shake .35s}
+.opt.wrong::before{border-color:var(--bad)}
+.opt .star{position:absolute;left:-26px;top:50%;transform:translateY(-50%);font-size:22px;animation:pop .35s ease-out}
+@keyframes pop{from{transform:translateY(-50%) scale(.2)}}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tf{grid-column:3;display:flex;gap:8px}
+.tf .opt{padding:0 12px}
+.tf .opt::before{display:none}
+.pics{grid-column:2/4;display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
+.pics .opt{font-size:46px;line-height:1.2;padding:4px 14px;border-radius:14px;border:2px solid #DDD2E6;background:#fff}
+.pics .opt::before{display:none}
+.pics .opt.right{border-color:var(--ok);background:#EAF8F1}
+.pics .opt .star{left:-12px;top:-4px;transform:none}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:6px;border-top:2px solid #E6DDEE;font:600 16px 'Noto Naskh Arabic';color:#5e5270}
+.stars{font:700 18px 'Noto Naskh Arabic';color:#8a6200}
+.done{display:none;text-align:center;font:700 20px Amiri,serif;color:var(--ok);margin-top:6px}
+.sheet.complete .done{display:block}
+@media(max-width:640px){.sheet{padding:10mm 9mm 10mm 7mm}.head{grid-template-columns:1fr}.head .pic{display:none}.item .e{font-size:28px}.opts{gap:6px 22px}}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.nav a{border:3px solid #CFC3DA;border-radius:14px;padding:4px 18px;background:#fff;font:700 clamp(16px,1.6vw,21px) 'Noto Naskh Arabic';color:var(--ink);text-decoration:none;box-shadow:0 3px 0 #CFC3DA}
+.nav a[href="#anthem"]{background:#E6F5EC;border-color:#2E9C62;box-shadow:0 3px 0 #2E9C62}
+.nav a:hover{background:#F6F1FA}
+.pre{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;border-radius:4px;padding:12mm 14mm;background-image:repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 6px;scroll-margin-top:70px}
+.pre h2{font:700 clamp(26px,4vw,34px)/1.5 Amiri,serif;text-align:center;margin:0 0 8px;color:var(--accent)}
+.pre .lead{text-align:center;font:600 20px 'Noto Naskh Arabic'}
+.dua{margin:12px auto;max-width:560px;text-align:center;border:2px dashed #9FD8BE;border-radius:14px;background:#F2FBF6;padding:8px 14px}
+.dua b{display:block;font:700 16px 'Noto Naskh Arabic';color:#1E8C6C}
+.dua .ay{font:700 clamp(24px,3.4vw,30px)/1.9 Amiri,serif}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0}
+.goals div{background:#fffffff0;border:2px solid #E3D8EC;border-radius:14px;padding:8px 12px;text-align:center;font:600 18px 'Noto Naskh Arabic'}
+.goals b{display:block;font-size:34px;line-height:1.3}
+.how{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:600 18px 'Noto Naskh Arabic';margin-top:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:10px}
+.rule{background:#fff;border:2px solid #DCCFE8;border-radius:16px;padding:10px;text-align:center;min-height:128px;display:grid;place-items:center;align-content:center;gap:4px}
+.rule .ic{font-size:44px;line-height:1.2}
+.rule .tx{font:700 20px 'Noto Naskh Arabic';filter:blur(7px);opacity:.5;transition:filter .4s,opacity .4s}
+.rule .hint{font:600 14px 'Noto Naskh Arabic';color:#8a7a9a}
+.rule.open{border-color:var(--ok);background:#F2FBF6}.rule.open .tx{filter:none;opacity:1}.rule.open .hint{display:none}
+.allok{display:none;text-align:center;font:700 22px Amiri,serif;color:var(--ok);margin-top:10px}
+.rules.done+.allok{display:block}
+.anthem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.vbox{position:relative;width:clamp(200px,30vw,300px);aspect-ratio:9/16;max-height:72vh;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 4px 14px #0003}
+.vbox video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.vplay{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;background:#0007;color:#fff;font-size:54px}
+.vplay span{font:700 20px 'Noto Naskh Arabic';background:#006C35;border-radius:999px;padding:2px 18px}
+.lines{display:grid;gap:4px}
+.ln{text-align:center;font:700 clamp(22px,3.2vw,30px)/1.8 Amiri,serif;border-radius:10px;padding:0 10px}
+.ln.on{background:#E6F5EC;color:#0B6B3A}
+.stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
+@media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
+@media print{.pre{display:none}}
+.ctg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:8px}.ctq{position:relative}.ctq img{width:100%;display:block;border-radius:14px;box-shadow:0 2px 8px #0002}.ctc{position:absolute;left:4%;right:4%;top:69.5%;height:23.5%;border:2px dashed #c99a2e;border-radius:12px;background:#fffaebf7;font:600 15px 'Noto Naskh Arabic';color:#7a3e00;padding:4px}
+.foot .cr{display:block;font-size:13px;color:#8a7a9a}
+@media print{.ctg{grid-template-columns:repeat(4,1fr)}.ctc{font-size:11px}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;min-height:297mm;page-break-after:always;break-after:page;zoom:.68;width:309mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#sheets">📝 أَوْرَاقُ الْعَمَلِ</a></nav><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
+<section class="pre" id="intro">
+  <h2>🌟 أهلًا بكنّ يا عالِمات الصف السادس</h2>
+  <p class="lead">نراجع اليوم مهارات العلوم للفصول الستة في ست أوراق عمل، وفي كل ورقة أسئلة تفكير ناقد.</p>
+  <div class="dua"><b>🤲 دُعَاءُ الْبِدَايَةِ</b><div class="ay">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</div><div style="font:600 15px 'Noto Naskh Arabic';color:#5e5270">[طه: ٢٥–٢٦]</div><div class="ay" style="font-size:clamp(20px,2.8vw,26px)">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><div style="font:600 15px 'Noto Naskh Arabic';color:#5e5270">[طه: ١١٤]</div></div>
+  <div class="goals"><div><b>🔬</b>الخلايا</div><div><b>🧬</b>الخلية والوراثة</div><div><b>🌿</b>النباتات والمخلوقات الدقيقة</div><div><b>🫀</b>الإنسان والحيوانات</div><div><b>🌍</b>الأنظمة البيئية</div><div><b>🪨</b>موارد الأرض</div></div>
+  <div class="how"><span>✏️ اكتبي اسمكِ</span><span>👆 اضغطي على الإجابة</span><span>⭐ النجمة = إجابة صحيحة</span><span>🔁 إذا اهتزّت… حاولي مرة أخرى</span><span>🤔 فكّري في سؤال التفكير الناقد ثم اضغطي لتظهر الإجابة</span></div>
+  <p class="lead" style="margin-top:10px">معلمة العلوم: أ/ شامه البقمي 💚</p>
+</section>
+<section class="pre" id="rules">
+  <h2>📜 قَوَانِينُ صَفِّنَا</h2>
+  <p class="lead">اضْغَطِي عَلَى كُلِّ بِطَاقَةٍ لِتَظْهَرَ الْقَاعِدَةُ</p>
+  <div class="rules" id="ruleList"></div>
+  <div class="allok">أحسنتنّ! نلتزم بقوانين صفّنا 🌟</div>
+</section>
+<section class="pre" id="anthem">
+  <h2>💚 النَّشِيدُ الْوَطَنِيُّ</h2>
+  <div class="anthem"><div class="lines" id="lines"></div>
+    <div class="vbox"><video id="anthemV" src="../g2/vid/anthem.mp4" playsinline controls preload="metadata"></video><button class="vplay" id="vplay" aria-label="تشغيل النشيد الوطني">🎬<span>شَغِّلِي النَّشِيدَ</span></button></div></div>
+  <p class="stand">نَقِفُ بِاحْتِرَامٍ، وَنُشَغِّلُ النَّشِيدَ، وَنُرَدِّدُ مَعَهُ 💚</p>
+</section>
+<div id="sheets"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ORD = ['١', '٢', '٣', '٤', '٥', '٦'];
+// each sheet: a unit, with choice, true/false and picture questions (the first option is the right one; they are shuffled)
+const SHEETS = [
+ {title: 'الخلايا', sub: 'الفصل الأول', pic: '🔬🧫', ct: [1, 7], qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['الوحدة الأساسية في بناء المخلوقات الحية، وأصغر جزء فيها قادر على الحياة:', ['الخلية', 'النسيج', 'العضو'], '🔬'],
+   ['مركز الطاقة في الخلية هو:', ['الميتوكندريا', 'النواة', 'الفجوة'], '⚡'],
+   ['طبقة صلبة تدعم الخلية النباتية وتحميها:', ['الجدار الخلوي', 'الغشاء البلازمي', 'السيتوبلازم'], '🧱'],
+   ['انتقال الماء عبر الغشاء البلازمي من التركيز الأعلى إلى الأقل يُسمّى:', ['الخاصية الأسموزية', 'النقل النشط', 'البلعمة'], '💧']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['الماء هو أكثر المواد وجودًا في خلايا الإنسان.', true, '💧'],
+   ['توجد البلاستيدات الخضراء في الخلية الحيوانية.', false, '🐾'],
+   ['النقل النشط يحتاج إلى طاقة.', true, '⚡'],
+   ['تنتج الخلايا من خلايا موجودة سابقًا.', true, '🧫']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['الأداة التي نرى بها الخلايا:', ['🔬', '🔭', '🧲']],
+   ['أيّ هذه مخلوق حي يتكوّن من خلايا؟', ['🌳', '🪨', '💧']]]}]},
+ {title: 'الخلية والوراثة', sub: 'الفصل الثاني', pic: '🧬🌸', ct: [8, 9, 10], qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['الانقسام الذي تنتج عنه خليتان مماثلتان للخلية الأم:', ['الانقسام المتساوي', 'الانقسام المنصّف', 'التبرعم'], '🧫'],
+   ['عدد الكروموسومات في الخلية الجنسية للإنسان:', ['٢٣', '٤٦', '٩٢'], '🧬'],
+   ['انتقال الصفات الوراثية من الآباء إلى الأبناء يُسمّى:', ['الوراثة', 'الغريزة', 'التلقيح'], '👨‍👩‍👧'],
+   ['الصفة الوراثية التي تمنع صفة أخرى من الظهور:', ['الصفة السائدة', 'الصفة المتنحّية', 'الصفة المكتسبة'], '🌸']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['ينتج عن الانقسام المنصّف ٤ خلايا جنسية.', true, '🧬'],
+   ['إجادة السباحة صفة وراثية.', false, '🏊‍♀️'],
+   ['بناء العنكبوت شبكته مثال على الغريزة.', true, '🕷️'],
+   ['في خلايا جسم الإنسان ٢٣ كروموسومًا.', false, '🧍‍♀️']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['مخلوق يبني بيته بالغريزة دون أن يتعلّم:', ['🕷️', '🧑‍🎨', '🧑‍🍳']],
+   ['النبات الذي درس عليه مندل الوراثة:', ['🫛', '🌵', '🍄']]]}]},
+ {title: 'عمليات الحياة في النباتات والمخلوقات الحية الدقيقة', sub: 'الفصل الثالث', pic: '🌿🦠', ct: [2, 3, 11, 12, 13, 14, 15], qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['النسيج الذي ينقل الماء والأملاح من الجذور إلى أعلى النبات:', ['الخشب', 'اللحاء', 'الثغور'], '🌳'],
+   ['تتكاثر الخميرة عن طريق:', ['التبرعم', 'الانشطار الثنائي', 'الأبواغ'], '🍞'],
+   ['انتقال حبوب اللقاح من المتك إلى الميسم يُسمّى:', ['التلقيح', 'الإخصاب', 'الإنبات'], '🌼'],
+   ['ينتج عن البناء الضوئي الجلوكوز و:', ['الأكسجين', 'ثاني أكسيد الكربون', 'النيتروجين'], '☀️']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['الحزازيات نباتات لا وعائية.', true, '🌱'],
+   ['ينمو عفن الخبز في الثلاجة أسرع من نموّه في مكان دافئ ورطب.', false, '🍞'],
+   ['جميع أنواع البكتيريا ضارّة.', false, '🦠'],
+   ['تتكاثر البكتيريا بالانشطار الثنائي.', true, '🧫']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['مخلوق يتكاثر بالأبواغ:', ['🍄', '🐔', '🍎']],
+   ['يُصنع منه الزبادي بمساعدة البكتيريا:', ['🥛', '🍫', '🍞']]]}]},
+ {title: 'عمليات الحياة في الإنسان والحيوانات', sub: 'الفصل الرابع', pic: '🫀🦴', ct: [0, 4, 5], qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['الجهاز الذي يفرز الهرمونات في الدم مباشرة:', ['جهاز الغدد الصمّ', 'الجهاز الهضمي', 'الجهاز التنفسي'], '🧪'],
+   ['تتنفّس الأسماك عن طريق:', ['الخياشيم', 'الرئتين', 'القُصيبات'], '🐟'],
+   ['الأربطة تربط:', ['العظام بعضها ببعض', 'العظام بالعضلات', 'العضلات بالجلد'], '🦴'],
+   ['يحدث تبادل الغازات في:', ['الحويصلات الهوائية', 'المعدة', 'القلب'], '🫁']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['جهاز الدوران في الجرادة مفتوح.', true, '🦗'],
+   ['الزواحف حيوانات ثابتة درجة الحرارة.', false, '🦎'],
+   ['العضلات تسحب ولا تدفع؛ لذلك تعمل في أزواج.', true, '💪'],
+   ['الكليتان من أعضاء الإخراج.', true, '🫘']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['حيوان ثابت درجة الحرارة:', ['🐦', '🐍', '🐸']],
+   ['حيوان له هيكل خارجي:', ['🦗', '🐕', '🐟']]]}]},
+ {title: 'الأنظمة البيئية', sub: 'الفصل الخامس', pic: '🌍🌲', ct: [6], qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['متوسط حالة الطقس في منطقة ما مدة طويلة يُسمّى:', ['المناخ', 'الطقس', 'الهطول'], '🌦️'],
+   ['منطقة حيوية تربتها دائمة التجمّد:', ['التندرا', 'التايجا', 'الصحراء'], '🧊'],
+   ['منطقة حيوية أمطارها أقل من ٢٥ سم في العام:', ['الصحراء', 'الغابات الاستوائية المطيرة', 'التايجا'], '🏜️'],
+   ['منطقة حيوية أشجارها مخروطية دائمة الخضرة:', ['التايجا', 'التندرا', 'الأراضي العشبية'], '🌲']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['الغابات الاستوائية المطيرة حارّة ورطبة.', true, '🌴'],
+   ['تتلوّن أوراق الغابات المتساقطة الأوراق في الخريف ثم تتساقط.', true, '🍂'],
+   ['تربة الأراضي العشبية من أفقر أنواع التربة.', false, '🌾'],
+   ['الدهناء والربع الخالي من الصحاري في وطني.', true, '🐪']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['حيوان يعيش في الصحراء:', ['🐪', '🐧', '🐻‍❄️']],
+   ['من أشجار التايجا:', ['🌲', '🌴', '🌵']]]}]},
+ {title: 'موارد الأرض والحفاظ عليها', sub: 'الفصل السادس', pic: '🪨♻️', ct: [16, 17, 18], qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['جزء من التربة يتكوّن من المواد العضوية المتحلّلة:', ['الدبال', 'الحصى', 'الرمل'], '🪱'],
+   ['أيّ مما يلي مورد غير متجدّد؟', ['النفط', 'الرياح', 'أشعة الشمس'], '🛢️'],
+   ['إغلاق صنبور الماء بعد الوضوء مباشرة مثال على:', ['الترشيد', 'التدوير', 'إعادة الاستخدام'], '🚰'],
+   ['تحويل الورق المستعمل إلى ورق جديد في المصنع يُسمّى:', ['التدوير', 'الترشيد', 'التلوّث'], '♻️']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['التربة مورد متجدّد.', true, '🪴'],
+   ['الطاقة الكهرومائية تنتج من المياه الجارية عند السدود.', true, '💧'],
+   ['التربة الصحراوية غنية بالدبال.', false, '🏜️'],
+   ['تساعد مصدّات الرياح على حماية التربة من الانجراف.', true, '🌬️']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['مصدر طاقة متجدّد:', ['☀️', '🛢️', '🏭']],
+   ['شيء يمكن تدويره:', ['🧴', '🍌', '🌳']]]}]}
+];
+
+let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const date = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
+let name = '', dateV = date; try { name = localStorage.getItem('ws-name') || ''; const d = localStorage.getItem('ws-date'); if (d !== null) dateV = d; } catch (e) {}
+if (/[?&]blank\b/.test(location.search)) { name = ''; dateV = ''; }
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+
+function ctBlock(sh, si) {
+  if (!sh.ct || !sh.ct.length) return '';
+  return `<div class="q"><div class="qh"><span class="no">السُّؤَالُ الرَّابِعُ</span>أسئلة تفكير ناقد: فكّري وناقشي، ثم اضغطي لتظهر الإجابة 🤔</div>
+    <div class="ctg">${sh.ct.map(n => `<div class="ctq"><img src="tajmeeat/img/ct/ct${n}.jpg" alt="سؤال تفكير ناقد" loading="lazy"><button class="ctc">💡 فكّري أولًا… ثم اضغطي لإظهار الإجابة</button></div>`).join('')}</div></div>`;
+}
+function render() {
+  seed = 3;
+  $('sheets').innerHTML = SHEETS.map((sh, si) => {
+    let count = 0;
+    const qs = sh.qs.map((q, qi) => {
+      const items = q.items.map((it, ii) => {
+        const id = `${si}-${qi}-${ii}`; count++;
+        if (q.k === 'tf') return `<div class="item"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span>
+          <div class="tf" style="grid-column:2/4"><button class="opt" data-id="${id}" data-ok="${it[1]}">( ✓ ) صَحٌّ</button><button class="opt" data-id="${id}" data-ok="${!it[1]}">( ✗ ) خَطَأٌ</button></div></div>`;
+        const ord = shuffle(it[1].length);
+        if (q.k === 'pic') return `<div class="item"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span></span><div class="pics">${ord.map(k => `<button class="opt" data-id="${id}" data-ok="${k === 0}">${it[1][k]}</button>`).join('')}</div></div>`;
+        return `<div class="item"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span><div class="opts">${ord.map((k, j) => `<button class="opt" data-id="${id}" data-ok="${k === 0}">${['أ', 'ب', 'ج'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
+      }).join('');
+      return `<div class="q"><div class="qh"><span class="no">السُّؤَالُ ${['الْأَوَّلُ', 'الثَّانِي', 'الثَّالِثُ'][qi]}</span>${q.h}</div>${items}</div>`;
+    }).join('');
+    return `<section class="sheet" data-si="${si}" data-count="${count}">
+      <img class="izz" src="../g2/img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها · شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد">
+      <div class="head"><div class="row"><span><label>اسْمُ الطَّالِبَةِ:</label> <input class="nm" value="${esc(name)}" maxlength="30" autocomplete="off"></span><span><label>التَّارِيخُ:</label> <input class="dt" value="${esc(dateV)}" maxlength="30" autocomplete="off" style="width:9em"></span></div>
+        <div class="row"><span><label>الصَّفُّ:</label> السادس الابتدائي</span><span><label>الْمَادَّةُ:</label> الْعُلُومُ</span><span><label>الْمُعَلِّمَةُ:</label> أ/ شامه البقمي</span><span><label>الْوَرَقَةُ:</label> ${AR(si + 1)} مِنْ ${AR(SHEETS.length)}</span></div>
+        <div class="pic" aria-hidden="true">${sh.pic}</div></div>
+      <h1>وَرَقَةُ عَمَلٍ (${AR(si + 1)}): ${sh.title}<small>${sh.sub}</small></h1>
+      ${qs}
+      ${ctBlock(sh, si)}
+      <div class="done">أَحْسَنْتِ! أَجَبْتِ عَنْ جَمِيعِ الْأَسْئِلَةِ 🌟</div>
+      <div class="foot"><span>مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي<small class="cr">بطاقات التفكير الناقد من قناة الأستاذة سمية العباد</small></span><span class="stars" data-stars="${si}">⭐ ٠ / ${AR(count)}</span></div>
+    </section>`;
+  }).join('');
+  tally();
+}
+function tally() {
+  let all = 0;
+  document.querySelectorAll('.sheet').forEach(s => { const n = s.querySelectorAll('.opt.right').length, c = +s.dataset.count; all += n;
+    s.querySelector('.stars').textContent = `⭐ ${AR(n)} / ${AR(c)}`; s.classList.toggle('complete', n === c); });
+  $('tot').textContent = `⭐ ${AR(all)}`;
+}
+// a soft tick when right, a soft thud when not (no music)
+let ac;
+function tick(ok) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * (ok ? .05 : .12)), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = ok ? 'highpass' : 'lowpass'; f.frequency.value = ok ? 2500 : 300; g.gain.value = .4; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
+$('sheets').addEventListener('click', e => {
+  const cc = e.target.closest('.ctc'); if (cc) { cc.remove(); tick(true); return; }
+  const o = e.target.closest('.opt'); if (!o) return;
+  const grp = document.querySelectorAll(`.opt[data-id="${o.dataset.id}"]`);
+  if ([...grp].some(x => x.classList.contains('right'))) return;
+  if (o.dataset.ok === 'true') { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<span class="star" aria-label="إجابة صحيحة">⭐</span>'); grp.forEach(x => x !== o && (x.style.opacity = .45)); tick(true); tally(); }
+  else { o.classList.remove('wrong'); void o.offsetWidth; o.classList.add('wrong'); tick(false); setTimeout(() => o.classList.remove('wrong'), 900); }
+});
+$('sheets').addEventListener('input', e => { if (e.target.classList.contains('dt')) { dateV = e.target.value; try { localStorage.setItem('ws-date', dateV); } catch (x) {}
+    document.querySelectorAll('.dt').forEach(i => { if (i !== e.target) i.value = dateV; }); return; }
+  if (!e.target.classList.contains('nm')) return; name = e.target.value; try { localStorage.setItem('ws-name', name); } catch (x) {}
+  document.querySelectorAll('.nm').forEach(i => { if (i !== e.target) i.value = name; }); });
+$('print').addEventListener('click', () => print());
+$('reset').addEventListener('click', () => { render(); scrollTo(0, 0); });
+render();
+
+// class rules (tap to reveal) and the national anthem (tap each line while reciting)
+const RULES = [['🎙️', 'أُغْلِقُ الْمَايِكْ، وَلَا أَفْتَحُهُ إِلَّا إِذَا طَلَبَتْ مُعَلِّمَتِي'], ['✋', 'أَرْفَعُ يَدِي قَبْلَ أَنْ أَتَكَلَّمَ'], ['👂', 'أَسْتَمِعُ إِلَى مُعَلِّمَتِي بِانْتِبَاهٍ'], ['🤝', 'أَحْتَرِمُ زَمِيلَاتِي وَأَتَعَاوَنُ مَعَهُنَّ'],
+  ['🧹', 'أُحَافِظُ عَلَى نَظَافَةِ صَفِّي'], ['🪑', 'أَجْلِسُ فِي مَكَانِي بِهُدُوءٍ'], ['🌟', 'أُشَارِكُ بِحَمَاسٍ وَأُحَاوِلُ دَائِمًا']];
+$('ruleList').innerHTML = RULES.map(([ic, tx], i) => `<button class="rule" data-r="${i}"><span class="ic">${ic}</span><span class="tx">${tx}</span><span class="hint">اضْغَطِي 👆</span></button>`).join('');
+$('ruleList').addEventListener('click', e => { const r = e.target.closest('.rule'); if (!r || r.classList.contains('open')) return; r.classList.add('open'); tick(true);
+  if ($('ruleList').querySelectorAll('.rule.open').length === RULES.length) $('ruleList').classList.add('done'); });
+const ANTHEM = ['سَارِعِي لِلْمَجْدِ وَالْعَلْيَاءِ', 'مَجِّدِي لِخَالِقِ السَّمَاءِ', 'وَارْفَعِي الْخَفَّاقَ أَخْضَرْ', 'يَحْمِلُ النُّورَ الْمُسَطَّرْ', 'رَدِّدِي اللَّهُ أَكْبَرْ', 'يَا مَوْطِنِي', 'مَوْطِنِي عِشْتَ فَخْرَ الْمُسْلِمِينْ', 'عَاشَ الْمَلِيكْ لِلْعَلَمْ وَالْوَطَنْ'];
+$('lines').innerHTML = ANTHEM.map((l, i) => `<button class="ln" data-l="${i}">${l}</button>`).join('');
+const av = $('anthemV');
+$('vplay').addEventListener('click', () => { $('vplay').hidden = true; av.currentTime = 0; av.play().catch(() => { $('vplay').hidden = false; }); });
+av.addEventListener('play', () => { $('vplay').hidden = true; });
+av.addEventListener('ended', () => { $('vplay').hidden = false; $('vplay').querySelector('span').textContent = 'نُعِيدُ النَّشِيدَ'; });
+$('lines').addEventListener('click', e => { const l = e.target.closest('.ln'); if (!l) return; document.querySelectorAll('.ln').forEach(x => x.classList.toggle('on', x === l)); });
+}
+</script>
+</body>
+</html>
