@@ -132,7 +132,8 @@ const SHEETS = [
 let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const date = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
-let name = ''; try { name = localStorage.getItem('ws-name') || ''; } catch (e) {}
+let name = '', dateV = date; try { name = localStorage.getItem('ws-name') || ''; const d = localStorage.getItem('ws-date'); if (d !== null) dateV = d; } catch (e) {}
+if (/[?&]blank\b/.test(location.search)) { name = ''; dateV = ''; }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
 
 function render() {
@@ -151,8 +152,8 @@ function render() {
       return `<div class="q"><div class="qh"><span class="no">السُّؤَالُ ${['الْأَوَّلُ', 'الثَّانِي', 'الثَّالِثُ'][qi]}</span>${q.h}</div>${items}</div>`;
     }).join('');
     return `<section class="sheet" data-si="${si}" data-count="${count}">
-      <div class="head"><div class="row"><span><label>اسْمُ الطَّالِبَةِ:</label> <input class="nm" value="${esc(name)}" maxlength="30" autocomplete="off"></span><span><label>التَّارِيخُ:</label> ${date}</span></div>
-        <div class="row"><span><label>الصَّفُّ:</label> الثَّانِي الِابْتِدَائِيُّ</span><span><label>الْمَادَّةُ:</label> الْعُلُومُ</span><span><label>الْوَرَقَةُ:</label> ${AR(si + 1)} مِنْ ${AR(SHEETS.length)}</span></div>
+      <div class="head"><div class="row"><span><label>اسْمُ الطَّالِبَةِ:</label> <input class="nm" value="${esc(name)}" maxlength="30" autocomplete="off"></span><span><label>التَّارِيخُ:</label> <input class="dt" value="${esc(dateV)}" maxlength="30" autocomplete="off" style="width:9em"></span></div>
+        <div class="row"><span><label>الصَّفُّ:</label> الثَّانِي الِابْتِدَائِيُّ</span><span><label>الْمَادَّةُ:</label> الْعُلُومُ</span><span><label>الْمُعَلِّمَةُ:</label> أ/ شامه البقمي</span><span><label>الْوَرَقَةُ:</label> ${AR(si + 1)} مِنْ ${AR(SHEETS.length)}</span></div>
         <div class="pic" aria-hidden="true">${sh.pic}</div></div>
       <h1>وَرَقَةُ عَمَلٍ (${AR(si + 1)}): ${sh.title}<small>${sh.sub}</small></h1>
       ${qs}
@@ -180,7 +181,9 @@ $('sheets').addEventListener('click', e => {
   if (o.dataset.ok === 'true') { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<span class="star" aria-label="إجابة صحيحة">⭐</span>'); grp.forEach(x => x !== o && (x.style.opacity = .45)); tick(true); tally(); }
   else { o.classList.remove('wrong'); void o.offsetWidth; o.classList.add('wrong'); tick(false); setTimeout(() => o.classList.remove('wrong'), 900); }
 });
-$('sheets').addEventListener('input', e => { if (!e.target.classList.contains('nm')) return; name = e.target.value; try { localStorage.setItem('ws-name', name); } catch (x) {}
+$('sheets').addEventListener('input', e => { if (e.target.classList.contains('dt')) { dateV = e.target.value; try { localStorage.setItem('ws-date', dateV); } catch (x) {}
+    document.querySelectorAll('.dt').forEach(i => { if (i !== e.target) i.value = dateV; }); return; }
+  if (!e.target.classList.contains('nm')) return; name = e.target.value; try { localStorage.setItem('ws-name', name); } catch (x) {}
   document.querySelectorAll('.nm').forEach(i => { if (i !== e.target) i.value = name; }); });
 $('print').addEventListener('click', () => print());
 $('reset').addEventListener('click', () => { render(); scrollTo(0, 0); });
