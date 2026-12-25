@@ -57,12 +57,61 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 .done{display:none;text-align:center;font:700 20px Amiri,serif;color:var(--ok);margin-top:6px}
 .sheet.complete .done{display:block}
 @media(max-width:640px){.sheet{padding:10mm 9mm 10mm 7mm}.head{grid-template-columns:1fr}.head .pic{display:none}.item .e{font-size:28px}.opts{gap:6px 22px}}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.nav a{border:2px solid #CFC3DA;border-radius:10px;padding:2px 14px;background:#fff;font:600 16px 'Noto Naskh Arabic';color:var(--ink);text-decoration:none}
+.nav a:hover{background:#F6F1FA}
+.pre{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;border-radius:4px;padding:12mm 14mm;background-image:repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 6px;scroll-margin-top:70px}
+.pre h2{font:700 clamp(26px,4vw,34px)/1.5 Amiri,serif;text-align:center;margin:0 0 8px;color:var(--accent)}
+.pre .lead{text-align:center;font:600 20px 'Noto Naskh Arabic'}
+.dua{margin:12px auto;max-width:560px;text-align:center;border:2px dashed #9FD8BE;border-radius:14px;background:#F2FBF6;padding:8px 14px}
+.dua b{display:block;font:700 16px 'Noto Naskh Arabic';color:#1E8C6C}
+.dua .ay{font:700 clamp(24px,3.4vw,30px)/1.9 Amiri,serif}
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0}
+.goals div{background:#fffffff0;border:2px solid #E3D8EC;border-radius:14px;padding:8px 12px;text-align:center;font:600 18px 'Noto Naskh Arabic'}
+.goals b{display:block;font-size:34px;line-height:1.3}
+.how{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:600 18px 'Noto Naskh Arabic';margin-top:6px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:10px}
+.rule{background:#fff;border:2px solid #DCCFE8;border-radius:16px;padding:10px;text-align:center;min-height:128px;display:grid;place-items:center;align-content:center;gap:4px}
+.rule .ic{font-size:44px;line-height:1.2}
+.rule .tx{font:700 20px 'Noto Naskh Arabic';filter:blur(7px);opacity:.5;transition:filter .4s,opacity .4s}
+.rule .hint{font:600 14px 'Noto Naskh Arabic';color:#8a7a9a}
+.rule.open{border-color:var(--ok);background:#F2FBF6}.rule.open .tx{filter:none;opacity:1}.rule.open .hint{display:none}
+.allok{display:none;text-align:center;font:700 22px Amiri,serif;color:var(--ok);margin-top:10px}
+.rules.done+.allok{display:block}
+.anthem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.flag{width:clamp(150px,24vw,230px)}
+.lines{display:grid;gap:4px}
+.ln{text-align:center;font:700 clamp(22px,3.2vw,30px)/1.8 Amiri,serif;border-radius:10px;padding:0 10px}
+.ln.on{background:#E6F5EC;color:#0B6B3A}
+.stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
+@media(max-width:640px){.anthem{grid-template-columns:1fr}.flag{justify-self:center}.pre{padding:9mm 7mm}}
+@media print{.pre{display:none}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.74;width:283mm;height:401mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
 </style>
 </head>
 <body>
-<div class="bar"><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
+<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#sheets">📝 أَوْرَاقُ الْعَمَلِ</a></nav><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
+<section class="pre" id="intro">
+  <h2>🌟 أَهْلًا بِكُنَّ يَا عَالِمَاتِ الصَّفِّ الثَّانِي</h2>
+  <p class="lead">نُرَاجِعُ الْيَوْمَ مَهَارَاتِ الْعُلُومِ لِلْفَتْرَتَيْنِ الْأُولَى وَالثَّانِيَةِ فِي أَرْبَعِ أَوْرَاقِ عَمَلٍ.</p>
+  <div class="dua"><b>🤲 دُعَاءُ الْبِدَايَةِ</b><div class="ay">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</div><div style="font:600 15px 'Noto Naskh Arabic';color:#5e5270">[طه: ٢٥–٢٦]</div><div class="ay" style="font-size:clamp(20px,2.8vw,26px)">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><div style="font:600 15px 'Noto Naskh Arabic';color:#5e5270">[طه: ١١٤]</div></div>
+  <div class="goals"><div><b>🌱</b>النَّبَاتَاتُ</div><div><b>🦋</b>الْحَيَوَانَاتُ</div><div><b>🏞️</b>الْمَوَاطِنُ وَالسَّلَاسِلُ الْغِذَائِيَّةُ</div><div><b>⛰️</b>الْأَرْضُ وَمَوَارِدُهَا</div></div>
+  <div class="how"><span>✏️ اكْتُبِي اسْمَكِ</span><span>👆 اضْغَطِي عَلَى الْإِجَابَةِ</span><span>⭐ النَّجْمَةُ = إِجَابَةٌ صَحِيحَةٌ</span><span>🔁 إِذَا اهْتَزَّتْ… حَاوِلِي مَرَّةً أُخْرَى</span></div>
+</section>
+<section class="pre" id="rules">
+  <h2>📜 قَوَانِينُ صَفِّنَا</h2>
+  <p class="lead">اضْغَطِي عَلَى كُلِّ بِطَاقَةٍ لِتَظْهَرَ الْقَاعِدَةُ</p>
+  <div class="rules" id="ruleList"></div>
+  <div class="allok">أَحْسَنْتُنَّ! نَلْتَزِمُ بِقَوَانِينِ صَفِّنَا 🌟</div>
+</section>
+<section class="pre" id="anthem">
+  <h2>💚 النَّشِيدُ الْوَطَنِيُّ</h2>
+  <div class="anthem"><div class="lines" id="lines"></div>
+    <svg class="flag" viewBox="0 0 300 200" role="img" aria-label="علم المملكة العربية السعودية"><rect width="300" height="200" rx="8" fill="#006C35"/><text x="150" y="88" text-anchor="middle" fill="#fff" font-family="Amiri, serif" font-weight="700" font-size="30">لا إله إلا الله محمد رسول الله</text><path d="M70 130 H220" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M220 130 l14 -6 v12 z M76 122 v16" fill="#fff" stroke="#fff" stroke-width="5"/></svg></div>
+  <p class="stand">نَقِفُ بِاحْتِرَامٍ وَنُرَدِّدُ مَعًا… اضْغَطِي عَلَى كُلِّ سَطْرٍ عِنْدَ تَرْدِيدِهِ</p>
+</section>
 <div id="sheets"></div>
 <script>
 {
@@ -188,6 +237,16 @@ $('sheets').addEventListener('input', e => { if (e.target.classList.contains('dt
 $('print').addEventListener('click', () => print());
 $('reset').addEventListener('click', () => { render(); scrollTo(0, 0); });
 render();
+
+// class rules (tap to reveal) and the national anthem (tap each line while reciting)
+const RULES = [['✋', 'أَرْفَعُ يَدِي قَبْلَ أَنْ أَتَكَلَّمَ'], ['👂', 'أَسْتَمِعُ إِلَى مُعَلِّمَتِي بِانْتِبَاهٍ'], ['🤝', 'أَحْتَرِمُ زَمِيلَاتِي وَأَتَعَاوَنُ مَعَهُنَّ'],
+  ['🧹', 'أُحَافِظُ عَلَى نَظَافَةِ صَفِّي'], ['🪑', 'أَجْلِسُ فِي مَكَانِي بِهُدُوءٍ'], ['🌟', 'أُشَارِكُ بِحَمَاسٍ وَأُحَاوِلُ دَائِمًا']];
+$('ruleList').innerHTML = RULES.map(([ic, tx], i) => `<button class="rule" data-r="${i}"><span class="ic">${ic}</span><span class="tx">${tx}</span><span class="hint">اضْغَطِي 👆</span></button>`).join('');
+$('ruleList').addEventListener('click', e => { const r = e.target.closest('.rule'); if (!r || r.classList.contains('open')) return; r.classList.add('open'); tick(true);
+  if ($('ruleList').querySelectorAll('.rule.open').length === RULES.length) $('ruleList').classList.add('done'); });
+const ANTHEM = ['سَارِعِي لِلْمَجْدِ وَالْعَلْيَاءِ', 'مَجِّدِي لِخَالِقِ السَّمَاءِ', 'وَارْفَعِي الْخَفَّاقَ أَخْضَرْ', 'يَحْمِلُ النُّورَ الْمُسَطَّرْ', 'رَدِّدِي اللَّهُ أَكْبَرْ', 'يَا مَوْطِنِي', 'مَوْطِنِي عِشْتَ فَخْرَ الْمُسْلِمِينْ', 'عَاشَ الْمَلِيكْ لِلْعَلَمْ وَالْوَطَنْ'];
+$('lines').innerHTML = ANTHEM.map((l, i) => `<button class="ln" data-l="${i}">${l}</button>`).join('');
+$('lines').addEventListener('click', e => { const l = e.target.closest('.ln'); if (!l) return; document.querySelectorAll('.ln').forEach(x => x.classList.toggle('on', x === l)); });
 }
 </script>
 </body>
