@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sheet{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;position:relative;padding:14mm 18mm 12mm 14mm;
   background-image:linear-gradient(90deg,transparent calc(100% - 13mm),var(--margin) calc(100% - 13mm),var(--margin) calc(100% - 12.6mm),transparent calc(100% - 12.6mm)),
                    repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 0,0 6px}
+.izz{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 8px;box-shadow:0 2px 6px #0002}
 .head{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;border:2px solid #CBBFD8;border-radius:12px;padding:8px 14px;background:#fffffff2}
 .head .row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
 .head label{font-weight:700}
@@ -92,7 +93,7 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 @media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
 @media print{.pre{display:none}}
 @page{size:A4;margin:0}
-@media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.74;width:283mm;height:401mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
+@media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.68;width:309mm;height:436mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
 </style>
 </head>
 <body>
@@ -205,6 +206,7 @@ function render() {
       return `<div class="q"><div class="qh"><span class="no">السُّؤَالُ ${['الْأَوَّلُ', 'الثَّانِي', 'الثَّالِثُ'][qi]}</span>${q.h}</div>${items}</div>`;
     }).join('');
     return `<section class="sheet" data-si="${si}" data-count="${count}">
+      <img class="izz" src="img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها · شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد">
       <div class="head"><div class="row"><span><label>اسْمُ الطَّالِبَةِ:</label> <input class="nm" value="${esc(name)}" maxlength="30" autocomplete="off"></span><span><label>التَّارِيخُ:</label> <input class="dt" value="${esc(dateV)}" maxlength="30" autocomplete="off" style="width:9em"></span></div>
         <div class="row"><span><label>الصَّفُّ:</label> الثَّانِي الِابْتِدَائِيُّ</span><span><label>الْمَادَّةُ:</label> الْعُلُومُ</span><span><label>الْمُعَلِّمَةُ:</label> أ/ شامه البقمي</span><span><label>الْوَرَقَةُ:</label> ${AR(si + 1)} مِنْ ${AR(SHEETS.length)}</span></div>
         <div class="pic" aria-hidden="true">${sh.pic}</div></div>
