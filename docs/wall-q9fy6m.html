@@ -161,7 +161,7 @@ WALL.classes.forEach(c => $('#clsFilter').add(new Option(c.name, c.id)));
 ['#q', '#clsFilter', '#sort'].forEach(s => $(s).addEventListener('input', render));
 
 function wallLink() {
-  const u = new URL(siteBase() + 'wall.html');
+  const u = new URL(siteBase() + 'wall-q9fy6m.html');
   if (GRADE === '4') u.searchParams.set('g', '4');
   if (!CONFIG_API && getApi()) u.searchParams.set('s', b64u.enc(getApi()));
   return u.toString();
