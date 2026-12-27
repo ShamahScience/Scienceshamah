@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة التقييم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Grade 2 science: one assessment sheet on ruled paper. The girl answers everything, hands it in,
+   and the sheet is marked in red pen like the teacher's (ticks, crosses, the right answer circled, the score in a circle),
+   then a certificate with the grade word. No music; only a soft pen sound. */
+:root{--ink:#2B2340;--line:#D6E6F5;--margin:#F2A0A8;--red:#D62828;--accent:#7A4E9A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:#ECE7E1;color:var(--ink);font:19px/1.9 'Noto Naskh Arabic',Amiri,serif;direction:rtl}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px;background:#ffffffee;box-shadow:0 2px 8px #0001}
+.bar a,.bar button{border:3px solid #CFC3DA;border-radius:14px;padding:3px 16px;background:#fff;font:700 17px 'Noto Naskh Arabic';color:var(--ink);text-decoration:none;box-shadow:0 3px 0 #CFC3DA}
+.sheet{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;position:relative;padding:12mm 22mm 12mm 14mm;
+  background-image:linear-gradient(90deg,transparent calc(100% - 17mm),var(--margin) calc(100% - 17mm),var(--margin) calc(100% - 16.6mm),transparent calc(100% - 16.6mm)),
+                   repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 0,0 6px}
+.izz{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 8px;box-shadow:0 2px 6px #0002}
+.head{display:flex;flex-wrap:wrap;gap:4px 24px;border:2px solid #CBBFD8;border-radius:12px;padding:6px 14px;background:#fffffff2;font-size:17px}
+.head label{font-weight:700}
+.head input{font:600 18px 'Noto Naskh Arabic';border:0;border-bottom:2px dotted #8a7a9a;background:transparent;width:12em;padding:0 4px;color:var(--ink)}
+.head input.need{border-bottom-color:var(--red);background:#FDECEC}
+h1{font:700 clamp(26px,4vw,34px)/1.5 Amiri,serif;text-align:center;margin:12px 0 2px;color:var(--accent)}
+h1 small{display:block;font:400 17px 'Noto Naskh Arabic';color:#6c5f7a}
+.qh{display:flex;align-items:center;gap:10px;font:700 20px 'Noto Naskh Arabic';background:#F6F1FA;border-right:6px solid var(--accent);border-radius:8px;padding:2px 12px;margin:16px 0 4px}
+.qh .no{background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-size:17px}
+.item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;margin:8px 0}
+.item .n{font-weight:700;min-width:1.6em}.item .t{font-weight:600}.item .e{font-size:32px;line-height:1.1}
+.opts{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 26px}
+.opt{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:999px;font:600 19px 'Noto Naskh Arabic';border:2px solid transparent}
+.opt::before{content:"";width:16px;height:16px;border:2px solid #8a7a9a;border-radius:50%;flex:none}
+.opt:hover{background:#F6F1FA}
+.opt.sel{border-color:#6c6078;background:#F3F0F6}.opt.sel::before{background:#6c6078;border-color:#6c6078}
+.pics .opt{font-size:44px;line-height:1.2;padding:2px 14px;border-radius:14px;border:2px solid #DDD2E6;background:#fff}.pics .opt::before{display:none}
+.pics .opt.sel{border-color:#6c6078;background:#F3F0F6}
+.tf .opt::before{display:none}
+.item.miss .t{background:#FFF1C9;border-radius:6px}
+/* the red pen */
+.marked .opt{cursor:default}
+.mark{position:absolute;right:-17mm;top:-6px;font:700 40px/1 'Aref Ruqaa',serif;color:var(--red);transform:rotate(-8deg);animation:pen .35s ease-out}
+.ring{position:absolute;inset:-6px -8px;border:3px solid var(--red);border-radius:50%;transform:rotate(-3deg);pointer-events:none;animation:pen .35s ease-out}
+.strike{position:absolute;left:-4px;right:-4px;top:50%;height:3px;background:var(--red);transform:rotate(-6deg);animation:pen .35s ease-out}
+@keyframes pen{from{opacity:0;transform:scale(1.6) rotate(-8deg)}}
+.stamp{position:absolute;left:12mm;top:58mm;width:128px;height:128px;border:5px solid var(--red);border-radius:50%;display:grid;place-items:center;align-content:center;color:var(--red);transform:rotate(-12deg);background:#ffffffcc;animation:stamp .5s ease-out;z-index:2}
+.stamp b{font:700 34px/1 'Noto Naskh Arabic'}
+.stamp span{font:700 26px/1.2 'Aref Ruqaa',serif}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-12deg)}}
+.remark{display:none;margin-top:12px;text-align:center;font:700 clamp(26px,4vw,36px)/1.4 'Aref Ruqaa',serif;color:var(--red)}
+.remark small{display:block;font:700 20px 'Aref Ruqaa',serif}
+.marked .remark{display:block}
+.submit{display:block;margin:18px auto 4px;background:#7A4E9A;color:#fff;border-radius:999px;padding:8px 34px;font:700 22px 'Noto Naskh Arabic';box-shadow:0 5px 0 #4E2F66}
+.submit:active{transform:translateY(3px);box-shadow:0 2px 0 #4E2F66}
+.note{text-align:center;font:600 16px 'Noto Naskh Arabic';color:var(--red);min-height:1.6em}
+.foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:6px;border-top:2px solid #E6DDEE;font:600 16px 'Noto Naskh Arabic';color:#5e5270}
+/* certificate */
+.ov{position:fixed;inset:0;z-index:8;background:#2b234099;display:grid;place-items:center;padding:12px}
+.cert{width:min(820px,100%);max-height:calc(100% - 8px);overflow:auto;background:#FFFDF8;border:10px double #C9A227;border-radius:14px;padding:clamp(16px,3vw,32px);text-align:center;position:relative;animation:popc .4s ease-out}
+@keyframes popc{from{transform:scale(.85);opacity:0}}
+.cert .izz{margin-bottom:10px}
+.cert h2{font:700 clamp(32px,5vw,52px)/1.3 Amiri,serif;color:#8A6A10;margin:4px 0}
+.cert .nm{font:700 clamp(30px,4.6vw,44px)/1.4 Amiri,serif;color:var(--accent);border-bottom:3px dashed #C9A227;display:inline-block;padding:0 24px;min-width:40%}
+.cert .grade{display:inline-block;margin:10px auto;font:700 clamp(40px,7vw,66px)/1.2 'Aref Ruqaa',serif;color:var(--red);border:5px solid var(--red);border-radius:18px;padding:0 26px;transform:rotate(-4deg)}
+.cert p{margin:4px 0;font:600 clamp(17px,2vw,21px) 'Noto Naskh Arabic'}
+.cert .sig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font:700 18px 'Noto Naskh Arabic'}
+.cert .sig i{font:700 24px 'Aref Ruqaa',serif;color:var(--red);font-style:normal}
+.cert .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cert .btns button{border:3px solid #CFC3DA;border-radius:14px;padding:3px 18px;background:#fff;font:700 18px 'Noto Naskh Arabic';box-shadow:0 3px 0 #CFC3DA}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:640px){.sheet{padding:9mm 16mm 9mm 6mm}.mark{right:-14mm;font-size:32px}.stamp{left:4mm;top:44mm;width:100px;height:100px}.stamp b{font-size:26px}.stamp span{font-size:20px}}
+@media print{body{background:#fff}.bar,.submit,.note,.ov,.burst{display:none!important}.sheet{box-shadow:none;margin:0 auto}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="worksheets.html">📝 أَوْرَاقُ الْعَمَلِ</a><button id="again">↺ وَرَقَةٌ جَدِيدَةٌ</button><button id="print">🖨️ طِبَاعَةٌ</button></div>
+<section class="sheet" id="sheet">
+  <img class="izz" src="img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها · شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد">
+  <div class="head"><span><label>اسْمُ الطَّالِبَةِ:</label> <input id="nm" maxlength="30" autocomplete="off"></span><span><label>التَّارِيخُ:</label> <input id="dt" maxlength="30" autocomplete="off" style="width:9em"></span>
+    <span><label>الصَّفُّ:</label> الثَّانِي الِابْتِدَائِيُّ</span><span><label>الْمَادَّةُ:</label> الْعُلُومُ</span><span><label>الْمُعَلِّمَةُ:</label> أ/ شامه البقمي</span></div>
+  <h1>وَرَقَةُ تَقْيِيمِ مَهَارَاتِ الْعُلُومِ<small>الْفَتْرَةُ الْأُولَى وَالثَّانِيَةُ · أَجِيبِي عَنْ جَمِيعِ الْأَسْئِلَةِ، ثُمَّ سَلِّمِي الْوَرَقَةَ</small></h1>
+  <div id="qs"></div>
+  <div class="remark" id="remark"></div>
+  <button class="submit" id="submit">✍️ سَلِّمِي الْوَرَقَةَ لِلتَّصْحِيحِ</button>
+  <p class="note" id="note"></p>
+  <div class="foot"><span>مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي</span><span id="cnt"></span></div>
+</section>
+<div class="ov" id="ov" hidden><div class="cert" id="cert"></div></div>
+<div class="burst" id="burst"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const ORD = ['١', '٢', '٣', '٤', '٥'];
+// ten questions across both periods; the first option is the right one (shown shuffled)
+const QS = [
+ {k: 'mc', h: 'اخْتَارِي الْإِجَابَةَ الصَّحِيحَة:', items: [
+  ['أَوَّلُ خُطْوَةٍ فِي الطَّرِيقَةِ الْعِلْمِيَّةِ أَنْ:', ['أُلَاحِظَ', 'أَنَامَ', 'أَلْعَبَ'], '👀'],
+  ['تَنْمُو النَّبْتَةُ الْجَدِيدَةُ مِنَ:', ['الْبَذْرَةِ', 'الصَّخْرَةِ', 'الْغَيْمَةِ'], '🌱'],
+  ['الْمَكَانُ الَّذِي يَعِيشُ فِيهِ الْمَخْلُوقُ الْحَيُّ وَيَحْصُلُ مِنْهُ عَلَى حَاجَاتِهِ يُسَمَّى:', ['الْمَوْطِنَ', 'الْغِذَاءَ', 'الْهَوَاءَ'], '🏡'],
+  ['أَرْضٌ مُرْتَفِعَةٌ وَلَهَا قِمَّةٌ تُسَمَّى:', ['الْجَبَلَ', 'السَّهْلَ', 'الْوَادِيَ'], '⛰️']]},
+ {k: 'tf', h: 'ضَعِي عَلَامَةَ (✓) أَمَامَ الْعِبَارَةِ الصَّحِيحَةِ، وَعَلَامَةَ (✗) أَمَامَ الْعِبَارَةِ الْخَاطِئَةِ:', items: [
+  ['النَّبَاتُ مَخْلُوقٌ حَيٌّ يَنْمُو وَيَتَغَيَّرُ.', true, '🌿'],
+  ['لَا تَحْتَاجُ الْمَخْلُوقَاتُ الْحَيَّةُ إِلَى الْمَاءِ لِتَعِيشَ.', false, '💧'],
+  ['يَعِيشُ الدُّبُّ الْقُطْبِيُّ فِي الْمِنْطَقَةِ الْقُطْبِيَّةِ.', true, '🐻‍❄️'],
+  ['مَاءُ الْمُحِيطِ عَذْبٌ نَشْرَبُهُ.', false, '🌊']]},
+ {k: 'pic', h: 'اخْتَارِي الصُّورَةَ الصَّحِيحَة:', items: [
+  ['أَيْنَ تَعِيشُ الْبَطَّةُ؟', ['🏞️', '🏜️', '🧊']],
+  ['أَيُّ هَذِهِ مُنْتِجٌ يَصْنَعُ غِذَاءَهُ؟', ['🌿', '🐇', '🦊']]]}
+];
+const TOTAL = QS.reduce((s, q) => s + q.items.length, 0);
+const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const today = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
+try { $('nm').value = localStorage.getItem('ws-name') || ''; const d = localStorage.getItem('ws-date'); $('dt').value = d !== null ? d : today; } catch (e) { $('dt').value = today; }
+$('nm').addEventListener('input', () => { $('nm').classList.remove('need'); try { localStorage.setItem('ws-name', $('nm').value); } catch (e) {} });
+$('dt').addEventListener('input', () => { try { localStorage.setItem('ws-date', $('dt').value); } catch (e) {} });
+
+let marked = false;
+function render() {
+  marked = false; $('sheet').classList.remove('marked'); $('remark').innerHTML = ''; $('note').textContent = ''; $('submit').hidden = false;
+  const old = $('sheet').querySelector('.stamp'); if (old) old.remove();
+  $('qs').innerHTML = QS.map((q, qi) => `<div class="qh"><span class="no">السُّؤَالُ ${['الْأَوَّلُ', 'الثَّانِي', 'الثَّالِثُ'][qi]}</span>${q.h}</div>` + q.items.map((it, ii) => {
+    const id = `${qi}-${ii}`;
+    if (q.k === 'tf') return `<div class="item" data-id="${id}"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span>
+      <div class="opts tf"><button class="opt" data-ok="${it[1]}">( ✓ ) صَحٌّ</button><button class="opt" data-ok="${!it[1]}">( ✗ ) خَطَأٌ</button></div></div>`;
+    const ord = shuffle(it[1].length);
+    if (q.k === 'pic') return `<div class="item" data-id="${id}"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span></span><div class="opts pics">${ord.map(k => `<button class="opt" data-ok="${k === 0}">${it[1][k]}</button>`).join('')}</div></div>`;
+    return `<div class="item" data-id="${id}"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span><div class="opts">${ord.map((k, j) => `<button class="opt" data-ok="${k === 0}">${['أ', 'ب', 'ج'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
+  }).join('')).join('');
+  count();
+}
+function count() { const n = document.querySelectorAll('.item .opt.sel').length; $('cnt').textContent = `أَجَبْتِ ${AR(n)} مِنْ ${AR(TOTAL)}`; }
+$('qs').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o || marked) return;
+  const item = o.closest('.item'); item.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === o)); item.classList.remove('miss'); count(); pen(.03);
+});
+// a soft scratch of the pen (noise only)
+let ac;
+function pen(len = .12) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n) * .7; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'bandpass'; f.frequency.value = 3200; g.gain.value = .35; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
+function claps() { for (let k = 0; k < 26; k++) setTimeout(() => pen(.03), k * 80 + Math.random() * 40); }
+
+let warned = false;
+$('submit').addEventListener('click', () => {
+  if (marked) return;
+  if (!$('nm').value.trim()) { $('nm').classList.add('need'); $('nm').focus(); $('note').textContent = 'اكْتُبِي اسْمَكِ أَوَّلًا ✏️'; $('nm').scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+  const missing = [...document.querySelectorAll('.item')].filter(i => !i.querySelector('.opt.sel'));
+  if (missing.length && !warned) { warned = true; missing.forEach(i => i.classList.add('miss')); $('note').textContent = `بَقِيَ ${AR(missing.length)} مِنَ الْأَسْئِلَةِ بِلَا إِجَابَةٍ (بِاللَّوْنِ الْأَصْفَرِ). أَجِيبِي عَنْهَا، أَوِ اضْغَطِي «سَلِّمِي» مَرَّةً أُخْرَى.`; missing[0].scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+  correct();
+});
+function correct() {
+  marked = true; warned = false; $('submit').hidden = true; $('note').textContent = ''; $('sheet').classList.add('marked');
+  const items = [...document.querySelectorAll('.item')]; let score = 0;
+  $('sheet').scrollIntoView({behavior: 'smooth'});
+  items.forEach((it, k) => setTimeout(() => {
+    const sel = it.querySelector('.opt.sel'), right = it.querySelector('.opt[data-ok="true"]');
+    const ok = sel && sel.dataset.ok === 'true'; if (ok) score++;
+    it.insertAdjacentHTML('beforeend', `<span class="mark">${ok ? '✓' : '✗'}</span>`);
+    if (!ok) { right.insertAdjacentHTML('beforeend', '<span class="ring"></span>'); if (sel) sel.insertAdjacentHTML('beforeend', '<span class="strike"></span>'); }
+    pen();
+    if (k === items.length - 1) setTimeout(() => finish(score), 600);
+  }, 450 + k * 380));
+}
+function gradeOf(s) { const p = s / TOTAL; return p >= .9 ? ['مُمْتَازَةٌ', '🌟'] : p >= .75 ? ['جَيِّدٌ جِدًّا', '👏'] : p >= .5 ? ['جَيِّدٌ', '💪'] : ['حَاوِلِي مَرَّةً أُخْرَى', '🌱']; }
+function finish(score) {
+  const [g, e] = gradeOf(score);
+  $('sheet').insertAdjacentHTML('beforeend', `<div class="stamp"><b>${AR(score)}/${AR(TOTAL)}</b><span>${g.split(' ')[0]}</span></div>`);
+  $('remark').innerHTML = `${g} ${e}<small>${score === TOTAL ? 'بَارَكَ اللَّهُ فِيكِ يَا عَالِمَتِي، أَدَاءٌ رَائِعٌ!' : score / TOTAL >= .5 ? 'أَحْسَنْتِ… رَاجِعِي الْإِجَابَاتِ الْمُصَحَّحَةَ بِالْأَحْمَرِ' : 'لَا بَأْسَ، رَاجِعِي الْإِجَابَاتِ بِالْأَحْمَرِ وَحَاوِلِي مَرَّةً أُخْرَى'} · أ/ شامه البقمي</small>`;
+  pen(.25); setTimeout(() => cert(score, g), 1500);
+}
+function rain() { const b = $('burst'), L = ['⭐', '🌟', '✨', '💜', '🎉']; for (let i = 0; i < 30; i++) { const x = document.createElement('i'); x.textContent = L[i % 5]; x.style.cssText = `left:${Math.random() * 96}%;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s`; b.appendChild(x); setTimeout(() => x.remove(), 4500); } }
+function cert(score, g) {
+  if (score / TOTAL < .5) return;
+  $('cert').innerHTML = `<img class="izz" src="img/izz-banner.jpg" alt="">
+    <h2>شَهَادَةُ تَمَيُّزٍ</h2>
+    <p>تَشْهَدُ مُعَلِّمَةُ الْعُلُومِ بِأَنَّ الطَّالِبَةَ</p>
+    <div class="nm">${esc($('nm').value.trim())}</div>
+    <p>قَدْ أَنْجَزَتْ وَرَقَةَ تَقْيِيمِ مَهَارَاتِ الْعُلُومِ لِلصَّفِّ الثَّانِي الِابْتِدَائِيِّ، وَحَصَلَتْ عَلَى ${AR(score)} مِنْ ${AR(TOTAL)}، بِتَقْدِيرِ:</p>
+    <div class="grade">${g}</div>
+    <p>مَعَ تَمَنِّيَاتِنَا لَهَا بِدَوَامِ التَّفَوُّقِ وَالنَّجَاحِ 🌟</p>
+    <div class="sig"><span>التَّارِيخُ: ${esc($('dt').value)}</span><span>مُعَلِّمَةُ الْعُلُومِ: <i>أ/ شامه البقمي</i></span></div>
+    <div class="btns"><button id="cclose">رُجُوعٌ إِلَى الْوَرَقَةِ</button><button id="cprint">🖨️ طِبَاعَةُ الشَّهَادَةِ</button></div>`;
+  $('ov').hidden = false; rain(); claps();
+}
+$('cert').addEventListener('click', e => {
+  if (e.target.closest('#cclose')) $('ov').hidden = true;
+  if (e.target.closest('#cprint')) { document.body.classList.add('pc'); print(); document.body.classList.remove('pc'); }
+});
+$('again').addEventListener('click', () => { render(); scrollTo(0, 0); });
+$('print').addEventListener('click', () => print());
+render();
+}
+</script>
+<style>
+@media print{body.pc .sheet,body.pc .bar{display:none!important}body.pc .ov{display:block!important;position:static;background:none;padding:0}body.pc .cert{max-height:none;border-width:10px;margin:10mm auto}body.pc .cert .btns{display:none}}
+</style>
+</body>
+</html>
