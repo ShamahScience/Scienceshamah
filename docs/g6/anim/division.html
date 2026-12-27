@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح متحرك: الانقسام المتساوي والمنصّف</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #2a1424; --pk: #b8326e; --pd: #6b1f55; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Noto Naskh Arabic', serif; background: linear-gradient(#fff0f6, #fde4ef); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header { text-align: center; padding: 8px 12px 0; }
+  header h1 { font-family: 'Aref Ruqaa', serif; color: var(--pd); margin: 0; font-size: clamp(24px, 4vw, 40px); line-height: 1.3; }
+  .wrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 4px 10px; }
+  .fit { width: min(100%, 1100px); aspect-ratio: 1100 / 440; position: relative; }
+  #stage { position: absolute; top: 0; right: 0; width: 1100px; height: 440px; transform-origin: top right; background: #fff; border-radius: 26px; border: 4px solid #f2c4da; box-shadow: 0 6px 20px #0001; overflow: hidden; }
+  .cell { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fffdf2, #fde9b8 70%, #f5d27a); border: 5px solid #e2a93b; transition: all 1.3s cubic-bezier(.6,0,.3,1); }
+  .cell.hide { opacity: 0; transform: scale(.4); }
+  .lab { position: absolute; transform: translateX(50%); white-space: nowrap; font-size: 22px; color: var(--pd); transition: all 1.3s cubic-bezier(.6,0,.3,1); text-align: center; line-height: 1.4; }
+  .lab.hide { opacity: 0; }
+  .lab b { display: inline-block; background: #fff; border: 3px solid var(--pk); color: var(--pk); border-radius: 14px; padding: 0 10px; font-size: 24px; }
+  .cd { position: absolute; width: 34px; height: 22px; margin: -11px 0 0 -17px; border-radius: 11px; transition: all 1.3s cubic-bezier(.6,0,.3,1); box-shadow: inset -4px -4px 0 #0002, inset 4px 4px 0 #fff6; z-index: 3; }
+  .cd:before, .cd:after { content: ""; position: absolute; top: 3px; width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .cd:before { right: -9px; border-left: 11px solid var(--c); } .cd:after { left: -9px; border-right: 11px solid var(--c); }
+  .cd.hide { opacity: 0; transform: scale(.2); }
+  .tag { position: absolute; top: 14px; right: 50%; transform: translateX(50%); font-family: 'Aref Ruqaa', serif; font-size: 34px; color: #fff; background: var(--pk); border-radius: 16px; padding: 0 22px; transition: all .8s; z-index: 5; }
+  .tag.hide { opacity: 0; transform: translate(50%, -20px); }
+  .arrow { position: absolute; font-size: 40px; color: #c99a2e; transition: all 1s; z-index: 2; }
+  .arrow.hide { opacity: 0; }
+  .ov { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: opacity 1s; z-index: 8; padding: 20px; }
+  .ov.hide { opacity: 0; pointer-events: none; }
+  .ov h2 { font-family: 'Aref Ruqaa', serif; color: var(--pd); font-size: 36px; margin: 0; line-height: 1.2; }
+  .ov .big { font-size: 60px; }
+  table { border-collapse: collapse; font-size: 23px; text-align: center; }
+  td, th { border: 3px solid #f2c4da; padding: 3px 20px; }
+  th { background: #fde4ef; color: var(--pd); }
+  tr td:first-child { color: #555; font-size: 22px; }
+  .rh { font-family: 'Aref Ruqaa', serif; font-size: 28px; color: #fff; background: var(--pd); border-radius: 18px; padding: 6px 26px; }
+  .cap { margin: 4px auto 8px; width: min(96%, 1100px); min-height: 96px; background: #fffaf0; border: 3px dashed #c99a2e; border-radius: 18px; padding: 8px 16px; font-size: clamp(18px, 2.6vw, 27px); line-height: 1.65; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .cap b { color: var(--pk); }
+  .bar { display: flex; gap: 10px; justify-content: center; padding: 0 0 10px; }
+  .bar button { font: inherit; font-size: 18px; border: 0; border-radius: 99px; padding: 6px 18px; background: var(--pd); color: #fff; cursor: pointer; }
+  .bar button.s { background: #fff; color: var(--pd); border: 2px solid var(--pd); }
+  footer { text-align: center; font-size: 13px; color: #9a6a85; padding-bottom: 6px; }
+</style>
+</head>
+<body>
+<header><h1>الانقسام المتساوي والانقسام المنصّف 🍬</h1></header>
+<div class="wrap"><div class="fit" id="fit"><div id="stage"></div></div></div>
+<div class="cap" id="cap"></div>
+<div class="bar"><button class="s" onclick="go(-1)">→ السابق</button><button id="pl" onclick="auto()">▶ تشغيل</button><button class="s" onclick="go(1)">التالي ←</button></div>
+<footer>العلوم – الصف السادس الابتدائي • أ/ شامه البقمي</footer>
+<script>
+const S = document.getElementById('stage');
+const COL = { r: '#e8345a', y: '#f5b800', g: '#2fae5b', b: '#2f86de' };
+const ar = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+// العناصر
+const cells = ['M', 'A', 'B', 'C', 'D', 'Z'];
+cells.forEach((id) => { const d = document.createElement('div'); d.className = 'cell hide'; d.id = 'cell' + id; S.appendChild(d); const l = document.createElement('div'); l.className = 'lab hide'; l.id = 'lab' + id; S.appendChild(l); });
+const cds = [];
+for (const c of 'rygb') for (const k of [0, 1]) { const d = document.createElement('div'); d.className = 'cd hide'; d.id = c + k; d.style.background = COL[c]; d.style.setProperty('--c', COL[c]); S.appendChild(d); cds.push(c + k); }
+S.insertAdjacentHTML('beforeend', `<div class="tag hide" id="tag"></div>
+  <div class="arrow hide" id="ar1" style="left:430px;top:205px">→</div><div class="arrow hide" id="ar2" style="left:635px;top:205px">←</div>
+  <div class="ov hide" id="ov1"></div>`);
+// وضع خلية وحلاواتها
+function cell(id, x, y, r, label, cand) {
+  const e = document.getElementById('cell' + id); e.classList.remove('hide');
+  Object.assign(e.style, { left: x - r + 'px', top: y - r + 'px', width: 2 * r + 'px', height: 2 * r + 'px' });
+  const l = document.getElementById('lab' + id);
+  if (label) { l.classList.remove('hide'); l.innerHTML = label; l.style.right = (1100 - x) + 'px'; l.style.top = (y + r + 6) + 'px'; } else l.classList.add('hide');
+  const n = cand.length, sp = n > 4 ? 30 : 40;
+  const pos = n === 8 ? [[-28, -42], [28, -42], [-28, -14], [28, -14], [-28, 14], [28, 14], [-28, 42], [28, 42]]
+    : n === 4 ? [[-sp, -sp * .75], [sp, -sp * .75], [-sp, sp * .75], [sp, sp * .75]] : n === 2 ? [[0, -20], [0, 20]] : [[0, 0]];
+  cand.forEach((c, i) => { const d = document.getElementById(c); d.classList.remove('hide'); d.style.left = x + pos[i][0] + 'px'; d.style.top = y + pos[i][1] + 'px'; });
+}
+function reset() {
+  cells.forEach((id) => { document.getElementById('cell' + id).classList.add('hide'); document.getElementById('lab' + id).classList.add('hide'); });
+  ['tag', 'ar1', 'ar2', 'ov1'].forEach((i) => document.getElementById(i).classList.add('hide'));
+}
+function tag(t) { const e = document.getElementById('tag'); e.textContent = t; e.classList.remove('hide'); }
+function hideC(list) { list.forEach((c) => { const d = document.getElementById(c); d.classList.add('hide'); }); }
+function ov(html) { const o = document.getElementById('ov1'); o.innerHTML = html; o.classList.remove('hide'); }
+const O = ['r0', 'y0', 'g0', 'b0'], T = ['r1', 'y1', 'g1', 'b1'], ALL8 = ['r0', 'r1', 'y0', 'y1', 'g0', 'g1', 'b0', 'b1'];
+const STEPS = [
+  { cap: 'هذه <b>خلية أم</b> 🧫 فيها <b>٤ حلاوات</b> 🍬<br>نتخيّل الحلاوات هي الكروموسومات', f() {
+    cell('M', 550, 215, 140, '<b>الخلية الأم: ٤</b>', O); hideC(T); T.forEach((c, i) => { const d = document.getElementById(c), o = document.getElementById(O[i]); d.style.left = o.style.left; d.style.top = o.style.top; }); } },
+  { cap: 'قبل أيّ انقسام: الخلية <b>تضاعف</b> حلاواتها 🔁<br>كل حلاوة صار لها توأم ← صارت <b>٨</b>', f() { cell('M', 550, 215, 140, '<b>تضاعفت: ٨</b>', ALL8); } },
+  { cap: '<b>الانقسام المتساوي</b>: تنقسم <b>مرة وحدة</b> ✂️<br>تطلع <b>خليتين</b>، كل وحدة فيها <b>٤</b>… <b>مثل أمها بالضبط</b> ✅', f() {
+    tag('الانقسام المتساوي'); cell('A', 790, 230, 120, '<b>٤ مثل أمها ✅</b>', O); cell('B', 310, 230, 120, '<b>٤ مثل أمها ✅</b>', T); } },
+  { cap: 'يصير في <b>خلايا الجسم</b> 🩹<br>هو اللي <b>يكبّرنا</b> و<b>يسكّر الجروح</b>، فنبي الخلايا الجديدة مثل القديمة', f() {
+    tag('الانقسام المتساوي'); cell('A', 790, 230, 120, '<b>خلية جلد 🩹</b>', O); cell('B', 310, 230, 120, '<b>خلية جلد 🩹</b>', T); } },
+  { cap: 'نرجع للخلية الأم 🧫… وتضاعف حلاواتها من جديد ← <b>٨</b>', f() { tag('الانقسام المنصّف'); cell('M', 550, 215, 140, '<b>تضاعفت: ٨</b>', ALL8); } },
+  { cap: '<b>الانقسام المنصّف</b> – الانقسام <b>الأول</b> ✂️<br>تطلع خليتين', f() {
+    tag('الانقسام المنصّف'); cell('A', 790, 230, 120, '', ['r0', 'r1', 'y0', 'y1']); cell('B', 310, 230, 120, '', ['g0', 'g1', 'b0', 'b1']); } },
+  { cap: 'الانقسام <b>الثاني</b> ✂️✂️ ← تطلع <b>٤ خلايا</b><br>كل وحدة فيها <b>٢</b> بس… <b>نصّ أمها</b> ½', f() {
+    tag('الانقسام المنصّف'); cell('A', 960, 230, 92, '<b>٢ = نصّ ½</b>', ['r0', 'y0']); cell('B', 690, 230, 92, '<b>٢ = نصّ ½</b>', ['r1', 'y1']);
+    cell('C', 410, 230, 92, '<b>٢ = نصّ ½</b>', ['g0', 'b0']); cell('D', 140, 230, 92, '<b>٢ = نصّ ½</b>', ['g1', 'b1']); } },
+  { cap: 'يصير في <b>أعضاء التكاثر</b> 👶 ويكوّن <b>الخلايا الجنسية</b><br>ليش نصّ؟ خلية من <b>الأم</b> + خلية من <b>الأب</b>…', f() {
+    tag('ليش نصّ؟ 🤔'); hideC(['r0', 'y0', 'g1', 'b1']);
+    cell('B', 790, 235, 105, '<b>من الأم 👩: ٢٣</b>', ['r1', 'y1']); cell('C', 310, 235, 105, '<b>من الأب 👨: ٢٣</b>', ['g0', 'b0']);
+    document.getElementById('ar1').classList.remove('hide'); document.getElementById('ar2').classList.remove('hide'); } },
+  { cap: 'يتّحدون ← <b>٢٣ + ٢٣ = ٤٦</b> 🎉<br>فيصير الطفل <b>كامل</b> مثل خلايا الجسم ✅', f() {
+    tag('٢٣ + ٢٣ = ٤٦ ✅'); hideC(['r0', 'y0', 'g1', 'b1']); cell('Z', 550, 215, 140, '<b>كاملة: ٤٦ ✅</b>', ['r1', 'y1', 'g0', 'b0']); } },
+  { cap: '🎵 <b>«متساوي: اثنين زي أمهم… منصّف: أربعة بنصّ أمهم»</b>', f() {
+    ov(`<h2>الخلاصة 📝</h2><table><tr><th></th><th>المتساوي</th><th>المنصّف</th></tr>
+      <tr><td>كم مرة ينقسم؟</td><td>مرة وحدة ✂️</td><td>مرتين ✂️✂️</td></tr>
+      <tr><td>كم خلية تطلع؟</td><td>٢</td><td>٤</td></tr>
+      <tr><td>الكروموسومات</td><td>مثل الأم (٤٦)</td><td>نصّ الأم (٢٣)</td></tr>
+      <tr><td>وين يصير؟</td><td>خلايا الجسم 🩹</td><td>أعضاء التكاثر 👶</td></tr></table>
+      <div class="rh">متساوي: اثنين زي أمهم… منصّف: أربعة بنصّ أمهم 🎵</div>`); } },
+];
+let cur = 0, timer = null;
+function show(i) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, i)); reset();
+  STEPS[cur].f(); document.getElementById('cap').innerHTML = '<div>' + STEPS[cur].cap + '</div>';
+}
+function go(d) { show(cur + d); }
+function auto() { const b = document.getElementById('pl'); if (timer) { clearInterval(timer); timer = null; b.textContent = '▶ تشغيل'; return; } b.textContent = '⏸ إيقاف'; timer = setInterval(() => { if (cur >= STEPS.length - 1) { clearInterval(timer); timer = null; b.textContent = '▶ تشغيل'; return; } go(1); }, 5500); }
+function fit() { const f = document.getElementById('fit'); S.style.transform = `scale(${f.clientWidth / 1100})`; f.style.height = 440 * f.clientWidth / 1100 + 'px'; }
+addEventListener('resize', fit); fit(); show(0);
+addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(1); if (e.key === 'ArrowRight') go(-1); });
+</script>
+</body>
+</html>
