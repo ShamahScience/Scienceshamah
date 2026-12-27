@@ -172,7 +172,7 @@ function gradeOf(s) { const p = s / TOTAL; return p >= .9 ? ['مُمْتَازَ
 function finish(score) {
   const [g, e] = gradeOf(score);
   $('sheet').insertAdjacentHTML('beforeend', `<div class="stamp"><b>${AR(score)}/${AR(TOTAL)}</b><span>${g.split(' ')[0]}</span></div>`);
-  $('remark').innerHTML = `${g} ${e}<small>${score === TOTAL ? 'بَارَكَ اللَّهُ فِيكِ يَا عَالِمَتِي، أَدَاءٌ رَائِعٌ!' : score / TOTAL >= .5 ? 'أَحْسَنْتِ… رَاجِعِي الْإِجَابَاتِ الْمُصَحَّحَةَ بِالْأَحْمَرِ' : 'لَا بَأْسَ، رَاجِعِي الْإِجَابَاتِ بِالْأَحْمَرِ وَحَاوِلِي مَرَّةً أُخْرَى'} · أ/ شامه البقمي</small>`;
+  $('remark').innerHTML = `${g} ${e}<small>${score === TOTAL ? 'بَارَكَ اللَّهُ فِيكِ يَا عَالِمَتِي، أَدَاءٌ رَائِعٌ!' : score / TOTAL >= .5 ? 'أَحْسَنْتِ… رَاجِعِي الْإِجَابَاتِ الْمُصَحَّحَةَ بِالْأَحْمَرِ' : 'لَا بَأْسَ، رَاجِعِي الْإِجَابَاتِ بِالْأَحْمَرِ وَحَاوِلِي مَرَّةً أُخْرَى'}<br>التَّوْقِيعُ: شامه البقمي</small>`;
   pen(.25); setTimeout(() => cert(score, g), 1500);
 }
 function rain() { const b = $('burst'), L = ['⭐', '🌟', '✨', '💜', '🎉']; for (let i = 0; i < 30; i++) { const x = document.createElement('i'); x.textContent = L[i % 5]; x.style.cssText = `left:${Math.random() * 96}%;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s`; b.appendChild(x); setTimeout(() => x.remove(), 4500); } }
@@ -185,7 +185,7 @@ function cert(score, g) {
     <p>قَدْ أَنْجَزَتْ وَرَقَةَ تَقْيِيمِ مَهَارَاتِ الْعُلُومِ لِلصَّفِّ الثَّانِي الِابْتِدَائِيِّ، وَحَصَلَتْ عَلَى ${AR(score)} مِنْ ${AR(TOTAL)}، بِتَقْدِيرِ:</p>
     <div class="grade">${g}</div>
     <p>مَعَ تَمَنِّيَاتِنَا لَهَا بِدَوَامِ التَّفَوُّقِ وَالنَّجَاحِ 🌟</p>
-    <div class="sig"><span>التَّارِيخُ: ${esc($('dt').value)}</span><span>مُعَلِّمَةُ الْعُلُومِ: <i>أ/ شامه البقمي</i></span></div>
+    <div class="sig"><span>التَّارِيخُ: ${esc($('dt').value)}</span><span>مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي</span><span>التَّوْقِيعُ: <i>شامه البقمي</i></span></div>
     <div class="btns"><button id="cclose">رُجُوعٌ إِلَى الْوَرَقَةِ</button><button id="cprint">🖨️ طِبَاعَةُ الشَّهَادَةِ</button></div>`;
   $('ov').hidden = false; rain(); claps();
 }
