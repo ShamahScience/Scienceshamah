@@ -47,7 +47,7 @@
     function render(msg) {
       box.innerHTML = '';
       const h = document.createElement('h2'); h.textContent = 'مرحبًا يا عالمتي الصغيرة 👋'; h.style.margin = '0 0 6px'; box.appendChild(h);
-      const p = document.createElement('p'); p.textContent = 'اختاري فصلك واسمك لتصل نتيجتك إلى المعلمة.'; p.style.cssText = 'margin:0 0 12px;color:#6B7A8F'; box.appendChild(p);
+      const p = document.createElement('p'); p.textContent = 'اختاري فصلك واكتبي اسمك لتصل نتيجتك إلى المعلمة.'; p.style.cssText = 'margin:0 0 12px;color:#6B7A8F'; box.appendChild(p);
       const seg = document.createElement('div'); seg.style.cssText = 'display:flex;gap:8px;margin-bottom:12px';
       PLATFORM.classes.forEach(c => {
         const b = document.createElement('button'); b.textContent = c.name; b.style.cssText = btnCss + ';flex:1;' + (cls === c.id ? on : '');
@@ -74,7 +74,7 @@
       if (msg) { const m = document.createElement('p'); m.textContent = msg; m.style.cssText = 'color:#6B7A8F;font-size:13px;margin:10px 0 0'; box.appendChild(m); }
     }
     render();
-    if (connected()) api({ action: 'roster' }).then(r => { roster = r.students || {}; render(); }).catch(() => render('تعذّر جلب الأسماء، اكتبي اسمك.'));
+    // لا تُجلب قائمة الأسماء من الإنترنت: تكتب الطالبة اسمها بنفسها حفاظًا على خصوصية الطالبات.
   }
 
   function visit(page) {

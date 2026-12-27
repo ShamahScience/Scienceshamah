@@ -372,7 +372,8 @@ async function addForm() {
     h('div', {}, h('div', { class: 'small muted', style: 'margin-bottom:6px' }, 'فصلك'), seg), names,
     msg, h('div', { class: 'row', style: 'justify-content:flex-end' }, h('button', { class: 'btn', onclick: () => ov.remove() }, 'إلغاء'), send));
   drawSeg(); drawKinds();
-  if (!ROSTER) api({ action: 'roster' }).then(r => { ROSTER = r.students || {}; drawNames(); }).catch(() => { ROSTER = {}; drawNames(); });
+  // لا تُجلب قائمة الأسماء من الإنترنت: تكتب الطالبة اسمها بنفسها حفاظًا على خصوصية الطالبات.
+  ROSTER = {}; drawNames();
 }
 
 $('#addBtn').onclick = () => { if (!getApi()) return toast('افتحي الحائط من الرابط أو الباركود الذي أرسلته المعلمة'); addForm(); };
