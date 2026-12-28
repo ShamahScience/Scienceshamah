@@ -27,6 +27,7 @@ h1{text-align:center;font:700 28px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 
 .res{display:none;margin-top:22px;align-items:center;gap:20px;color:#d0202a;font-family:'Aref Ruqaa',serif;transform:rotate(-3deg)}
 .res.on{display:flex}.res .sc{border:3px solid #d0202a;border-radius:50%;width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:30px;white-space:nowrap;background:#fff}
 .res .tx{font-size:28px;line-height:1.4;background:#fffc}.res .sg{font-size:21px;display:block}
+.weak{display:none;margin-top:14px;background:#fff7f6;border:2px solid #f0b8b4;border-radius:12px;padding:8px 14px;font-size:17px;line-height:1.9}.weak.on{display:block}.weak b{color:#b3261e}.weak.ok{background:#eefaf3;border-color:#9fd8b8}.weak.ok b{color:#1a7a50}
 .btns{display:none;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}.btns.on{display:flex}
 .btns button{font:700 19px 'Noto Naskh Arabic';border:0;border-radius:14px;padding:10px 22px;color:#fff;cursor:pointer}
 .send{background:#25a35a}.save{background:#6d4fb0}
@@ -43,6 +44,7 @@ h1{text-align:center;font:700 28px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 
  <h1 id="ttl"></h1><div class="sub">مهارات مشتركة: الاختبارات المركزية • نافس</div>
  <div id="qs"></div>
  <div class="res" id="res"><span class="sc" id="sc"></span><span class="tx" id="tx"></span></div>
+ <div class="weak" id="weak"></div>
  <div class="btns" id="btns"><button class="send" id="send">📤 أرسلي نتيجتكِ للمعلمة</button><button class="save" id="save">🖼️ حفظ الورقة صورة</button></div>
  <div class="note" id="note">اكتبي اسمكِ أولًا، ثم اختاري إجابة واحدة لكل سؤال.</div>
  <div class="foot"><span>معلمة العلوم: أ/ شامه البقمي</span><span id="cnt">٠ / ١٠</span></div>
@@ -135,14 +137,14 @@ document.getElementById('qs').innerHTML=sh.qs.map((q,qi)=>`<div class="qh">ال�
  if(q.k==='pic')return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts pics">${ord.map(k=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${it[1][k]}</button>`).join('')}</div></div>`;
  return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts">${ord.map((k,j)=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${['أ','ب','ج'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
 }).join('')).join('');
-let done=0,right=0;const nm=document.getElementById('nm');
+let done=0,right=0;const wrongs=[];const nm=document.getElementById('nm');
 document.getElementById('cnt').textContent=`٠ / ${AR(total)}`;
 document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
  if(!nm.value.trim()){nm.focus();document.getElementById('note').textContent='✏️ اكتبي اسمكِ أولًا';return}
  const grp=[...document.querySelectorAll(`.opt[data-id="${o.dataset.id}"]`)];
  grp.forEach(x=>{x.disabled=true;if(x!==o)x.classList.add('dim')});
  if(o.dataset.ok==='true'){o.classList.add('right');o.insertAdjacentHTML('beforeend','<span class="mk">✓</span><span class="st">⭐</span>');right++}
- else{o.classList.add('wrong');o.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');grp.find(x=>x.dataset.ok==='true').classList.add('show')}
+ else{o.classList.add('wrong');o.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');grp.find(x=>x.dataset.ok==='true').classList.add('show');const [a,b2]=o.dataset.id.split('-').map(Number);wrongs.push(`السؤال ${NAMES[a]} (${ORD[b2]}): ${sh.qs[a].items[b2][0]}`)}
  done++;document.getElementById('cnt').textContent=`${AR(right)} / ${AR(total)}`;
  if(done===total)finish();
 });
@@ -150,6 +152,7 @@ function finish(){nm.readOnly=true;
  const r=right/total, msg=r===1?'ممتازة يا بطلة 🌟<br>أشكركِ على إتقانكِ':r>=.8?'أحسنتِ 👏<br>أشكركِ على جهدكِ':r>=.5?'جيد، واصلي التقدّم 💪<br>أشكركِ على محاولتكِ':'لا بأس، راجعي الدرس وحاولي 🌱<br>أشكركِ على محاولتكِ';
  document.getElementById('sc').textContent=`${AR(right)}/${AR(total)}`;
  document.getElementById('tx').innerHTML=msg+'<span class="sg">أ/ شامه البقمي</span>';
+ const wk=document.getElementById('weak');wk.classList.add('on');if(wrongs.length){wk.innerHTML=`<b>📌 نقاط تحتاج مراجعة (${AR(wrongs.length)}):</b><br>`+wrongs.map(x=>'• '+x).join('<br>')}else{wk.classList.add('ok');wk.innerHTML='<b>✅ لا توجد أخطاء، أتقنتِ جميع المهارات</b>'}
  document.getElementById('res').classList.add('on');document.getElementById('btns').classList.add('on');
  document.getElementById('note').textContent='أرسلي النتيجة لمعلمتكِ 💚';
  document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'});}
@@ -157,7 +160,7 @@ async function shot(){const b=document.getElementById('btns'),n=document.getElem
  const c=await html2canvas(document.getElementById('paper'),{scale:2,backgroundColor:'#fff'});b.style.visibility=n.style.visibility='';
  return new Promise(r=>c.toBlob(r,'image/jpeg',.9));}
 const fname=()=>`ورقة_نافس_${w}_${nm.value.trim().replace(/\s+/g,'_')}.jpg`;
-const text=()=>`ورقة عمل نافس (${w}): ${sh.title}\nاسم الطالبة: ${nm.value.trim()}\nالنتيجة: ${right} / ${total}`;
+const text=()=>`ورقة عمل نافس (${w}): ${sh.title}\nاسم الطالبة: ${nm.value.trim()}\nالنتيجة: ${right} / ${total}`+(wrongs.length?`\n\nالأسئلة الخاطئة:\n`+wrongs.map(x=>'- '+x).join('\n'):`\n\nلا توجد أخطاء ✅`);
 document.getElementById('save').onclick=async()=>{const bl=await shot();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();a.click();};
 document.getElementById('send').onclick=async()=>{
  try{const bl=await shot();const f=new File([bl],fname(),{type:'image/jpeg'});
