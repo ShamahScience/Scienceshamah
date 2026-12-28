@@ -94,6 +94,7 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 .stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
 @media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
 @media print{.pre{display:none}}
+.wsh{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 30px 'Noto Naskh Arabic';color:#0b6e62;margin:0 0 12px;background:#fff;border:3px solid #0b8a7a;border-radius:16px;padding:10px}.wsh img{width:90px}.wsh small{font-size:16px;color:#4b4065}
 .wtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
 .wtabs button{font:700 16px 'Noto Naskh Arabic';border:2px solid #b9acd6;background:#fff;color:#3c2a7a;border-radius:20px;padding:4px 14px;cursor:pointer}
 .wtabs button.on{background:#3c2a7a;color:#fff;border-color:#3c2a7a}
@@ -111,7 +112,7 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 </style>
 </head>
 <body>
-<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#ws">📝 أَوْرَاقُ الْعَمَلِ</a><a href="assessment.html" style="background:#FDECEC;border-color:#D62828;box-shadow:0 3px 0 #D62828">✍️ وَرَقَةُ التَّقْيِيمِ</a></nav><span id="tot" hidden></span><button id="print" hidden></button><button id="reset" hidden></button></div>
+<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#sheets">📝 أَوْرَاقُ الْعَمَلِ</a><a href="#ws" style="background:#eef6f4;border-color:#0b8a7a;box-shadow:0 3px 0 #0b8a7a">⚫ أَوْرَاقُ التَّظْلِيلِ</a><a href="assessment.html" style="background:#FDECEC;border-color:#D62828;box-shadow:0 3px 0 #D62828">✍️ وَرَقَةُ التَّقْيِيمِ</a></nav><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
 <section class="pre" id="intro">
   <img class="izz" src="../g2/img/izz-banner.jpg" alt="يا مال العز">
   <div class="nafs"><img src="nafs-ws/logo.png" alt="نافس" style="width:150px"></div><div style="text-align:center;font:700 22px 'Noto Naskh Arabic';color:#0b6e62;margin-bottom:8px">معالجة مهارات سادس – أ/ شامه البقمي</div>
@@ -134,11 +135,12 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
     <div class="vbox"><video id="anthemV" src="../g2/vid/anthem.mp4" playsinline controls preload="metadata"></video><button class="vplay" id="vplay" aria-label="تشغيل النشيد الوطني">🎬<span>شَغِّلِي النَّشِيدَ</span></button></div></div>
   <p class="stand">نَقِفُ بِاحْتِرَامٍ، وَنُشَغِّلُ النَّشِيدَ، وَنُرَدِّدُ مَعَهُ 💚</p>
 </section>
-<section id="ws" style="max-width:900px;margin:18px auto;padding:0 10px">
+<div id="sheets"></div>
+<section id="ws" style="max-width:900px;margin:30px auto 18px;padding:0 10px;scroll-margin-top:80px">
+  <h2 class="wsh"><img src="nafs-ws/logo.png" alt="">أوراق التظليل<small>اقرئي السؤال ثم ظلّلي الإجابة في ورقة التظليل • التصحيح آلي</small></h2>
   <div class="wtabs" id="wtabs"></div>
   <iframe id="wf" title="ورقة العمل" style="width:100%;border:0;min-height:900px;display:block;border-radius:10px"></iframe>
 </section>
-<div id="sheets" style="display:none"></div>
 <script>
 (function(){const T=[['?w=1','١ الخلايا والوراثة'],['?w=2','٢ النباتات والمخلوقات الدقيقة'],['?w=3','٣ أجهزة الجسم'],['?w=4','٤ الأنظمة البيئية'],['?w=5','٥ موارد الأرض والطاقة'],['?w=6','٦ منوعة'],['omr.html?w=1','نافس ١'],['omr.html?w=2','نافس ٢']];
 const box=document.getElementById('wtabs'),f=document.getElementById('wf');
