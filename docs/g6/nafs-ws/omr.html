@@ -5,6 +5,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eceae4;font-family:'Noto Naskh Arabic',serif;color:#2b2540}
 .paper{max-width:820px;margin:14px auto;background:#fff;border-radius:6px;box-shadow:0 4px 18px #0002;padding:18px 26px 26px}
+.ban{text-align:center;margin:4px auto 10px;padding:10px 16px 8px;border-radius:18px;background:linear-gradient(135deg,#eaf7f4,#f3effb);border:2px solid #0b8a7a;max-width:560px;box-shadow:0 3px 0 #0b8a7a33}
+.ban .b1{font:700 30px 'Aref Ruqaa',serif;color:#0b6e62;line-height:1.4}.ban .b2{font:700 18px 'Noto Naskh Arabic';color:#3c2a7a}.ban .b3{font:700 17px 'Noto Naskh Arabic';color:#6d4fb0;margin-top:2px}
 .top{text-align:center}.top img{width:120px}
 .hd{border:2px solid #d9d2e8;border-radius:14px;padding:12px 16px;margin:8px 0 12px;display:grid;gap:10px}
 .hd label{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
@@ -46,11 +48,12 @@ h1{text-align:center;font:700 26px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 
 </style></head><body>
 <div class="paper" id="paper">
  <div class="top"><img src="logo.png" alt="نافس"></div>
+ <div class="ban"><div class="b1">تدريب ومعالجة مهارات نافس</div><div class="b2">الصف السادس الابتدائي • العلوم</div><div class="b3">إعداد المعلمة: أ/ شامه البقمي</div></div>
  <div class="hd">
   <label>اسم الطالبة: <input id="nm" autocomplete="off" placeholder="اكتبي اسمكِ هنا"></label>
   <div class="row"><span>الصف: السادس الابتدائي</span><span>المادة: العلوم</span><span>المعلمة: أ/ شامه البقمي</span></div>
  </div>
- <h1 id="ttl"></h1><div class="sub">أسئلة نافس</div>
+ <h1 id="ttl"></h1><div class="sub">من أسئلة نافس</div>
  <div class="inst">✏️ اقرئي كل سؤال، ثم ظلّلي دائرة الإجابة الصحيحة في <b>ورقة التظليل</b> أسفل الورقة.</div>
  <div id="qs"></div>
  <div class="sheet"><h2>📝 ورقة التظليل</h2><div class="hint">ظلّلي دائرة واحدة فقط لكل سؤال</div><div class="grid" id="grid"></div>
