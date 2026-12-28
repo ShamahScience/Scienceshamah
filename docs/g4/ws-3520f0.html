@@ -6,183 +6,160 @@
 <title>ورقة عمل اليوم – علوم الصف الرابع</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Grade 2 science worksheets: plain ruled paper, one sheet per unit, name and date at the top, Naskh type.
-   Interactive only in the gentlest way: tapping the right answer marks it with a green ring and a star. */
-:root{--ink:#2B2340;--line:#D6E6F5;--margin:#F2A0A8;--ok:#1E9E62;--bad:#D9434B;--star:#F5B400;--accent:#7A4E9A}
+/* Grade 2 science: one assessment sheet on ruled paper. The girl answers everything, hands it in,
+   and the sheet is marked in red pen like the teacher's (ticks, crosses, the right answer circled, the score in a circle),
+   then a certificate with the grade word. No music; only a soft pen sound. */
+:root{--ink:#2B2340;--line:#D6E6F5;--margin:#F2A0A8;--red:#D62828;--accent:#7A4E9A}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0;background:#ECE7E1;color:var(--ink);font:19px/1.9 'Noto Naskh Arabic',Amiri,serif;direction:rtl}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 16px;background:#ffffffee;box-shadow:0 2px 8px #0001}
-.bar button{border:2px solid #CFC3DA;border-radius:10px;padding:2px 16px;background:#fff;font:600 16px 'Noto Naskh Arabic'}
-.bar .tot{font:700 17px 'Noto Naskh Arabic';padding:2px 10px}
-.sheet{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;position:relative;padding:14mm 18mm 12mm 14mm;
-  background-image:linear-gradient(90deg,transparent calc(100% - 13mm),var(--margin) calc(100% - 13mm),var(--margin) calc(100% - 12.6mm),transparent calc(100% - 12.6mm)),
+.bar a,.bar button{border:3px solid #CFC3DA;border-radius:14px;padding:3px 16px;background:#fff;font:700 17px 'Noto Naskh Arabic';color:var(--ink);text-decoration:none;box-shadow:0 3px 0 #CFC3DA}
+.sheet{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;position:relative;padding:12mm 22mm 12mm 14mm;
+  background-image:linear-gradient(90deg,transparent calc(100% - 17mm),var(--margin) calc(100% - 17mm),var(--margin) calc(100% - 16.6mm),transparent calc(100% - 16.6mm)),
                    repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 0,0 6px}
-.teacher{text-align:center;margin:2px auto 6px;font:700 clamp(18px,2vw,22px) 'Noto Naskh Arabic';color:#5B3A7A;background:#F6F1FA;border:2px solid #E3D8EC;border-radius:999px;padding:2px 20px;width:fit-content;max-width:100%}
 .izz{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 8px;box-shadow:0 2px 6px #0002}
-.head{display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:center;border:2px solid #CBBFD8;border-radius:12px;padding:8px 14px;background:#fffffff2}
-.head .row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:17px}
+.head{display:flex;flex-wrap:wrap;gap:4px 24px;border:2px solid #CBBFD8;border-radius:12px;padding:6px 14px;background:#fffffff2;font-size:17px}
 .head label{font-weight:700}
-.head input{font:600 18px 'Noto Naskh Arabic';border:0;border-bottom:2px dotted #8a7a9a;background:transparent;width:13em;padding:0 4px;color:var(--ink)}
-.head .pic{font-size:52px;line-height:1;grid-row:1/3;grid-column:2}
-h1{font:700 clamp(26px,4.2vw,36px)/1.5 Amiri,serif;text-align:center;margin:14px 0 4px;color:var(--accent)}
-h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
-.q{margin:18px 0 6px}
-.qh{display:flex;align-items:center;gap:10px;font:700 21px 'Noto Naskh Arabic';background:#F6F1FA;border-right:6px solid var(--accent);border-radius:8px;padding:2px 12px}
-.qh .no{background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-size:18px}
-.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:start;margin:10px 0 4px}
-.item .n{font-weight:700;min-width:1.6em}
-.item .t{font-weight:600}
-.item .e{font-size:34px;line-height:1.1}
-.opts{grid-column:2/4;display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:2px}
+.head input{font:600 18px 'Noto Naskh Arabic';border:0;border-bottom:2px dotted #8a7a9a;background:transparent;width:12em;padding:0 4px;color:var(--ink)}
+.head input.need{border-bottom-color:var(--red);background:#FDECEC}
+h1{font:700 clamp(26px,4vw,34px)/1.5 Amiri,serif;text-align:center;margin:12px 0 2px;color:var(--accent)}
+h1 small{display:block;font:400 17px 'Noto Naskh Arabic';color:#6c5f7a}
+.qh{display:flex;align-items:center;gap:10px;font:700 20px 'Noto Naskh Arabic';background:#F6F1FA;border-right:6px solid var(--accent);border-radius:8px;padding:2px 12px;margin:16px 0 4px}
+.qh .no{background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-size:17px}
+.item{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;margin:8px 0}
+.item .n{font-weight:700;min-width:1.6em}.item .t{font-weight:600}.item .e{font-size:32px;line-height:1.1}
+.opts{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 26px}
 .opt{position:relative;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:999px;font:600 19px 'Noto Naskh Arabic';border:2px solid transparent}
 .opt::before{content:"";width:16px;height:16px;border:2px solid #8a7a9a;border-radius:50%;flex:none}
 .opt:hover{background:#F6F1FA}
-.opt.right{border-color:var(--ok);color:var(--ok)}
-.opt.right::before{background:var(--ok);border-color:var(--ok)}
-.opt.wrong{border-color:var(--bad);color:var(--bad);animation:shake .35s}
-.opt.wrong::before{border-color:var(--bad)}
-.opt .star{position:absolute;left:-26px;top:50%;transform:translateY(-50%);font-size:22px;animation:pop .35s ease-out}
-@keyframes pop{from{transform:translateY(-50%) scale(.2)}}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.tf{grid-column:3;display:flex;gap:8px}
-.tf .opt{padding:0 12px}
+.opt.sel{border-color:#6c6078;background:#F3F0F6}.opt.sel::before{background:#6c6078;border-color:#6c6078}
+.pics .opt{font-size:44px;line-height:1.2;padding:2px 14px;border-radius:14px;border:2px solid #DDD2E6;background:#fff}.pics .opt::before{display:none}
+.pics .opt.sel{border-color:#6c6078;background:#F3F0F6}
 .tf .opt::before{display:none}
-.pics{grid-column:2/4;display:flex;flex-wrap:wrap;gap:14px;margin-top:4px}
-.pics .opt{font-size:46px;line-height:1.2;padding:4px 14px;border-radius:14px;border:2px solid #DDD2E6;background:#fff}
-.pics .opt::before{display:none}
-.pics .opt.right{border-color:var(--ok);background:#EAF8F1}
-.pics .opt .star{left:-12px;top:-4px;transform:none}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:6px;border-top:2px solid #E6DDEE;font:600 16px 'Noto Naskh Arabic';color:#5e5270}
-.stars{font:700 18px 'Noto Naskh Arabic';color:#8a6200}
-.done{display:none;text-align:center;font:700 20px Amiri,serif;color:var(--ok);margin-top:6px}
-.sheet.complete .done{display:block}
-@media(max-width:640px){.sheet{padding:10mm 9mm 10mm 7mm}.head{grid-template-columns:1fr}.head .pic{display:none}.item .e{font-size:28px}.opts{gap:6px 22px}}
-
-.nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.nav a{border:3px solid #CFC3DA;border-radius:14px;padding:4px 18px;background:#fff;font:700 clamp(16px,1.6vw,21px) 'Noto Naskh Arabic';color:var(--ink);text-decoration:none;box-shadow:0 3px 0 #CFC3DA}
-.nav a[href="#anthem"]{background:#E6F5EC;border-color:#2E9C62;box-shadow:0 3px 0 #2E9C62}
-.nav a:hover{background:#F6F1FA}
-.pre{width:min(210mm,calc(100% - 24px));margin:18px auto;background:#fff;box-shadow:0 3px 14px #0002;border-radius:4px;padding:12mm 14mm;background-image:repeating-linear-gradient(#fff 0 37px,var(--line) 37px 38px);background-position:0 6px;scroll-margin-top:70px}
-.pre h2{font:700 clamp(26px,4vw,34px)/1.5 Amiri,serif;text-align:center;margin:0 0 8px;color:var(--accent)}
-.pre .lead{text-align:center;font:600 20px 'Noto Naskh Arabic'}
-.dua{margin:12px auto;max-width:560px;text-align:center;border:2px dashed #9FD8BE;border-radius:14px;background:#F2FBF6;padding:8px 14px}
-.dua b{display:block;font:700 16px 'Noto Naskh Arabic';color:#1E8C6C}
-.dua .ay{font:700 clamp(24px,3.4vw,30px)/1.9 Amiri,serif}
-.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin:12px 0}
-.goals div{background:#fffffff0;border:2px solid #E3D8EC;border-radius:14px;padding:8px 12px;text-align:center;font:600 18px 'Noto Naskh Arabic'}
-.goals b{display:block;font-size:34px;line-height:1.3}
-.how{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:600 18px 'Noto Naskh Arabic';margin-top:6px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin-top:10px}
-.rule{background:#fff;border:2px solid #DCCFE8;border-radius:16px;padding:10px;text-align:center;min-height:128px;display:grid;place-items:center;align-content:center;gap:4px}
-.rule .ic{font-size:44px;line-height:1.2}
-.rule .tx{font:700 20px 'Noto Naskh Arabic';filter:blur(7px);opacity:.5;transition:filter .4s,opacity .4s}
-.rule .hint{font:600 14px 'Noto Naskh Arabic';color:#8a7a9a}
-.rule.open{border-color:var(--ok);background:#F2FBF6}.rule.open .tx{filter:none;opacity:1}.rule.open .hint{display:none}
-.allok{display:none;text-align:center;font:700 22px Amiri,serif;color:var(--ok);margin-top:10px}
-.rules.done+.allok{display:block}
-.anthem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
-.vbox{position:relative;width:clamp(200px,30vw,300px);aspect-ratio:9/16;max-height:72vh;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 4px 14px #0003}
-.vbox video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
-.vplay{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px;background:#0007;color:#fff;font-size:54px}
-.vplay span{font:700 20px 'Noto Naskh Arabic';background:#006C35;border-radius:999px;padding:2px 18px}
-.lines{display:grid;gap:4px}
-.ln{text-align:center;font:700 clamp(22px,3.2vw,30px)/1.8 Amiri,serif;border-radius:10px;padding:0 10px}
-.ln.on{background:#E6F5EC;color:#0B6B3A}
-.stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
-@media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
-@media print{.pre{display:none}}
-@page{size:A4;margin:0}
-@media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.6;width:350mm;height:495mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
-#res{width:min(210mm,calc(100% - 24px));margin:0 auto 30px;background:#fff;border:4px solid var(--ok);border-radius:24px;text-align:center;padding:18px;box-shadow:0 3px 14px #0002}
-#res b{display:block;font:700 clamp(34px,6vw,52px)/1.3 Amiri,serif;color:var(--ok)}
-#res span{display:block;font:700 clamp(30px,5vw,44px) 'Noto Naskh Arabic';color:var(--accent)}
-.sheet .done{display:none!important}
-.opt.wrong{animation:none}
-h1{margin-top:4px}
+.item.miss .t{background:#FFF1C9;border-radius:6px}
+/* the red pen */
+.marked .opt{cursor:default}
+.mark{position:absolute;right:-17mm;top:-6px;font:700 40px/1 'Aref Ruqaa',serif;color:var(--red);transform:rotate(-8deg);animation:pen .35s ease-out}
+.ring{position:absolute;inset:-6px -8px;border:3px solid var(--red);border-radius:50%;transform:rotate(-3deg);pointer-events:none;animation:pen .35s ease-out}
+.strike{position:absolute;left:-4px;right:-4px;top:50%;height:3px;background:var(--red);transform:rotate(-6deg);animation:pen .35s ease-out}
+@keyframes pen{from{opacity:0;transform:scale(1.6) rotate(-8deg)}}
+.stamp{position:absolute;left:12mm;top:14mm;width:128px;height:128px;border:5px solid var(--red);border-radius:50%;display:grid;place-items:center;align-content:center;color:var(--red);transform:rotate(-12deg);background:#ffffffcc;animation:stamp .5s ease-out;z-index:2}
+.stamp b{font:700 34px/1 'Noto Naskh Arabic'}
+.stamp span{font:700 26px/1.2 'Aref Ruqaa',serif}
+@keyframes stamp{from{opacity:0;transform:scale(2.2) rotate(-12deg)}}
+.remark{display:none;margin-top:12px;text-align:center;font:700 clamp(26px,4vw,36px)/1.4 'Aref Ruqaa',serif;color:var(--red)}
+.remark small{display:block;font:700 20px 'Aref Ruqaa',serif}
+.marked .remark{display:block}
+.submit{display:block;margin:18px auto 4px;background:#7A4E9A;color:#fff;border-radius:999px;padding:8px 34px;font:700 22px 'Noto Naskh Arabic';box-shadow:0 5px 0 #4E2F66}
+.submit:active{transform:translateY(3px);box-shadow:0 2px 0 #4E2F66}
+.note{text-align:center;font:600 16px 'Noto Naskh Arabic';color:var(--red);min-height:1.6em}
+.foot{display:flex;justify-content:space-between;margin-top:10px;padding-top:6px;border-top:2px solid #E6DDEE;font:600 16px 'Noto Naskh Arabic';color:#5e5270}
+/* certificate */
+.ov{position:fixed;inset:0;z-index:8;background:#2b234099;display:grid;place-items:center;padding:12px}
+.cert{width:min(820px,100%);max-height:calc(100% - 8px);overflow:auto;background:#FFFDF8;border:10px double #C9A227;border-radius:14px;padding:clamp(16px,3vw,32px);text-align:center;position:relative;animation:popc .4s ease-out}
+@keyframes popc{from{transform:scale(.85);opacity:0}}
+.cert .izz{margin-bottom:10px}
+.cert h2{font:700 clamp(32px,5vw,52px)/1.3 Amiri,serif;color:#8A6A10;margin:4px 0}
+.cert .nm{font:700 clamp(30px,4.6vw,44px)/1.4 Amiri,serif;color:var(--accent);border-bottom:3px dashed #C9A227;display:inline-block;padding:0 24px;min-width:40%}
+.cert .grade{display:inline-block;margin:10px auto;font:700 clamp(40px,7vw,66px)/1.2 'Aref Ruqaa',serif;color:var(--red);border:5px solid var(--red);border-radius:18px;padding:0 26px;transform:rotate(-4deg)}
+.cert p{margin:4px 0;font:600 clamp(17px,2vw,21px) 'Noto Naskh Arabic'}
+.cert .sig{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;font:700 18px 'Noto Naskh Arabic'}
+.cert .sig i{font:700 24px 'Aref Ruqaa',serif;color:var(--red);font-style:normal}
+.cert .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.cert .btns button{border:3px solid #CFC3DA;border-radius:14px;padding:3px 18px;background:#fff;font:700 18px 'Noto Naskh Arabic';box-shadow:0 3px 0 #CFC3DA}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:640px){.sheet{padding:9mm 16mm 9mm 6mm}.mark{right:-14mm;font-size:32px}.stamp{left:4mm;top:44mm;width:100px;height:100px}.stamp b{font-size:26px}.stamp span{font-size:20px}}
+@media print{body{background:#fff}.bar,.submit,.note,.ov,.burst{display:none!important}.sheet{box-shadow:none;margin:0 auto}}
 </style>
 </head>
 <body>
-<div id="sheets"></div>
-<div id="res" hidden></div>
+<section class="sheet" id="sheet">
+  <h1>ورقة عمل اليوم – علوم الصف الرابع<small>أجيبي عن الأسئلة العشرة، ثم سلّمي الورقة للتصحيح</small></h1>
+  <div id="qs"></div>
+  <div class="remark" id="remark"></div>
+  <button class="submit" id="submit">✍️ سلّمي الورقة للتصحيح</button>
+  <p class="note" id="note"></p>
+  <div class="foot"><span>مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي</span><span id="cnt"></span></div>
+</section>
+<div class="burst" id="burst"></div>
 <script>
 {
 const $ = id => document.getElementById(id);
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
-const ORD = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨'];
-// each sheet: a unit, with choice, true/false and picture questions (the first option is the right one; they are shuffled)
-const SHEETS = [{"title": "مراجعة سريعة", "sub": "١٠ أسئلة من الفصول الخمسة", "pic": "⭐📝", "qs": [{"k": "mc", "h": "اختاري الإجابة الصحيحة:", "items": [["تركيب يتحكّم في جميع أنشطة الخلية هو:", ["النواة", "الميتوكوندريا", "البلاستيدات", "الغشاء الخلوي"], "🧫"], ["حيوانات ليس لها عمود فقري:", ["لا فقاريات", "فقاريات", "ثدييات", "زواحف"], "🐌"], ["الحيوان الذي يصطاد حيوانات أخرى ويتغذّى عليها، مثل الأسد، يُعدّ:", ["مفترسًا", "محلِّلًا", "آكل أعشاب", "قارتًا"], "🦁"], ["خطّ الدفاع الأول عن الجسم:", ["الجلد", "الدماغ", "خلايا الدم الحمراء", "خلايا الدم البيضاء"], "🛡️"], ["المصدر الرئيس للطاقة في أجسامنا:", ["الكربوهيدرات", "الأملاح المعدنية", "الفيتامينات", "البروتينات"], "🍞"], ["أيّ مجموعة مما يلي كلها من العادات الصحية؟", ["الاهتمام بالنظافة، الغذاء الصحي المتوازن، ممارسة الرياضة", "السهر، الوجبات السريعة، الجلوس طويلًا أمام الشاشات", "المشروبات الغازية يوميًّا، النوم الكافي، الحلويات بكثرة"], "🏃‍♀️"]]}, {"k": "tf", "h": "ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:", "items": [["تصنع النباتات غذاءها بنفسها.", true, "🌱"], ["الأسماك تتنفّس بالرئتين.", false, "🐟"], ["الشمس هي مصدر الطاقة في السلاسل الغذائية.", true, "🌞"], ["المشروبات الغازية مشروبات صحية يمكن شربها يوميًّا.", false, "🥤"]]}]}];
-
-let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const date = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
-let name = '', dateV = date; try { name = localStorage.getItem('wsd-name') || ''; const d = localStorage.getItem('wsd-date'); if (d !== null) dateV = d; } catch (e) {}
-if (/[?&]blank\b/.test(location.search)) { name = ''; dateV = ''; }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const ORD = ['١', '٢', '٣', '٤', '٥', '٦', '٧'];
+// ten questions across both periods; the first option is the right one (shown shuffled)
+const QS = [{"k": "mc", "h": "اختاري الإجابة الصحيحة:", "items": [["تركيب يتحكّم في جميع أنشطة الخلية هو:", ["النواة", "الميتوكوندريا", "البلاستيدات", "الغشاء الخلوي"], "🧫"], ["حيوانات ليس لها عمود فقري:", ["لا فقاريات", "فقاريات", "ثدييات", "زواحف"], "🐌"], ["الحيوان الذي يصطاد حيوانات أخرى ويتغذّى عليها، مثل الأسد، يُعدّ:", ["مفترسًا", "محلِّلًا", "آكل أعشاب", "قارتًا"], "🦁"], ["خطّ الدفاع الأول عن الجسم:", ["الجلد", "الدماغ", "خلايا الدم الحمراء", "خلايا الدم البيضاء"], "🛡️"], ["المصدر الرئيس للطاقة في أجسامنا:", ["الكربوهيدرات", "الأملاح المعدنية", "الفيتامينات", "البروتينات"], "🍞"], ["أيّ مجموعة مما يلي كلها من العادات الصحية؟", ["الاهتمام بالنظافة، الغذاء الصحي المتوازن، ممارسة الرياضة", "السهر، الوجبات السريعة، الجلوس طويلًا أمام الشاشات", "المشروبات الغازية يوميًّا، النوم الكافي، الحلويات بكثرة"], "🏃‍♀️"]]}, {"k": "tf", "h": "ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:", "items": [["تصنع النباتات غذاءها بنفسها.", true, "🌱"], ["الأسماك تتنفّس بالرئتين.", false, "🐟"], ["الشمس هي مصدر الطاقة في السلاسل الغذائية.", true, "🌞"], ["المشروبات الغازية مشروبات صحية يمكن شربها يوميًّا.", false, "🥤"]]}];
+const TOTAL = QS.reduce((s, q) => s + q.items.length, 0);
+const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+let marked = false;
 function render() {
-  seed = 3;
-  $('sheets').innerHTML = SHEETS.map((sh, si) => {
-    let count = 0;
-    const qs = sh.qs.map((q, qi) => {
-      const items = q.items.map((it, ii) => {
-        const id = `${si}-${qi}-${ii}`; count++;
-        if (q.k === 'tf') return `<div class="item"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span>
-          <div class="tf" style="grid-column:2/4"><button class="opt" data-id="${id}" data-ok="${it[1]}">( ✓ ) صح</button><button class="opt" data-id="${id}" data-ok="${!it[1]}">( ✗ ) خطأ</button></div></div>`;
-        const ord = shuffle(it[1].length);
-        if (q.k === 'pic') return `<div class="item"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span></span><div class="pics">${ord.map(k => `<button class="opt" data-id="${id}" data-ok="${k === 0}">${it[1][k]}</button>`).join('')}</div></div>`;
-        return `<div class="item"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span><div class="opts">${ord.map((k, j) => `<button class="opt" data-id="${id}" data-ok="${k === 0}">${['أ', 'ب', 'ج', 'د'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
-      }).join('');
-      return `<div class="q"><div class="qh"><span class="no">السؤال ${['الأول', 'الثاني', 'الثالث'][qi]}</span>${q.h}</div>${items}</div>`;
-    }).join('');
-    return `<section class="sheet" data-si="${si}" data-count="${count}">
-      <h1>ورقة عمل اليوم: ${sh.title}<small>${sh.sub}</small></h1>
-      ${qs}
-      <div class="done">أَحْسَنْتِ! أَجَبْتِ عَنْ جَمِيعِ الْأَسْئِلَةِ 🌟</div>
-      <div class="foot"><span>مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي</span><span class="stars" data-stars="${si}">⭐ ٠ / ${AR(count)}</span></div>
-    </section>`;
-  }).join('');
-  tally();
+  marked = false; $('sheet').classList.remove('marked'); $('remark').innerHTML = ''; $('note').textContent = ''; $('submit').hidden = false;
+  const old = $('sheet').querySelector('.stamp'); if (old) old.remove();
+  $('qs').innerHTML = QS.map((q, qi) => `<div class="qh"><span class="no">السؤال ${['الأول', 'الثاني', 'الثالث'][qi]}</span>${q.h}</div>` + q.items.map((it, ii) => {
+    const id = `${qi}-${ii}`;
+    if (q.k === 'tf') return `<div class="item" data-id="${id}"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span>
+      <div class="opts tf"><button class="opt" data-ok="${it[1]}">( ✓ ) صح</button><button class="opt" data-ok="${!it[1]}">( ✗ ) خطأ</button></div></div>`;
+    const ord = shuffle(it[1].length);
+    if (q.k === 'pic') return `<div class="item" data-id="${id}"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span></span><div class="opts pics">${ord.map(k => `<button class="opt" data-ok="${k === 0}">${it[1][k]}</button>`).join('')}</div></div>`;
+    return `<div class="item" data-id="${id}"><span class="n">${ORD[ii]})</span><span class="t">${it[0]}</span><span class="e" aria-hidden="true">${it[2]}</span><div class="opts">${ord.map((k, j) => `<button class="opt" data-ok="${k === 0}">${['أ', 'ب', 'ج', 'د'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
+  }).join('')).join('');
+  count();
 }
-function tally() {
-  let all = 0;
-  document.querySelectorAll('.sheet').forEach(s => { const n = s.querySelectorAll('.opt.right .star').length, c = +s.dataset.count; all += n;
-    s.querySelector('.stars').textContent = `⭐ ${AR(n)} / ${AR(c)}`; s.classList.toggle('complete', n === c); });
-  
-}
-// a soft tick when right, a soft thud when not (no music)
-let ac;
-function tick(ok) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * (ok ? .05 : .12)), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  f.type = ok ? 'highpass' : 'lowpass'; f.frequency.value = ok ? 2500 : 300; g.gain.value = .4; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
-$('sheets').addEventListener('click', e => {
-  const o = e.target.closest('.opt'); if (!o) return;
-  const grp = document.querySelectorAll(`.opt[data-id="${o.dataset.id}"]`);
-  if ([...grp].some(x => x.dataset.done)) return;
-  grp.forEach(x => x.dataset.done = 1);
-  if (o.dataset.ok === 'true') { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<span class="star" aria-label="إجابة صحيحة">⭐</span>'); grp.forEach(x => x !== o && (x.style.opacity = .45)); tick(true); }
-  else { o.classList.add('wrong'); grp.forEach(x => { if (x.dataset.ok === 'true') x.classList.add('right'); else if (x !== o) x.style.opacity = .45; }); tick(false); }
-  tally(); result();
+function count() { const n = document.querySelectorAll('.item .opt.sel').length; $('cnt').textContent = `أجبتِ ${AR(n)} من ${AR(TOTAL)}`; }
+$('qs').addEventListener('click', e => {
+  const o = e.target.closest('.opt'); if (!o || marked) return;
+  const item = o.closest('.item'); item.querySelectorAll('.opt').forEach(x => x.classList.toggle('sel', x === o)); item.classList.remove('miss'); count(); pen(.03);
 });
-function result() {
-  const all = document.querySelectorAll('.opt[data-ok="true"]').length, done = new Set([...document.querySelectorAll('.opt[data-done]')].map(x => x.dataset.id)).size;
-  if (done < all) return;
-  const ok = [...document.querySelectorAll('.opt.right .star')].length;
-  const msg = ok === all ? 'ممتازة! 🌟' : ok >= all - 2 ? 'أحسنتِ! 👏' : 'راجعي الإجابات الخضراء وحاولي مرة ثانية 💗';
-  $('res').innerHTML = `<b>${msg}</b><span>${AR(ok)} من ${AR(all)}</span>`; $('res').hidden = false; $('res').scrollIntoView({behavior: 'smooth', block: 'center'});
-}
-$('sheets').addEventListener('input', e => { if (e.target.classList.contains('dt')) { dateV = e.target.value; try { localStorage.setItem('wsd-date', dateV); } catch (x) {}
-    document.querySelectorAll('.dt').forEach(i => { if (i !== e.target) i.value = dateV; }); return; }
-  if (!e.target.classList.contains('nm')) return; name = e.target.value; try { localStorage.setItem('wsd-name', name); } catch (x) {}
-  document.querySelectorAll('.nm').forEach(i => { if (i !== e.target) i.value = name; }); });
-render();
+// a soft scratch of the pen (noise only)
+let ac;
+function pen(len = .12) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n) * .7; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'bandpass'; f.frequency.value = 3200; g.gain.value = .35; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
+function claps() { for (let k = 0; k < 26; k++) setTimeout(() => pen(.03), k * 80 + Math.random() * 40); }
 
+let warned = false;
+$('submit').addEventListener('click', () => {
+  if (marked) return;
+  const missing = [...document.querySelectorAll('.item')].filter(i => !i.querySelector('.opt.sel'));
+  if (missing.length && !warned) { warned = true; missing.forEach(i => i.classList.add('miss')); $('note').textContent = `بقي ${AR(missing.length)} من الأسئلة بلا إجابة (باللون الأصفر). أجيبي عنها، أو اضغطي «سلّمي» مرة أخرى.`; missing[0].scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
+  correct();
+});
+function correct() {
+  marked = true; warned = false; $('submit').hidden = true; $('note').textContent = ''; $('sheet').classList.add('marked');
+  const items = [...document.querySelectorAll('.item')]; let score = 0;
+  $('sheet').scrollIntoView({behavior: 'smooth'});
+  items.forEach((it, k) => setTimeout(() => {
+    const sel = it.querySelector('.opt.sel'), right = it.querySelector('.opt[data-ok="true"]');
+    const ok = sel && sel.dataset.ok === 'true'; if (ok) score++;
+    it.insertAdjacentHTML('beforeend', `<span class="mark">${ok ? '✓' : '✗'}</span>`);
+    if (!ok) { right.insertAdjacentHTML('beforeend', '<span class="ring"></span>'); if (sel) sel.insertAdjacentHTML('beforeend', '<span class="strike"></span>'); }
+    pen();
+    if (k === items.length - 1) setTimeout(() => finish(score), 600);
+  }, 450 + k * 380));
+}
+function gradeOf(s) { const p = s / TOTAL; return p >= .9 ? ['مُمْتَازَةٌ', '🌟'] : p >= .75 ? ['جَيِّدٌ جِدًّا', '👏'] : p >= .5 ? ['جَيِّدٌ', '💪'] : ['حَاوِلِي مَرَّةً أُخْرَى', '🌱']; }
+function finish(score) {
+  const full = score === TOTAL, good = score >= TOTAL - 3;
+  $('sheet').insertAdjacentHTML('beforeend', `<div class="stamp"><b>${AR(score)}</b><span>من ${AR(TOTAL)}</span></div>`);
+  $('remark').innerHTML = `${full ? 'ممتازة، وفقكِ الله 🌟' : good ? 'أحسنتِ، وفقكِ الله 👏' : 'راجعي الإجابات المصحّحة بالأحمر، وفقكِ الله 🌱'}<small>${AR(score)} من ${AR(TOTAL)}</small>`;
+  pen(.25); if (full) claps();
+}
+function rain() { const b = $('burst'), L = ['⭐', '🌟', '✨', '💜', '🎉']; for (let i = 0; i < 30; i++) { const x = document.createElement('i'); x.textContent = L[i % 5]; x.style.cssText = `left:${Math.random() * 96}%;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s`; b.appendChild(x); setTimeout(() => x.remove(), 4500); } }
+render();
 }
 </script>
+<style>
+@media print{body.pc .sheet,body.pc .bar{display:none!important}body.pc .ov{display:block!important;position:static;background:none;padding:0}body.pc .cert{max-height:none;border-width:10px;margin:10mm auto}body.pc .cert .btns{display:none}}
+</style>
 <div id="gate" hidden style="position:fixed;inset:0;z-index:50;background:#F6F1FA;display:grid;place-items:center;text-align:center;padding:20px;font:700 26px 'Noto Naskh Arabic'"><div>⏰<br>انتهى وقت ورقة العمل هذه<br><span style="font-size:18px;color:#6c5f7a">انتظري رابط الورقة الجديدة من معلمتك 💗</span></div></div>
-<script>{const r=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);if(r!=='2026-12-29'&&!/[?&]t=1/.test(location.search)){document.getElementById('gate').hidden=false;document.getElementById('sheets').innerHTML='';}}</script>
+<script>{const r=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);if(r!=='2026-12-29'&&!/[?&]t=1/.test(location.search)){document.getElementById('gate').hidden=false;document.getElementById('sheet').remove();}}</script>
 </body>
 </html>
