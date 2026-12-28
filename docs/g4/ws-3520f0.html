@@ -97,11 +97,17 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 @media print{.pre{display:none}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.6;width:350mm;height:495mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
+#res{width:min(210mm,calc(100% - 24px));margin:0 auto 30px;background:#fff;border:4px solid var(--ok);border-radius:24px;text-align:center;padding:18px;box-shadow:0 3px 14px #0002}
+#res b{display:block;font:700 clamp(34px,6vw,52px)/1.3 Amiri,serif;color:var(--ok)}
+#res span{display:block;font:700 clamp(30px,5vw,44px) 'Noto Naskh Arabic';color:var(--accent)}
+.sheet .done{display:none!important}
+.opt.wrong{animation:none}
+h1{margin-top:4px}
 </style>
 </head>
 <body>
-<div class="bar"><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
 <div id="sheets"></div>
+<div id="res" hidden></div>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -133,10 +139,6 @@ function render() {
       return `<div class="q"><div class="qh"><span class="no">السؤال ${['الأول', 'الثاني', 'الثالث'][qi]}</span>${q.h}</div>${items}</div>`;
     }).join('');
     return `<section class="sheet" data-si="${si}" data-count="${count}">
-      <img class="izz" src="../g2/img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها · شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد">
-      <div class="head"><div class="row"><span><label>اسْمُ الطَّالِبَةِ:</label> <input class="nm" value="${esc(name)}" maxlength="30" autocomplete="off"></span><span><label>التَّارِيخُ:</label> <input class="dt" value="${esc(dateV)}" maxlength="30" autocomplete="off" style="width:9em"></span></div>
-        <div class="row"><span><label>الصف:</label> الرابع الابتدائي</span><span><label>الْمَادَّةُ:</label> الْعُلُومُ</span><span><label>الْمُعَلِّمَةُ:</label> أ/ شامه البقمي</span></div>
-        <div class="pic" aria-hidden="true">${sh.pic}</div></div>
       <h1>ورقة عمل اليوم: ${sh.title}<small>${sh.sub}</small></h1>
       ${qs}
       <div class="done">أَحْسَنْتِ! أَجَبْتِ عَنْ جَمِيعِ الْأَسْئِلَةِ 🌟</div>
@@ -147,9 +149,9 @@ function render() {
 }
 function tally() {
   let all = 0;
-  document.querySelectorAll('.sheet').forEach(s => { const n = s.querySelectorAll('.opt.right').length, c = +s.dataset.count; all += n;
+  document.querySelectorAll('.sheet').forEach(s => { const n = s.querySelectorAll('.opt.right .star').length, c = +s.dataset.count; all += n;
     s.querySelector('.stars').textContent = `⭐ ${AR(n)} / ${AR(c)}`; s.classList.toggle('complete', n === c); });
-  $('tot').textContent = `⭐ ${AR(all)}`;
+  
 }
 // a soft tick when right, a soft thud when not (no music)
 let ac;
@@ -159,16 +161,23 @@ function tick(ok) { try { ac = ac || new (window.AudioContext || window.webkitAu
 $('sheets').addEventListener('click', e => {
   const o = e.target.closest('.opt'); if (!o) return;
   const grp = document.querySelectorAll(`.opt[data-id="${o.dataset.id}"]`);
-  if ([...grp].some(x => x.classList.contains('right'))) return;
-  if (o.dataset.ok === 'true') { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<span class="star" aria-label="إجابة صحيحة">⭐</span>'); grp.forEach(x => x !== o && (x.style.opacity = .45)); tick(true); tally(); }
-  else { o.classList.remove('wrong'); void o.offsetWidth; o.classList.add('wrong'); tick(false); setTimeout(() => o.classList.remove('wrong'), 900); }
+  if ([...grp].some(x => x.dataset.done)) return;
+  grp.forEach(x => x.dataset.done = 1);
+  if (o.dataset.ok === 'true') { o.classList.add('right'); o.insertAdjacentHTML('beforeend', '<span class="star" aria-label="إجابة صحيحة">⭐</span>'); grp.forEach(x => x !== o && (x.style.opacity = .45)); tick(true); }
+  else { o.classList.add('wrong'); grp.forEach(x => { if (x.dataset.ok === 'true') x.classList.add('right'); else if (x !== o) x.style.opacity = .45; }); tick(false); }
+  tally(); result();
 });
+function result() {
+  const all = document.querySelectorAll('.opt[data-ok="true"]').length, done = new Set([...document.querySelectorAll('.opt[data-done]')].map(x => x.dataset.id)).size;
+  if (done < all) return;
+  const ok = [...document.querySelectorAll('.opt.right .star')].length;
+  const msg = ok === all ? 'ممتازة! 🌟' : ok >= all - 2 ? 'أحسنتِ! 👏' : 'راجعي الإجابات الخضراء وحاولي مرة ثانية 💗';
+  $('res').innerHTML = `<b>${msg}</b><span>${AR(ok)} من ${AR(all)}</span>`; $('res').hidden = false; $('res').scrollIntoView({behavior: 'smooth', block: 'center'});
+}
 $('sheets').addEventListener('input', e => { if (e.target.classList.contains('dt')) { dateV = e.target.value; try { localStorage.setItem('wsd-date', dateV); } catch (x) {}
     document.querySelectorAll('.dt').forEach(i => { if (i !== e.target) i.value = dateV; }); return; }
   if (!e.target.classList.contains('nm')) return; name = e.target.value; try { localStorage.setItem('wsd-name', name); } catch (x) {}
   document.querySelectorAll('.nm').forEach(i => { if (i !== e.target) i.value = name; }); });
-$('print').addEventListener('click', () => print());
-$('reset').addEventListener('click', () => { render(); scrollTo(0, 0); });
 render();
 
 }
