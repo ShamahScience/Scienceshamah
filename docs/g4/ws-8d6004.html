@@ -171,6 +171,6 @@ render();
 @media print{body.pc .sheet,body.pc .bar{display:none!important}body.pc .ov{display:block!important;position:static;background:none;padding:0}body.pc .cert{max-height:none;border-width:10px;margin:10mm auto}body.pc .cert .btns{display:none}}
 </style>
 <div id="gate" hidden style="position:fixed;inset:0;z-index:50;background:#F6F1FA;display:grid;place-items:center;text-align:center;padding:20px;font:700 26px 'Noto Naskh Arabic'"><div>⏰<br>انتهى وقت ورقة العمل هذه<br><span style="font-size:18px;color:#6c5f7a">انتظري رابط الورقة الجديدة من معلمتك 💗</span></div></div>
-<script>{const r=new Date(Date.now()+3*3600e3).toISOString().slice(0,10);if(r!=='2026-12-29'&&!/[?&]t=1/.test(location.search)){document.getElementById('gate').hidden=false;document.getElementById('sheet').remove();}}</script>
+<script>{if(Date.now()>=Date.parse('2026-12-29T19:00:00Z')&&!/[?&]t=1/.test(location.search)){document.getElementById('gate').hidden=false;document.getElementById('sheet').remove();}}</script>
 </body>
 </html>
