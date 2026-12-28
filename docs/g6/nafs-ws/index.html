@@ -125,19 +125,18 @@ const SHEETS = [
 ,
  {title: 'منوعة من جميع الفصول', sub: 'مراجعة شاملة', pic: '🔬🌍', qs: [
   {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
-   ['العضيّة التي يتم فيها البناء الضوئي في الخلية النباتية:', ['البلاستيدات الخضراء', 'الفجوة العصارية', 'الغشاء البلازمي'], '🌿'],
-   ['الجهاز الذي يحلّل الطعام إلى مواد بسيطة يمتصّها الجسم:', ['الجهاز الهضمي', 'الجهاز التنفسي', 'جهاز الدوران'], '🍽️'],
-   ['المخلوقات الحية التي تحلّل بقايا المخلوقات الميتة وتعيد المواد إلى التربة:', ['المحلّلات', 'المنتجات', 'آكلات الأعشاب'], '🍄'],
-   ['أيّ مما يلي مورد طبيعي غير متجدّد؟', ['النفط', 'الماء', 'الأشجار'], '🛢️']]},
-  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
-   ['ينتج عن الانقسام المتساوي خليتان متماثلتان.', true, '🧬'],
-   ['تمتصّ الجذور الماء والأملاح المعدنية من التربة.', true, '🌱'],
-   ['تتنفّس الحشرات بالخياشيم.', false, '🦗'],
-   ['تنتقل الطاقة في السلسلة الغذائية من المستهلك إلى المنتج.', false, '🔺']]},
-  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
-   ['مخلوق دقيق نستعمله في صناعة الخبز:', ['🍞', '🥕', '🧂']],
-   ['حيوان يعيش في المناطق القطبية الباردة:', ['🐧', '🐪', '🦒']]]}]}
+   ['العضيّة التي يتم فيها البناء الضوئي في الخلية النباتية:', ['البلاستيدات الخضراء', 'الفجوة العصارية', 'الغشاء البلازمي', 'النواة']],
+   ['عدد الخلايا الناتجة عن الانقسام المتساوي:', ['خليتان متماثلتان', 'أربع خلايا', 'خلية واحدة', 'ثماني خلايا']],
+   ['الصفة الوراثية التي تختفي عند وجود صفة سائدة:', ['الصفة المتنحّية', 'الصفة المكتسبة', 'الصفة السائدة', 'السلوك المتعلَّم']],
+   ['تتكاثر الخميرة بطريقة:', ['التبرعم', 'الأبواغ', 'البذور', 'الانشطار الثنائي']],
+   ['جزء النبات الذي يمتصّ الماء والأملاح المعدنية من التربة:', ['الجذر', 'الساق', 'الورقة', 'الزهرة']],
+   ['الجهاز الذي يحلّل الطعام إلى مواد بسيطة يمتصّها الجسم:', ['الجهاز الهضمي', 'الجهاز التنفسي', 'جهاز الدوران', 'الجهاز العصبي']],
+   ['تتنفّس الأسماك بواسطة:', ['الخياشيم', 'الرئتين', 'الجلد', 'القصبات الهوائية']],
+   ['المخلوقات الحية التي تحلّل بقايا المخلوقات الميتة وتعيد المواد إلى التربة:', ['المحلّلات', 'المنتجات', 'آكلات الأعشاب', 'المفترسات']],
+   ['تنتقل الطاقة في السلسلة الغذائية من:', ['المنتج إلى المستهلك', 'المستهلك إلى المنتج', 'المحلّل إلى المنتج', 'المفترس إلى الفريسة']],
+   ['أيّ مما يلي مصدر طاقة غير متجدّد؟', ['النفط', 'الشمس', 'الرياح', 'المياه الجارية']]]}]}
 ];
+
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ORD=['١','٢','٣','٤','٥'];
 const w=Math.min(6,Math.max(1,+(new URLSearchParams(location.search).get('w')||1)));
@@ -147,10 +146,10 @@ document.title=`ورقة عمل نافس ${w} – ${sh.title}`;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const NAMES=['الأول','الثاني','الثالث'];let total=0;
 document.getElementById('qs').innerHTML=sh.qs.map((q,qi)=>`<div class="qh">السؤال ${NAMES[qi]}: ${q.h}</div>`+q.items.map((it,ii)=>{total++;const id=qi+'-'+ii;
- if(q.k==='tf')return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts"><button class="opt" data-id="${id}" data-ok="${it[1]===true}">( ✓ ) صح</button><button class="opt" data-id="${id}" data-ok="${it[1]===false}">( ✗ ) خطأ</button></div></div>`;
+ if(q.k==='tf')return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts"><button class="opt" data-id="${id}" data-ok="${it[1]===true}">( ✓ ) صح</button><button class="opt" data-id="${id}" data-ok="${it[1]===false}">( ✗ ) خطأ</button></div></div>`;
  const ord=shuf(it[1].map((_,k)=>k));
- if(q.k==='pic')return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts pics">${ord.map(k=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${it[1][k]}</button>`).join('')}</div></div>`;
- return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts">${ord.map((k,j)=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${['أ','ب','ج'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
+ if(q.k==='pic')return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts pics">${ord.map(k=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${it[1][k]}</button>`).join('')}</div></div>`;
+ return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts">${ord.map((k,j)=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${['أ','ب','ج','د'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
 }).join('')).join('');
 let done=0,right=0;const wrongs=[];const nm=document.getElementById('nm');
 document.getElementById('cnt').textContent=`٠ / ${AR(total)}`;
@@ -159,7 +158,7 @@ document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
  const grp=[...document.querySelectorAll(`.opt[data-id="${o.dataset.id}"]`)];
  grp.forEach(x=>{x.disabled=true;if(x!==o)x.classList.add('dim')});
  if(o.dataset.ok==='true'){o.classList.add('right');o.insertAdjacentHTML('beforeend','<span class="mk">✓</span><span class="st">⭐</span>');right++}
- else{o.classList.add('wrong');o.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');grp.find(x=>x.dataset.ok==='true').classList.add('show');const [a,b2]=o.dataset.id.split('-').map(Number);wrongs.push(`السؤال ${NAMES[a]} (${ORD[b2]}): ${sh.qs[a].items[b2][0]}`)}
+ else{o.classList.add('wrong');o.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');grp.find(x=>x.dataset.ok==='true').classList.add('show');const [a,b2]=o.dataset.id.split('-').map(Number);wrongs.push(`السؤال ${NAMES[a]} (${AR(b2+1)}): ${sh.qs[a].items[b2][0]}`)}
  done++;document.getElementById('cnt').textContent=`${AR(right)} / ${AR(total)}`;
  if(done===total)finish();
 });
