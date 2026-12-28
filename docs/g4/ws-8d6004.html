@@ -6,7 +6,7 @@
 <title>ورقة عمل اليوم – علوم الصف الرابع</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@400;700&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* Grade 2 science: one assessment sheet on ruled paper. The girl answers everything, hands it in,
    and the sheet is marked in red pen like the teacher's (ticks, crosses, the right answer circled, the score in a circle),
@@ -77,6 +77,8 @@ h1 small{display:block;font:400 17px 'Noto Naskh Arabic';color:#6c5f7a}
 @media(max-width:640px){.sheet{padding:9mm 16mm 9mm 6mm}.mark{right:-14mm;font-size:32px}.stamp{left:4mm;top:44mm;width:100px;height:100px}.stamp b{font-size:26px}.stamp span{font-size:20px}}
 @media print{body{background:#fff}.bar,.submit,.note,.ov,.burst{display:none!important}.sheet{box-shadow:none;margin:0 auto}}
 @media(max-width:640px){.stamp{top:3mm;left:3mm;width:78px;height:78px}.stamp b{font-size:24px}.stamp span{font-size:17px}h1{margin-left:70px}}
+.remark .sig{display:block;margin-top:8px;font:700 22px/1.6 Marhey,'Aref Ruqaa',serif;color:var(--red)}
+.remark .sig i{display:inline-block;font-style:normal;font:700 30px/1.5 Marhey,serif;transform:rotate(-6deg);border-bottom:2px solid var(--red);padding:0 10px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -150,7 +152,7 @@ function gradeOf(s) { const p = s / TOTAL; return p >= .9 ? ['مُمْتَازَ
 function finish(score) {
   const full = score === TOTAL, good = score >= TOTAL - 3;
   $('sheet').insertAdjacentHTML('beforeend', `<div class="stamp"><b>${AR(score)}</b><span>من ${AR(TOTAL)}</span></div>`);
-  $('remark').innerHTML = `${full ? 'ممتازة، وفقكِ الله 🌟' : good ? 'أحسنتِ، وفقكِ الله 👏' : 'راجعي الإجابات المصحّحة بالأحمر، وفقكِ الله 🌱'}<small>${AR(score)} من ${AR(TOTAL)}</small>`;
+  $('remark').innerHTML = `${full ? 'ممتازة، وفقكِ الله 🌟' : good ? 'أحسنتِ، وفقكِ الله 👏' : 'راجعي الإجابات المصحّحة بالأحمر، وفقكِ الله 🌱'}<small>${AR(score)} من ${AR(TOTAL)}</small><span class="sig">المعلمة: أ/ شامه البقمي<br><i>شامه البقمي</i></span>`;
   pen(.25); if (full) claps();
 }
 function rain() { const b = $('burst'), L = ['⭐', '🌟', '✨', '💜', '🎉']; for (let i = 0; i < 30; i++) { const x = document.createElement('i'); x.textContent = L[i % 5]; x.style.cssText = `left:${Math.random() * 96}%;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s`; b.appendChild(x); setTimeout(() => x.remove(), 4500); } }
