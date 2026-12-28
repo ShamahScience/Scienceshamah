@@ -159,7 +159,7 @@ function gradeOf(s) { const p = s / TOTAL; return p >= .9 ? ['مُمْتَازَ
 function finish(score) {
   const full = score === TOTAL, good = score >= TOTAL - 3;
   const g = full ? 'ممتازة، وفقكِ الله 🌟' : good ? 'أحسنتِ، وفقكِ الله 👏' : 'راجعي الإجابات المصحّحة بالأحمر، وفقكِ الله 🌱';
-  $('sheet').insertAdjacentHTML('afterbegin', `<div class="topmark"><div class="stamp"><b>${AR(score)}</b><span>من ${AR(TOTAL)}</span></div><div class="tn"><b>${g}</b><span>المعلمة: أ/ شامه البقمي</span><i>شامه البقمي</i></div></div>`);
+  $('sheet').insertAdjacentHTML('afterbegin', `<div class="topmark"><div class="stamp"><b>${AR(score)}</b><span>من ${AR(TOTAL)}</span></div><div class="tn"><b>${g}</b><i>أ/ شامه البقمي</i></div></div>`);
   $('sheet').scrollIntoView({behavior: 'smooth'});
   pen(.25); if (full) claps();
 }
