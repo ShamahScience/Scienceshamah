@@ -24,6 +24,8 @@ h1{text-align:center;font:700 28px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 
 .opt.show{border:2px dashed #1a9a6a;opacity:1}
 .mk{position:absolute;top:50%;left:-6px;translate:-100% -55%;white-space:nowrap;font:700 30px 'Aref Ruqaa',serif;color:#d0202a;transform:rotate(-10deg);pointer-events:none}
 .st{position:absolute;top:-13px;right:-8px;font-size:18px;pointer-events:none}
+.opts.col{flex-direction:column;align-items:flex-start;gap:8px}.opts.col .opt{min-width:280px;text-align:right}
+.why{display:none;margin:8px 18px 0 0;background:#fffbe6;border:1px dashed #e0b84a;border-radius:10px;padding:2px 12px;font-size:17px;line-height:1.9;color:#5a4a10}.why.on{display:block}
 .res{display:none;margin-top:22px;align-items:center;gap:20px;color:#d0202a;font-family:'Aref Ruqaa',serif;transform:rotate(-3deg)}
 .res.on{display:flex}.res .sc{border:3px solid #d0202a;border-radius:50%;width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:30px;white-space:nowrap;background:#fff}
 .res .tx{font-size:28px;line-height:1.4;background:#fffc}.res .sg{font-size:21px;display:block}
@@ -134,14 +136,25 @@ const SHEETS = [
    ['تتنفّس الأسماك بواسطة:', ['الخياشيم', 'الرئتين', 'الجلد', 'القصبات الهوائية']],
    ['المخلوقات الحية التي تحلّل بقايا المخلوقات الميتة وتعيد المواد إلى التربة:', ['المحلّلات', 'المنتجات', 'آكلات الأعشاب', 'المفترسات']],
    ['تنتقل الطاقة في السلسلة الغذائية من:', ['المنتج إلى المستهلك', 'المستهلك إلى المنتج', 'المحلّل إلى المنتج', 'المفترس إلى الفريسة']],
-   ['أيّ مما يلي مصدر طاقة غير متجدّد؟', ['النفط', 'الشمس', 'الرياح', 'المياه الجارية']]]}]}
+   ['أيّ مما يلي مصدر طاقة غير متجدّد؟', ['النفط', 'الشمس', 'الرياح', 'المياه الجارية']]]}]},
+ {title: 'تحدّي: لا تنخدعي!', stack: true, qs: [
+  {k: 'mc', h: 'فكّري جيدًا قبل أن تختاري… الإجابة السريعة قد تخدعكِ:', items: [
+   ['أيّ المخلوقات الآتية ليس نباتًا؟', ['عيش الغراب (الفطر)', 'الحزازيات', 'السرخسيات', 'الصنوبر'], '', 'عيش الغراب يشبه النبات لكنه من الفطريات؛ لا يحتوي على بلاستيدات خضراء ولا يصنع غذاءه بنفسه.'],
+   ['يعيش الحوت في البحر، ويتنفّس بواسطة:', ['الرئتين', 'الخياشيم', 'الجلد', 'القصبات الهوائية'], '', 'الحوت من الثدييات؛ لذلك يصعد إلى سطح الماء ليتنفّس الهواء بالرئتين.'],
+   ['الخفّاش حيوان يطير، ويُصنَّف ضمن:', ['الثدييات', 'الطيور', 'الحشرات', 'الزواحف'], '', 'الخفّاش يلد صغاره ويرضعها ويغطّي جسمه الشعر؛ فهو من الثدييات وليس طائرًا.'],
+   ['البطريق لا يطير ويسبح في الماء، وهو من:', ['الطيور', 'الأسماك', 'الثدييات', 'البرمائيات'], '', 'البطريق يغطّي جسمه الريش ويضع البيض؛ فهو طائر مع أنه لا يطير.'],
+   ['الضفدع يعيش في الماء وعلى اليابسة، وهو من:', ['البرمائيات', 'الزواحف', 'الأسماك', 'الثدييات'], '', 'الضفدع من البرمائيات: يبدأ حياته في الماء ويتنفّس بالخياشيم، ثم يعيش على اليابسة ويتنفّس بالرئتين والجلد.'],
+   ['عدد أرجل العنكبوت:', ['٨ أرجل', '٦ أرجل', '٤ أرجل', '١٠ أرجل'], '', 'العنكبوت ليس حشرة! هو من العنكبيات وله ٨ أرجل، أمّا الحشرة فلها ٦ أرجل.'],
+   ['الخميرة مخلوق حيّ دقيق يُستعمل في صناعة الخبز، وهي من:', ['الفطريات', 'البكتيريا', 'النباتات', 'الفيروسات'], '', 'الخميرة فطر وحيد الخلية يتكاثر بالتبرعم، وليست بكتيريا مع أنها دقيقة.'],
+   ['متى تقوم النباتات بعملية التنفّس؟', ['في الليل والنهار', 'في الليل فقط', 'في النهار فقط', 'لا تتنفّس النباتات'], '', 'النبات يصنع غذاءه بالبناء الضوئي في وجود الضوء فقط، لكنه يتنفّس طوال الوقت ليلًا ونهارًا.'],
+   ['المصدر الأصلي للطاقة في معظم السلاسل الغذائية:', ['الشمس', 'النباتات', 'التربة', 'الماء'], '', 'النباتات تنقل الطاقة، لكنها تأخذها في الأصل من ضوء الشمس.'],
+   ['يضخّ البطين الأيمن الدم إلى:', ['الرئتين', 'جميع أجزاء الجسم', 'الدماغ فقط', 'الأذين الأيمن'], '', 'البطين الأيمن يضخّ الدم إلى الرئتين ليحصل على الأكسجين، والبطين الأيسر هو الذي يضخّه إلى الجسم.']]}]}
 ];
-
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const ORD=['١','٢','٣','٤','٥'];
-const w=Math.min(6,Math.max(1,+(new URLSearchParams(location.search).get('w')||1)));
+const w=Math.min(7,Math.max(1,+(new URLSearchParams(location.search).get('w')||1)));
 const sh=SHEETS[w-1];
-document.getElementById('ttl').textContent=w===6?`ورقة عمل منوعة: من جميع الفصول`:`ورقة عمل (${AR(w)}): ${sh.title}`;
+document.getElementById('ttl').textContent=w===7?'ورقة التحدّي: لا تنخدعي! 🧠':w===6?`ورقة عمل منوعة: من جميع الفصول`:`ورقة عمل (${AR(w)}): ${sh.title}`;
 document.title=`ورقة عمل نافس ${w} – ${sh.title}`;
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const NAMES=['الأول','الثاني','الثالث'];let total=0;
@@ -149,7 +162,7 @@ document.getElementById('qs').innerHTML=sh.qs.map((q,qi)=>`<div class="qh">ال�
  if(q.k==='tf')return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts"><button class="opt" data-id="${id}" data-ok="${it[1]===true}">( ✓ ) صح</button><button class="opt" data-id="${id}" data-ok="${it[1]===false}">( ✗ ) خطأ</button></div></div>`;
  const ord=shuf(it[1].map((_,k)=>k));
  if(q.k==='pic')return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts pics">${ord.map(k=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${it[1][k]}</button>`).join('')}</div></div>`;
- return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts">${ord.map((k,j)=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${['أ','ب','ج','د'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
+ return `<div class="item"><span class="t">${AR(ii+1)}) ${it[0]}</span><div class="opts${sh.stack?' col':''}">${ord.map((k,j)=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${['أ','ب','ج','د'][j]}) ${it[1][k]}</button>`).join('')}</div>${it[3]?`<div class="why" id="why${id}">💡 ${it[3]}</div>`:''}</div>`;
 }).join('')).join('');
 let done=0,right=0;const wrongs=[];const nm=document.getElementById('nm');
 document.getElementById('cnt').textContent=`٠ / ${AR(total)}`;
@@ -159,6 +172,7 @@ document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
  grp.forEach(x=>{x.disabled=true;if(x!==o)x.classList.add('dim')});
  if(o.dataset.ok==='true'){o.classList.add('right');o.insertAdjacentHTML('beforeend','<span class="mk">✓</span><span class="st">⭐</span>');right++}
  else{o.classList.add('wrong');o.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');grp.find(x=>x.dataset.ok==='true').classList.add('show');const [a,b2]=o.dataset.id.split('-').map(Number);wrongs.push(`السؤال ${NAMES[a]} (${AR(b2+1)}): ${sh.qs[a].items[b2][0]}`)}
+ const wy=document.getElementById('why'+o.dataset.id);if(wy)wy.classList.add('on');
  done++;document.getElementById('cnt').textContent=`${AR(right)} / ${AR(total)}`;
  if(done===total)finish();
 });
