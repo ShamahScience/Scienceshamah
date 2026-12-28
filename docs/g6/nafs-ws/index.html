@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة عمل نافس – علوم سادس</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eceae4;font-family:'Noto Naskh Arabic',serif;color:#2b2540}
+.paper{max-width:820px;margin:14px auto;background:#fff;background-image:repeating-linear-gradient(#fff 0 37px,#c9dcef 37px 38px);border-radius:6px;box-shadow:0 4px 18px #0002;padding:18px 26px 26px;position:relative}
+.paper:before{content:'';position:absolute;top:0;bottom:0;left:52px;width:2px;background:#f0a8a8}
+.top{text-align:center;background:#fff;padding:6px 0 0}.top img{width:130px}
+.hd{background:#fff;border:2px solid #d9d2e8;border-radius:14px;padding:12px 16px;margin:8px 0 12px;display:grid;gap:10px}
+.hd label{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.hd input{flex:1;border:0;border-bottom:2px dotted #7a6c96;font:600 20px 'Noto Naskh Arabic';padding:2px 6px;background:transparent;outline:0}
+.hd .row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px;font-weight:600;color:#4b4065}
+h1{text-align:center;font:700 28px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 0 2px;background:#fff}
+.sub{text-align:center;color:#0b6e62;font-weight:700;margin-bottom:8px;background:#fff}
+.qh{background:#f3effb;border-right:5px solid #6d4fb0;border-radius:8px;padding:6px 12px;font-weight:700;font-size:19px;margin:16px 0 6px}
+.item{margin:10px 0;line-height:38px}.item .t{font-size:20px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:10px 40px;margin:4px 18px 0 0}
+.opt{position:relative;font:600 18px 'Noto Naskh Arabic';border:2px solid #cfc6e0;background:#fff;border-radius:22px;padding:2px 16px;cursor:pointer;color:#2b2540}
+.pics .mk{top:-14px;left:-4px;translate:0 0}.pics .opt{font-size:40px;border-radius:14px;padding:4px 18px}
+.opt:disabled{cursor:default}.opt.dim{opacity:.45}
+.opt.right{border-color:#1a9a6a;background:#e8f8f0;opacity:1}
+.opt.wrong{border-color:#d0202a;background:#fdeceb;opacity:1}
+.opt.show{border:2px dashed #1a9a6a;opacity:1}
+.mk{position:absolute;top:50%;left:-6px;translate:-100% -55%;white-space:nowrap;font:700 30px 'Aref Ruqaa',serif;color:#d0202a;transform:rotate(-10deg);pointer-events:none}
+.st{position:absolute;top:-13px;right:-8px;font-size:18px;pointer-events:none}
+.res{display:none;margin-top:22px;align-items:center;gap:20px;color:#d0202a;font-family:'Aref Ruqaa',serif;transform:rotate(-3deg)}
+.res.on{display:flex}.res .sc{border:3px solid #d0202a;border-radius:50%;width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:30px;white-space:nowrap;background:#fff}
+.res .tx{font-size:28px;line-height:1.4;background:#fffc}.res .sg{font-size:21px;display:block}
+.btns{display:none;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}.btns.on{display:flex}
+.btns button{font:700 19px 'Noto Naskh Arabic';border:0;border-radius:14px;padding:10px 22px;color:#fff;cursor:pointer}
+.send{background:#25a35a}.save{background:#6d4fb0}
+.foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:8px;border-top:1px solid #d9d2e8;font-weight:600;color:#4b4065;background:#fff}
+.note{text-align:center;color:#8a7fa3;font-size:15px;margin-top:6px;background:#fff}
+@media print{body{background:#fff}.paper{box-shadow:none;margin:0}.btns,.note{display:none!important}}
+</style></head><body>
+<div class="paper" id="paper">
+ <div class="top"><img src="logo.png" alt="نافس"></div>
+ <div class="hd">
+  <label>اسم الطالبة: <input id="nm" autocomplete="off" placeholder="اكتبي اسمكِ هنا"></label>
+  <div class="row"><span>الصف: السادس الابتدائي</span><span>المادة: العلوم</span><span>المعلمة: أ/ شامه البقمي</span></div>
+ </div>
+ <h1 id="ttl"></h1><div class="sub">مهارات مشتركة: الاختبارات المركزية • نافس</div>
+ <div id="qs"></div>
+ <div class="res" id="res"><span class="sc" id="sc"></span><span class="tx" id="tx"></span></div>
+ <div class="btns" id="btns"><button class="send" id="send">📤 أرسلي نتيجتكِ للمعلمة</button><button class="save" id="save">🖼️ حفظ الورقة صورة</button></div>
+ <div class="note" id="note">اكتبي اسمكِ أولًا، ثم اختاري إجابة واحدة لكل سؤال.</div>
+ <div class="foot"><span>معلمة العلوم: أ/ شامه البقمي</span><span id="cnt">٠ / ١٠</span></div>
+</div>
+<script src="html2canvas.min.js"></script>
+<script>
+const SHEETS = [
+ {title: 'الخلايا والوراثة', sub: 'علوم الحياة', pic: '🔬🧬', qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['الوحدة الأساسية في بناء المخلوقات الحية، وأصغر جزء فيها قادر على الحياة:', ['الخلية', 'النسيج', 'العضو'], '🔬'],
+   ['مجموعة من الخلايا المتشابهة تؤدي الوظيفة نفسها:', ['النسيج', 'العضو', 'الجهاز'], '🧫'],
+   ['الصفة الوراثية التي تمنع صفة أخرى من الظهور:', ['الصفة السائدة', 'الصفة المتنحّية', 'الصفة المكتسبة'], '🌸'],
+   ['أيّ مما يلي صفة موروثة؟', ['لون الشعر', 'السباحة', 'الرسم'], '👧']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['الماء هو أكثر المواد وجودًا في خلايا الإنسان.', true, '💧'],
+   ['النقل النشط لا يحتاج إلى طاقة.', false, '⚡'],
+   ['ينتج عن الانقسام المنصّف ٤ خلايا جنسية.', true, '🧬'],
+   ['الجدار الخلوي يوجد في الخلية الحيوانية.', false, '🐾']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['الأداة التي نرى بها الخلايا:', ['🔬', '🔭', '🧲']],
+   ['مخلوق يبني بيته بالغريزة دون أن يتعلّم:', ['🕷️', '🧑‍🎨', '🧑‍🍳']]]}]},
+ {title: 'النباتات والمخلوقات الحية الدقيقة', sub: 'علوم الحياة', pic: '🌿🦠', qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['في البناء الضوئي: ثاني أكسيد الكربون + ماء ← (ضوء) ← ؟ + ؟', ['سكر الجلوكوز والأكسجين', 'الماء والأكسجين', 'ثاني أكسيد الكربون والجلوكوز'], '☀️'],
+   ['جزء من النبات يثبّته في التربة ويمتصّ الماء:', ['الجذر', 'الساق', 'الأوراق'], '🌱'],
+   ['تكاثر لا جنسي ينقسم فيه المخلوق الدقيق إلى مخلوقين متماثلين:', ['الانشطار الثنائي', 'التبرعم', 'الاقتران'], '🦠'],
+   ['تتكاثر النباتات اللابذرية مثل السرخسيات عن طريق:', ['الأبواغ', 'البذور', 'الأزهار'], '🌿']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['تتكاثر الخميرة بالتبرعم.', true, '🍞'],
+   ['ينمو عفن الخبز في الثلاجة أسرع من نموّه في مكان دافئ ورطب.', false, '🧊'],
+   ['يُستعمل نوع من البكتيريا في صناعة اللبن الرائب.', true, '🥛'],
+   ['البكتيريا والبدائيات مخلوقات عديدة الخلايا.', false, '🦠']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['مخلوق يتكاثر بالأبواغ:', ['🍄', '🐔', '🍎']],
+   ['ما تحتاجه النبتة لتصنع غذاءها:', ['☀️', '🌙', '🧊']]]}]},
+ {title: 'أجهزة جسم الإنسان والحيوان', sub: 'علوم الحياة', pic: '🫀🫁', qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['الجهاز الذي يفرز الهرمونات مباشرة في الدم:', ['جهاز الغدد الصمّ', 'الجهاز الهضمي', 'الجهاز العصبي'], '🧪'],
+   ['العملية التي يتخلّص فيها الجسم من الفضلات:', ['الإخراج', 'الهضم', 'الدوران'], '🫘'],
+   ['الجهاز الذي ينقل الأكسجين والغذاء والفضلات في الجسم:', ['جهاز الدوران', 'الجهاز التنفسي', 'الجهاز الهضمي'], '❤️'],
+   ['من الحيوانات الثابتة درجة الحرارة:', ['الثدييات', 'الزواحف', 'البرمائيات'], '🐕']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['يضخّ البطين الأيمن الدم إلى الرئتين.', true, '🫀'],
+   ['العضلات تسحب ولا تدفع؛ لذلك تعمل في أزواج.', true, '💪'],
+   ['تتنفّس الأسماك بالرئتين.', false, '🐟'],
+   ['جهاز الدوران في الجرادة مفتوح.', true, '🦗']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['حيوان يتنفّس بالخياشيم:', ['🐟', '🐈', '🐦']],
+   ['حيوان ثابت درجة الحرارة:', ['🐦', '🐍', '🐸']]]}]},
+ {title: 'الأنظمة البيئية والسلاسل الغذائية', sub: 'علوم الحياة • علوم الأرض', pic: '🌍🐾', qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['المخلوقات الحية التي تصنع غذاءها بنفسها بعملية البناء الضوئي:', ['المنتجات', 'المستهلكات', 'المحلّلات'], '🌿'],
+   ['النموذج الذي يبيّن انتقال الطاقة في سلسلة غذائية:', ['هرم الطاقة', 'الشبكة الغذائية', 'دورة الماء'], '🔺'],
+   ['متوسط حالة الطقس في منطقة ما مدة طويلة:', ['المناخ', 'الطقس', 'الهطول'], '🌦️'],
+   ['المنطقة الحيوية التي تقلّ فيها الأمطار وتعيش فيها الجمال:', ['الصحراء', 'التندرا', 'التايجا'], '🐪']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['تشكّل المنتجات قاعدة هرم الطاقة.', true, '🌾'],
+   ['الحيوانات المفترسة تصطاد مخلوقات أخرى للحصول على غذائها.', true, '🦁'],
+   ['التداخل بين عدة سلاسل غذائية يُسمّى هرم الطاقة.', false, '🕸️'],
+   ['تربة التندرا دائمة التجمّد.', true, '🧊']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['مستهلك أول يتغذّى على النباتات:', ['🦌', '🦁', '🐍']],
+   ['منتج في السلسلة الغذائية:', ['🌿', '🐇', '🦊']]]}]},
+ {title: 'موارد الأرض والطاقة', sub: 'علوم الأرض', pic: '🪨☀️', qs: [
+  {k: 'mc', h: 'اختاري الإجابة الصحيحة:', items: [
+   ['الطاقة الكهربائية الناتجة عن المياه الجارية عند السدود:', ['الطاقة الكهرومائية', 'الطاقة الشمسية', 'طاقة الرياح'], '💧'],
+   ['أيّ مصادر الطاقة الآتية غير متجدّد؟', ['الوقود الأحفوري', 'طاقة الرياح', 'الطاقة الشمسية'], '🛢️'],
+   ['المصدر الرئيس للدبال في التربة:', ['بقايا المخلوقات الحية الميتة', 'الفتات الصخري', 'الماء'], '🪱'],
+   ['يغلق طالب صنبور الماء بعد الوضوء مباشرة؛ هذا السلوك يمثّل:', ['الترشيد', 'التدوير', 'إعادة الاستخدام'], '🚰']]},
+  {k: 'tf', h: 'ضعي علامة (✓) أمام العبارة الصحيحة، وعلامة (✗) أمام العبارة الخاطئة:', items: [
+   ['الخلايا الشمسية تحوّل ضوء الشمس إلى طاقة كهربائية.', true, '🔆'],
+   ['تساعد مصدّات الرياح على حماية التربة من الانجراف.', true, '🌬️'],
+   ['التلوّث هو إضافة مواد مفيدة إلى التربة والماء.', false, '🏭'],
+   ['تحويل الورق المستعمل إلى ورق جديد يُسمّى التدوير.', true, '♻️']]},
+  {k: 'pic', h: 'اختاري الصورة الصحيحة:', items: [
+   ['مصدر طاقة متجدّد:', ['☀️', '🛢️', '🏭']],
+   ['شيء يمكن تدويره:', ['🧴', '🍌', '🌳']]]}]}
+];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const ORD=['١','٢','٣','٤','٥'];
+const w=Math.min(5,Math.max(1,+(new URLSearchParams(location.search).get('w')||1)));
+const sh=SHEETS[w-1];
+document.getElementById('ttl').textContent=`ورقة عمل (${AR(w)}): ${sh.title}`;
+document.title=`ورقة عمل نافس ${w} – ${sh.title}`;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const NAMES=['الأول','الثاني','الثالث'];let total=0;
+document.getElementById('qs').innerHTML=sh.qs.map((q,qi)=>`<div class="qh">السؤال ${NAMES[qi]}: ${q.h}</div>`+q.items.map((it,ii)=>{total++;const id=qi+'-'+ii;
+ if(q.k==='tf')return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts"><button class="opt" data-id="${id}" data-ok="${it[1]===true}">( ✓ ) صح</button><button class="opt" data-id="${id}" data-ok="${it[1]===false}">( ✗ ) خطأ</button></div></div>`;
+ const ord=shuf(it[1].map((_,k)=>k));
+ if(q.k==='pic')return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts pics">${ord.map(k=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${it[1][k]}</button>`).join('')}</div></div>`;
+ return `<div class="item"><span class="t">${ORD[ii]}) ${it[0]}</span><div class="opts">${ord.map((k,j)=>`<button class="opt" data-id="${id}" data-ok="${k===0}">${['أ','ب','ج'][j]}) ${it[1][k]}</button>`).join('')}</div></div>`;
+}).join('')).join('');
+let done=0,right=0;const nm=document.getElementById('nm');
+document.getElementById('cnt').textContent=`٠ / ${AR(total)}`;
+document.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+ if(!nm.value.trim()){nm.focus();document.getElementById('note').textContent='✏️ اكتبي اسمكِ أولًا';return}
+ const grp=[...document.querySelectorAll(`.opt[data-id="${o.dataset.id}"]`)];
+ grp.forEach(x=>{x.disabled=true;if(x!==o)x.classList.add('dim')});
+ if(o.dataset.ok==='true'){o.classList.add('right');o.insertAdjacentHTML('beforeend','<span class="mk">✓</span><span class="st">⭐</span>');right++}
+ else{o.classList.add('wrong');o.insertAdjacentHTML('beforeend','<span class="mk">✗</span>');grp.find(x=>x.dataset.ok==='true').classList.add('show')}
+ done++;document.getElementById('cnt').textContent=`${AR(right)} / ${AR(total)}`;
+ if(done===total)finish();
+});
+function finish(){nm.readOnly=true;
+ const r=right/total, msg=r===1?'ممتازة يا بطلة 🌟<br>أشكركِ على إتقانكِ':r>=.8?'أحسنتِ 👏<br>أشكركِ على جهدكِ':r>=.5?'جيد، واصلي التقدّم 💪<br>أشكركِ على محاولتكِ':'لا بأس، راجعي الدرس وحاولي 🌱<br>أشكركِ على محاولتكِ';
+ document.getElementById('sc').textContent=`${AR(right)}/${AR(total)}`;
+ document.getElementById('tx').innerHTML=msg+'<span class="sg">أ/ شامه البقمي</span>';
+ document.getElementById('res').classList.add('on');document.getElementById('btns').classList.add('on');
+ document.getElementById('note').textContent='أرسلي النتيجة لمعلمتكِ 💚';
+ document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'});}
+async function shot(){const b=document.getElementById('btns'),n=document.getElementById('note');b.style.visibility=n.style.visibility='hidden';
+ const c=await html2canvas(document.getElementById('paper'),{scale:2,backgroundColor:'#fff'});b.style.visibility=n.style.visibility='';
+ return new Promise(r=>c.toBlob(r,'image/jpeg',.9));}
+const fname=()=>`ورقة_نافس_${w}_${nm.value.trim().replace(/\s+/g,'_')}.jpg`;
+const text=()=>`ورقة عمل نافس (${w}): ${sh.title}\nاسم الطالبة: ${nm.value.trim()}\nالنتيجة: ${right} / ${total}`;
+document.getElementById('save').onclick=async()=>{const bl=await shot();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();a.click();};
+document.getElementById('send').onclick=async()=>{
+ try{const bl=await shot();const f=new File([bl],fname(),{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text()});return}}catch(e){if(e&&e.name==='AbortError')return}
+ location.href='https://wa.me/?text='+encodeURIComponent(text());};
+</script></body></html>
