@@ -94,6 +94,9 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 .stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
 @media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
 @media print{.pre{display:none}}
+.wtabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
+.wtabs button{font:700 16px 'Noto Naskh Arabic';border:2px solid #b9acd6;background:#fff;color:#3c2a7a;border-radius:20px;padding:4px 14px;cursor:pointer}
+.wtabs button.on{background:#3c2a7a;color:#fff;border-color:#3c2a7a}
 .nafs{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 10px;font:700 20px 'Noto Naskh Arabic';color:#0b6e62}
 .nafs .nb{background:linear-gradient(135deg,#0b8a7a,#1aa38f);color:#fff;border-radius:14px;padding:2px 20px;font:700 26px 'Aref Ruqaa',serif;box-shadow:0 2px 0 #08665a}
 .nafs.sm{justify-content:flex-start;font-size:15px;margin:10px 0 0}.nafs.sm .nb{font-size:19px;padding:0 14px}
@@ -108,15 +111,15 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 </style>
 </head>
 <body>
-<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#sheets">📝 أَوْرَاقُ الْعَمَلِ</a></nav><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
+<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#ws">📝 أَوْرَاقُ الْعَمَلِ</a><a href="assessment.html" style="background:#FDECEC;border-color:#D62828;box-shadow:0 3px 0 #D62828">✍️ وَرَقَةُ التَّقْيِيمِ</a></nav><span id="tot" hidden></span><button id="print" hidden></button><button id="reset" hidden></button></div>
 <section class="pre" id="intro">
   <img class="izz" src="../g2/img/izz-banner.jpg" alt="يا مال العز">
-  <div class="nafs"><span class="nb">نافس</span><span>نافسي نفسكِ 💪</span></div>
+  <div class="nafs"><img src="nafs-ws/logo.png" alt="نافس" style="width:150px"></div><div style="text-align:center;font:700 22px 'Noto Naskh Arabic';color:#0b6e62;margin-bottom:8px">معالجة مهارات سادس – أ/ شامه البقمي</div>
   <h2>🌟 أهلًا بكنّ يا عالِمات الصف السادس</h2>
-  <p class="lead">نتدرّب اليوم على مهارات العلوم المشتركة بين <b>الاختبارات المركزية</b> و<b>اختبار نافس</b>، في خمس أوراق عمل.</p>
+  <p class="lead">نتدرّب اليوم على مهارات العلوم المشتركة بين <b>الاختبارات المركزية</b> و<b>اختبار نافس</b>: ست أوراق مهارات وورقتان من أسئلة نافس.</p>
   <div class="dua"><b>🤲 دُعَاءُ الْبِدَايَةِ</b><div class="ay">﴿رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي﴾</div><div style="font:600 15px 'Noto Naskh Arabic';color:#5e5270">[طه: ٢٥–٢٦]</div><div class="ay" style="font-size:clamp(20px,2.8vw,26px)">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><div style="font:600 15px 'Noto Naskh Arabic';color:#5e5270">[طه: ١١٤]</div></div>
   <div class="goals"><div><b>🔬</b>الخلايا والوراثة</div><div><b>🌿</b>النباتات والمخلوقات الدقيقة</div><div><b>🫀</b>أجهزة الجسم</div><div><b>🌍</b>الأنظمة البيئية</div><div><b>🪨</b>موارد الأرض والطاقة</div></div>
-  <div class="how"><span>✏️ اكتبي اسمكِ</span><span>👆 اضغطي على الإجابة</span><span>⭐ النجمة = إجابة صحيحة</span><span>🔁 إذا اهتزّت… حاولي مرة أخرى</span><span>✍️ تصحيح المعلمة يظهر عند إكمال الورقة</span></div>
+  <div class="how"><span>✏️ اكتبي اسمكِ</span><span>📖 اقرئي السؤال</span><span>⚫ ظلّلي دائرة الإجابة في ورقة التظليل</span><span>✅ اضغطي «صحّحي ورقتي»</span><span>✍️ تظهر الدرجة وتصحيح المعلمة</span></div>
   <p class="lead" style="margin-top:10px">معلمة العلوم: أ/ شامه البقمي 💚</p>
 </section>
 <section class="pre" id="rules">
@@ -131,7 +134,21 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
     <div class="vbox"><video id="anthemV" src="../g2/vid/anthem.mp4" playsinline controls preload="metadata"></video><button class="vplay" id="vplay" aria-label="تشغيل النشيد الوطني">🎬<span>شَغِّلِي النَّشِيدَ</span></button></div></div>
   <p class="stand">نَقِفُ بِاحْتِرَامٍ، وَنُشَغِّلُ النَّشِيدَ، وَنُرَدِّدُ مَعَهُ 💚</p>
 </section>
-<div id="sheets"></div>
+<section id="ws" style="max-width:900px;margin:18px auto;padding:0 10px">
+  <div class="wtabs" id="wtabs"></div>
+  <iframe id="wf" title="ورقة العمل" style="width:100%;border:0;min-height:900px;display:block;border-radius:10px"></iframe>
+</section>
+<div id="sheets" style="display:none"></div>
+<script>
+(function(){const T=[['?w=1','١ الخلايا والوراثة'],['?w=2','٢ النباتات والمخلوقات الدقيقة'],['?w=3','٣ أجهزة الجسم'],['?w=4','٤ الأنظمة البيئية'],['?w=5','٥ موارد الأرض والطاقة'],['?w=6','٦ منوعة'],['omr.html?w=1','نافس ١'],['omr.html?w=2','نافس ٢']];
+const box=document.getElementById('wtabs'),f=document.getElementById('wf');
+box.innerHTML=T.map((t,i)=>`<button data-i="${i}">${t[1]}</button>`).join('');
+const go=i=>{box.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j==i));f.src='nafs-ws/'+T[i][0];};
+box.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+const fit=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}catch(e){}};
+f.onload=()=>{fit();try{new ResizeObserver(fit).observe(f.contentDocument.body)}catch(e){}};
+go(0);})();
+</script>
 <script>
 {
 const $ = id => document.getElementById(id);
