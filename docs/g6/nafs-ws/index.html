@@ -40,7 +40,7 @@ h1{text-align:center;font:700 26px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 
 .weak{display:none;margin-top:14px;background:#fff7f6;border:2px solid #f0b8b4;border-radius:12px;padding:8px 14px;font-size:17px;line-height:1.9}.weak.on{display:block}.weak b{color:#b3261e}.weak.ok{background:#eefaf3;border-color:#9fd8b8}.weak.ok b{color:#1a7a50}
 .btns{display:none;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}.btns.on{display:flex}
 .btns button{font:700 19px 'Noto Naskh Arabic';border:0;border-radius:14px;padding:10px 22px;color:#fff;cursor:pointer}
-.send{background:#25a35a}.save{background:#6d4fb0}
+.send{background:#25a35a}.redo{background:#e08a1e}.save{background:#6d4fb0}
 .note{text-align:center;color:#b3261e;font-size:16px;margin-top:8px;min-height:22px}
 .foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:8px;border-top:1px solid #d9d2e8;font-weight:600;color:#4b4065}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.q ol{grid-template-columns:1fr}.paper{padding:12px}}
@@ -60,7 +60,7 @@ h1{text-align:center;font:700 26px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 
   <button class="go" id="go">✅ صحّحي ورقتي</button><div class="note" id="note"></div></div>
  <div class="res" id="res"><span class="sc" id="sc"></span><span class="tx" id="tx"></span></div>
  <div class="weak" id="weak"></div>
- <div class="btns" id="btns"><button class="send" id="send">📤 أرسلي نتيجتكِ للمعلمة</button><button class="save" id="save">🖼️ حفظ الورقة صورة</button></div>
+ <div class="btns" id="btns"><button class="send" id="send">📤 أرسلي نتيجتكِ للمعلمة</button><button class="save" id="save">🖼️ حفظ الورقة صورة</button><button class="redo" id="redo">🔁 حلّ الورقة من جديد</button></div>
  <div class="foot"><span>معلمة العلوم: أ/ شامه البقمي</span><span>نافس • علوم سادس</span></div>
 </div>
 <script src="html2canvas.min.js"></script>
@@ -95,6 +95,8 @@ async function shot(){const b=document.getElementById('btns');b.style.visibility
  const c=await html2canvas(document.getElementById('paper'),{scale:2,backgroundColor:'#fff'});b.style.visibility='';return new Promise(r=>c.toBlob(r,'image/jpeg',.9));}
 const fname=()=>`نافس_ورقة_${w}_${nm.value.trim().replace(/\s+/g,'_')}.jpg`;
 const text=()=>`ورقة عمل نافس (${w}): ${SH[w-1].t}\nاسم الطالبة: ${nm.value.trim()}\nالنتيجة: ${right} / ${N}`+(wrongs.length?`\n\nالأسئلة الخاطئة:\n`+wrongs.map(x=>'- '+x).join('\n'):`\n\nلا توجد أخطاء ✅`);
+document.getElementById('redo').onclick=()=>{location.href=location.pathname+location.search.replace(/&t=\d+/,'')+'&t='+Date.now()};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 document.getElementById('save').onclick=async()=>{const bl=await shot();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();a.click();};
 document.getElementById('send').onclick=async()=>{try{const bl=await shot();const f=new File([bl],fname(),{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text()});return}}catch(e){if(e&&e.name==='AbortError')return}
