@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أوراق عمل المهارات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Grade 2 science worksheets: plain ruled paper, one sheet per unit, name and date at the top, Naskh type.
    Interactive only in the gentlest way: tapping the right answer marks it with a green ring and a star. */
@@ -94,12 +94,26 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
 .stand{text-align:center;font:600 17px 'Noto Naskh Arabic';color:#5e5270;margin-top:6px}
 @media(max-width:640px){.anthem{grid-template-columns:1fr}.vbox{justify-self:center;width:min(70vw,280px)}.pre{padding:9mm 7mm}}
 @media print{.pre{display:none}}
+.closing .hrow{display:flex;justify-content:center;gap:10px;margin:6px 0}
+.closing .hrow .hrt{width:22px;height:20px;animation:beat 1.6s ease-in-out infinite}
+.closing .hrow .hrt:nth-child(2n){animation-delay:.4s;width:16px}
+.closing .ct{font-size:clamp(32px,5vw,46px);color:#C21F2B}
+.closing .ct small{font:700 clamp(24px,3.4vw,32px)/1.7 Amiri,serif;color:var(--accent)}
+.hl{list-style:none;margin:10px 0 0;padding:0}
+.hl li{display:flex;align-items:center;gap:12px;font:700 clamp(20px,2.4vw,24px)/38px 'Noto Naskh Arabic';min-height:38px;animation:rise .5s ease-out both}
+.hl li .hrt{width:24px;height:22px;flex:none;animation:beat 1.6s ease-in-out infinite}
+.love{text-align:center;margin:16px 0 4px;font:700 clamp(24px,3.4vw,32px)/1.6 Amiri,serif;color:#C21F2B;display:flex;justify-content:center;align-items:center;gap:8px}
+.love .hrt{width:28px;height:26px}
+.sgn{font:700 26px 'Aref Ruqaa',serif;color:#D62828}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media print{.closing .hrt,.hl li{animation:none}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;zoom:.68;width:309mm;height:436mm}.opt.wrong{border-color:transparent;color:inherit}.sheet:last-child{page-break-after:auto;break-after:auto}}
 </style>
 </head>
 <body>
-<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#sheets">📝 أَوْرَاقُ الْعَمَلِ</a><a href="assessment.html" style="background:#FDECEC;border-color:#D62828;box-shadow:0 3px 0 #D62828">✍️ وَرَقَةُ التَّقْيِيمِ</a></nav><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
+<div class="bar"><nav class="nav"><a href="#intro">🌟 الْمُقَدِّمَةُ</a><a href="#rules">📜 قَوَانِينُ الصَّفِّ</a><a href="#anthem">💚 النَّشِيدُ الْوَطَنِيُّ</a><a href="#sheets">📝 أَوْرَاقُ الْعَمَلِ</a><a href="#closing" style="background:#FDECEC;border-color:#E0242F;box-shadow:0 3px 0 #E0242F">❤️ خِتَامُنَا</a><a href="assessment.html" style="background:#FDECEC;border-color:#D62828;box-shadow:0 3px 0 #D62828">✍️ وَرَقَةُ التَّقْيِيمِ</a></nav><span class="tot" id="tot">⭐ ٠</span><button id="print">🖨️ طِبَاعَة</button><button id="reset">↺ مِنْ جَدِيد</button></div>
 <section class="pre" id="intro">
   <img class="izz" src="img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها · شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد">
   <p class="teacher">مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي · الصَّفُّ الثَّانِي الِابْتِدَائِيُّ</p>
@@ -122,6 +136,15 @@ h1 small{display:block;font:400 18px 'Noto Naskh Arabic';color:#6c5f7a}
   <p class="stand">نَقِفُ بِاحْتِرَامٍ، وَنُشَغِّلُ النَّشِيدَ، وَنُرَدِّدُ مَعَهُ 💚</p>
 </section>
 <div id="sheets"></div>
+<section class="sheet closing" id="closing">
+  <img class="izz" src="img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها · شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد">
+  <div class="hrow"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg></div>
+  <h1 class="ct">طَالِبَاتِ الصَّفِّ الثَّانِي<small>كَانَتْ حِصَصُ الْعُلُومِ مَعَكُنَّ جَمِيلَةً</small></h1>
+  <ul class="hl"><li style="animation-delay:0.00s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>أَنْجَزْنَا مَهَامَّنَا 📝</span></li><li style="animation-delay:0.12s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>حَلَلْنَا أَوْرَاقَ الْعَمَلِ بِحَمَاسٍ ✏️</span></li><li style="animation-delay:0.24s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>ذَكَرْنَا اللَّهَ فِي بِدَايَةِ كُلِّ حِصَّةٍ 🤲</span></li><li style="animation-delay:0.36s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>تَأَمَّلْنَا فِي خَلْقِ اللَّهِ 🌿</span></li><li style="animation-delay:0.48s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>تَعَرَّفْنَا عَلَى النَّبَاتَاتِ وَالْحَيَوَانَاتِ وَدَوْرَاتِ حَيَاتِهَا 🦋</span></li><li style="animation-delay:0.60s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>اكْتَشَفْنَا الْمَوَاطِنَ وَالسَّلَاسِلَ الْغِذَائِيَّةَ 🏞️</span></li><li style="animation-delay:0.72s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>تَعَلَّمْنَا عَنْ أَرْضِنَا: جِبَالِهَا وَمَائِهَا وَتُرْبَتِهَا ⛰️</span></li><li style="animation-delay:0.84s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>حَفِظْنَا آيَاتٍ مِنْ كِتَابِ اللَّهِ 📖</span></li><li style="animation-delay:0.96s"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><span>تَعَاوَنَّا وَاحْتَرَمْنَا قَوَانِينَ صَفِّنَا 🤝</span></li></ul>
+  <p class="love">أُحِبُّكُنَّ فِي اللَّهِ يَا عَالِمَاتِي الصَّغِيرَاتِ <svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg></p>
+  <div class="hrow"><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg><svg class="hrt" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 16 1 12.5 1 7.5 1 4 3.7 1.5 7 1.5c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3.3 0 6 2.5 6 6 0 5-4 8.5-11 13.5z" fill="#E0242F"/></svg></div>
+  <div class="foot"><span>مُعَلِّمَةُ الْعُلُومِ: أ/ شامه البقمي</span><span class="sgn">شامه البقمي</span></div>
+</section>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -224,7 +247,7 @@ function render() {
 }
 function tally() {
   let all = 0;
-  document.querySelectorAll('.sheet').forEach(s => { const n = s.querySelectorAll('.opt.right').length, c = +s.dataset.count; all += n;
+  document.querySelectorAll('.sheet[data-count]').forEach(s => { const n = s.querySelectorAll('.opt.right').length, c = +s.dataset.count; all += n;
     s.querySelector('.stars').textContent = `⭐ ${AR(n)} / ${AR(c)}`; s.classList.toggle('complete', n === c); });
   $('tot').textContent = `⭐ ${AR(all)}`;
 }
