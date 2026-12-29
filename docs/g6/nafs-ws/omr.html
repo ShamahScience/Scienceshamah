@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورقة عمل نافس – ورقة التظليل</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eceae4;font-family:'Noto Naskh Arabic',serif;color:#2b2540}
+.paper{max-width:820px;margin:14px auto;background:#fff;border-radius:6px;box-shadow:0 4px 18px #0002;padding:18px 26px 26px}
+.ban{text-align:center;margin:4px auto 10px;padding:10px 16px 8px;border-radius:18px;background:linear-gradient(135deg,#eaf7f4,#f3effb);border:2px solid #0b8a7a;max-width:560px;box-shadow:0 3px 0 #0b8a7a33}
+.ban .b1{font:700 30px 'Aref Ruqaa',serif;color:#0b6e62;line-height:1.4}.ban .b2{font:700 18px 'Noto Naskh Arabic';color:#3c2a7a}.ban .b3{font:700 17px 'Noto Naskh Arabic';color:#6d4fb0;margin-top:2px}
+.top{text-align:center}.top img{width:120px}
+.hd{border:2px solid #d9d2e8;border-radius:14px;padding:12px 16px;margin:8px 0 12px;display:grid;gap:10px}
+.hd label{font-weight:700;font-size:19px;display:flex;align-items:center;gap:8px}
+.hd input{flex:1;border:0;border-bottom:2px dotted #7a6c96;font:600 20px 'Noto Naskh Arabic';padding:2px 6px;outline:0}
+.hd .row{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px;font-weight:600;color:#4b4065}
+h1{text-align:center;font:700 26px 'Noto Naskh Arabic';color:#3c2a7a;margin:6px 0 2px}
+.sub{text-align:center;color:#0b6e62;font-weight:700;margin-bottom:10px}
+.inst{background:#f3effb;border-radius:10px;padding:6px 14px;font-weight:600;margin-bottom:10px}
+.q{border-bottom:1px solid #e6e1ef;padding:10px 0}
+.q .t{font-size:19px;font-weight:700;line-height:1.8}.q img{display:block;max-width:220px;margin:6px auto}
+.q ol{list-style:none;margin:4px 0 0;padding:0 18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:17px}
+.q ol li b{color:#6d4fb0}
+.q.bad{background:#fff5f4}
+.sheet{margin-top:22px;border:3px solid #2b2540;border-radius:10px;padding:10px 14px}
+.sheet h2{margin:0 0 4px;text-align:center;font-size:22px}
+.sheet .hint{text-align:center;color:#6b6385;font-size:15px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px}
+.r{display:flex;align-items:center;gap:10px;padding:4px 6px;border-radius:8px;position:relative}
+.r:nth-child(odd){background:#f7f5fb}
+.r .n{width:30px;font-weight:700;font-size:18px;text-align:center}
+.b{width:36px;height:36px;border-radius:50%;border:2px solid #2b2540;background:#fff;font:700 16px 'Noto Naskh Arabic';color:#2b2540;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.b.on{background:#2b2540;color:#fff}
+.b.ok{background:#1a9a6a;border-color:#1a9a6a;color:#fff}
+.b.no{background:#d0202a;border-color:#d0202a;color:#fff}
+.b.ans{box-shadow:0 0 0 3px #1a9a6a;border-color:#1a9a6a}
+.r .mk{font:700 26px 'Aref Ruqaa',serif;color:#d0202a;margin-right:4px;width:24px}
+.go{display:block;margin:16px auto 0;font:700 20px 'Noto Naskh Arabic';border:0;border-radius:14px;padding:10px 30px;background:#0b8a7a;color:#fff;cursor:pointer}
+.res{display:none;margin-top:20px;align-items:center;gap:20px;color:#d0202a;font-family:'Aref Ruqaa',serif;transform:rotate(-3deg)}
+.res.on{display:flex}.res .sc{border:3px solid #d0202a;border-radius:50%;width:96px;height:96px;display:flex;align-items:center;justify-content:center;font-size:30px;white-space:nowrap}
+.res .tx{font-size:28px;line-height:1.4}.res .sg{font-size:21px;display:block}
+.weak{display:none;margin-top:14px;background:#fff7f6;border:2px solid #f0b8b4;border-radius:12px;padding:8px 14px;font-size:17px;line-height:1.9}.weak.on{display:block}.weak b{color:#b3261e}.weak.ok{background:#eefaf3;border-color:#9fd8b8}.weak.ok b{color:#1a7a50}
+.btns{display:none;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}.btns.on{display:flex}
+.btns button{font:700 19px 'Noto Naskh Arabic';border:0;border-radius:14px;padding:10px 22px;color:#fff;cursor:pointer}
+.send{background:#25a35a}.redo{background:#e08a1e}.save{background:#6d4fb0}
+.note{text-align:center;color:#b3261e;font-size:16px;margin-top:8px;min-height:22px}
+.foot{display:flex;justify-content:space-between;margin-top:18px;padding-top:8px;border-top:1px solid #d9d2e8;font-weight:600;color:#4b4065}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.q ol{grid-template-columns:1fr}.paper{padding:12px}}
+@media print{body{background:#fff}.paper{box-shadow:none;margin:0}.btns,.go,.note{display:none!important}}
+</style></head><body>
+<div class="paper" id="paper">
+ <div class="top"><img src="logo.png" alt="نافس"></div>
+ <div class="ban"><div class="b1">تدريب ومعالجة مهارات نافس</div><div class="b2">الصف السادس الابتدائي • العلوم</div><div class="b3">إعداد المعلمة: أ/ شامه البقمي</div></div>
+ <div class="hd">
+  <label>اسم الطالبة: <input id="nm" autocomplete="off" placeholder="اكتبي اسمكِ هنا"></label>
+  <div class="row"><span>الصف: السادس الابتدائي</span><span>المادة: العلوم</span><span>المعلمة: أ/ شامه البقمي</span></div>
+ </div>
+ <h1 id="ttl"></h1><div class="sub">من أسئلة نافس</div>
+ <div class="inst">✏️ اقرئي كل سؤال، ثم ظلّلي دائرة الإجابة الصحيحة في <b>ورقة التظليل</b> أسفل الورقة.</div>
+ <div id="qs"></div>
+ <div class="sheet"><h2>📝 ورقة التظليل</h2><div class="hint">ظلّلي دائرة واحدة فقط لكل سؤال</div><div class="grid" id="grid"></div>
+  <button class="go" id="go">✅ صحّحي ورقتي</button><div class="note" id="note"></div></div>
+ <div class="res" id="res"><span class="sc" id="sc"></span><span class="tx" id="tx"></span></div>
+ <div class="weak" id="weak"></div>
+ <div class="btns" id="btns"><button class="send" id="send">📤 أرسلي نتيجتكِ للمعلمة</button><button class="save" id="save">🖼️ حفظ الورقة صورة</button><button class="redo" id="redo">🔁 حلّ الورقة من جديد</button></div>
+ <div class="foot"><span>معلمة العلوم: أ/ شامه البقمي</span><span>نافس • علوم سادس</span></div>
+</div>
+<script src="html2canvas.min.js"></script>
+<script>
+const SH=[{"t": "أسئلة نافس", "qs": [{"q": "إذا توقف عمل الرئتين، فما النتيجة التي تحدث لبقية أجهزة الجسم؟", "o": ["تعمل بشكل أفضل", "يقل الأكسجين فلا تعمل بكفاءة", "تستمر بالعمل كالمعتاد", "تزداد عملية الهضم"], "a": 1, "img": "", "st": "أجهزة الجسم"}, {"q": "ما الذي يشترك فيه الطيور والثدييات؟", "o": ["تستخدم الأجنحة في الطيران", "تعيش في الماء", "لها ريش يغطي أجسامها", "تستخدم الرئات في التنفس"], "a": 3, "img": "", "st": "أجهزة الجسم"}, {"q": "تقوم العضلات بالعمل في أزواج متقابلة. ماذا سيحدث إذا انقبضت العضلة الأولى في الزوج دون أن تنبسط العضلة المقابلة لها؟", "o": ["ستصبح الحركة أكثر مرونة", "ستنكسر العظمة بسبب الشد", "ستنقلب العظمة في الاتجاه المعاكس", "ستبقى العظمة ثابتة ولا تتحرك"], "a": 3, "img": "", "st": "أجهزة الجسم"}, {"q": "الديدان المفلطحة والحلازين والبزّاقات تتبادل الغازات عن طريق:", "o": ["القشور", "الانتشار", "القصيبات", "الرئات"], "a": 1, "img": "snails", "st": "أجهزة الجسم"}, {"q": "أي من الحيوانات التالية تمتلك رئات تشبه صفحات الكتاب؟", "o": ["العنكبوت", "السمك", "الطيور", "الضفدع"], "a": 0, "img": "", "st": "أجهزة الجسم"}, {"q": "إذا ماتت جماعة الضفادع في البركة، فإن ذلك سيؤثر على:", "o": ["جماعة الضفادع فقط", "النباتات فقط", "لا يؤثر أبداً", "المجتمع الحيوي كله"], "a": 3, "img": "", "st": "النظام البيئي"}, {"q": "لماذا تكون المجتمعات الحيوية أكبر في الغابات الاستوائية من المناطق القطبية؟", "o": ["لوجود عدد أكبر من الحيوانات المفترسة", "لأن الغابات توفر موارد أكثر للحياة", "لأن الحيوانات في الغابات أصغر حجماً", "بسبب كثرة الثلوج"], "a": 1, "img": "", "st": "النظام البيئي"}, {"q": "العلاقة بين النمل وشجر الأكاسيا مثال على:", "o": ["علاقة تبادل منفعة", "علاقة تنافس", "علاقة تعايش", "افتراس"], "a": 0, "img": "", "st": "النظام البيئي"}, {"q": "أيّ من التالي يُعد نظاماً بيئياً صغيراً؟", "o": ["الصحراء", "جذع شجرة", "المحيط", "الغابة"], "a": 1, "img": "", "st": "النظام البيئي"}, {"q": "القندس عندما يبني سداً في النهر، فإنّه:", "o": ["يغيّر النظام البيئي", "يزيد عدد النباتات", "يحمي الحيوانات من الانقراض", "يجعل الماء أكثر نقاءً"], "a": 0, "img": "", "st": "النظام البيئي"}]}, {"t": "أسئلة نافس", "qs": [{"q": "الأفعى قد تكون مفترساً حين تبتلع فأراً، وقد تكون فريسة عندما يأكلها الصقر. ما الذي يوضحه ذلك؟", "o": ["جميع المخلوقات تنتج غذاءها بنفسها", "الصقر منتج", "المحللات تأكل الأفاعي دائماً", "قد تكون مفترسات أو فرائس في أوقات مختلفة"], "a": 3, "img": "", "st": "الطاقة وتدوير المادة"}, {"q": "إذا انقرضت المنتجات من النظام البيئي، فما الذي سيحدث لبقية المخلوقات الحية؟", "o": ["ستزداد أعدادها", "لن تتأثر", "ستبقى كما هي", "ستنقرض"], "a": 3, "img": "", "st": "الطاقة وتدوير المادة"}, {"q": "أي المخلوقات تُنتج أكثر من نصف عمليات البناء الضوئي على الأرض؟", "o": ["الفطريات", "الطيور", "العوالق النباتية", "الثعالب"], "a": 2, "img": "", "st": "الطاقة وتدوير المادة"}, {"q": "لماذا تمتلك آكلات الأعشاب أسناناً مسطحة في مؤخرة الفم؟", "o": ["للدفاع عن نفسها", "لتمزيق اللحوم", "لطحن الطعام", "للتهوية"], "a": 2, "img": "", "st": "الطاقة وتدوير المادة"}, {"q": "إذا لم يحدث البناء الضوئي على الأرض، فما النتيجة المتوقعة؟", "o": ["تزداد أعداد المفترسات", "تزداد أعداد المحللات", "يقل الأكسجين وتنقرض المخلوقات الحية", "لا يحدث أي تغير"], "a": 2, "img": "", "st": "الطاقة وتدوير المادة"}, {"q": "ما الذي يحدث عندما تتجاوز أعداد الفهود السعة التحملية للغابة؟", "o": ["تنتقل الفهود إلى مناطق عشبية", "تتناقص كمية الأمطار", "يصعب على الفهود الحصول على الغذاء", "تزداد أعداد الفرائس"], "a": 2, "img": "", "st": "التكيّف والبقاء"}, {"q": "أي مما يلي يُعد مثالاً على التكيف التركيبي؟", "o": ["سير الفيلة في قطعان", "البيات الشتوي للدببة", "هجرة الطيور في الشتاء", "أرجل البط الملتصقة الأصابع"], "a": 3, "img": "", "st": "التكيّف والبقاء"}, {"q": "ما الهدف من إفراز بعض النباتات مواد كيميائية كريهة الطعم أو سامة؟", "o": ["الحماية من الحيوانات المفترسة", "منع فقدان الماء", "زيادة معدل النمو", "جذب ناقلات حبوب اللقاح"], "a": 0, "img": "", "st": "التكيّف والبقاء"}, {"q": "تفقد أشجار البلوط أوراقها في الشتاء، لماذا؟", "o": ["لتجنب فقدان الماء", "كمية مياه الأمطار ودرجة الحرارة", "هجرة الطيور الموسمية", "وجود الحيوانات المفترسة"], "a": 0, "img": "", "st": "التكيّف والبقاء"}, {"q": "في منطقة عشبية نجد آكلات الأعشاب أكثر من الصحراء، السبب:", "o": ["قلة الماء في العشب", "كثرة المفترسات في الصحراء", "قلة الفرائس في العشب", "كثرة الغذاء في العشب"], "a": 3, "img": "", "st": "التكيّف والبقاء"}]}];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const L=['أ','ب','ج','د'];
+const w=Math.min(SH.length,Math.max(1,+(new URLSearchParams(location.search).get('w')||1)));const Q=SH[w-1].qs,N=Q.length;
+document.getElementById('ttl').textContent=`ورقة عمل نافس (${AR(w)})`;
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}"><div class="t">${AR(i+1)}) ${q.q}</div>${q.img?`<img src="${q.img}.png" alt="">`:''}<ol>${q.o.map((o,k)=>`<li><b>${L[k]})</b> ${o}</li>`).join('')}</ol></div>`).join('');
+document.getElementById('grid').innerHTML=Q.map((q,i)=>`<div class="r"><span class="n">${AR(i+1)}</span>${q.o.map((_,k)=>L[k]).map((l,k)=>`<button class="b" data-i="${i}" data-k="${k}">${l}</button>`).join('')}<span class="mk" id="m${i}"></span></div>`).join('');
+const pick=Array(N).fill(-1);let graded=false;const nm=document.getElementById('nm'),note=document.getElementById('note');
+document.querySelectorAll('.b').forEach(b=>b.onclick=()=>{if(graded)return;const i=+b.dataset.i;
+ document.querySelectorAll(`.b[data-i="${i}"]`).forEach(x=>x.classList.remove('on'));b.classList.add('on');pick[i]=+b.dataset.k;note.textContent='';});
+let right=0;const wrongs=[];
+document.getElementById('go').onclick=()=>{
+ if(!nm.value.trim()){nm.focus();note.textContent='✏️ اكتبي اسمكِ أولًا';scrollTo({top:0,behavior:'smooth'});return}
+ const miss=pick.map((p,i)=>p<0?AR(i+1):null).filter(Boolean);
+ if(miss.length){note.textContent='لم تظلّلي الأسئلة: '+miss.join('، ');return}
+ graded=true;nm.readOnly=true;document.getElementById('go').style.display='none';
+ Q.forEach((q,i)=>{const bs=document.querySelectorAll(`.b[data-i="${i}"]`);bs.forEach(x=>x.classList.remove('on'));
+  if(pick[i]===q.a){bs[q.a].classList.add('ok');document.getElementById('m'+i).textContent='✓';document.getElementById('m'+i).style.color='#1a9a6a';right++}
+  else{bs[pick[i]].classList.add('no');bs[q.a].classList.add('ans');document.getElementById('m'+i).textContent='✗';document.getElementById('q'+i).classList.add('bad');
+   wrongs.push(`س${AR(i+1)} (${q.st}): ${q.q}`)}});
+ const r=right/N,msg=r===1?'ممتازة يا بطلة 🌟<br>أشكركِ على إتقانكِ':r>=.8?'أحسنتِ 👏<br>أشكركِ على جهدكِ':r>=.5?'جيد، واصلي التقدّم 💪<br>أشكركِ على محاولتكِ':'لا بأس، راجعي وحاولي 🌱<br>أشكركِ على محاولتكِ';
+ document.getElementById('sc').textContent=`${AR(right)}/${AR(N)}`;
+ document.getElementById('tx').innerHTML=msg+'<span class="sg">أ/ شامه البقمي</span>';
+ const wk=document.getElementById('weak');wk.classList.add('on');
+ if(wrongs.length)wk.innerHTML=`<b>📌 نقاط تحتاج مراجعة (${AR(wrongs.length)}):</b><br>`+wrongs.map(x=>'• '+x).join('<br>');else{wk.classList.add('ok');wk.innerHTML='<b>✅ لا توجد أخطاء، أتقنتِ جميع المهارات</b>'}
+ ['res','btns'].forEach(id=>document.getElementById(id).classList.add('on'));
+ document.getElementById('res').scrollIntoView({behavior:'smooth',block:'center'});};
+async function shot(){const b=document.getElementById('btns');b.style.visibility='hidden';
+ const c=await html2canvas(document.getElementById('paper'),{scale:2,backgroundColor:'#fff'});b.style.visibility='';return new Promise(r=>c.toBlob(r,'image/jpeg',.9));}
+const fname=()=>`نافس_تظليل_${w}_${nm.value.trim().replace(/\s+/g,'_')}.jpg`;
+const text=()=>`ورقة عمل نافس (${w}) – تظليل\nاسم الطالبة: ${nm.value.trim()}\nالنتيجة: ${right} / ${N}`+(wrongs.length?`\n\nالأسئلة الخاطئة:\n`+wrongs.map(x=>'- '+x).join('\n'):`\n\nلا توجد أخطاء ✅`);
+document.getElementById('redo').onclick=()=>{location.href=location.pathname+location.search.replace(/&t=\d+/,'')+'&t='+Date.now()};
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+document.getElementById('save').onclick=async()=>{const bl=await shot();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();a.click();};
+document.getElementById('send').onclick=async()=>{try{const bl=await shot();const f=new File([bl],fname(),{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text()});return}}catch(e){if(e&&e.name==='AbortError')return}
+ location.href='https://wa.me/?text='+encodeURIComponent(text());};
+</script></body></html>
