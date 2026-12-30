@@ -34,7 +34,7 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(16
 .pot{position:relative;border-radius:20px;padding:4px 2px 0;transition:transform .2s}
 .pot svg{width:100%;height:auto;display:block;overflow:visible}
 .pot.sel{background:#ffffff88;box-shadow:0 0 0 4px #FFC93C;transform:translateY(-6px)}
-.pot .need{position:absolute;top:2px;inset-inline:0;display:flex;justify-content:center;gap:2px;font-size:clamp(16px,2.6vw,24px)}
+.pot .need{display:none!important;position:absolute;top:2px;inset-inline:0;display:flex;justify-content:center;gap:2px;font-size:clamp(16px,2.6vw,24px)}
 .pot .need span{opacity:.25}.pot .need span.ok{opacity:1}
 .tools{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:3;display:flex;gap:clamp(10px,3vw,24px);background:#ffffffe6;border-radius:999px;padding:10px 18px;box-shadow:0 6px 0 #0002}
 .tool{width:clamp(70px,11vw,96px);height:clamp(70px,11vw,96px);border-radius:50%;display:grid;place-items:center;align-content:center;font-size:clamp(32px,5vw,44px);line-height:1;border:4px solid #fff;box-shadow:0 5px 0 #0002}
@@ -121,8 +121,8 @@ try { const o = JSON.parse(localStorage.getItem('magic-garden-q') || 'null'); if
 const saveQ = () => { try { localStorage.setItem('magic-garden-q', JSON.stringify({order: ORDER, qn})); } catch (e) {} };
 function askGrow(i) {
   pending = i; const [q, o] = QS[ORDER[qn % QS.length]], ord = mix(o.length);
-  hint('أَخَذَتِ الْمَاءَ وَالشَّمْسَ! أَجِيبِي عَنِ السُّؤَالِ لِتَكْبُرَ 🌱');
-  $('card').innerHTML = `<div class="emo">🌱❓</div><h2 style="font-size:clamp(22px,3.2vw,30px);color:#4FA43A">أَجِيبِي لِتَكْبُرَ نَبْتَتُكِ</h2><p style="font:800 clamp(21px,3vw,28px)/1.4 'Baloo Bhaijaan 2'">${q}</p>
+  hint('أَجِيبِي عَنِ السُّؤَالِ… فَتَشْرَبُ نَبْتَتُكِ الْمَاءَ وَتَأْخُذُ الشَّمْسَ وَتَكْبُرُ 🌱');
+  $('card').innerHTML = `<div class="emo">🌱❓</div><h2 style="font-size:clamp(22px,3.2vw,30px);color:#4FA43A">أَجِيبِي لِتَكْبُرَ نَبْتَتُكِ 💧☀️</h2><p style="font:800 clamp(21px,3vw,28px)/1.4 'Baloo Bhaijaan 2'">${q}</p>
     <div class="ans">${ord.map(k => `<button class="an" data-ok="${k === 0}">${o[k]}</button>`).join('')}</div><p class="qmsg" id="qmsg"></p>`;
   $('ov').hidden = false;
 }
@@ -162,7 +162,7 @@ function plant(p, k) {
 const BFLY = c => `<svg class="fly" viewBox="0 0 60 50" aria-hidden="true"><g class="wing"><ellipse cx="18" cy="18" rx="16" ry="14" fill="${c}"/><ellipse cx="42" cy="18" rx="16" ry="14" fill="${c}"/><ellipse cx="20" cy="36" rx="10" ry="9" fill="#FFC93C"/><ellipse cx="40" cy="36" rx="10" ry="9" fill="#FFC93C"/></g><rect x="28" y="10" width="4" height="34" rx="2" fill="#3A2B3F"/><path d="M30 10 L24 2 M30 10 L36 2" stroke="#3A2B3F" stroke-width="2"/></svg>`;
 function draw(k = -1, landing = false) {
   $('garden').innerHTML = G.map((p, i) => `<button class="pot ${i === sel ? 'sel' : ''}" data-i="${i}" aria-label="أصيص ${AR(i + 1)}">${p.s >= 0 && p.s < 4 ? `<div class="need"><span class="${p.w ? 'ok' : ''}">💧</span><span class="${p.l ? 'ok' : ''}">☀️</span></div>` : ''}${plant(p, i)}${p.s === 4 ? BFLY(['#8E5BD8', '#3DA5E8', '#F28C28'][i % 3]).replace('class="fly"', `class="fly" style="${landing && i === k ? '' : 'animation:none'}"`) : ''}</button>`).join('');
-  const P = G[sel], on = sel >= 0 && P && P.s >= 0 && P.s < 4; $('water').classList.toggle('want', !!(on && !P.w)); $('sun').classList.toggle('want', !!(on && !P.l));
+  const P = G[sel], on = sel >= 0 && P && P.s >= 0 && P.s < 4; $('water').classList.toggle('want', !!on); $('sun').classList.toggle('want', !!on);
   const n = G.filter(p => p.s === 4).length; $('cnt').textContent = `🌸 ${AR(n)} / ${AR(N)}`; $('rainbow').classList.toggle('show', n === N);
 }
 const hint = t => { $('hint').textContent = t; };
@@ -179,32 +179,34 @@ $('card').addEventListener('click', e => {
     return;
   }
   const s = e.target.closest('.seed');
-  if (s) { const i = +$('card').dataset.i; G[i] = {c: s.dataset.c, s: 0, w: 0, l: 0}; sel = i; save(); $('ov').hidden = true; pop(); draw(); hint('زَرَعْتِ الْبَذْرَةَ! اضْغَطِي 💧 مَاءً ثُمَّ ☀️ شَمْسًا… وَسَيَظْهَرُ لَكِ سُؤَالٌ ❓'); return; }
+  if (s) { const i = +$('card').dataset.i; G[i] = {c: s.dataset.c, s: 0, w: 0, l: 0}; sel = i; save(); $('ov').hidden = true; pop(); draw(); hint('زَرَعْتِ الْبَذْرَةَ! 🌱'); setTimeout(() => askGrow(i), 500); return; }
   if (e.target.closest('#again')) { G = fresh(); sel = -1; save(); ORDER = mix(QS.length); qn = 0; saveQ(); $('ov').hidden = true; draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); return; }
   if (e.target.closest('#close')) $('ov').hidden = true;
 });
 $('garden').addEventListener('click', e => {
   const b = e.target.closest('.pot'); if (!b) return; const i = +b.dataset.i, p = G[i];
   if (p.s < 0) { seedPicker(i); return; }
+  if (sel === i && p.s < 4) { askGrow(i); return; }
   sel = i; pop(); draw();
-  hint(p.s === 4 ? 'زَهْرَةٌ جَمِيلَةٌ! 🌸 الْفَرَاشَةُ تُحِبُّ الْأَزْهَارَ' : 'اضْغَطِي 💧 مَاءً ثُمَّ ☀️ شَمْسًا… وَسَيَظْهَرُ لَكِ سُؤَالٌ ❓');
+  hint(p.s === 4 ? 'زَهْرَةٌ جَمِيلَةٌ! 🌸 الْفَرَاشَةُ تُحِبُّ الْأَزْهَارَ' : 'اضْغَطِي 💧 أَوْ ☀️ لِيَظْهَرَ السُّؤَالُ ❓');
 });
-function feed(kind, el) {
-  if (sel < 0 || G[sel].s < 0) { hint('اخْتَارِي أُصِيصًا أَوَّلًا… أَوِ ازْرَعِي بَذْرَةً 🌱'); return; }
-  const p = G[sel]; if (p.s === 4) { hint('أَزْهَرَتْ هَذِهِ! اخْتَارِي أُصِيصًا آخَرَ 🌷'); return; }
-  const r = document.querySelector(`.pot[data-i="${sel}"]`).getBoundingClientRect();
-  if (kind === 'w') { splash(); for (let k = 0; k < 6; k++) { const d = document.createElement('i'); d.className = 'drop'; d.style.left = (r.left + r.width * (.3 + Math.random() * .4)) + 'px'; d.style.top = (r.top + r.height * .1 + Math.random() * 20) + 'px'; d.style.animationDelay = (k * .06) + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 1200); }
-    if (p.w && !p.l) { hint('شَرِبَتْ مَاءً يَكْفِيهَا… النَّبْتَةُ تَحْتَاجُ الشَّمْسَ أَيْضًا ☀️'); return; } p.w = 1; }
+function anim(kind, i) {
+  const r = document.querySelector(`.pot[data-i="${i}"]`).getBoundingClientRect();
+  if (kind === 'w') { splash(); for (let k = 0; k < 6; k++) { const d = document.createElement('i'); d.className = 'drop'; d.style.left = (r.left + r.width * (.3 + Math.random() * .4)) + 'px'; d.style.top = (r.top + r.height * .1 + Math.random() * 20) + 'px'; d.style.animationDelay = (k * .06) + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 1200); } }
   else { shimmer(); $('sunball').classList.add('glow'); setTimeout(() => $('sunball').classList.remove('glow'), 700);
-    for (let k = 0; k < 3; k++) { const d = document.createElement('i'); d.className = 'ray'; d.textContent = '✨'; d.style.left = (r.left + r.width * (.2 + k * .25)) + 'px'; d.style.top = (r.top + r.height * .2) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); }
-    if (p.l && !p.w) { hint('أَخَذَتْ ضَوْءَ الشَّمْسِ… النَّبْتَةُ تَحْتَاجُ الْمَاءَ أَيْضًا 💧'); return; } p.l = 1; }
-  if (p.w && p.l) { save(); draw(); setTimeout(() => askGrow(sel), 500); return; }
-  save(); draw(); hint(kind === 'w' ? 'شُكْرًا عَلَى الْمَاءِ! 💧 اضْغَطِي ☀️ الشَّمْسَ لِيَظْهَرَ السُّؤَالُ' : 'دَفِئَتْ بِالشَّمْسِ! ☀️ اضْغَطِي 💧 الْمَاءَ لِيَظْهَرَ السُّؤَالُ');
+    for (let k = 0; k < 3; k++) { const d = document.createElement('i'); d.className = 'ray'; d.textContent = '✨'; d.style.left = (r.left + r.width * (.2 + k * .25)) + 'px'; d.style.top = (r.top + r.height * .2) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); } }
+}
+// tapping water or sun asks the question straight away; a right answer waters the plant, gives it sun, and it grows
+function feed(kind, el) {
+  if (sel < 0 || G[sel].s < 0) { hint('اضْغَطِي عَلَى أُصِيصٍ وَازْرَعِي بَذْرَةً أَوَّلًا 🌱'); return; }
+  if (G[sel].s === 4) { hint('أَزْهَرَتْ هَذِهِ! اضْغَطِي عَلَى أُصِيصٍ آخَرَ 🌷'); return; }
+  pop(); askGrow(sel);
 }
 function grow(i) {
-  const p = G[i]; sel = i;
+  const p = G[i]; sel = i; draw();
+  anim('w', i); setTimeout(() => anim('l', i), 450);
   { p.s++; p.w = 0; p.l = 0; save();
-    setTimeout(() => { draw(sel, p.s === 4); hint(STAGE_MSG[p.s]); if (p.s === 4) { claps(18); rain(['🌸', '🦋', '✨'], 16); checkAll(); } else pop(); }, 350); }
+    setTimeout(() => { draw(sel, p.s === 4); hint(p.s === 4 ? STAGE_MSG[4] : STAGE_MSG[p.s] + ' · اضْغَطِي 💧 أَوْ ☀️ لِلسُّؤَالِ التَّالِي'); if (p.s === 4) { claps(18); rain(['🌸', '🦋', '✨'], 16); checkAll(); } else pop(); }, 1100); }
 }
 function checkAll() {
   if (G.every(p => p.s === 4)) setTimeout(() => { claps(30); rain(); $('card').innerHTML = `<div class="emo">🌈🌷🦋</div><h2>حَدِيقَتُكِ أَجْمَلُ حَدِيقَةٍ!</h2>
