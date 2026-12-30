@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<title>حديقتي السحرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* A short, calm game for grade 2 girls: plant six seeds, give each water and sun, watch them sprout, grow, bud and bloom;
+   a butterfly visits every flower, and a full garden brings a rainbow. It quietly repeats the lesson: plants need water and light.
+   Sounds are splashes, shimmers and claps only (no music). */
+:root{--ink:#3A2B3F;--sun:#FFC93C;--sky:#BDE9FF;--grass:#8FD16B;--pink:#F06A9B}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;color:var(--ink);font:18px/1.5 Tajawal,system-ui,sans-serif;direction:rtl;overflow-x:clip;background:linear-gradient(#BDE9FF,#E6F7FF 55%,#A6DC84 55%)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px max(16px,4vw)}
+h1{margin:0;font:800 clamp(26px,4vw,42px)/1 'Baloo Bhaijaan 2';color:#fff;text-shadow:0 3px 0 #4FA43A,0 0 10px #4FA43A}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:#fff;border-radius:99px;padding:3px 14px;font:800 18px 'Baloo Bhaijaan 2';box-shadow:0 3px 0 #0002}
+.hb{background:#ffffffd9;border-radius:99px;padding:3px 12px;font:700 15px Tajawal;box-shadow:0 3px 0 #0002}
+.sig{background:#4FA43A;color:#fff;border-radius:99px;padding:3px 14px;font:700 14px Tajawal}
+.sunball{position:fixed;top:64px;left:5%;width:12vmin;height:12vmin;border-radius:50%;background:#FFD54A;box-shadow:0 0 0 2vmin #FFE58A88;z-index:0;transition:box-shadow .4s}
+.sunball.glow{box-shadow:0 0 0 4vmin #FFE58Aaa,0 0 60px 20px #FFD54A}
+.cloud{position:fixed;top:90px;width:120px;height:40px;background:#fff;border-radius:40px;opacity:.9;animation:drift 40s linear infinite;z-index:0}
+.cloud::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:#fff;top:-26px;right:24px}
+@keyframes drift{from{transform:translateX(110vw)}to{transform:translateX(-140px)}}
+.rainbow{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:min(90vw,760px);opacity:0;transition:opacity 1.5s;z-index:0;pointer-events:none}
+.rainbow.show{opacity:.85}
+main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(16px,4vw) 150px}
+.hint{text-align:center;margin:6px auto 10px;background:#fffffff0;border-radius:20px;padding:8px 16px;font:800 clamp(19px,2.6vw,26px)/1.4 'Baloo Bhaijaan 2';max-width:760px;box-shadow:0 4px 0 #0001;min-height:2.2em}
+.garden{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:860px;margin-inline:auto;align-items:end;margin-top:clamp(40px,12vh,120px)}
+.pot{position:relative;border-radius:20px;padding:4px 2px 0;transition:transform .2s}
+.pot svg{width:100%;height:auto;display:block;overflow:visible}
+.pot.sel{background:#ffffff88;box-shadow:0 0 0 4px #FFC93C;transform:translateY(-6px)}
+.pot .need{display:none!important;position:absolute;top:2px;inset-inline:0;display:flex;justify-content:center;gap:2px;font-size:clamp(16px,2.6vw,24px)}
+.pot .need span{opacity:.25}.pot .need span.ok{opacity:1}
+.tools{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:3;display:flex;gap:clamp(10px,3vw,24px);background:#ffffffe6;border-radius:999px;padding:10px 18px;box-shadow:0 6px 0 #0002}
+.tool{width:clamp(70px,11vw,96px);height:clamp(70px,11vw,96px);border-radius:50%;display:grid;place-items:center;align-content:center;font-size:clamp(32px,5vw,44px);line-height:1;border:4px solid #fff;box-shadow:0 5px 0 #0002}
+.tool span{font:800 clamp(13px,1.6vw,16px) 'Baloo Bhaijaan 2';margin-top:2px}
+.tool:active{transform:translateY(4px);box-shadow:0 1px 0 #0002}
+.t-water{background:#BDE3FF}.t-sun{background:#FFE58A}
+.tool.want{animation:want 1s ease-in-out infinite}
+@keyframes want{50%{transform:scale(1.14);box-shadow:0 0 0 10px #ffffffaa,0 5px 0 #0002}}
+.seeds{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.seed{width:clamp(54px,8vw,72px);height:clamp(54px,8vw,72px);border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 4px 0 #0002;display:grid;place-items:center}
+.seed i{width:46%;height:60%;border-radius:50%;display:block;transform:rotate(25deg)}
+.drop{position:fixed;z-index:4;width:12px;height:18px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#4FB3F0;pointer-events:none;animation:drip .7s ease-in forwards}
+@keyframes drip{to{transform:translateY(90px);opacity:0}}
+.ray{position:fixed;z-index:4;font-size:34px;pointer-events:none;animation:shine .8s ease-out forwards}
+@keyframes shine{from{transform:scale(.3);opacity:0}50%{opacity:1}to{transform:scale(1.6);opacity:0}}
+.fly{position:absolute;z-index:2;width:38%;left:52%;top:-2%;pointer-events:none;animation:land 2.6s ease-out forwards}
+@keyframes land{0%{transform:translate(160%,-220%) rotate(20deg)}40%{transform:translate(-60%,-120%) rotate(-15deg)}70%{transform:translate(30%,-40%) rotate(10deg)}100%{transform:translate(0,0)}}
+.fly .wing{transform-origin:50% 50%;animation:flap .25s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.35)}}
+.grow{animation:grow .6s ease-out}
+@keyframes grow{from{transform:scaleY(.6);opacity:.4}}
+.ov{position:fixed;inset:0;z-index:6;background:#2b234066;display:grid;place-items:center;padding:14px}
+.card{width:min(620px,100%);background:#fff;border-radius:30px;border:6px solid #8FD16B;padding:clamp(16px,3vw,28px);text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.card h2{margin:6px 0;font:800 clamp(28px,4.4vw,42px)/1.2 'Baloo Bhaijaan 2'}
+.card p{font:700 clamp(18px,2.2vw,22px) Tajawal;margin:6px 0}
+.emo{font-size:clamp(54px,9vw,84px);line-height:1}
+.btn{background:var(--sun);border-radius:99px;padding:12px 32px;font:800 clamp(20px,2.6vw,28px) 'Baloo Bhaijaan 2';box-shadow:0 6px 0 #D99A00;margin-top:10px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #D99A00}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-top:8px}
+.an{min-height:62px;border-radius:18px;background:#F4FBEF;border:4px solid #CFE9BF;box-shadow:0 4px 0 #CFE9BF;font:800 clamp(18px,2.4vw,23px)/1.3 'Baloo Bhaijaan 2';padding:6px 10px}
+.an.right{background:#E3F8EC;border-color:#22A06B;box-shadow:0 4px 0 #22A06B}
+.an.wrong{background:#FDE7E8;border-color:#E5484D;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qmsg{min-height:1.6em;font:800 20px 'Baloo Bhaijaan 2'!important}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media(max-width:640px){.garden{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.cloud,.fly,.fly .wing,.burst{animation:none}}
+</style>
+</head>
+<body>
+<div class="sunball" id="sunball"></div>
+<div class="cloud" style="animation-delay:-8s"></div><div class="cloud" style="top:150px;animation-delay:-26s;animation-duration:55s"></div>
+<svg class="rainbow" id="rainbow" viewBox="0 0 400 200" aria-hidden="true"><g fill="none" stroke-width="12"><path d="M20 200a180 180 0 0 1 360 0" stroke="#E5484D"/><path d="M32 200a168 168 0 0 1 336 0" stroke="#F28C28"/><path d="M44 200a156 156 0 0 1 312 0" stroke="#FFC93C"/><path d="M56 200a144 144 0 0 1 288 0" stroke="#2FBF97"/><path d="M68 200a132 132 0 0 1 264 0" stroke="#3DA5E8"/><path d="M80 200a120 120 0 0 1 240 0" stroke="#8E5BD8"/></g></svg>
+<header><h1>حَدِيقَتِي السِّحْرِيَّةُ 🌷</h1><div class="chips"><span class="chip" id="cnt">🌸 ٠ / ٦</span><button class="hb" id="mute">🔊</button><button class="hb" id="reset">حَدِيقَةٌ جَدِيدَةٌ</button><span class="sig">أ/ شامه البقمي</span><span class="chip" style="font-size:14px;background:#FFF4D6">❓ نُسْخَةُ الْأَسْئِلَةِ</span></div></header>
+<main>
+  <div class="hint" id="hint">اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱</div>
+  <div class="garden" id="garden"></div>
+</main>
+<div class="tools" id="tools"><button class="tool t-water" id="water" aria-label="ماء">💧<span>مَاءٌ</span></button><button class="tool t-sun" id="sun" aria-label="شمس">☀️<span>شَمْسٌ</span></button></div>
+<div class="ov" id="ov" hidden><div class="card" id="card"></div></div>
+<div class="burst" id="burst"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const COLORS = ['#F06A9B', '#8E5BD8', '#FFB020', '#E5484D', '#3DA5E8', '#F7A8C8'];
+const STAGE_MSG = ['', 'نَبَتَتِ الْبَذْرَةُ! خَرَجَتْ نَبْتَةٌ صَغِيرَةٌ 🌱', 'كَبُرَتِ النَّبْتَةُ، وَظَهَرَتْ أَوْرَاقٌ جَدِيدَةٌ 🌿', 'ظَهَرَ بُرْعُمٌ صَغِيرٌ… سَيُصْبِحُ زَهْرَةً! 🌷', 'أَزْهَرَتْ! 🌸 جَاءَتِ الْفَرَاشَةُ تَزُورُ الزَّهْرَةَ 🦋'];
+const N = 4;
+// sixteen questions from the skills of both periods; one must be answered for every growth step (first option is right)
+const QS = [
+ ['يَحْتَاجُ النَّبَاتُ لِيَصْنَعَ غِذَاءَهُ إِلَى:', ['ضَوْءِ الشَّمْسِ ☀️', 'الظَّلَامِ 🌑', 'الْحَلْوَى 🍬']],
+ ['تَنْمُو النَّبْتَةُ الْجَدِيدَةُ مِنَ:', ['الْبَذْرَةِ 🫘', 'الصَّخْرَةِ 🪨', 'الْغَيْمَةِ ☁️']],
+ ['الْجُزْءُ الَّذِي يَمْتَصُّ الْمَاءَ مِنَ التُّرْبَةِ هُوَ:', ['الْجُذُورُ', 'الْأَزْهَارُ', 'الْأَوْرَاقُ']],
+ ['النَّبَاتُ مَخْلُوقٌ حَيٌّ يَنْمُو وَيَتَغَيَّرُ.', ['صَحٌّ ✓', 'خَطَأٌ ✗']],
+ ['أَيْنَ تُوجَدُ الْبُذُورُ؟', ['دَاخِلَ الثَّمَرَةِ 🍎', 'فِي الْغُيُومِ ☁️', 'دَاخِلَ الصَّخْرَةِ 🪨']],
+ ['مَاذَا يَخْرُجُ مِنَ الْعَذْرَاءِ؟', ['الْفَرَاشَةُ 🦋', 'الْيَرَقَةُ 🐛', 'الْبَيْضَةُ 🥚']],
+ ['تَبْدَأُ دَوْرَةُ حَيَاةِ الدَّجَاجَةِ بِـ:', ['الْبَيْضَةِ 🥚', 'الْكَتْكُوتِ 🐥', 'الدَّجَاجَةِ 🐔']],
+ ['حَيَوَانٌ يُغَطِّي جِسْمَهُ الرِّيشُ وَلَهُ جَنَاحَانِ، هُوَ مِنَ:', ['الطُّيُورِ 🐦', 'الْأَسْمَاكِ 🐟', 'الثَّدْيِيَّاتِ 🐄']],
+ ['الْمَخْلُوقُ الْحَيُّ الَّذِي يَصْنَعُ غِذَاءَهُ بِنَفْسِهِ يُسَمَّى:', ['الْمُنْتِجَ 🌿', 'الْمُسْتَهْلِكَ 🐇', 'الْمُفْتَرِسَ 🦊']],
+ ['الْمَكَانُ الَّذِي يَعِيشُ فِيهِ الْمَخْلُوقُ الْحَيُّ وَيَحْصُلُ مِنْهُ عَلَى حَاجَاتِهِ يُسَمَّى:', ['الْمَوْطِنَ 🏡', 'الْغِذَاءَ', 'الْهَوَاءَ']],
+ ['لَا تَحْتَاجُ الْمَخْلُوقَاتُ الْحَيَّةُ إِلَى الْمَاءِ لِتَعِيشَ.', ['خَطَأٌ ✗', 'صَحٌّ ✓']],
+ ['مَا الَّذِي يُسَاعِدُ الْجَمَلَ عَلَى السَّيْرِ فَوْقَ الرِّمَالِ؟', ['الْأَقْدَامُ الْعَرِيضَةُ 🐪', 'الْأَجْنِحَةُ', 'الزَّعَانِفُ']],
+ ['أَرْضٌ مُرْتَفِعَةٌ وَلَهَا قِمَّةٌ تُسَمَّى:', ['الْجَبَلَ ⛰️', 'السَّهْلَ 🌾', 'الْوَادِيَ 🏞️']],
+ ['مَاءُ الْمُحِيطِ عَذْبٌ نَشْرَبُهُ.', ['خَطَأٌ ✗', 'صَحٌّ ✓']],
+ ['تُسَاعِدُ التُّرْبَةُ النَّبَاتَاتِ عَلَى النُّمُوِّ.', ['صَحٌّ ✓', 'خَطَأٌ ✗']],
+ ['أَيْنَ تَعِيشُ الْبَطَّةُ؟', ['الْبُحَيْرَةُ 🏞️', 'الصَّحْرَاءُ 🏜️', 'الْمِنْطَقَةُ الْقُطْبِيَّةُ 🧊']]
+];
+const mix = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let ORDER = mix(QS.length), qn = 0, pending = -1;
+try { const o = JSON.parse(localStorage.getItem('magic-garden-q') || 'null'); if (o && Array.isArray(o.order) && o.order.length === QS.length) { ORDER = o.order; qn = o.qn || 0; } } catch (e) {}
+const saveQ = () => { try { localStorage.setItem('magic-garden-q', JSON.stringify({order: ORDER, qn})); } catch (e) {} };
+function askGrow(i) {
+  pending = i; const [q, o] = QS[ORDER[qn % QS.length]], ord = mix(o.length);
+  hint('أَجِيبِي عَنِ السُّؤَالِ… فَتَشْرَبُ نَبْتَتُكِ الْمَاءَ وَتَأْخُذُ الشَّمْسَ وَتَكْبُرُ 🌱');
+  $('card').innerHTML = `<div class="emo">🌱❓</div><h2 style="font-size:clamp(22px,3.2vw,30px);color:#4FA43A">أَجِيبِي لِتَكْبُرَ نَبْتَتُكِ 💧☀️</h2><p style="font:800 clamp(21px,3vw,28px)/1.4 'Baloo Bhaijaan 2'">${q}</p>
+    <div class="ans">${ord.map(k => `<button class="an" data-ok="${k === 0}">${o[k]}</button>`).join('')}</div><p class="qmsg" id="qmsg"></p>`;
+  $('ov').hidden = false;
+}
+// ---------------- sound (noise only)
+let ac, MUTE = false;
+function nfx(len, shape, type, freq, vol, at = 0) { if (MUTE) return;
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * len), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * shape(i / n);
+    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); f.type = type; f.frequency.value = freq; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(ac.currentTime + at); } catch (e) {} }
+const splash = () => { nfx(.35, x => Math.pow(1 - x, 2), 'lowpass', 1200, .4); nfx(.2, x => Math.pow(1 - x, 3), 'highpass', 3000, .15, .05); };
+const shimmer = () => { for (let k = 0; k < 6; k++) nfx(.06, x => Math.sin(Math.PI * x), 'highpass', 5000 + k * 300, .12, k * .05); };
+const pop = () => nfx(.08, x => Math.pow(1 - x, 3), 'highpass', 900, .5);
+const claps = n => { for (let k = 0; k < n; k++) nfx(.03, x => Math.pow(1 - x, 5), 'bandpass', 1500 + Math.random() * 1500, .5, k * .09 + Math.random() * .05); };
+function rain(list = ['🌸', '🦋', '✨', '🌷', '💚'], n = 26) { const b = $('burst'); for (let i = 0; i < n; i++) { const e = document.createElement('i'); e.textContent = list[i % list.length]; e.style.cssText = `left:${Math.random() * 96}%;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .5}s`; b.appendChild(e); setTimeout(() => e.remove(), 4500); } }
+
+// ---------------- garden state (this device)
+const KEY = 'magic-garden-v1';
+const fresh = () => Array.from({length: N}, () => ({c: null, s: -1, w: 0, l: 0}));
+let G = fresh(), sel = -1;
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (Array.isArray(v) && v.length === N) G = v; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(G)); } catch (e) {} };
+
+function plant(p, k) {
+  const c = p.c || '#F06A9B';
+  let s = `<path d="M14 110 L106 110 L96 160 Q60 166 24 160 Z" fill="#D9774A"/><rect x="8" y="100" width="104" height="16" rx="6" fill="#E88B5C"/><ellipse cx="60" cy="104" rx="46" ry="6" fill="#6B4226"/>`;
+  if (p.s === 0) s += `<ellipse cx="60" cy="101" rx="7" ry="5" fill="#8A5A2B"/>`;
+  if (p.s >= 1) { const h = [0, 22, 46, 62, 66][p.s];
+    s += `<g class="grow" style="transform-origin:60px 104px"><path d="M60 104 Q${p.s > 2 ? 56 : 60} ${104 - h / 2} 60 ${104 - h}" stroke="#3E9E4F" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+    s += `<ellipse cx="50" cy="${104 - h * .55}" rx="11" ry="5" fill="#5CB85C" transform="rotate(-30 50 ${104 - h * .55})"/><ellipse cx="70" cy="${104 - h * .5}" rx="11" ry="5" fill="#5CB85C" transform="rotate(30 70 ${104 - h * .5})"/>`;
+    if (p.s >= 2) s += `<ellipse cx="47" cy="${104 - h * .25}" rx="13" ry="6" fill="#4CAF50" transform="rotate(-20 47 ${104 - h * .25})"/><ellipse cx="73" cy="${104 - h * .3}" rx="13" ry="6" fill="#4CAF50" transform="rotate(20 73 ${104 - h * .3})"/>`;
+    if (p.s === 3) s += `<ellipse cx="60" cy="${104 - h - 6}" rx="8" ry="12" fill="${c}"/><path d="M52 ${104 - h} Q60 ${104 - h + 8} 68 ${104 - h}" fill="#5CB85C"/>`;
+    if (p.s === 4) { const cy = 104 - h - 12; s += [0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="60" cy="${cy - 14}" rx="9" ry="15" fill="${c}" transform="rotate(${a} 60 ${cy})"/>`).join('') + `<circle cx="60" cy="${cy}" r="9" fill="#FFC93C"/>`; }
+    s += `</g>`; }
+  if (p.s < 0) s += `<text x="60" y="80" text-anchor="middle" font-size="26" opacity=".6">➕</text>`;
+  return `<svg viewBox="0 0 120 170" aria-hidden="true">${s}</svg>`;
+}
+const BFLY = c => `<svg class="fly" viewBox="0 0 60 50" aria-hidden="true"><g class="wing"><ellipse cx="18" cy="18" rx="16" ry="14" fill="${c}"/><ellipse cx="42" cy="18" rx="16" ry="14" fill="${c}"/><ellipse cx="20" cy="36" rx="10" ry="9" fill="#FFC93C"/><ellipse cx="40" cy="36" rx="10" ry="9" fill="#FFC93C"/></g><rect x="28" y="10" width="4" height="34" rx="2" fill="#3A2B3F"/><path d="M30 10 L24 2 M30 10 L36 2" stroke="#3A2B3F" stroke-width="2"/></svg>`;
+function draw(k = -1, landing = false) {
+  $('garden').innerHTML = G.map((p, i) => `<button class="pot ${i === sel ? 'sel' : ''}" data-i="${i}" aria-label="أصيص ${AR(i + 1)}">${p.s >= 0 && p.s < 4 ? `<div class="need"><span class="${p.w ? 'ok' : ''}">💧</span><span class="${p.l ? 'ok' : ''}">☀️</span></div>` : ''}${plant(p, i)}${p.s === 4 ? BFLY(['#8E5BD8', '#3DA5E8', '#F28C28'][i % 3]).replace('class="fly"', `class="fly" style="${landing && i === k ? '' : 'animation:none'}"`) : ''}</button>`).join('');
+  const P = G[sel], on = sel >= 0 && P && P.s >= 0 && P.s < 4; $('water').classList.toggle('want', !!on); $('sun').classList.toggle('want', !!on);
+  const n = G.filter(p => p.s === 4).length; $('cnt').textContent = `🌸 ${AR(n)} / ${AR(N)}`; $('rainbow').classList.toggle('show', n === N);
+}
+const hint = t => { $('hint').textContent = t; };
+function seedPicker(i) {
+  $('card').innerHTML = `<div class="emo">🌱</div><h2>اخْتَارِي بَذْرَةً</h2><p>كُلُّ بَذْرَةٍ تُعْطِي زَهْرَةً بِلَوْنٍ مُخْتَلِفٍ</p><div class="seeds">${COLORS.map(c => `<button class="seed" data-c="${c}" aria-label="بذرة"><i style="background:${c}"></i></button>`).join('')}</div>`;
+  $('ov').hidden = false; $('card').dataset.i = i;
+}
+$('card').addEventListener('click', e => {
+  const a = e.target.closest('.an');
+  if (a && pending >= 0) {
+    if (a.dataset.ok === 'true') { a.classList.add('right'); claps(10); $('qmsg').textContent = 'أَحْسَنْتِ! إِجَابَةٌ صَحِيحَةٌ ✓'; $('qmsg').style.color = '#22A06B';
+      $('card').querySelectorAll('.an').forEach(x => x.disabled = true); qn++; saveQ(); const i = pending; pending = -1; setTimeout(() => { $('ov').hidden = true; grow(i); }, 900); }
+    else { a.classList.add('wrong'); nfx(.18, x => Math.pow(1 - x, 2), 'lowpass', 260, .5); $('qmsg').textContent = 'حَاوِلِي مَرَّةً أُخْرَى… أَنْتِ تَسْتَطِيعِينَ! 💪'; $('qmsg').style.color = '#F28C28'; setTimeout(() => a.classList.remove('wrong'), 450); }
+    return;
+  }
+  const s = e.target.closest('.seed');
+  if (s) { const i = +$('card').dataset.i; G[i] = {c: s.dataset.c, s: 0, w: 0, l: 0}; sel = i; save(); $('ov').hidden = true; pop(); draw(); hint('زَرَعْتِ الْبَذْرَةَ! 🌱'); setTimeout(() => askGrow(i), 500); return; }
+  if (e.target.closest('#again')) { G = fresh(); sel = -1; save(); ORDER = mix(QS.length); qn = 0; saveQ(); $('ov').hidden = true; draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); return; }
+  if (e.target.closest('#close')) $('ov').hidden = true;
+});
+$('garden').addEventListener('click', e => {
+  const b = e.target.closest('.pot'); if (!b) return; const i = +b.dataset.i, p = G[i];
+  if (p.s < 0) { seedPicker(i); return; }
+  if (sel === i && p.s < 4) { askGrow(i); return; }
+  sel = i; pop(); draw();
+  hint(p.s === 4 ? 'زَهْرَةٌ جَمِيلَةٌ! 🌸 الْفَرَاشَةُ تُحِبُّ الْأَزْهَارَ' : 'اضْغَطِي 💧 أَوْ ☀️ لِيَظْهَرَ السُّؤَالُ ❓');
+});
+function anim(kind, i) {
+  const r = document.querySelector(`.pot[data-i="${i}"]`).getBoundingClientRect();
+  if (kind === 'w') { splash(); for (let k = 0; k < 6; k++) { const d = document.createElement('i'); d.className = 'drop'; d.style.left = (r.left + r.width * (.3 + Math.random() * .4)) + 'px'; d.style.top = (r.top + r.height * .1 + Math.random() * 20) + 'px'; d.style.animationDelay = (k * .06) + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 1200); } }
+  else { shimmer(); $('sunball').classList.add('glow'); setTimeout(() => $('sunball').classList.remove('glow'), 700);
+    for (let k = 0; k < 3; k++) { const d = document.createElement('i'); d.className = 'ray'; d.textContent = '✨'; d.style.left = (r.left + r.width * (.2 + k * .25)) + 'px'; d.style.top = (r.top + r.height * .2) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); } }
+}
+// tapping water or sun asks the question straight away; a right answer waters the plant, gives it sun, and it grows
+function feed(kind, el) {
+  if (sel < 0 || G[sel].s < 0) { hint('اضْغَطِي عَلَى أُصِيصٍ وَازْرَعِي بَذْرَةً أَوَّلًا 🌱'); return; }
+  if (G[sel].s === 4) { hint('أَزْهَرَتْ هَذِهِ! اضْغَطِي عَلَى أُصِيصٍ آخَرَ 🌷'); return; }
+  pop(); askGrow(sel);
+}
+function grow(i) {
+  const p = G[i]; sel = i; draw();
+  anim('w', i); setTimeout(() => anim('l', i), 450);
+  { p.s++; p.w = 0; p.l = 0; save();
+    setTimeout(() => { draw(sel, p.s === 4); hint(p.s === 4 ? STAGE_MSG[4] : STAGE_MSG[p.s] + ' · اضْغَطِي 💧 أَوْ ☀️ لِلسُّؤَالِ التَّالِي'); if (p.s === 4) { claps(18); rain(['🌸', '🦋', '✨'], 16); checkAll(); } else pop(); }, 1100); }
+}
+function checkAll() {
+  if (G.every(p => p.s === 4)) setTimeout(() => { claps(30); rain(); $('card').innerHTML = `<div class="emo">🌈🌷🦋</div><h2>حَدِيقَتُكِ أَجْمَلُ حَدِيقَةٍ!</h2>
+    <p>زَرَعْتِ ${AR(N)} بُذُورٍ، وَسَقَيْتِهَا، وَأَعْطَيْتِهَا الشَّمْسَ… فَأَزْهَرَتْ كُلُّهَا!</p><p style="color:#4FA43A">🌱 النَّبَاتُ يَحْتَاجُ إِلَى الْمَاءِ وَالضَّوْءِ لِيَنْمُوَ</p>
+    <p>سُبْحَانَ اللَّهِ الَّذِي خَلَقَ الْأَزْهَارَ 💚</p><button class="btn" id="again">🌱 حَدِيقَةٌ جَدِيدَةٌ</button> <button class="btn" id="close" style="background:#E6F7FF;box-shadow:0 6px 0 #9fd0ea">أَتَفَرَّجُ عَلَيْهَا</button>`; $('ov').hidden = false; }, 2600);
+}
+$('water').addEventListener('click', e => feed('w', e.currentTarget));
+$('sun').addEventListener('click', e => feed('l', e.currentTarget));
+$('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
+$('reset').addEventListener('click', () => { G = fresh(); sel = -1; save(); ORDER = mix(QS.length); qn = 0; saveQ(); draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); });
+draw();
+if (G.some(p => p.s >= 0)) hint('أَهْلًا بِكِ فِي حَدِيقَتِكِ! اخْتَارِي أُصِيصًا وَأَكْمِلِي 🌷');
+}
+</script>
+</body>
+</html>
