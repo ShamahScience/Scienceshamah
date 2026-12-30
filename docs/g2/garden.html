@@ -30,7 +30,7 @@ h1{margin:0;font:800 clamp(26px,4vw,42px)/1 'Baloo Bhaijaan 2';color:#fff;text-s
 .rainbow.show{opacity:.85}
 main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(16px,4vw) 150px}
 .hint{text-align:center;margin:6px auto 10px;background:#fffffff0;border-radius:20px;padding:8px 16px;font:800 clamp(19px,2.6vw,26px)/1.4 'Baloo Bhaijaan 2';max-width:760px;box-shadow:0 4px 0 #0001;min-height:2.2em}
-.garden{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1.6vw,16px);align-items:end;margin-top:clamp(40px,12vh,120px)}
+.garden{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:860px;margin-inline:auto;align-items:end;margin-top:clamp(40px,12vh,120px)}
 .pot{position:relative;border-radius:20px;padding:4px 2px 0;transition:transform .2s}
 .pot svg{width:100%;height:auto;display:block;overflow:visible}
 .pot.sel{background:#ffffff88;box-shadow:0 0 0 4px #FFC93C;transform:translateY(-6px)}
@@ -62,10 +62,16 @@ main{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 max(16
 .emo{font-size:clamp(54px,9vw,84px);line-height:1}
 .btn{background:var(--sun);border-radius:99px;padding:12px 32px;font:800 clamp(20px,2.6vw,28px) 'Baloo Bhaijaan 2';box-shadow:0 6px 0 #D99A00;margin-top:10px}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #D99A00}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px;margin-top:8px}
+.an{min-height:62px;border-radius:18px;background:#F4FBEF;border:4px solid #CFE9BF;box-shadow:0 4px 0 #CFE9BF;font:800 clamp(18px,2.4vw,23px)/1.3 'Baloo Bhaijaan 2';padding:6px 10px}
+.an.right{background:#E3F8EC;border-color:#22A06B;box-shadow:0 4px 0 #22A06B}
+.an.wrong{background:#FDE7E8;border-color:#E5484D;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.qmsg{min-height:1.6em;font:800 20px 'Baloo Bhaijaan 2'!important}
 .burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 .burst i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
-@media(max-width:640px){.garden{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;margin-top:20px}}
+@media(max-width:640px){.garden{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin-top:20px}}
 @media(prefers-reduced-motion:reduce){.cloud,.fly,.fly .wing,.burst{animation:none}}
 </style>
 </head>
@@ -87,7 +93,37 @@ const $ = id => document.getElementById(id);
 const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const COLORS = ['#F06A9B', '#8E5BD8', '#FFB020', '#E5484D', '#3DA5E8', '#F7A8C8'];
 const STAGE_MSG = ['', 'نَبَتَتِ الْبَذْرَةُ! خَرَجَتْ نَبْتَةٌ صَغِيرَةٌ 🌱', 'كَبُرَتِ النَّبْتَةُ، وَظَهَرَتْ أَوْرَاقٌ جَدِيدَةٌ 🌿', 'ظَهَرَ بُرْعُمٌ صَغِيرٌ… سَيُصْبِحُ زَهْرَةً! 🌷', 'أَزْهَرَتْ! 🌸 جَاءَتِ الْفَرَاشَةُ تَزُورُ الزَّهْرَةَ 🦋'];
-const N = 6;
+const N = 4;
+// sixteen questions from the skills of both periods; one must be answered for every growth step (first option is right)
+const QS = [
+ ['يَحْتَاجُ النَّبَاتُ لِيَصْنَعَ غِذَاءَهُ إِلَى:', ['ضَوْءِ الشَّمْسِ ☀️', 'الظَّلَامِ 🌑', 'الْحَلْوَى 🍬']],
+ ['تَنْمُو النَّبْتَةُ الْجَدِيدَةُ مِنَ:', ['الْبَذْرَةِ 🫘', 'الصَّخْرَةِ 🪨', 'الْغَيْمَةِ ☁️']],
+ ['الْجُزْءُ الَّذِي يَمْتَصُّ الْمَاءَ مِنَ التُّرْبَةِ هُوَ:', ['الْجُذُورُ', 'الْأَزْهَارُ', 'الْأَوْرَاقُ']],
+ ['النَّبَاتُ مَخْلُوقٌ حَيٌّ يَنْمُو وَيَتَغَيَّرُ.', ['صَحٌّ ✓', 'خَطَأٌ ✗']],
+ ['أَيْنَ تُوجَدُ الْبُذُورُ؟', ['دَاخِلَ الثَّمَرَةِ 🍎', 'فِي الْغُيُومِ ☁️', 'دَاخِلَ الصَّخْرَةِ 🪨']],
+ ['مَاذَا يَخْرُجُ مِنَ الْعَذْرَاءِ؟', ['الْفَرَاشَةُ 🦋', 'الْيَرَقَةُ 🐛', 'الْبَيْضَةُ 🥚']],
+ ['تَبْدَأُ دَوْرَةُ حَيَاةِ الدَّجَاجَةِ بِـ:', ['الْبَيْضَةِ 🥚', 'الْكَتْكُوتِ 🐥', 'الدَّجَاجَةِ 🐔']],
+ ['حَيَوَانٌ يُغَطِّي جِسْمَهُ الرِّيشُ وَلَهُ جَنَاحَانِ، هُوَ مِنَ:', ['الطُّيُورِ 🐦', 'الْأَسْمَاكِ 🐟', 'الثَّدْيِيَّاتِ 🐄']],
+ ['الْمَخْلُوقُ الْحَيُّ الَّذِي يَصْنَعُ غِذَاءَهُ بِنَفْسِهِ يُسَمَّى:', ['الْمُنْتِجَ 🌿', 'الْمُسْتَهْلِكَ 🐇', 'الْمُفْتَرِسَ 🦊']],
+ ['الْمَكَانُ الَّذِي يَعِيشُ فِيهِ الْمَخْلُوقُ الْحَيُّ وَيَحْصُلُ مِنْهُ عَلَى حَاجَاتِهِ يُسَمَّى:', ['الْمَوْطِنَ 🏡', 'الْغِذَاءَ', 'الْهَوَاءَ']],
+ ['لَا تَحْتَاجُ الْمَخْلُوقَاتُ الْحَيَّةُ إِلَى الْمَاءِ لِتَعِيشَ.', ['خَطَأٌ ✗', 'صَحٌّ ✓']],
+ ['مَا الَّذِي يُسَاعِدُ الْجَمَلَ عَلَى السَّيْرِ فَوْقَ الرِّمَالِ؟', ['الْأَقْدَامُ الْعَرِيضَةُ 🐪', 'الْأَجْنِحَةُ', 'الزَّعَانِفُ']],
+ ['أَرْضٌ مُرْتَفِعَةٌ وَلَهَا قِمَّةٌ تُسَمَّى:', ['الْجَبَلَ ⛰️', 'السَّهْلَ 🌾', 'الْوَادِيَ 🏞️']],
+ ['مَاءُ الْمُحِيطِ عَذْبٌ نَشْرَبُهُ.', ['خَطَأٌ ✗', 'صَحٌّ ✓']],
+ ['تُسَاعِدُ التُّرْبَةُ النَّبَاتَاتِ عَلَى النُّمُوِّ.', ['صَحٌّ ✓', 'خَطَأٌ ✗']],
+ ['أَيْنَ تَعِيشُ الْبَطَّةُ؟', ['الْبُحَيْرَةُ 🏞️', 'الصَّحْرَاءُ 🏜️', 'الْمِنْطَقَةُ الْقُطْبِيَّةُ 🧊']]
+];
+const mix = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let ORDER = mix(QS.length), qn = 0, pending = -1;
+try { const o = JSON.parse(localStorage.getItem('magic-garden-q') || 'null'); if (o && Array.isArray(o.order) && o.order.length === QS.length) { ORDER = o.order; qn = o.qn || 0; } } catch (e) {}
+const saveQ = () => { try { localStorage.setItem('magic-garden-q', JSON.stringify({order: ORDER, qn})); } catch (e) {} };
+function askGrow(i) {
+  pending = i; const [q, o] = QS[ORDER[qn % QS.length]], ord = mix(o.length);
+  hint('أَخَذَتِ الْمَاءَ وَالشَّمْسَ! أَجِيبِي عَنِ السُّؤَالِ لِتَكْبُرَ 🌱');
+  $('card').innerHTML = `<div class="emo">🌱❓</div><h2 style="font-size:clamp(22px,3.2vw,30px);color:#4FA43A">أَجِيبِي لِتَكْبُرَ نَبْتَتُكِ</h2><p style="font:800 clamp(21px,3vw,28px)/1.4 'Baloo Bhaijaan 2'">${q}</p>
+    <div class="ans">${ord.map(k => `<button class="an" data-ok="${k === 0}">${o[k]}</button>`).join('')}</div><p class="qmsg" id="qmsg"></p>`;
+  $('ov').hidden = false;
+}
 // ---------------- sound (noise only)
 let ac, MUTE = false;
 function nfx(len, shape, type, freq, vol, at = 0) { if (MUTE) return;
@@ -132,9 +168,16 @@ function seedPicker(i) {
   $('ov').hidden = false; $('card').dataset.i = i;
 }
 $('card').addEventListener('click', e => {
+  const a = e.target.closest('.an');
+  if (a && pending >= 0) {
+    if (a.dataset.ok === 'true') { a.classList.add('right'); claps(10); $('qmsg').textContent = 'أَحْسَنْتِ! إِجَابَةٌ صَحِيحَةٌ ✓'; $('qmsg').style.color = '#22A06B';
+      $('card').querySelectorAll('.an').forEach(x => x.disabled = true); qn++; saveQ(); const i = pending; pending = -1; setTimeout(() => { $('ov').hidden = true; grow(i); }, 900); }
+    else { a.classList.add('wrong'); nfx(.18, x => Math.pow(1 - x, 2), 'lowpass', 260, .5); $('qmsg').textContent = 'حَاوِلِي مَرَّةً أُخْرَى… أَنْتِ تَسْتَطِيعِينَ! 💪'; $('qmsg').style.color = '#F28C28'; setTimeout(() => a.classList.remove('wrong'), 450); }
+    return;
+  }
   const s = e.target.closest('.seed');
   if (s) { const i = +$('card').dataset.i; G[i] = {c: s.dataset.c, s: 0, w: 0, l: 0}; sel = i; save(); $('ov').hidden = true; pop(); draw(); hint('زَرَعْتِ الْبَذْرَةَ! الْآنَ أَعْطِيهَا مَاءً 💧 وَشَمْسًا ☀️'); return; }
-  if (e.target.closest('#again')) { G = fresh(); sel = -1; save(); $('ov').hidden = true; draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); return; }
+  if (e.target.closest('#again')) { G = fresh(); sel = -1; save(); ORDER = mix(QS.length); qn = 0; saveQ(); $('ov').hidden = true; draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); return; }
   if (e.target.closest('#close')) $('ov').hidden = true;
 });
 $('garden').addEventListener('click', e => {
@@ -152,10 +195,13 @@ function feed(kind, el) {
   else { shimmer(); $('sunball').classList.add('glow'); setTimeout(() => $('sunball').classList.remove('glow'), 700);
     for (let k = 0; k < 3; k++) { const d = document.createElement('i'); d.className = 'ray'; d.textContent = '✨'; d.style.left = (r.left + r.width * (.2 + k * .25)) + 'px'; d.style.top = (r.top + r.height * .2) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 900); }
     if (p.l && !p.w) { hint('أَخَذَتْ ضَوْءَ الشَّمْسِ… النَّبْتَةُ تَحْتَاجُ الْمَاءَ أَيْضًا 💧'); return; } p.l = 1; }
-  if (p.w && p.l) {   // both needs met: grow one stage
-    p.s++; p.w = 0; p.l = 0; save();
-    setTimeout(() => { draw(sel, p.s === 4); hint(STAGE_MSG[p.s]); if (p.s === 4) { claps(18); rain(['🌸', '🦋', '✨'], 16); checkAll(); } else pop(); }, 350);
-  } else { save(); draw(); hint(kind === 'w' ? 'شُكْرًا عَلَى الْمَاءِ! 💧 وَالْآنَ… الشَّمْسُ ☀️' : 'دَفِئَتْ بِالشَّمْسِ! ☀️ وَالْآنَ… الْمَاءُ 💧'); }
+  if (p.w && p.l) { save(); draw(); setTimeout(() => askGrow(sel), 500); return; }
+  save(); draw(); hint(kind === 'w' ? 'شُكْرًا عَلَى الْمَاءِ! 💧 وَالْآنَ… الشَّمْسُ ☀️' : 'دَفِئَتْ بِالشَّمْسِ! ☀️ وَالْآنَ… الْمَاءُ 💧');
+}
+function grow(i) {
+  const p = G[i]; sel = i;
+  { p.s++; p.w = 0; p.l = 0; save();
+    setTimeout(() => { draw(sel, p.s === 4); hint(STAGE_MSG[p.s]); if (p.s === 4) { claps(18); rain(['🌸', '🦋', '✨'], 16); checkAll(); } else pop(); }, 350); }
 }
 function checkAll() {
   if (G.every(p => p.s === 4)) setTimeout(() => { claps(30); rain(); $('card').innerHTML = `<div class="emo">🌈🌷🦋</div><h2>حَدِيقَتُكِ أَجْمَلُ حَدِيقَةٍ!</h2>
@@ -165,7 +211,7 @@ function checkAll() {
 $('water').addEventListener('click', e => feed('w', e.currentTarget));
 $('sun').addEventListener('click', e => feed('l', e.currentTarget));
 $('mute').addEventListener('click', e => { MUTE = !MUTE; e.target.textContent = MUTE ? '🔇' : '🔊'; });
-$('reset').addEventListener('click', () => { G = fresh(); sel = -1; save(); draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); });
+$('reset').addEventListener('click', () => { G = fresh(); sel = -1; save(); ORDER = mix(QS.length); qn = 0; saveQ(); draw(); hint('اضْغَطِي عَلَى أَيِّ أُصِيصٍ لِتَزْرَعِي بَذْرَةً 🌱'); });
 draw();
 if (G.some(p => p.s >= 0)) hint('أَهْلًا بِكِ فِي حَدِيقَتِكِ! اخْتَارِي أُصِيصًا وَأَكْمِلِي 🌷');
 }
