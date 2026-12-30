@@ -1,0 +1,44 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>تحدّي النجمة – التفكير الناقد</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#FFE6F0,#FFD3E5);font:700 19px/1.7 'Noto Naskh Arabic',serif;color:#2b0717}
+.izz{display:block;width:100%;max-height:150px;object-fit:cover}
+header{text-align:center;padding:10px}h1{margin:0;font-size:clamp(26px,5vw,36px);color:#9c2a6a}
+.stars{display:flex;justify-content:center;gap:6px;font-size:32px;margin:4px 0}.stars span{filter:grayscale(1);opacity:.35;transition:.3s}.stars span.on{filter:none;opacity:1;transform:scale(1.15)}
+main{max-width:640px;margin:0 auto;padding:10px 14px 30px}
+.card{background:#fff;border:5px solid var(--c);border-radius:28px;padding:18px;text-align:center;box-shadow:0 6px 0 #0000001a;animation:in .4s}
+@keyframes in{from{transform:translateY(20px);opacity:0}}
+.n{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:0 16px;font-size:16px}
+.em{font-size:90px;line-height:1.2}.q{font-size:clamp(21px,4.4vw,26px)}.pg{font-size:14px;color:#777}
+textarea{width:100%;margin-top:10px;border:3px dashed #e3a6c4;border-radius:16px;padding:10px;font:700 18px 'Noto Naskh Arabic';resize:vertical;min-height:70px}
+.btn{border:0;border-radius:16px;padding:10px 22px;font:700 19px 'Noto Naskh Arabic';cursor:pointer;margin:10px 4px 0;box-shadow:0 4px 0 #0003}
+.chk{background:var(--c);color:#fff}.ok{background:#2e9c5e;color:#fff}.no{background:#fff;color:#c0392b;border:3px solid #c0392b}.nx{background:#FFC93C;color:#2b0717}
+.ans{display:none;margin-top:12px;background:#e3f6ea;border:3px dashed #2e9c5e;border-radius:18px;padding:10px;color:#0d5c2e;font-size:21px;animation:in .3s}
+.ans b{display:block;font-size:15px;color:#2e9c5e}
+.end{text-align:center;background:#fff;border:5px solid #d62828;border-radius:28px;padding:20px}
+.end .c{width:130px;height:130px;margin:0 auto;border:5px solid #d62828;border-radius:50%;display:grid;place-items:center;align-content:center;color:#d62828;transform:rotate(-10deg)}
+.end .c b{font:700 40px/1 'Noto Naskh Arabic'}.end .c span{font:700 20px 'Noto Naskh Arabic',serif}
+.end h2{font:700 36px 'Aref Ruqaa',serif;color:#d62828;margin:12px 0 0}.end p{margin:4px 0}
+.sig{font:700 24px 'Aref Ruqaa',serif;color:#d62828;display:inline-block;transform:rotate(-5deg);border-bottom:2px solid #d62828;padding:0 10px;white-space:nowrap}
+.foot{text-align:center;color:#9c2a6a;font-size:15px}
+</style></head><body>
+<img class="izz" src="../g2/img/izz-banner.jpg" alt="يامال العز">
+<header><h1>⭐ تحدّي النجمة: التفكير الناقد</h1><div class="stars" id="st"></div></header>
+<main id="m"></main><p class="foot">أ/ شامه البقمي 💗</p>
+<script>
+{const Q=[{"e": "🧠", "q": "الجهاز الذي ينقل الرسائل (الإشارات) إلى أجهزة الجسم الأخرى هو:", "a": "الجهاز العصبي.", "p": "ص٨٧", "c": "#5e2fa8"}, {"e": "➡️", "q": "ما المسار الصحيح للغذاء في الجهاز الهضمي؟", "a": "الفم ← المريء ← المعدة ← الأمعاء الدقيقة ← الأمعاء الغليظة.", "p": "ص٨٩", "c": "#5e2fa8"}, {"e": "🔬", "q": "شاهدتُ بالمجهر خليةً لها جدار خلوي. ماذا أستنتج؟", "a": "أنها خلية نباتية.", "p": "ص٥١", "c": "#b0164f"}, {"e": "🔥", "q": "احترقت غابة واختفت كل مخلوقاتها الحية. هل تبقى نظامًا بيئيًّا؟", "a": "لا؛ لعدم وجود مخلوقات حية.", "p": "ص١٣٦", "c": "#13704a"}, {"e": "🌙", "q": "أيّهما أفيد: النوم ليلًا أم نهارًا؟", "a": "النوم ليلًا؛ يقوّي المناعة والتركيز.", "p": "ص١٨٢", "c": "#a8500a"}];const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const $=id=>document.getElementById(id);
+let i=0,stars=0,got=[];
+let ac;function tick(f,l){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+l);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+l)}catch(e){}}
+function st(){$('st').innerHTML=Q.map((_,k)=>`<span class="${got[k]?'on':''}">⭐</span>`).join('')}
+function show(){const q=Q[i];document.body.style.setProperty('--c',q.c);
+$('m').innerHTML=`<div class="card" style="--c:${q.c}"><span class="n">السؤال ${AR(i+1)} من ${AR(Q.length)}</span><div class="em">${q.e}</div><div class="q">${q.q}</div><div class="pg">📖 ${q.p}</div>
+<textarea id="t" placeholder="✍️ اكتبي إجابتك هنا أولًا…"></textarea><button class="btn chk" id="c">🔍 صحّحي إجابتك</button>
+<div class="ans" id="a"><b>✅ الإجابة الصحيحة</b>${q.a}<div><button class="btn ok" id="y">⭐ إجابتي صحيحة</button><button class="btn no" id="n">🔁 أحتاج أراجع</button></div></div></div>`;st();}
+function end(){const full=stars===Q.length;tick(880,.3);setTimeout(()=>tick(1175,.4),200);
+$('m').innerHTML=`<div class="end"><div class="c"><b>${AR(stars)}</b><span>من ${AR(Q.length)}</span></div><h2>${full?'ممتازة، وفقكِ الله 🌟':stars>=3?'أحسنتِ، وفقكِ الله 👏':'راجعي الإجابات، وفقكِ الله 🌱'}</h2><p class="sig">أ/ شامه البقمي</p><p>جمعتِ ${AR(stars)} نجوم ⭐ — صوّري الشاشة وأرسليها لمعلمتك</p><button class="btn nx" id="r">↺ أعيدي التحدّي</button></div>`;st();}
+document.addEventListener('click',e=>{const id=e.target.id;
+ if(id==='c'){if(!$('t').value.trim()){$('t').focus();$('t').placeholder='✍️ اكتبي إجابتك أولًا ثم صحّحي 💗';return}$('a').style.display='block';e.target.style.display='none';tick(660,.2)}
+ if(id==='y'||id==='n'){if(id==='y'){stars++;got[i]=1;tick(988,.25)}i++;i<Q.length?show():end()}
+ if(id==='r'){i=0;stars=0;got=[];show()}});
+show();}
+</script></body></html>
