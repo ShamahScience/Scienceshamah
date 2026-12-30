@@ -1,0 +1,69 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>التفكير الناقد – علوم الصف الرابع</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#FFE6F0,#FFD3E5) fixed;font:700 18px/1.7 'Noto Naskh Arabic',serif;color:#2b0717}
+.izz{display:block;width:100%;max-height:170px;object-fit:cover}
+header{text-align:center;padding:12px 14px 6px}h1{margin:0;font-size:clamp(28px,5vw,40px);color:#9c2a6a}header p{margin:0;font-size:16px;color:#6b3a52}
+.bar{position:sticky;top:0;z-index:5;background:#fffffff0;box-shadow:0 2px 8px #0001;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.bar button{border:2px solid var(--c);background:#fff;color:var(--c);border-radius:99px;padding:3px 14px;font:700 15px 'Noto Naskh Arabic';cursor:pointer}
+.bar button.on{background:var(--c);color:#fff}
+.prog{font-size:16px;color:#9c2a6a;padding:0 10px}
+main{max-width:1000px;margin:0 auto;padding:12px}
+h2{color:#fff;background:var(--c);display:inline-block;border-radius:99px;padding:2px 18px;font-size:19px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.card{background:#fff;border:3px solid var(--c);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 0 #0000001a}
+.top{display:flex;gap:10px;align-items:flex-start}
+.em{font-size:44px;line-height:1;flex:none}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-size:15px;margin-left:6px}
+.pg{font-size:13px;color:#777;white-space:nowrap}
+.think{font-size:14px;color:#9c2a6a}
+.show{align-self:flex-start;border:0;background:var(--c);color:#fff;border-radius:14px;padding:6px 16px;font:700 16px 'Noto Naskh Arabic';cursor:pointer;box-shadow:0 3px 0 #0003}
+.ans{display:none;background:#e3f6ea;border-right:5px solid #2e9c5e;border-radius:10px;padding:6px 12px;color:#0d5c2e;animation:pop .35s}
+.card.open .ans{display:block}.card.open .show{display:none}
+.self{display:none;gap:8px}.card.open .self{display:flex}
+.self button{flex:1;border:2px solid #ddd;background:#fff;border-radius:12px;padding:4px;font:700 15px 'Noto Naskh Arabic';cursor:pointer}
+.self .y.on{background:#2e9c5e;color:#fff;border-color:#2e9c5e}.self .r.on{background:#f0a500;color:#fff;border-color:#f0a500}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.end{display:none;margin:20px auto;max-width:600px;background:#fff;border:4px solid #2e9c5e;border-radius:24px;text-align:center;padding:16px}
+.end b{display:block;font:700 34px 'Aref Ruqaa',serif;color:#d62828}
+.foot{text-align:center;color:#9c2a6a;margin:20px 0}
+.reset{border:2px solid #9c2a6a;background:#fff;color:#9c2a6a;border-radius:99px;padding:3px 14px;font:700 15px 'Noto Naskh Arabic';cursor:pointer}
+</style></head><body>
+<img class="izz" src="../g2/img/izz-banner.jpg" alt="يامال العز">
+<header><h1>🧠 التفكير الناقد</h1><p>علوم الصف الرابع الابتدائي • فكّري أولًا، ثم اضغطي «اعرضي الإجابة»</p></header>
+<div class="bar" id="bar"></div>
+<main id="main"></main>
+<div class="end" id="end"><b>أحسنتِ يا عالِمة! 🌟</b><span id="endt"></span></div>
+<p class="foot">أ/ شامه البقمي 💗</p>
+<script>
+{
+const D=[{"t": "🫀 أجهزة الجسم (الفصل الثاني)", "c": "#5e2fa8", "items": [{"e": "🧠", "q": "الجهاز الذي ينقل الرسائل (الإشارات) إلى أجهزة الجسم الأخرى هو:", "a": "الجهاز العصبي.", "p": "ص٨٧"}, {"e": "🍽️", "q": "يحلّل الجسم الطعام في ……", "a": "الجهاز الهضمي.", "p": "ص٨٦"}, {"e": "➡️", "q": "ما المسار الصحيح للغذاء في الجهاز الهضمي؟", "a": "الفم ← المريء ← المعدة ← الأمعاء الدقيقة ← الأمعاء الغليظة.", "p": "ص٨٩"}, {"e": "❤️", "q": "ما وظيفة الجهاز الدوراني؟", "a": "ينقل الدم بالغذاء والأكسجين إلى أجزاء الجسم.", "p": "ص٨٧"}, {"e": "🐟", "q": "أسمّي تركيبين في جسم السمكة لا يوجدان لدى الأرنب.", "a": "الخياشيم للتنفّس في الماء، والزعانف للسباحة.", "p": "ص٩٠"}, {"e": "🫁", "q": "كيف تترابط الأجهزة: العصبي – التنفسي – الدوراني – الإخراجي؟", "a": "العصبي يتحكّم، والتنفسي يأخذ الأكسجين، والدوراني ينقله بالدم، والإخراجي يتخلّص من الفضلات.", "p": "ص٩٢"}, {"e": "🏃‍♀️", "q": "تعرّق خالد بعد الجري. ما العضو المسؤول؟ ومن أيّ جهاز؟", "a": "الجلد؛ من الجهاز الإخراجي.", "p": "ص٩٢"}, {"e": "💧", "q": "اذكري ثلاثة من أعضاء الجهاز الإخراجي.", "a": "الكليتان، والجلد، والرئتان.", "p": "ص٩٢"}, {"e": "🐘", "q": "فيلٌ يصعب عليه التخلّص من الفضلات فتراكمت في بطنه. أيّ عضو مصاب؟", "a": "الأمعاء.", "p": "ص٩٤"}]}, {"t": "الفصل الأول: الخلية وممالك المخلوقات الحية", "c": "#b0164f", "items": [{"e": "🔬", "q": "شاهدتُ بالمجهر خليةً لها جدار خلوي. ماذا أستنتج؟", "a": "أنها خلية نباتية.", "p": "ص٥١"}, {"e": "🍄", "q": "أقارن: كيف تحصل الفطريات والنباتات والحيوانات على غذائها؟", "a": "النباتات تصنع غذاءها، والحيوانات والفطريات تحصل عليه من غيرها.", "p": "ص٥١"}]}, {"t": "الفصل الثاني: المملكة الحيوانية", "c": "#7a3fc0", "items": [{"e": "🐟", "q": "كيف تنظّم الأسماك درجة حرارة أجسامها؟", "a": "متغيّرة الحرارة؛ تتغيّر حرارتها مع حرارة الماء.", "p": "ص٨٧"}, {"e": "🦈", "q": "صواب أم خطأ: جميع أنواع الأسماك لها عظام. أوضّح.", "a": "خطأ؛ الأسماك الغضروفية مثل القرش ليس لها عظام.", "p": "ص٨٧"}]}, {"t": "الفصل الثالث: استكشاف الأنظمة البيئية", "c": "#13704a", "items": [{"e": "🏗️", "q": "بُنيت بيوت في منطقة عشبية. ماذا يحدث لسلاسل الغذاء؟", "a": "تختلّ سلاسل الغذاء.", "p": "ص١٣٢"}, {"e": "🏜️", "q": "ماذا أتوقّع أن أرى في رحلة إلى البرّ؟", "a": "زواحف وطيور، وأشجار وأعشاب.", "p": "ص١٣٢"}, {"e": "🔥", "q": "احترقت غابة واختفت كل مخلوقاتها الحية. هل تبقى نظامًا بيئيًّا؟", "a": "لا؛ لعدم وجود مخلوقات حية.", "p": "ص١٣٦"}, {"e": "🦗", "q": "ماذا يحدث للسرعوف إذا ماتت جميع العصافير؟", "a": "يزداد عدده.", "p": "ص١٣٤"}]}, {"t": "الفصل الرابع: الأمراض والعدوى", "c": "#1d55a8", "items": [{"e": "🩺", "q": "لماذا يُنصح بالفحص الطبي الدوري؟", "a": "لاكتشاف الأمراض مبكرًا.", "p": "ص١٦٠"}, {"e": "💉", "q": "لماذا نحتاج إلى التطعيم في الطفولة؟", "a": "لرفع مناعة الجسم.", "p": "ص١٦٠"}, {"e": "🧪", "q": "كيف يتمّ اكتشاف الأمراض؟", "a": "بالكشف الطبي وتحليل الدم والأشعة.", "p": ""}, {"e": "🤧", "q": "أُصيب محمد بالزكام. ماذا يفعل أخوه ليتجنّب العدوى؟", "a": "لا يصافحه، ويغسل يديه باستمرار.", "p": ""}]}, {"t": "الفصل الخامس: التغذية والصحة", "c": "#a8500a", "items": [{"e": "🌙", "q": "أيّهما أفيد: النوم ليلًا أم نهارًا؟", "a": "النوم ليلًا؛ يقوّي المناعة والتركيز.", "p": "ص١٨٢"}, {"e": "🥗", "q": "لماذا نأكل كميات مختلفة من الهرم الغذائي؟", "a": "لنحصل على غذاء صحي متوازن.", "p": "ص١٨٢"}, {"e": "💧", "q": "لماذا نشرب كميات كافية من الماء يوميًّا؟", "a": "للهضم وثبات حرارة الجسم.", "p": ""}, {"e": "🍔", "q": "ماذا يحدث لو تناولتِ طعامًا مكشوفًا؟", "a": "التسمّم الغذائي.", "p": ""}]}];
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem('tn4')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('tn4',JSON.stringify(S))}catch(e){}};
+let k=0,sel=-1;
+function draw(){
+  k=0;
+  $('main').innerHTML=D.map((s,si)=>`<section data-s="${si}" style="--c:${s.c}" ${sel>=0&&sel!==si?'hidden':''}><h2>${s.t}</h2><div class="grid">`+s.items.map(it=>{k++;const id='q'+k,st=S[id]||{};
+    return `<div class="card ${st.o?'open':''}" data-id="${id}"><div class="top"><span class="em">${it.e}</span><div><span class="n">${AR(k)}</span>${it.q} ${it.p?`<span class="pg">📖 ${it.p}</span>`:''}</div></div>
+    <span class="think">💭 فكّري في الإجابة قبل أن تضغطي</span><button class="show">👀 اعرضي الإجابة</button><div class="ans">✅ ${it.a}</div>
+    <div class="self"><button class="y ${st.m==='y'?'on':''}">😊 عرفتها</button><button class="r ${st.m==='r'?'on':''}">🔁 أراجعها</button></div></div>`}).join('')+'</div></section>').join('');
+  $('bar').innerHTML=`<button style="--c:#9c2a6a" class="${sel<0?'on':''}" data-t="-1">الكل</button>`+D.map((s,i)=>`<button style="--c:${s.c}" class="${sel===i?'on':''}" data-t="${i}">${s.t.replace(/^.*?: /,'').replace(/ \(.*\)/,'')}</button>`).join('')+`<span class="prog" id="prog"></span><button class="reset" id="rs">↺ من جديد</button>`;
+  prog();
+}
+function prog(){const tot=k,o=Object.values(S).filter(x=>x.o).length,y=Object.values(S).filter(x=>x.m==='y').length;
+  $('prog').textContent=`👀 ${AR(o)} / ${AR(tot)} • 😊 ${AR(y)}`;
+  if(o===tot){$('end').style.display='block';$('endt').textContent=`عرفتِ ${AR(y)} من ${AR(tot)} سؤالًا. راجعي الأسئلة اللي عليها 🔁 مرة ثانية.`}else $('end').style.display='none';}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t]');if(t){sel=+t.dataset.t;draw();scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.id==='rs'){if(confirm?.('نبدأ من جديد؟')!==false){S={};save();draw();}return}
+  const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;S[id]=S[id]||{};
+  if(e.target.closest('.show')){S[id].o=1;c.classList.add('open');save();prog();return}
+  const y=e.target.closest('.y'),r=e.target.closest('.r');
+  if(y||r){S[id].m=y?'y':'r';c.querySelectorAll('.self button').forEach(b=>b.classList.remove('on'));(y||r).classList.add('on');save();prog();}
+});
+draw();
+}
+</script></body></html>
