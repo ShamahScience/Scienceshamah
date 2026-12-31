@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رسالة إلى معلمتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Grade 2: each girl writes a letter to her science teacher on ruled letter paper, with sentence starters and stickers,
+   then seals it in an envelope and shares it (or takes a photo). Nothing is sent to any server; the letter stays on her device. */
+:root{--ink:#2B2340;--line:#E7D8EA;--rose:#D6336C;--accent:#7A4E9A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;color:var(--ink);font:19px/1.9 'Noto Naskh Arabic',Amiri,serif;direction:rtl;background:#F7EEF2 radial-gradient(circle at 20% 10%,#FFE3EE 0,transparent 40%)}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{width:min(720px,calc(100% - 24px));margin:16px auto 30px}
+.paper{position:relative;background:#FFFDF9;border-radius:6px;box-shadow:0 4px 18px #0002;padding:16px 22px 18px 18px;
+  background-image:linear-gradient(90deg,transparent calc(100% - 40px),#F2A0A8 calc(100% - 40px),#F2A0A8 calc(100% - 38px),transparent calc(100% - 38px)),repeating-linear-gradient(#FFFDF9 0 41px,var(--line) 41px 42px);background-position:0 0,0 14px}
+.izz{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:6px}
+h1{margin:4px 0 0;text-align:center;font:700 clamp(30px,5vw,42px)/1.4 Amiri,serif;color:var(--rose)}
+.sub{text-align:center;margin:0 0 6px;font:600 16px 'Noto Naskh Arabic';color:#7a6680}
+.to{font:700 clamp(22px,3vw,27px)/42px Amiri,serif;color:var(--accent);margin:6px 0 0}
+.starters{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.starters button{background:#FFF0F5;border:2px solid #F3C2D7;border-radius:999px;padding:0 12px;font:600 15px/1.9 'Noto Naskh Arabic'}
+.starters button:hover{background:#FFE3EE}
+textarea{display:block;width:100%;min-height:calc(42px * 7);resize:vertical;border:0;outline:0;background:transparent;font:600 clamp(20px,2.6vw,24px)/42px 'Noto Naskh Arabic';color:#3A2350;padding:0 4px}
+textarea::placeholder{color:#B9A9C4}
+.stk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font:600 15px 'Noto Naskh Arabic';color:#7a6680}
+.stk button{font-size:26px;line-height:1;padding:2px 4px;border-radius:10px}
+.stk button:hover{background:#FFF0F5}
+.deco{min-height:34px;font-size:28px;line-height:1.2;text-align:center;letter-spacing:4px}
+.from{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between;margin-top:6px;font:700 19px 'Noto Naskh Arabic'}
+.from input{font:700 clamp(20px,2.6vw,24px) 'Aref Ruqaa',serif;color:var(--rose);border:0;border-bottom:2px dotted #8a7a9a;background:transparent;width:11em;padding:0 4px}
+.from .dt{font:600 16px 'Noto Naskh Arabic';color:#7a6680}
+.need{background:#FDECEC!important}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{background:var(--rose);color:#fff;border-radius:999px;padding:8px 30px;font:700 clamp(20px,2.6vw,24px) 'Noto Naskh Arabic';box-shadow:0 5px 0 #9E1F4D}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9E1F4D}
+.btn.ghost{background:#fff;color:var(--ink);border:3px solid #E3C8D6;box-shadow:0 4px 0 #E3C8D6}
+.note{text-align:center;min-height:1.6em;font:600 16px 'Noto Naskh Arabic';color:var(--rose)}
+/* the envelope */
+.ov{position:fixed;inset:0;z-index:6;background:#2b234088;display:grid;place-items:center;padding:12px}
+.card{width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;background:#fff;border-radius:24px;padding:clamp(16px,3vw,26px);text-align:center;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.env{position:relative;width:min(300px,80%);margin:70px auto 8px;aspect-ratio:3/2}
+.env .body{position:absolute;inset:0;background:#F7C6D8;border-radius:10px}
+.env .letter{position:absolute;left:10%;right:10%;top:-45%;height:80%;background:#FFFDF9;border-radius:6px;box-shadow:0 2px 6px #0002;animation:tuck 1.2s ease-in .2s forwards;
+  background-image:repeating-linear-gradient(#FFFDF9 0 14px,#EBDDEE 14px 15px)}
+@keyframes tuck{to{transform:translateY(60%)}}
+.env .front{position:absolute;inset:40% 0 0;background:#F3A9C4;border-radius:0 0 10px 10px;clip-path:polygon(0 0,50% 45%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:#EE93B5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);animation:close .6s ease-in 1.4s forwards;z-index:2}
+@keyframes close{to{transform:rotateX(0)}}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) scale(0);font-size:44px;z-index:3;animation:seal .4s ease-out 2s forwards}
+@keyframes seal{to{transform:translate(-50%,-50%) scale(1)}}
+.card h2{margin:4px 0;font:700 clamp(26px,4vw,34px)/1.4 Amiri,serif;color:var(--rose)}
+.card p{margin:4px 0;font:600 18px 'Noto Naskh Arabic'}
+.burst{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.burst i{position:absolute;top:-30px;font-style:normal;font-size:24px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media print{body{background:#fff}.starters,.stk,.actions,.note,.ov,.burst{display:none!important}.paper{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.env *{animation-duration:.01s!important;animation-delay:0s!important}.burst{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="paper" id="paper">
+    <img class="izz" src="img/izz-banner.jpg" alt="يا مال العز نردّدها.. وجنودنا تجسّدها">
+    <h1>💌 رِسَالَةٌ إِلَى مُعَلِّمَتِي</h1>
+    <p class="sub">اكْتُبِي رِسَالَةً جَمِيلَةً لِمُعَلِّمَةِ الْعُلُومِ… مِنْ قَلْبِكِ</p>
+    <p class="to">إِلَى مُعَلِّمَتِي الْغَالِيَةِ أ/ شامه البقمي 🌷</p>
+    <div class="starters" id="starters" aria-label="بدايات تساعدك على الكتابة"></div>
+    <textarea id="msg" maxlength="900" placeholder="اكْتُبِي رِسَالَتَكِ هُنَا… أَوِ اضْغَطِي عَلَى جُمْلَةٍ مِنَ الْجُمَلِ فَوْقُ لِتَبْدَئِي ✏️"></textarea>
+    <div class="deco" id="deco" aria-label="ملصقات الرسالة"></div>
+    <div class="stk" id="stk"><span>زَيِّنِي رِسَالَتَكِ:</span></div>
+    <div class="from"><span>مِنْ طَالِبَتِكِ: <input id="nm" maxlength="30" autocomplete="off" placeholder="اسْمُكِ"></span><span class="dt" id="dt"></span></div>
+  </section>
+  <div class="actions"><button class="btn" id="send">💌 أَغْلِقِي الرِّسَالَةَ وَأَرْسِلِيهَا</button><button class="btn ghost" id="clear">رِسَالَةٌ جَدِيدَةٌ</button></div>
+  <p class="note" id="note"></p>
+</div>
+<div class="ov" id="ov" hidden><div class="card" id="card"></div></div>
+<div class="burst" id="burst"></div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const STARTERS = ['شُكْرًا لَكِ يَا مُعَلِّمَتِي عَلَى ', 'أُحِبُّ حِصَّةَ الْعُلُومِ لِأَنَّ ', 'تَعَلَّمْتُ مِنْكِ ', 'أَجْمَلُ دَرْسٍ كَانَ ', 'أَدْعُو لَكِ بِـ ', 'أَنْتِ مُعَلِّمَةٌ ', 'جَزَاكِ اللَّهُ خَيْرًا 🤲'];
+const STICKERS = ['❤️', '🌸', '⭐', '🌷', '🦋', '🌈', '💐', '👑', '🍭', '🌻'];
+const today = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {day: 'numeric', month: 'long', year: 'numeric'}).format(new Date());
+$('dt').textContent = today;
+$('starters').innerHTML = STARTERS.map(s => `<button type="button">${s.trim()}…</button>`).join('');
+$('stk').insertAdjacentHTML('beforeend', STICKERS.map(s => `<button type="button" aria-label="ملصق">${s}</button>`).join('') + '<button type="button" id="unstk" style="font-size:15px">↶ مَسْحٌ</button>');
+// her draft stays on her own device only
+const KEY = 'letter-teacher-v1';
+let st = {msg: '', nm: '', deco: ''};
+try { st = {...st, ...JSON.parse(localStorage.getItem(KEY) || '{}')}; } catch (e) {}
+$('msg').value = st.msg; $('nm').value = st.nm; $('deco').textContent = st.deco;
+const save = () => { st = {msg: $('msg').value, nm: $('nm').value, deco: $('deco').textContent}; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+['msg', 'nm'].forEach(id => $(id).addEventListener('input', () => { $(id).classList.remove('need'); save(); }));
+let ac;
+function tick() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const n = Math.floor(ac.sampleRate * .05), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  f.type = 'highpass'; f.frequency.value = 2400; g.gain.value = .35; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start(); } catch (e) {} }
+$('starters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = [...$('starters').children].indexOf(b), t = $('msg');
+  const add = STARTERS[i]; t.value = (t.value && !/\s$/.test(t.value) ? t.value + '\n' : t.value) + add; t.focus(); t.setSelectionRange(t.value.length, t.value.length); tick(); save(); });
+$('stk').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'unstk') { $('deco').textContent = [...$('deco').textContent].slice(0, -1).join(''); } else if ([...$('deco').textContent].length < 14) $('deco').textContent += b.textContent; tick(); save(); });
+const letterText = () => `💌 رسالة إلى معلمتي الغالية أ/ شامه البقمي\n\n${$('msg').value.trim()}\n\n${$('deco').textContent}\nمن طالبتك: ${$('nm').value.trim()}\n${today}`;
+function rain() { const b = $('burst'), L = ['💌', '❤️', '🌸', '✨', '🌷']; for (let i = 0; i < 26; i++) { const x = document.createElement('i'); x.textContent = L[i % 5]; x.style.cssText = `left:${Math.random() * 96}%;animation-duration:${2 + Math.random() * 1.6}s;animation-delay:${Math.random() * .6}s`; b.appendChild(x); setTimeout(() => x.remove(), 4500); } }
+$('send').addEventListener('click', () => {
+  if ($('msg').value.trim().length < 5) { $('msg').classList.add('need'); $('msg').focus(); $('note').textContent = 'اكْتُبِي رِسَالَتَكِ أَوَّلًا ✏️'; return; }
+  if (!$('nm').value.trim()) { $('nm').classList.add('need'); $('nm').focus(); $('note').textContent = 'اكْتُبِي اسْمَكِ تَحْتَ الرِّسَالَةِ ✏️'; return; }
+  $('note').textContent = '';
+  $('card').innerHTML = `<div class="env" aria-hidden="true"><div class="body"></div><div class="letter"></div><div class="front"></div><div class="flap"></div><div class="seal">❤️</div></div>
+    <h2>أُغْلِقَتْ رِسَالَتُكِ 💌</h2><p>سَتُسْعِدُ مُعَلِّمَتَكِ كَثِيرًا! أَرْسِلِيهَا لَهَا الْآنَ:</p>
+    <div class="actions" style="margin-top:8px"><button class="btn" id="share">📤 أَرْسِلِي الرِّسَالَةَ</button><button class="btn ghost" id="copy">📋 نَسْخُ الرِّسَالَةِ</button></div>
+    <p style="font-size:15px;color:#7a6680">أَوْ صَوِّرِي الرِّسَالَةَ وَأَرْسِلِيهَا لِمُعَلِّمَتِكِ 📸</p><p class="note" id="cnote"></p>
+    <div class="actions" style="margin-top:4px"><button class="btn ghost" id="back">رُجُوعٌ إِلَى الرِّسَالَةِ</button></div>`;
+  $('ov').hidden = false; setTimeout(() => { rain(); tick(); }, 2000);
+});
+$('card').addEventListener('click', async e => {
+  if (e.target.closest('#back')) { $('ov').hidden = true; return; }
+  if (e.target.closest('#share')) {
+    if (navigator.share) { try { await navigator.share({title: 'رسالة إلى معلمتي', text: letterText()}); $('cnote').textContent = 'وَصَلَتْ رِسَالَتُكِ 💕'; } catch (x) {} }
+    else { location.href = 'https://wa.me/?text=' + encodeURIComponent(letterText()); }
+    return;
+  }
+  if (e.target.closest('#copy')) { try { await navigator.clipboard.writeText(letterText()); $('cnote').textContent = 'نُسِخَتِ الرِّسَالَةُ ✓ الْصِقِيهَا فِي الْوَاتْسَاب'; } catch (x) { $('cnote').textContent = 'صَوِّرِي الرِّسَالَةَ وَأَرْسِلِيهَا 📸'; } }
+});
+$('clear').addEventListener('click', e => { const b = e.currentTarget;
+  if (b.dataset.sure) { $('msg').value = ''; $('deco').textContent = ''; save(); delete b.dataset.sure; b.textContent = 'رِسَالَةٌ جَدِيدَةٌ'; $('msg').focus(); }
+  else { b.dataset.sure = 1; b.textContent = 'اضْغَطِي لِلتَّأْكِيدِ'; setTimeout(() => { delete b.dataset.sure; b.textContent = 'رِسَالَةٌ جَدِيدَةٌ'; }, 3000); } });
+}
+</script>
+</body>
+</html>
