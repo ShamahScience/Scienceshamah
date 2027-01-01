@@ -89,18 +89,18 @@ textarea::placeholder{color:#b9a9c4}
 <div class="ov" id="ov" hidden><div class="scene">
  <div class="stage"><div class="env" id="env"><div class="b"></div><div class="lt"></div><div class="fr"></div><div class="fl"></div><div class="stp" id="estp"></div><div class="wax">ش</div></div><div class="box">📮</div></div>
  <div class="msg later"><h2>وصلت رسالتكِ إلى صندوق البريد 💌</h2><p>الآن أرسليها لمعلمتكِ لتصلها:</p>
-  <div class="acts"><button class="a1 tg" id="tg">✈️ أرسلي لمعلمتي على تليجرام</button></div><div class="acts"><button class="a2" id="share">📤 إرسال الرسالة صورة</button><button class="a2" id="save">🖼️ حفظ الرسالة صورة</button></div>
+  <div class="acts"><button class="a1 tg" id="tg">✈️ أرسلي رسالتي لمعلمتي</button></div><div class="acts"><button class="a2" id="save">🖼️ احتفظي بنسخة صورة</button></div>
   <div class="acts"><button class="a3" id="back">↩ رجوع للرسالة</button></div>
   <p id="snote" style="min-height:1.6em"></p></div>
 </div></div>
 <div class="burst" id="burst"></div>
 
 <script src="html2canvas.min.js"></script>
+<script src="tg.js?v=1"></script>
 <script>
 const $=id=>document.getElementById(id);
 const THEMES=[['t-rose','ورد',['#f7c6d8','#f3a9c4','#ee93b5']],['t-lab','مختبر العلوم',['#bfeee6','#8fdccf','#6fcbbd']],['t-sky','سماء ونجوم',['#d9d0ff','#bcaef5','#a593ee']],['t-garden','حديقة',['#cdeec3','#a8dd9a','#8fcf7f']],['t-gold','تاج ذهبي',['#ffe6a6','#ffd36b','#f5c04a']]];
 const STAMPS=['🌸','🔬','⭐','🦋','💚','👑','🌙','🧪','🌻','🕊️'];
-const TG_USER=''; // اسم مستخدم تليجرام للمعلمة بدون @
 const today=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
 $('dt').textContent=today;
 let theme=0,stamp=0;
@@ -127,14 +127,16 @@ $('send').onclick=()=>{
 };
 $('ov').onclick=async e=>{
  if(e.target.closest('#back')){$('ov').hidden=true;return}
- if(e.target.closest('#tg')){try{await navigator.clipboard.writeText(text())}catch(x){}
-  const u=TG_USER?'https://t.me/'+TG_USER:'https://t.me/share/url?url='+encodeURIComponent(location.href.split('?')[0])+'&text='+encodeURIComponent(text());
-  $('snote').textContent=TG_USER?'نُسخت رسالتكِ ✓ الصقيها في محادثة معلمتكِ واضغطي إرسال':'';window.open(u,'_blank');return}
+ if(e.target.closest('#tg')){const b=e.target.closest('#tg');if(b.disabled)return;
+  const T=window.TG||{};if(!T.token||!T.chat){$('snote').textContent='صندوق البريد لم يُفعَّل بعد، احفظي رسالتكِ صورة وأرسليها لمعلمتكِ لاحقًا 💜';return}
+  b.disabled=true;b.textContent='⏳ جارٍ الإرسال…';
+  try{const bl=await shot();const fd=new FormData();fd.append('chat_id',T.chat);fd.append('photo',bl,'letter.jpg');fd.append('caption',text().slice(0,1000));
+   let r=await fetch('https://api.telegram.org/bot'+T.token+'/sendPhoto',{method:'POST',body:fd});
+   if(!r.ok){r=await fetch('https://api.telegram.org/bot'+T.token+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:T.chat,text:text()})})}
+   if(!r.ok)throw 0;b.textContent='✅ وصلت رسالتكِ لمعلمتكِ';$('snote').textContent='شكرًا لكِ يا بطلة 💜 معلمتكِ استلمت رسالتكِ';rain();
+  }catch(x){b.disabled=false;b.textContent='✈️ أرسلي رسالتي لمعلمتي';$('snote').textContent='لم تُرسل الرسالة، تأكدي من الإنترنت وحاولي مرة أخرى'}
+  return}
  if(e.target.closest('#save')){const bl=await shot();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();a.click();$('snote').textContent='حُفظت الصورة ✓';return}
- if(e.target.closest('#share')){
-  try{const bl=await shot();const f=new File([bl],fname(),{type:'image/jpeg'});
-   if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text()});$('snote').textContent='وصلت رسالتكِ لمعلمتكِ 💜';return}}catch(x){if(x&&x.name==='AbortError')return}
-  location.href='https://wa.me/?text='+encodeURIComponent(text());}
 };
 const fname=()=>`رسالة_إلى_معلمتي_${$('nm').value.trim().replace(/\s+/g,'_')}.jpg`;
 async function shot(){const p=$('paper');const tmp=[];F.forEach(k=>{const t=$(k),div=document.createElement('div');div.style.cssText=getComputedStyle(t).cssText;div.style.whiteSpace='pre-wrap';div.style.minHeight='42px';div.style.height='auto';div.textContent=t.value||'—';t.style.display='none';t.after(div);tmp.push([t,div])});

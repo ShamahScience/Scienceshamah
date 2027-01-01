@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>تفعيل صندوق البريد – خاص بالمعلمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:'Noto Naskh Arabic',serif;background:#eef4fb;color:#2b2340}.w{max-width:640px;margin:16px auto;padding:0 12px}
+.c{background:#fff;border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 3px 12px #0001}h1{font-size:26px;color:#229ed9;text-align:center}h3{margin:0 0 6px;color:#229ed9}
+input,textarea{width:100%;font:600 16px monospace;padding:8px;border:2px solid #cfe3f3;border-radius:10px;box-sizing:border-box;direction:ltr}
+button{font:700 18px 'Noto Naskh Arabic';border:0;border-radius:12px;padding:8px 20px;background:#229ed9;color:#fff;margin-top:8px;cursor:pointer}
+.ok{color:#1a8a50;font-weight:700}.bad{color:#c62828;font-weight:700}ol{line-height:2}</style></head><body><div class="w">
+<h1>✈️ تفعيل صندوق بريد معلمتي</h1><p style="text-align:center">هذه الصفحة للمعلمة فقط. الرمز لا يُرسل لأي أحد، يبقى في جهازكِ.</p>
+<div class="c"><h3>١) أنشئي البوت</h3><ol><li>افتحي تليجرام وابحثي عن <b>@BotFather</b> (عليه علامة زرقاء ✔).</li><li>اضغطي <b>Start</b> ثم اكتبي: <b>/newbot</b></li><li>اكتبي اسمًا للبوت، مثل: صندوق رسائل طالباتي</li><li>اكتبي يوزرًا ينتهي بـ bot، مثل: shamah_mail_bot</li><li>سيرسل لكِ <b>رمزًا طويلًا</b> (Token)، انسخيه.</li></ol></div>
+<div class="c"><h3>٢) الصقي الرمز هنا</h3><input id="tk" placeholder="123456789:ABC..."><p>ثم افتحي البوت الجديد في تليجرام واضغطي <b>Start</b> واكتبي له أي كلمة، وارجعي هنا:</p><button id="find">🔎 ابحثي عن محادثتي</button><p id="r1"></p></div>
+<div class="c" id="s3" hidden><h3>٣) جرّبي</h3><button id="test">📨 أرسلي رسالة تجربة</button><p id="r2"></p></div>
+<div class="c" id="s4" hidden><h3>٤) احفظي الإعداد في الموقع</h3><p>انسخي هذا السطر:</p><textarea id="cfg" rows="3" readonly></textarea><button id="cp">📋 نسخ</button>
+<ol><li>اضغطي الرابط: <a id="ed" target="_blank" href="https://github.com/ShamahScience/Scienceshamah/edit/platform/docs/g6/letter/tg.js">تعديل ملف الإعداد في GitHub</a></li><li>امسحي السطر الثاني <code>window.TG = ...</code> والصقي مكانه السطر المنسوخ.</li><li>اضغطي <b>Commit changes</b>، وبعد دقيقتين يصير الصندوق جاهزًا ✅</li></ol></div>
+</div><script>
+const $=id=>document.getElementById(id);let chat='';
+$('find').onclick=async()=>{const t=$('tk').value.trim();$('r1').textContent='⏳';
+ try{const r=await (await fetch('https://api.telegram.org/bot'+t+'/getUpdates')).json();if(!r.ok)throw r.description||'';
+  const m=r.result.map(u=>u.message||u.edited_message).filter(Boolean).pop();if(!m){$('r1').innerHTML='<span class="bad">ما لقيت رسالة. افتحي البوت واضغطي Start واكتبي له كلمة، ثم اضغطي الزر مرة ثانية.</span>';return}
+  chat=String(m.chat.id);$('r1').innerHTML='<span class="ok">✅ لقيت محادثتكِ: '+(m.chat.first_name||'')+'</span>';$('s3').hidden=$('s4').hidden=false;
+  $('cfg').value="window.TG = { token: '"+t+"', chat: '"+chat+"' };";
+ }catch(e){$('r1').innerHTML='<span class="bad">الرمز غير صحيح، انسخيه كاملًا من BotFather.</span>'}};
+$('test').onclick=async()=>{const t=$('tk').value.trim();const r=await fetch('https://api.telegram.org/bot'+t+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:'💌 تم تفعيل صندوق بريد معلمتي بنجاح!'})});
+ $('r2').innerHTML=r.ok?'<span class="ok">✅ وصلتكِ رسالة التجربة في البوت</span>':'<span class="bad">لم تصل، تأكدي من الرمز</span>'};
+$('cp').onclick=()=>{navigator.clipboard.writeText($('cfg').value);$('cp').textContent='✓ نُسخ'};
+</script></body></html>
