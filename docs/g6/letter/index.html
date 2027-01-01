@@ -22,8 +22,9 @@ button{font:inherit;cursor:pointer;border:0}
 .paper .inner{position:relative;background:#fffdf9ee;border-radius:12px;padding:14px 18px 12px;background-image:repeating-linear-gradient(transparent 0 41px,#e8dcef 41px 42px);background-attachment:local}
 .paper .stamp{position:absolute;top:10px;left:12px;width:66px;height:80px;background:#fff;border:3px dashed var(--a);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:36px;transform:rotate(6deg);box-shadow:0 2px 6px #0003;z-index:2}
 .to{font:700 clamp(22px,3.4vw,28px)/42px Amiri,serif;color:var(--a);margin:0 0 0 80px}
-textarea{display:block;width:100%;min-height:calc(42px*7);border:0;outline:0;resize:vertical;background:transparent;font:600 clamp(19px,2.6vw,23px)/42px 'Noto Naskh Arabic';color:#3a2350;padding:0 2px}
+textarea{display:block;width:100%;border:0;outline:0;resize:vertical;background:transparent;font:600 clamp(19px,2.6vw,23px)/42px 'Noto Naskh Arabic';color:#3a2350;padding:0 2px}
 textarea::placeholder{color:#b9a9c4}
+.sec{margin:2px 0 6px}.sec b{display:block;font:700 19px/42px 'Noto Naskh Arabic';color:var(--a)}
 .from{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 18px;margin-top:4px;font-weight:700;font-size:18px}
 .from input{font:700 clamp(20px,2.8vw,25px) Amiri,serif;color:var(--a);border:0;border-bottom:2px dotted #8a7a9a;background:transparent;width:10em;outline:0}
 .from .dt{font-size:15px;color:#7a6680}
@@ -58,7 +59,7 @@ textarea::placeholder{color:#b9a9c4}
 .msg p{font-weight:600;margin:4px 0}
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .acts button{font-weight:700;font-size:18px;border-radius:999px;padding:9px 22px;color:#fff}
-.a1{background:#25a35a}.a2{background:#7a4fc9}.a3{background:#fff;color:#2b2340!important}
+.a1{background:#25a35a}.tg{background:#229ed9;font-size:20px!important}.a2{background:#7a4fc9}.a3{background:#fff;color:#2b2340!important}
 .later{opacity:0;animation:show .5s ease-out 3.6s forwards}
 .burst{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}
 .burst i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -73,10 +74,11 @@ textarea::placeholder{color:#b9a9c4}
  <div class="step"><h3>٣) اكتبي رسالتكِ</h3>
   <div class="paper t-rose" id="paper"><div class="stamp" id="pst">🌸</div><div class="inner">
    <p class="to">إلى معلمتي الغالية أ/ شامه البقمي 🌷</p>
-   <textarea id="msg" maxlength="1000" placeholder="اكتبي رسالتكِ هنا… أو اضغطي على جملة تحت لتبدئي"></textarea>
+   <div class="sec"><b>💐 كلمة لمعلمتي</b><textarea class="ta" id="m1" rows="3" maxlength="500" placeholder="اكتبي كلمة جميلة لمعلمتكِ…"></textarea></div>
+   <div class="sec"><b>🌟 أشياء أرغب فيها في حصة العلوم</b><textarea class="ta" id="m2" rows="2" maxlength="400" placeholder="مثل: تجارب أكثر، مسابقات، رحلة علمية…"></textarea></div>
+   <div class="sec"><b>💡 اقتراحاتي</b><textarea class="ta" id="m3" rows="2" maxlength="400" placeholder="اكتبي اقتراحكِ لتكون الحصة أجمل…"></textarea></div>
    <div class="from"><span>من طالبتكِ: <input id="nm" maxlength="30" autocomplete="off" placeholder="اسمكِ"></span><span class="dt" id="dt"></span></div>
   </div></div>
-  <div class="starters" id="starters"></div>
  </div>
 
  <button class="go" id="send">💌 أغلقي الرسالة وأرسليها</button>
@@ -87,7 +89,7 @@ textarea::placeholder{color:#b9a9c4}
 <div class="ov" id="ov" hidden><div class="scene">
  <div class="stage"><div class="env" id="env"><div class="b"></div><div class="lt"></div><div class="fr"></div><div class="fl"></div><div class="stp" id="estp"></div><div class="wax">ش</div></div><div class="box">📮</div></div>
  <div class="msg later"><h2>وصلت رسالتكِ إلى صندوق البريد 💌</h2><p>الآن أرسليها لمعلمتكِ لتصلها:</p>
-  <div class="acts"><button class="a1" id="share">📤 أرسلي الرسالة لمعلمتي</button><button class="a2" id="save">🖼️ حفظ الرسالة صورة</button></div>
+  <div class="acts"><button class="a1 tg" id="tg">✈️ أرسلي لمعلمتي على تليجرام</button></div><div class="acts"><button class="a2" id="share">📤 إرسال الرسالة صورة</button><button class="a2" id="save">🖼️ حفظ الرسالة صورة</button></div>
   <div class="acts"><button class="a3" id="back">↩ رجوع للرسالة</button></div>
   <p id="snote" style="min-height:1.6em"></p></div>
 </div></div>
@@ -98,26 +100,24 @@ textarea::placeholder{color:#b9a9c4}
 const $=id=>document.getElementById(id);
 const THEMES=[['t-rose','ورد',['#f7c6d8','#f3a9c4','#ee93b5']],['t-lab','مختبر العلوم',['#bfeee6','#8fdccf','#6fcbbd']],['t-sky','سماء ونجوم',['#d9d0ff','#bcaef5','#a593ee']],['t-garden','حديقة',['#cdeec3','#a8dd9a','#8fcf7f']],['t-gold','تاج ذهبي',['#ffe6a6','#ffd36b','#f5c04a']]];
 const STAMPS=['🌸','🔬','⭐','🦋','💚','👑','🌙','🧪','🌻','🕊️'];
-const STARTERS=['شكرًا لكِ يا معلمتي على ','أحب حصة العلوم لأن ','تعلمت منكِ ','أجمل درس عندي كان ','أتمنى لكِ ','أنتِ بالنسبة لي '];
+const TG_USER=''; // اسم مستخدم تليجرام للمعلمة بدون @
 const today=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
 $('dt').textContent=today;
 let theme=0,stamp=0;
 $('themes').innerHTML=THEMES.map((t,i)=>`<button class="th ${t[0]}${i?'':' on'}" data-i="${i}">${t[1]}</button>`).join('');
 $('stamps').innerHTML=STAMPS.map((s,i)=>`<button class="sp${i?'':' on'}" data-i="${i}">${s}</button>`).join('');
-$('starters').innerHTML=STARTERS.map(s=>`<button type="button">${s.trim()}…</button>`).join('');
-const KEY='g6-letter-v1';
-try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');if(d.msg)$('msg').value=d.msg;if(d.nm)$('nm').value=d.nm;if(d.theme!=null)setTheme(d.theme);if(d.stamp!=null)setStamp(d.stamp)}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({msg:$('msg').value,nm:$('nm').value,theme,stamp}))}catch(e){}}
+const KEY='g6-letter-v2';const F=['m1','m2','m3'];
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');F.forEach(k=>{if(d[k])$(k).value=d[k]});if(d.nm)$('nm').value=d.nm;if(d.theme!=null)setTheme(d.theme);if(d.stamp!=null)setStamp(d.stamp)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({m1:$('m1').value,m2:$('m2').value,m3:$('m3').value,nm:$('nm').value,theme,stamp}))}catch(e){}}
 function setTheme(i){theme=i;$('paper').className='paper '+THEMES[i][0];document.querySelectorAll('.th').forEach((b,j)=>b.classList.toggle('on',j==i))}
 function setStamp(i){stamp=i;$('pst').textContent=STAMPS[i];document.querySelectorAll('.sp').forEach((b,j)=>b.classList.toggle('on',j==i))}
 $('themes').onclick=e=>{const b=e.target.closest('.th');if(b){setTheme(+b.dataset.i);save()}};
 $('stamps').onclick=e=>{const b=e.target.closest('.sp');if(b){setStamp(+b.dataset.i);save()}};
-$('starters').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=[...$('starters').children].indexOf(b),t=$('msg');t.value=(t.value&&!/\s$/.test(t.value)?t.value+'\n':t.value)+STARTERS[i];t.focus();save()};
-['msg','nm'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('need');save()}));
-const text=()=>`💌 رسالة إلى معلمتي الغالية أ/ شامه البقمي\n\n${$('msg').value.trim()}\n\n${STAMPS[stamp]} من طالبتكِ: ${$('nm').value.trim()}\n${today}`;
+['m1','m2','m3','nm'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('need');save()}));
+const text=()=>`💌 رسالة إلى معلمتي الغالية أ/ شامه البقمي\n\n💐 كلمة لمعلمتي:\n${$('m1').value.trim()}\n\n🌟 أشياء أرغب فيها:\n${$('m2').value.trim()||'—'}\n\n💡 اقتراحاتي:\n${$('m3').value.trim()||'—'}\n\n${STAMPS[stamp]} من طالبتكِ: ${$('nm').value.trim()}\n${today}`;
 function rain(){const b=$('burst'),L=['💌','💜','🌸','✨','⭐'];for(let i=0;i<28;i++){const x=document.createElement('i');x.textContent=L[i%5];x.style.cssText=`left:${Math.random()*100}vw;animation-duration:${2.5+Math.random()*2}s;animation-delay:${Math.random()*.8}s`;b.appendChild(x);setTimeout(()=>x.remove(),5500)}}
 $('send').onclick=()=>{
- if($('msg').value.trim().length<5){$('msg').classList.add('need');$('msg').focus();$('note').textContent='اكتبي رسالتكِ أولًا ✏️';return}
+ if($('m1').value.trim().length<3){$('m1').classList.add('need');$('m1').focus();$('note').textContent='اكتبي كلمة لمعلمتكِ أولًا ✏️';return}
  if(!$('nm').value.trim()){$('nm').classList.add('need');$('nm').focus();$('note').textContent='اكتبي اسمكِ تحت الرسالة ✏️';return}
  $('note').textContent='';const c=THEMES[theme][2],env=$('env');
  env.style.setProperty('--e1',c[0]);env.style.setProperty('--e2',c[1]);env.style.setProperty('--e3',c[2]);$('estp').textContent=STAMPS[stamp];
@@ -127,6 +127,9 @@ $('send').onclick=()=>{
 };
 $('ov').onclick=async e=>{
  if(e.target.closest('#back')){$('ov').hidden=true;return}
+ if(e.target.closest('#tg')){try{await navigator.clipboard.writeText(text())}catch(x){}
+  const u=TG_USER?'https://t.me/'+TG_USER:'https://t.me/share/url?url='+encodeURIComponent(location.href.split('?')[0])+'&text='+encodeURIComponent(text());
+  $('snote').textContent=TG_USER?'نُسخت رسالتكِ ✓ الصقيها في محادثة معلمتكِ واضغطي إرسال':'';window.open(u,'_blank');return}
  if(e.target.closest('#save')){const bl=await shot();const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname();a.click();$('snote').textContent='حُفظت الصورة ✓';return}
  if(e.target.closest('#share')){
   try{const bl=await shot();const f=new File([bl],fname(),{type:'image/jpeg'});
@@ -134,7 +137,7 @@ $('ov').onclick=async e=>{
   location.href='https://wa.me/?text='+encodeURIComponent(text());}
 };
 const fname=()=>`رسالة_إلى_معلمتي_${$('nm').value.trim().replace(/\s+/g,'_')}.jpg`;
-async function shot(){const p=$('paper'),t=$('msg');const div=document.createElement('div');div.style.cssText=getComputedStyle(t).cssText;div.style.whiteSpace='pre-wrap';div.style.minHeight=t.offsetHeight+'px';div.style.height='auto';div.textContent=t.value;t.style.display='none';t.after(div);
+async function shot(){const p=$('paper');const tmp=[];F.forEach(k=>{const t=$(k),div=document.createElement('div');div.style.cssText=getComputedStyle(t).cssText;div.style.whiteSpace='pre-wrap';div.style.minHeight='42px';div.style.height='auto';div.textContent=t.value||'—';t.style.display='none';t.after(div);tmp.push([t,div])});
  const inp=$('nm'),sp=document.createElement('span');sp.textContent=inp.value;sp.style.cssText="font:700 24px Amiri,serif;color:var(--a)";inp.style.display='none';inp.after(sp);
- try{const c=await html2canvas(p,{scale:2,backgroundColor:null});return await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}finally{div.remove();sp.remove();t.style.display='';inp.style.display=''}}
+ try{const c=await html2canvas(p,{scale:2,backgroundColor:null});return await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}finally{tmp.forEach(([t,d])=>{d.remove();t.style.display=''});sp.remove();inp.style.display=''}}
 </script></body></html>
